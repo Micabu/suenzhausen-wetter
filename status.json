@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "07.12.2026 00:40 Uhr",
-  "timestamp_iso": "2026-12-07T00:40:33.792252",
+  "aktualisiert": "07.12.2026 00:50 Uhr",
+  "timestamp_iso": "2026-12-07T00:50:35.838577",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
@@ -28,7 +28,7 @@
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 8.3
+      "boeen_kmh": 7.9
     },
     "Sektor West": {
       "regen_risiko_prozent": 1.6,
@@ -42,7 +42,7 @@
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 7.9
+      "boeen_kmh": 7.6
     }
   },
   "dwd_warnungen_freising": []
