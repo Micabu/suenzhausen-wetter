@@ -9,9 +9,9 @@ ORDNER = os.path.dirname(os.path.abspath(__file__))
 STATUS_DATEI = os.path.join(ORDNER, "status.json")
 NTFY_TOPIC = "suenzhausen_sturzflut_alarm_fs"
 
-URL_METEO = "https://api." + "https://open-meteo.com"
-URL_DWD = "https://api." + "brightsky.dev/alerts?lat=48.4235&lon=11.6885"
-URL_NTFY = "https://" + "ntfy.sh/"
+URL_METEO = "https://api.open-meteo.com/v1/forecast"
+URL_DWD = "https://api.brightsky.dev/alerts?lat=48.4235&lon=11.6885"
+URL_NTFY = "https://ntfy.sh/"
 
 PUNKTE = {
     "Suenzhausen": (48.4235, 11.6885),

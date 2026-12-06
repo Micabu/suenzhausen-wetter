@@ -1,45 +1,44 @@
 {
-  "aktualisiert": "06.12.2026 11:26 Uhr",
+  "aktualisiert": "06.12.2026 12:35 Uhr",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
+  "spezial_warnung": "",
   "gefahren_index": {
-    "sturzflut_prozent": 0.0,
-    "sturm_prozent": 20,
+    "regen_prozent": 0.0,
+    "sturm_prozent": 19,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
     "regen_3h_mm": 0.0,
-    "bodenfeuchte_m3": 0.0,
-    "max_boeen_kmh": 19.1,
-    "gewitter_energie_cape": 0.0
+    "regen_dauer_std": 0,
+    "bodensaettigung_prozent": 76,
+    "max_boeen_kmh": 18.0
   },
   "trichter_vergleich": {
     "Suenzhausen": {
-      "flut_risiko_prozent": 0.0,
+      "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
-      "bodenfeuchte": 0.0,
-      "boeen_kmh": 16.9
+      "regen_dauer_std": 0,
+      "bodensaettigung_prozent": 74,
+      "boeen_kmh": 15.1
     },
     "Viehhausen": {
-      "flut_risiko_prozent": 0.0,
+      "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
-      "bodenfeuchte": 0.0,
-      "boeen_kmh": 19.1
+      "regen_dauer_std": 0,
+      "bodensaettigung_prozent": 76,
+      "boeen_kmh": 18.0
     },
     "Gremertshausen": {
-      "flut_risiko_prozent": 0.0,
+      "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
-      "bodenfeuchte": 0.0,
-      "boeen_kmh": 14.0
+      "regen_dauer_std": 0,
+      "bodensaettigung_prozent": 76,
+      "boeen_kmh": 12.2
     }
   },
   "dwd_warnungen_freising": [
-    {
-      "event": "FROST",
-      "severity": "minor",
-      "headline": "Amtliche WARNUNG vor FROST"
-    },
     {
       "event": "FROST",
       "severity": "minor",
