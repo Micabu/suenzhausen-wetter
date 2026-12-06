@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "06.12.2026 12:35 Uhr",
+  "aktualisiert": "06.12.2026 17:53 Uhr",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
   "spezial_warnung": "",
   "gefahren_index": {
     "regen_prozent": 0.0,
-    "sturm_prozent": 19,
+    "sturm_prozent": 16,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -13,7 +13,7 @@
     "regen_3h_mm": 0.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 18.0
+    "max_boeen_kmh": 15.1
   },
   "trichter_vergleich": {
     "Suenzhausen": {
@@ -21,21 +21,21 @@
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 74,
-      "boeen_kmh": 15.1
+      "boeen_kmh": 13.7
     },
     "Viehhausen": {
       "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 18.0
+      "boeen_kmh": 15.1
     },
     "Gremertshausen": {
       "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 12.2
+      "boeen_kmh": 11.9
     }
   },
   "dwd_warnungen_freising": [
