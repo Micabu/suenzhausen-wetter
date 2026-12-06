@@ -13,23 +13,30 @@
         .container { max-width: 480px; width: 100%; }
         h1 { font-size: 1.35rem; text-align: center; margin: 4px 0; }
         .sub { text-align: center; color: #94a3b8; font-size: 0.82rem; margin-bottom: 16px; }
-        .card { border-radius: 18px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 16px; }
+        .card { border-radius: 18px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 14px; }
         .GRUEN { background: linear-gradient(135deg, #065f46, #047857); border: 2px solid #10b981; }
         .GELB  { background: linear-gradient(135deg, #92400e, #b45309); border: 2px solid #f59e0b; }
         .ROT   { background: linear-gradient(135deg, #991b1b, #dc2626); border: 2px solid #f87171; animation: pulse 2s infinite; }
         @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
-        .status-title { font-size: 1.35rem; font-weight: 800; margin: 6px 0; }
-        .section-title { font-size: 0.9rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin: 18px 0 8px 0; }
+        .status-title { font-size: 1.3rem; font-weight: 800; margin: 6px 0; }
+        .spezial-warnung { background: #dc2626; border: 2px solid #fca5a5; color: #ffffff; padding: 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+        .dwd-box { background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fde68a; padding: 11px; border-radius: 12px; font-size: 0.83rem; margin-bottom: 10px; }
+        .section-title { font-size: 0.85rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin: 18px 0 8px 0; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .box { background: #1e293b; padding: 14px; border-radius: 14px; border: 1px solid #334155; }
         .box-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
         .bar-bg { background: #0f172a; height: 10px; border-radius: 99px; overflow: hidden; }
         .bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
-        .ort-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.85rem; }
+        .stat-big { font-size: 1.35rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+        .stat-sub { font-size: 0.75rem; color: #94a3b8; margin-top: 3px; }
+        .ort-row { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.84rem; }
         .ort-row:last-child { border-bottom: none; }
-        .dwd-box { background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fde68a; padding: 12px; border-radius: 12px; font-size: 0.85rem; margin-bottom: 14px; }
-        .radar-frame { width: 100%; height: 260px; border: none; border-radius: 14px; margin-top: 6px; }
-        .btn { display: block; width: 100%; background: #2563eb; color: white; text-decoration: none; text-align: center; padding: 14px; border-radius: 14px; font-weight: bold; margin-top: 16px; }
+        .ort-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .ort-details { color: #94a3b8; font-size: 0.78rem; }
+        .radar-frame { width: 100%; height: 280px; border: none; border-radius: 14px; margin-top: 6px; background: #1e293b; }
+        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .btn { display: block; width: 100%; background: #2563eb; color: white; text-decoration: none; text-align: center; padding: 13px 10px; border-radius: 14px; font-weight: bold; font-size: 0.85rem; }
+        .btn-sec { background: #334155; }
         .info { background: #1e293b; padding: 14px; border-radius: 14px; margin-top: 14px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45; }
     </style>
 </head>
@@ -39,18 +46,33 @@
         <div class="sub" id="update-zeit">Lade KI-Daten...</div>
 
         <div id="ampel-card" class="card GRUEN">
-            <div style="font-size:0.8rem; opacity:0.85;">KI-GESAMTBEWERTUNG TRICHTER</div>
+            <div style="font-size:0.78rem; opacity:0.85;">KI-GESAMTBEWERTUNG TRICHTER</div>
             <div class="status-title" id="status-titel">Prüfe Lage...</div>
-            <div style="font-size:0.85rem;" id="spitzen-text">Verbinde mit Raspberry Pi...</div>
+            <div style="font-size:0.84rem;" id="spitzen-text">Verbinde mit Raspberry Pi...</div>
         </div>
 
+        <div id="spezial-container"></div>
         <div id="dwd-container"></div>
+
+        <div class="section-title">Boden & Regendauer (Trichter-Felder)</div>
+        <div class="grid-2">
+            <div class="box">
+                <div class="box-header"><span>🌱 Bodensättigung</span><span id="val-boden-pct">--%</span></div>
+                <div class="bar-bg"><div id="bar-boden" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
+                <div class="stat-sub" id="text-boden-status">Prüfe Ackerboden...</div>
+            </div>
+            <div class="box">
+                <div class="box-header"><span>⏱️ Regendauer</span></div>
+                <div class="stat-big" id="val-dauer">0 Std.</div>
+                <div class="stat-sub" id="text-regen-3h">Vorschau 3h: -- mm</div>
+            </div>
+        </div>
 
         <div class="section-title">KI-Gefahrenanalyse (Nächste 3 Std.)</div>
         <div class="grid-2">
             <div class="box">
-                <div class="box-header"><span>🌊 Sturzflut</span><span id="val-flut">--%</span></div>
-                <div class="bar-bg"><div id="bar-flut" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
+                <div class="box-header"><span>🌧️ Regen-Risiko</span><span id="val-regen">--%</span></div>
+                <div class="bar-bg"><div id="bar-regen" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
             </div>
             <div class="box">
                 <div class="box-header"><span>💨 Sturm/Böen</span><span id="val-sturm">--%</span></div>
@@ -69,12 +91,13 @@
         <div class="section-title">Trichter-Vergleich (Einzugsgebiet)</div>
         <div class="box" id="trichter-liste">Lade Ortsteile...</div>
 
-        <div class="section-title">Live-Regenradar & Blitze (Sünzhausen)</div>
-        <iframe class="radar-frame" src="https://windy.com"></iframe>
+        <div class="section-title">Live-Regenradar (Sünzhausen)</div>
+        <iframe class="radar-frame" src="https://rainviewer.com" allowfullscreen></iframe>
 
-        <a class="btn" href="https://ntfy.sh" target="_blank">
-            🔔 Push-Alarm auf Handy aktivieren
-        </a>
+        <div class="btn-row">
+            <a class="btn" href="https://ntfy.sh" target="_blank">🔔 Push-Alarm</a>
+            <a class="btn btn-sec" href="https://blitzortung.org" target="_blank">⚡ Live-Blitzkarte</a>
+        </div>
 
         <div class="info">
             <strong>Als App auf dem Handy installieren:</strong><br>
@@ -90,6 +113,12 @@
             return '#10b981';
         }
 
+        function farbeFuerBoden(p) {
+            if (p >= 85) return '#ef4444';
+            if (p >= 65) return '#f59e0b';
+            return '#38bdf8';
+        }
+
         async function ladeStatus() {
             try {
                 const res = await fetch('status.json?t=' + new Date().getTime());
@@ -101,45 +130,166 @@
 
                 const sp = data.spitzenwerte_trichter;
                 document.getElementById('spitzen-text').innerText =
-                    `Max. Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodenfeuchte_m3} | Böen: ${sp.max_boeen_kmh} km/h`;
+                    `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
 
+                // Spezial-Warnung bei hoher Bodensättigung + Starkregen
+                const spezDiv = document.getElementById('spezial-container');
+                if (data.spezial_warnung && data.spezial_warnung.length > 0) {
+                    spezDiv.innerHTML = `<div class="spezial-warnung">🚨 ${data.spezial_warnung}</div>`;
+                } else {
+                    spezDiv.innerHTML = '';
+                }
+
+                // Bodensättigung & Regendauer
+                const bodenPct = sp.bodensaettigung_prozent;
+                document.getElementById('val-boden-pct').innerText = bodenPct + ' %';
+                const barBoden = document.getElementById('bar-boden');
+                barBoden.style.width = Math.max(5, bodenPct) + '%';
+                barBoden.style.background = farbeFuerBoden(bodenPct);
+                document.getElementById('text-boden-status').innerText =
+                    bodenPct >= 85 ? 'Kritisch voll (kaum Aufnahme)' : (bodenPct >= 65 ? 'Stark durchfeuchtet' : 'Aufnahmefähig');
+
+                document.getElementById('val-dauer').innerText = sp.regen_dauer_std + ' Std.';
+                document.getElementById('text-regen-3h').innerText = `Vorschau 3h: ${sp.regen_3h_mm} mm`;
+
+                // 4 Gefahren-Balken
                 const g = data.gefahren_index;
                 const balken = [
-                    ['flut', g.sturzflut_prozent],
+                    ['regen', g.regen_prozent],
                     ['sturm', g.sturm_prozent],
                     ['hagel', g.hagel_prozent],
                     ['blitz', g.blitz_gewitter_prozent]
                 ];
-                balken.forEach(([id, wert]) => {
-                    document.getElementById('val-' + id).innerText = wert + ' %';
-                    const el = document.getElementById('bar-' + id);
-                    el.style.width = Math.max(4, wert) + '%';
-                    el.style.background = farbeFuerWert(wert);
-                });
 
+
+
+
+
+cat << 'EOF' > /homeassistant/suenzhausen_ki/index.html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0f172a">
+    <title>Unwetter-Wächter Sünzhausen</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+        .container { max-width: 480px; width: 100%; }
+        h1 { font-size: 1.35rem; text-align: center; margin: 4px 0; }
+        .sub { text-align: center; color: #94a3b8; font-size: 0.82rem; margin-bottom: 16px; }
+        .card { border-radius: 18px; padding: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.4); margin-bottom: 14px; }
+        .GRUEN { background: linear-gradient(135deg, #065f46, #047857); border: 2px solid #10b981; }
+        .GELB  { background: linear-gradient(135deg, #92400e, #b45309); border: 2px solid #f59e0b; }
+        .ROT   { background: linear-gradient(135deg, #991b1b, #dc2626); border: 2px solid #f87171; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
+        .status-title { font-size: 1.3rem; font-weight: 800; margin: 6px 0; }
+        .spezial-warnung { background: #dc2626; border: 2px solid #fca5a5; color: #ffffff; padding: 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 600; margin-bottom: 14px; line-height: 1.4; }
+        .dwd-box { background: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #fde68a; padding: 11px; border-radius: 12px; font-size: 0.83rem; margin-bottom: 10px; }
+        .section-title { font-size: 0.85rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin: 18px 0 8px 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .box { background: #1e293b; padding: 14px; border-radius: 14px; border: 1px solid #334155; }
+        .box-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+        .bar-bg { background: #0f172a; height: 10px; border-radius: 99px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s ease; }
+        .stat-big { font-size: 1.35rem; font-weight: 800; color: #38bdf8; margin-top: 2px; }
+        .stat-sub { font-size: 0.75rem; color: #94a3b8; margin-top: 3px; }
+        .ort-row { display: flex; flex-direction: column; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 0.84rem; }
+        .ort-row:last-child { border-bottom: none; }
+        .ort-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+        .ort-details { color: #94a3b8; font-size: 0.78rem; }
+        .radar-frame { width: 100%; height: 280px; border: none; border-radius: 14px; margin-top: 6px; background: #1e293b; }
+        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+        .btn { display: block; width: 100%; background: #2563eb; color: white; text-decoration: none; text-align: center; padding: 13px 10px; border-radius: 14px; font-weight: bold; font-size: 0.85rem; }
+        .btn-sec { background: #334155; }
+        .info { background: #1e293b; padding: 14px; border-radius: 14px; margin-top: 14px; font-size: 0.8rem; color: #cbd5e1; line-height: 1.45; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⛈️ Unwetter-Wächter Sünzhausen</h1>
+        <div class="sub" id="update-zeit">Lade KI-Daten...</div>
+        <div id="ampel-card" class="card GRUEN">
+            <div style="font-size:0.78rem; opacity:0.85;">KI-GESAMTBEWERTUNG TRICHTER</div>
+            <div class="status-title" id="status-titel">Prüfe Lage...</div>
+            <div style="font-size:0.84rem;" id="spitzen-text">Verbinde mit Raspberry Pi...</div>
+        </div>
+        <div id="spezial-container"></div>
+        <div id="dwd-container"></div>
+        <div class="section-title">Boden & Regendauer (Trichter-Felder)</div>
+        <div class="grid-2">
+            <div class="box">
+                <div class="box-header"><span>🌱 Bodensättigung</span><span id="val-boden-pct">--%</span></div>
+                <div class="bar-bg"><div id="bar-boden" class="bar-fill" style="width:0%; background:#38bdf8;"></div></div>
+                <div class="stat-sub" id="text-boden-status">Prüfe Ackerboden...</div>
+            </div>
+            <div class="box">
+                <div class="box-header"><span>⏱️ Regendauer</span></div>
+                <div class="stat-big" id="val-dauer">0 Std.</div>
+                <div class="stat-sub" id="text-regen-3h">Vorschau 3h: -- mm</div>
+            </div>
+        </div>
+        <div class="section-title">KI-Gefahrenanalyse (Nächste 3 Std.)</div>
+        <div class="grid-2">
+            <div class="box"><div class="box-header"><span>🌧️ Regen-Risiko</span><span id="val-regen">--%</span></div><div class="bar-bg"><div id="bar-regen" class="bar-fill" style="width:0%;"></div></div></div>
+            <div class="box"><div class="box-header"><span>💨 Sturm/Böen</span><span id="val-sturm">--%</span></div><div class="bar-bg"><div id="bar-sturm" class="bar-fill" style="width:0%;"></div></div></div>
+            <div class="box"><div class="box-header"><span>🧊 Hagel</span><span id="val-hagel">--%</span></div><div class="bar-bg"><div id="bar-hagel" class="bar-fill" style="width:0%;"></div></div></div>
+            <div class="box"><div class="box-header"><span>⚡ Blitze</span><span id="val-blitz">--%</span></div><div class="bar-bg"><div id="bar-blitz" class="bar-fill" style="width:0%;"></div></div></div>
+        </div>
+        <div class="section-title">Trichter-Vergleich (Einzugsgebiet)</div>
+        <div class="box" id="trichter-liste">Lade Ortsteile...</div>
+        <div class="section-title">Live-Regenradar (Sünzhausen)</div>
+        <iframe class="radar-frame" src="https://rainviewer.com" allowfullscreen></iframe>
+        <div class="btn-row">
+            <a class="btn" href="https://ntfy.sh" target="_blank">🔔 Push-Alarm</a>
+            <a class="btn btn-sec" href="https://blitzortung.org" target="_blank">⚡ Live-Blitzkarte</a>
+        </div>
+        <div class="info">
+            <strong>Als App auf dem Handy installieren:</strong><br>
+            • <b>iPhone (Safari):</b> Unten auf Teilen (⬆️) → <i>„Zum Home-Bildschirm“</i>.<br>
+            • <b>Android (Chrome):</b> Oben rechts Menü (⋮) → <i>„App installieren“</i>.
+        </div>
+    </div>
+    <script>
+        const fWert = p => p >= 60 ? '#ef4444' : (p >= 25 ? '#f59e0b' : '#10b981');
+        const fBoden = p => p >= 85 ? '#ef4444' : (p >= 65 ? '#f59e0b' : '#38bdf8');
+        async function ladeStatus() {
+            try {
+                const res = await fetch('status.json?t=' + Date.now());
+                const data = await res.json();
+                document.getElementById('update-zeit').innerText = 'KI-Update: ' + data.aktualisiert;
+                document.getElementById('status-titel').innerText = data.titel;
+                document.getElementById('ampel-card').className = 'card ' + data.ampel;
+                const sp = data.spitzenwerte_trichter;
+                document.getElementById('spitzen-text').innerText = `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
+                document.getElementById('spezial-container').innerHTML = data.spezial_warnung ? `<div class="spezial-warnung">🚨 ${data.spezial_warnung}</div>` : '';
+                const bPct = sp.bodensaettigung_prozent;
+                document.getElementById('val-boden-pct').innerText = bPct + ' %';
+                document.getElementById('bar-boden').style.width = Math.max(5, bPct) + '%';
+                document.getElementById('bar-boden').style.background = fBoden(bPct);
+                document.getElementById('text-boden-status').innerText = bPct >= 85 ? 'Kritisch voll (kaum Aufnahme)' : (bPct >= 65 ? 'Stark durchfeuchtet' : 'Aufnahmefähig');
+                document.getElementById('val-dauer').innerText = sp.regen_dauer_std + ' Std.';
+                document.getElementById('text-regen-3h').innerText = `Vorschau 3h: ${sp.regen_3h_mm} mm`;
+                const g = data.gefahren_index;
+                [['regen', g.regen_prozent], ['sturm', g.sturm_prozent], ['hagel', g.hagel_prozent], ['blitz', g.blitz_gewitter_prozent]].forEach(([id, w]) => {
+                    document.getElementById('val-' + id).innerText = w + ' %';
+                    const el = document.getElementById('bar-' + id);
+                    el.style.width = Math.max(4, w) + '%';
+                    el.style.background = fWert(w);
+                });
                 const tListe = document.getElementById('trichter-liste');
                 tListe.innerHTML = '';
-                for (const [ort, werte] of Object.entries(data.trichter_vergleich)) {
-                    tListe.innerHTML += `
-                        <div class="ort-row">
-                            <strong>${ort}</strong>
-                            <span>Flut: <b>${werte.flut_risiko_prozent}%</b> · Regen: ${werte.regen_3h_mm}mm · Böen: ${werte.boeen_kmh}km/h</span>
-                        </div>`;
+                for (const [ort, w] of Object.entries(data.trichter_vergleich)) {
+                    tListe.innerHTML += `<div class="ort-row"><div class="ort-top"><strong>${ort}</strong><span>Regen-Risiko: <b>${w.regen_risiko_prozent}%</b></span></div><div class="ort-details">Boden: ${w.bodensaettigung_prozent}% · Dauer: ${w.regen_dauer_std}h · Regen (3h): ${w.regen_3h_mm}mm · Böen: ${w.boeen_kmh}km/h</div></div>`;
                 }
-
                 const dwdDiv = document.getElementById('dwd-container');
                 dwdDiv.innerHTML = '';
-                if (data.dwd_warnungen_freising && data.dwd_warnungen_freising.length > 0) {
-                    data.dwd_warnungen_freising.forEach(w => {
-                        dwdDiv.innerHTML += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${w.headline || w.event}</div>`;
-                    });
-                }
-            } catch (e) {
-                document.getElementById('spitzen-text').innerText = 'Warte auf aktuelle Daten...';
-            }
+                (data.dwd_warnungen_freising || []).forEach(w => { dwdDiv.innerHTML += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${w.headline || w.event}</div>`; });
+            } catch (e) { document.getElementById('spitzen-text').innerText = 'Warte auf aktuelle Daten...'; }
         }
-        ladeStatus();
-        setInterval(ladeStatus, 60000);
+        ladeStatus(); setInterval(ladeStatus, 60000);
     </script>
 </body>
 </html>
