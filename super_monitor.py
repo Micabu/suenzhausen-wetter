@@ -27,7 +27,7 @@ gewitter_aktiv = False
 print("Starte Multi-Daten-Sammlung für den Trichter Sünzhausen...")
 
 for ort, (lat, lon) in PUNKTE.items():
-    url = "https://open-meteo.com"
+    url = "https://api.open-meteo.com/v1/forecast"
     params = {
         "latitude": lat,
         "longitude": lon,
@@ -92,7 +92,7 @@ for ort, (lat, lon) in PUNKTE.items():
 
 dwd_warnungen = []
 try:
-    dwd_res = requests.get("https://brightsky.dev", timeout=15).json()
+    dwd_res = requests.get("https://api.brightsky.dev/alerts?lat=48.4235&lon=11.6885", timeout=15).json()
     for alert in dwd_res.get("alerts", []):
         dwd_warnungen.append({
             "event": alert.get("event_de", "Wetterwarnung"),
@@ -153,7 +153,7 @@ print(f"[{status_daten['aktualisiert']}] Gesamt: {ampel} | Flut: {max_flut_risik
 if ampel == "ROT":
     alarm_msg = f"Flut: {max_flut_risiko:.0f}% | Böen: {max_boeen_kmh:.0f} km/h | Hagel: {hagel_prozent}%"
     requests.post(
-        f"https://ntfy.sh{NTFY_TOPIC}",
+        f"https://ntfy.sh/{NTFY_TOPIC}",
         data=alarm_msg.encode("utf-8"),
         headers={"Title": "UNWETTER-ALARM SUENZHAUSEN!", "Priority": "urgent", "Tags": "warning,zap"}
     )
