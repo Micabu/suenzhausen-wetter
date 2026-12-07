@@ -79,11 +79,14 @@
             <a class="btn" id="btn-push" href="#">🔔 Push-Alarm</a>
             <a class="btn" style="background:#334155;" id="btn-blitz" href="#">⚡ Live-Blitzkarte</a>
         </div>
+<div class="btn-row" style="margin-top:9px;"><button onclick="installApp()" class="btn" style="border:none;cursor:pointer;background:#059669;">📲 App auf Handy installieren</button><button onclick="document.getElementById('tg-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0284c7;">💬 Telegram Anleitung</button></div>
+<div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.84rem;max-height:85vh;overflow-y:auto;"><h3>💬 Telegram-Alarm einrichten</h3><p><b>1.</b> Kostenlose App <i>Telegram</i> aus dem App Store / Play Store laden.<br><b>2. Eigene Station:</b> Suche <b>@BotFather</b> → sende <b>/newbot</b> → Token kopieren → deinen Bot starten → <b>@userinfobot</b> anschreiben für deine Chat-ID.<br><b>3. Nachbarn:</b> Einfach über den Einladungslink unserer Warn-Gruppe beitreten!</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Verstanden</button></div></div>
     </div>
     <script>
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
         document.getElementById('btn-push').href = 'https://' + 'ntfy.sh/suenzhausen_sturzflut_alarm_fs';
         document.getElementById('btn-blitz').href = 'https://' + 'map.blitzortung.org/#11/48.4235/11.6885';
+        let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});async function installApp(){if(dp){dp.prompt();dp=null;}else{document.getElementById('in-m').style.display='flex';}}
         const fW = p => p >= 60 ? '#ef4444' : (p >= 25 ? '#f59e0b' : '#10b981');
         let cBoden, cRegen;
         async function lade() {
@@ -94,7 +97,7 @@
             document.getElementById('ampel-card').className = 'card ' + d.ampel;
             document.getElementById('modell-badge').innerText = d.modell_check || '';
             const sp = d.spitzenwerte_trichter, ag = d.agrar || {};
-            document.getElementById('spitzen-text').innerText = `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
+            document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
             let al = d.spezial_warnung ? `<div class="warn-box">🚨 ${d.spezial_warnung}</div>` : '';
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
             (d.dwd_warnungen_freising || []).forEach(w => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${w.headline}</div>`);
