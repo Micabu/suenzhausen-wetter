@@ -8,7 +8,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
     <title>Wetter- & Agrar-KI Freising/Sünzhausen</title>
-    <script src="https://jsdelivr.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; }
@@ -74,6 +74,7 @@
         <div class="box" style="margin-top:9px;"><canvas id="regenChart" height="145"></canvas></div>
         <div class="sec">📅 5-Tage-Vorhersage (KI-Ensemble: ICON · ECMWF · GFS)</div>
         <div class="box" id="fc-liste">Lade 5-Tage-Prognose...</div>
+        <div class="sec">🗺️ Live-Regenradar (Sünzhausen)</div><iframe style="width:100%;height:260px;border:none;border-radius:14px;" src="https://www.rainviewer.com/map.html?loc=48.4235,11.6885,11&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"></iframe>
         <div class="btn-row">
             <a class="btn" id="btn-push" href="#">🔔 Push-Alarm</a>
             <a class="btn" style="background:#334155;" id="btn-blitz" href="#">⚡ Live-Blitzkarte</a>
@@ -115,7 +116,7 @@
                 document.getElementById('v-' + k).innerText = v + '%';
                 const el = document.getElementById('b-' + k); el.style.width = Math.max(4, v) + '%'; el.style.background = fW(v);
             });
-            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">KI: ${f.konfidenz}</span></div>`).join('');
+            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">Einigkeit: ${f.konfidenz}</span></div>`).join('');
             if (d.chart_24h && d.chart_24h.labels) {
                 const cols = ['#38bdf8', '#10b981', '#f59e0b'];
                 const mkSet = (obj) => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i%3], tension: 0.35, pointRadius: 1 }));
