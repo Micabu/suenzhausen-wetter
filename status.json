@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "07.12.2026 11:52 Uhr",
-  "timestamp_iso": "2026-12-07T11:52:49.801637",
+  "aktualisiert": "07.12.2026 12:02 Uhr",
+  "timestamp_iso": "2026-12-07T12:02:51.786178",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
@@ -42,7 +42,7 @@
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 6.5
+      "boeen_kmh": 6.8
     }
   },
   "dwd_warnungen_freising": []
