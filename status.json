@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "07.12.2026 22:21 Uhr",
-  "timestamp_iso": "2026-12-07T22:21:47.046251",
+  "aktualisiert": "07.12.2026 22:31 Uhr",
+  "timestamp_iso": "2026-12-07T22:31:08.418748",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
@@ -274,6 +274,7 @@
     "Sünzhausen": {
       "regen_risiko_prozent": 2.8,
       "regen_3h_mm": 1.5,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 12.2
@@ -281,6 +282,7 @@
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 2.9,
       "regen_3h_mm": 1.6,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 13.0
@@ -288,6 +290,7 @@
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 2.7,
       "regen_3h_mm": 1.4,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 12.6
