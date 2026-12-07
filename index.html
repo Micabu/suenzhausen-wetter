@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0b1120">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
-    <title>Wetter- & Agrar-KI Freising/Sünzhausen</title>
+    <title>Unwetter-Wächter Sünzhausen</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; }
@@ -43,7 +43,7 @@
 </head>
 <body>
     <div class="container">
-        <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Wetter- & Agrar-KI</h1>
+        <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Unwetter-Wächter Sünzhausen</h1>
         <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div>
         <div id="ampel-card" class="card GRUEN">
             <div style="font-size:0.74rem;letter-spacing:0.05em;opacity:0.9;">KI-GESAMTBEWERTUNG FREISING/SÜNZHAUSEN</div>
@@ -66,8 +66,10 @@
             <div class="box"><div class="sm">UV & Taupunkt</div><div class="big" id="a-uv">UV --</div><div class="sm" id="a-tau">Tau: --°C</div></div>
         </div>
         <div class="grid-2" style="margin-top:9px;">
-            <div class="box"><div class="bh"><span>🌱 Bodensättigung</span><span id="v-boden">--%</span></div><div class="bar-bg"><div id="b-boden" class="bar-fill" style="width:0%"></div></div><div class="sm" id="a-verd">Verdunstung: -- mm/Tag</div></div>
-            <div class="box"><div class="bh"><span>🌾 Spritzwetter & Dauer</span></div><div style="font-size:0.86rem;font-weight:700;color:#10b981;" id="a-spritz">--</div><div class="sm" id="a-dauer">Regendauer: 0 Std.</div></div>
+            <div class="box"><div class="bh"><span>🌱 Bodenfeuchte & Sättigung</span><span id="v-boden">--%</span></div><div class="bar-bg"><div id="b-boden" class="bar-fill" style="width:0%"></div></div><div class="sm" id="a-aufnahme">Aufnahme: --</div></div>
+            <div class="box"><div class="bh"><span>⛰️ Erosions- & Abspülrisiko</span></div><div style="font-size:0.95rem;font-weight:800;" id="a-erosion">--</div><div class="sm" id="a-dauer">Regendauer: 0 Std.</div></div>
+            <div class="box"><div class="bh"><span>☀️ Trockenphasen-Indikator</span></div><div style="font-size:0.9rem;font-weight:700;color:#38bdf8;" id="a-trocken">-- Tage</div><div class="sm" id="a-verd">Verdunstung: -- mm/Tag</div></div>
+            <div class="box"><div class="bh"><span>🌾 Spritzwetter (Acker)</span></div><div style="font-size:0.86rem;font-weight:700;color:#10b981;" id="a-spritz">--</div><div class="sm">Befahrbarkeit & Drift</div></div>
         </div>
         <div class="sec">📈 Bodensättigung (%)</div>
         <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-boden">
@@ -128,6 +130,9 @@
             document.getElementById('a-verd').innerText = `Verdunstung: ${ag.verdunstung ?? '--'} mm/Tag`;
             document.getElementById('a-spritz').innerText = ag.spritzwetter || '--';
             document.getElementById('a-dauer').innerText = `Regendauer: ${sp.regen_dauer_std} Std.`;
+            document.getElementById('a-aufnahme').innerText = `Aufnahme: ${ag.boden_aufnahme || '--'}`;
+            const er = ag.erosions_risiko || 'Gering', erEl = document.getElementById('a-erosion'); erEl.innerText = er; erEl.style.color = er === 'Hoch' ? '#ef4444' : (er === 'Mittel' ? '#f59e0b' : '#10b981');
+            document.getElementById('a-trocken').innerText = `${ag.trocken_tage ?? 0} Tage trocken`;
             const g = d.gefahren_index;
             [['regen', g.regen_prozent], ['sturm', g.sturm_prozent], ['hagel', g.hagel_prozent], ['blitz', g.blitz_gewitter_prozent]].forEach(([k, v]) => {
                 document.getElementById('v-' + k).innerText = v + '%';
