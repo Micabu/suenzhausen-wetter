@@ -92,15 +92,15 @@
         <div class="box" id="fc-liste">Lade 5-Tage-Prognose...</div>
         <div class="sec">🗺️ Live-Regenradar (Sünzhausen)</div><iframe style="width:100%;height:260px;border:none;border-radius:14px;" src="https://www.rainviewer.com/map.html?loc=48.4235,11.6885,11&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"></iframe>
         <div class="btn-row">
-            <a class="btn" id="btn-push" href="#">🔔 Push-Alarm</a>
+            <button onclick="playAlarm(true)" class="btn" id="btn-alarm" style="border:none;cursor:pointer;background:#dc2626;">🔊 Warnton testen</button>
             <a class="btn" style="background:#334155;" id="btn-blitz" href="#">⚡ Live-Blitzkarte</a>
         </div>
 <div class="btn-row" style="margin-top:9px;"><button onclick="installApp()" class="btn" style="border:none;cursor:pointer;background:#059669;">📲 App auf Handy installieren</button><button onclick="document.getElementById('tg-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0284c7;">💬 Telegram Anleitung</button></div>
-<div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.84rem;max-height:85vh;overflow-y:auto;"><h3>💬 Telegram-Alarm einrichten</h3><p><b>1.</b> Kostenlose App <i>Telegram</i> aus dem App Store / Play Store laden.<br><b>2. Eigene Station:</b> Suche <b>@BotFather</b> → sende <b>/newbot</b> → Token kopieren → deinen Bot starten → <b>@userinfobot</b> anschreiben für deine Chat-ID.<br><b>3. Nachbarn:</b> Einfach über den Einladungslink unserer Warn-Gruppe beitreten!</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Verstanden</button></div></div>
+<div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.84rem;max-height:85vh;overflow-y:auto;"><h3>💬 Telegram-Alarm & lauter Warnton</h3><p style="background:#0f172a;padding:8px;border-radius:8px;border:1px solid #38bdf8;"><b>🔊 Lauter Warnton (wie Wecker):</b> Tippe in Telegram oben auf den Namen unseres Bots/Kanals → <b>Mitteilungen → Anpassen → Ton</b> und wähle einen langen Alarmton (+ <i>Nicht stören ignorieren</i>).</p><p><b>1.</b> Kostenlose App <i>Telegram</i> aus dem App Store / Play Store laden.<br><b>2. Eigene Station:</b> Suche <b>@BotFather</b> → sende <b>/newbot</b> → Token kopieren → deinen Bot starten → <b>@userinfobot</b> anschreiben für deine Chat-ID.<br><b>3. Nachbarn:</b> Einfach über den Einladungslink unserer Warn-Gruppe beitreten!</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Verstanden</button></div></div>
     </div>
     <script>
         if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-        document.getElementById('btn-push').href = 'https://' + 'ntfy.sh/suenzhausen_sturzflut_alarm_fs';
+        
         document.getElementById('btn-blitz').href = 'https://' + 'map.blitzortung.org/#11/48.4235/11.6885';
         let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});async function installApp(){if(dp){dp.prompt();dp=null;}else{document.getElementById('in-m').style.display='flex';}}
         const fW = p => p >= 60 ? '#ef4444' : (p >= 25 ? '#f59e0b' : '#10b981');
@@ -111,6 +111,8 @@
             document.getElementById('update-zeit').innerText = `KI-Update: ${d.aktualisiert}` + (diff > 25 ? ` ⚠️ ALT (${diff}m)` : '');
             document.getElementById('status-titel').innerText = d.titel;
             document.getElementById('ampel-card').className = 'card ' + d.ampel;
+            if (d.ampel === 'ROT' && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
+            if (d.ampel !== 'ROT') window._alarmPlayed = false;
             document.getElementById('modell-badge').innerText = d.modell_check || '';
             const sp = d.spitzenwerte_trichter, ag = d.agrar || {};
             document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
@@ -176,6 +178,19 @@
             document.getElementById("regen-summe").innerText = "Gesamt (" + m.toUpperCase() + "): " + sum.toFixed(1) + " mm";
             if (cRegen) cRegen.destroy();
             cRegen = new Chart(document.getElementById("regenChart"), { type: m === "aktuell" ? "line" : "bar", data: { labels: lbls, datasets: [{ label: "Niederschlag (mm)", data: vals, backgroundColor: "#38bdf8", borderColor: "#38bdf8" }] }, options: opt });
+        }
+        function playAlarm(manual) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                [0, 0.35, 0.7, 1.05].forEach((t, i) => {
+                    const o = ctx.createOscillator(), g = ctx.createGain();
+                    o.type = "sawtooth"; o.frequency.value = i % 2 === 0 ? 880 : 660;
+                    g.gain.setValueAtTime(0.25, ctx.currentTime + t);
+                    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + t + 0.3);
+                    o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.32);
+                });
+                if (manual) alert("🔊 Warnton aktiv! Bei Sturzflut-/Unwetter-Alarm (ROT) löst dieser Ton automatisch aus.");
+            } catch (e) {}
         }
         lade(); setInterval(lade, 60000);
     </script>
