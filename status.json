@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "07.12.2026 02:40 Uhr",
-  "timestamp_iso": "2026-12-07T02:40:57.791347",
+  "aktualisiert": "07.12.2026 02:50 Uhr",
+  "timestamp_iso": "2026-12-07T02:50:59.826941",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
@@ -12,7 +12,7 @@
   },
   "gefahren_index": {
     "regen_prozent": 1.6,
-    "sturm_prozent": 10,
+    "sturm_prozent": 9,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -20,7 +20,7 @@
     "regen_3h_mm": 0.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 9.4
+    "max_boeen_kmh": 8.6
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -28,21 +28,21 @@
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 9.4
+      "boeen_kmh": 8.6
     },
     "Sektor West": {
       "regen_risiko_prozent": 1.6,
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 9.0
+      "boeen_kmh": 8.3
     },
     "Sektor Süd": {
       "regen_risiko_prozent": 1.6,
       "regen_3h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 8.6
+      "boeen_kmh": 7.9
     }
   },
   "dwd_warnungen_freising": []
