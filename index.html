@@ -52,16 +52,6 @@
             <div class="badge" id="modell-badge">Multi-Modell-Abgleich...</div>
         </div>
         <div id="alerts-box"></div>
-        <div class="sec">🌡️ Aktuell & Agrar-Werte (Landwirtschaft)</div>
-        <div class="grid-3">
-            <div class="box"><div class="sm">Temperatur</div><div class="big" id="a-temp">--°C</div><div class="sm" id="a-tmin">Min: --°C</div></div>
-            <div class="box"><div class="sm">Wind & Richtung</div><div class="big" id="a-wind">--</div><div class="sm" id="a-boeen">Böen: -- km/h</div></div>
-            <div class="box"><div class="sm">UV & Taupunkt</div><div class="big" id="a-uv">UV --</div><div class="sm" id="a-tau">Tau: --°C</div></div>
-        </div>
-        <div class="grid-2" style="margin-top:9px;">
-            <div class="box"><div class="bh"><span>🌱 Bodensättigung</span><span id="v-boden">--%</span></div><div class="bar-bg"><div id="b-boden" class="bar-fill" style="width:0%"></div></div><div class="sm" id="a-verd">Verdunstung: -- mm/Tag</div></div>
-            <div class="box"><div class="bh"><span>🚜 Spritzwetter & Dauer</span></div><div style="font-size:0.86rem;font-weight:700;color:#10b981;" id="a-spritz">--</div><div class="sm" id="a-dauer">Regendauer: 0 Std.</div></div>
-        </div>
         <div class="sec">⚡ KI-Gefahrenindex (Nächste 3 Std.)</div>
         <div class="grid-2">
             <div class="box"><div class="bh"><span>🌧️ Regen-Risiko</span><span id="v-regen">--%</span></div><div class="bar-bg"><div id="b-regen" class="bar-fill"></div></div></div>
@@ -69,9 +59,33 @@
             <div class="box"><div class="bh"><span>🧊 Hagel</span><span id="v-hagel">--%</span></div><div class="bar-bg"><div id="b-hagel" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>⚡ Blitze</span><span id="v-blitz">--%</span></div><div class="bar-bg"><div id="b-blitz" class="bar-fill"></div></div></div>
         </div>
-        <div class="sec">📈 Liniendiagramm: Bodensättigung (%) & Regen (mm)</div>
+        <div class="sec">🚜 Agrar-Werte (Landwirtschaft & Ackerbau)</div>
+        <div class="grid-3">
+            <div class="box"><div class="sm">Temperatur</div><div class="big" id="a-temp">--°C</div><div class="sm" id="a-tmin">Min: --°C</div></div>
+            <div class="box"><div class="sm">Wind & Richtung</div><div class="big" id="a-wind">--</div><div class="sm" id="a-boeen">Böen: -- km/h</div></div>
+            <div class="box"><div class="sm">UV & Taupunkt</div><div class="big" id="a-uv">UV --</div><div class="sm" id="a-tau">Tau: --°C</div></div>
+        </div>
+        <div class="grid-2" style="margin-top:9px;">
+            <div class="box"><div class="bh"><span>🌱 Bodensättigung</span><span id="v-boden">--%</span></div><div class="bar-bg"><div id="b-boden" class="bar-fill" style="width:0%"></div></div><div class="sm" id="a-verd">Verdunstung: -- mm/Tag</div></div>
+            <div class="box"><div class="bh"><span>🌾 Spritzwetter & Dauer</span></div><div style="font-size:0.86rem;font-weight:700;color:#10b981;" id="a-spritz">--</div><div class="sm" id="a-dauer">Regendauer: 0 Std.</div></div>
+        </div>
+        <div class="sec">📈 Bodensättigung (%)</div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-boden">
+            <button onclick="setBodenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
+            <button onclick="setBodenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
+            <button onclick="setBodenMode('woche',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Woche</button>
+            <button onclick="setBodenMode('monat',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Monat</button>
+        </div>
         <div class="box"><canvas id="bodenChart" height="155"></canvas></div>
-        <div class="box" style="margin-top:9px;"><canvas id="regenChart" height="145"></canvas></div>
+        <div class="sec">🌧️ Niederschlagsmenge (mm)</div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-regen">
+            <button onclick="setRegenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
+            <button onclick="setRegenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
+            <button onclick="setRegenMode('woche',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Woche</button>
+            <button onclick="setRegenMode('monat',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Monat</button>
+            <button onclick="setRegenMode('jahr',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Jahr Gesamt</button>
+        </div>
+        <div class="box"><canvas id="regenChart" height="145"></canvas><div class="sm" id="regen-summe" style="margin-top:6px;text-align:right;font-weight:700;color:#38bdf8;"></div></div>
         <div class="sec">📅 5-Tage-Vorhersage (KI-Ensemble: ICON · ECMWF · GFS)</div>
         <div class="box" id="fc-liste">Lade 5-Tage-Prognose...</div>
         <div class="sec">🗺️ Live-Regenradar (Sünzhausen)</div><iframe style="width:100%;height:260px;border:none;border-radius:14px;" src="https://www.rainviewer.com/map.html?loc=48.4235,11.6885,11&oFa=0&oC=1&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"></iframe>
@@ -119,15 +133,44 @@
                 document.getElementById('v-' + k).innerText = v + '%';
                 const el = document.getElementById('b-' + k); el.style.width = Math.max(4, v) + '%'; el.style.background = fW(v);
             });
-            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">Einigkeit: ${f.konfidenz}</span></div>`).join('');
-            if (d.chart_24h && d.chart_24h.labels) {
-                const cols = ['#38bdf8', '#10b981', '#f59e0b'];
-                const mkSet = (obj) => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i%3], tension: 0.35, pointRadius: 1 }));
-                if (cBoden) cBoden.destroy(); if (cRegen) cRegen.destroy();
-                const opt = { plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } }, scales: { x: { ticks: { color: '#94a3b8', maxTicksLimit: 8 } }, y: { ticks: { color: '#94a3b8' } } } };
-                cBoden = new Chart(document.getElementById('bodenChart'), { type: 'line', data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt });
-                cRegen = new Chart(document.getElementById('regenChart'), { type: 'line', data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt });
-            }
+            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">KI Bewertet: ${f.konfidenz}</span></div>`).join('');
+            window._lastData = d;
+            if (d.chart_24h && d.chart_24h.labels && (!window._bMode || window._bMode === "aktuell")) drawBodenAktuell(d);
+            if (d.chart_24h && d.chart_24h.labels && (!window._rMode || window._rMode === "aktuell")) drawRegenAktuell(d);
+        }
+        const opt = { plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { ticks: { color: "#94a3b8" } } } };
+        const cols = ["#38bdf8", "#10b981", "#f59e0b"];
+        const mkSet = (obj) => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i%3], tension: 0.35, pointRadius: 1 }));
+        function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").forEach(b => { b.style.background = "#1e293b"; b.style.color = "#cbd5e1"; }); if (btn) { btn.style.background = "#2563eb"; btn.style.color = "#fff"; } }
+        function drawBodenAktuell(d) { if (cBoden) cBoden.destroy(); cBoden = new Chart(document.getElementById("bodenChart"), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt }); }
+        function drawRegenAktuell(d) { if (cRegen) cRegen.destroy(); cRegen = new Chart(document.getElementById("regenChart"), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt }); const s = (d.chart_24h.regen["Sünzhausen"] || Object.values(d.chart_24h.regen)[0] || []).reduce((a,b)=>a+b,0); document.getElementById("regen-summe").innerText = "Summe 24h: " + s.toFixed(1) + " mm"; }
+        async function setBodenMode(m, btn) {
+            window._bMode = m; styleTabs("tabs-boden", btn);
+            if (m === "aktuell" && window._lastData) return drawBodenAktuell(window._lastData);
+            const past = m === "tag" ? 1 : (m === "woche" ? 7 : 30);
+            const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
+            const j = await (await fetch(u)).json(); const h = j.hourly || {};
+            const vals = (h.soil_moisture_0_to_7cm || []).map(v => Math.min(100, Math.max(0, Math.round(((v||0)/0.42)*100))));
+            const lbls = (h.time || []).map(t => m === "tag" ? t.slice(11,16) : t.slice(8,10)+"."+t.slice(5,7)+".");
+            if (cBoden) cBoden.destroy();
+            cBoden = new Chart(document.getElementById("bodenChart"), { type: "line", data: { labels: lbls, datasets: [{ label: "Bodensättigung Sünzhausen (%)", data: vals, borderColor: "#38bdf8", tension: 0.3, pointRadius: 0 }] }, options: opt });
+        }
+        async function setRegenMode(m, btn) {
+            window._rMode = m; styleTabs("tabs-regen", btn);
+            if (m === "aktuell" && window._lastData) return drawRegenAktuell(window._lastData);
+            const past = m === "tag" ? 1 : (m === "woche" ? 7 : (m === "monat" ? 30 : 365));
+            const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
+            const j = await (await fetch(u)).json();
+            let lbls = [], vals = [];
+            if (m === "tag") { lbls = (j.hourly.time||[]).slice(-24).map(t=>t.slice(11,16)); vals = (j.hourly.precipitation||[]).slice(-24); }
+            else if (m === "jahr") {
+                const byM = {}; (j.daily.time||[]).forEach((t,i) => { const k = t.slice(5,7)+"."+t.slice(0,4); byM[k] = (byM[k]||0) + (j.daily.precipitation_sum[i]||0); });
+                lbls = Object.keys(byM); vals = Object.values(byM).map(v=>Math.round(v*10)/10);
+            } else { lbls = (j.daily.time||[]).map(t=>t.slice(8,10)+"."+t.slice(5,7)+"."); vals = j.daily.precipitation_sum||[]; }
+            const sum = vals.reduce((a,b)=>a+(b||0), 0);
+            document.getElementById("regen-summe").innerText = "Gesamt (" + m.toUpperCase() + "): " + sum.toFixed(1) + " mm";
+            if (cRegen) cRegen.destroy();
+            cRegen = new Chart(document.getElementById("regenChart"), { type: m === "aktuell" ? "line" : "bar", data: { labels: lbls, datasets: [{ label: "Niederschlag (mm)", data: vals, backgroundColor: "#38bdf8", borderColor: "#38bdf8" }] }, options: opt });
         }
         lade(); setInterval(lade, 60000);
     </script>
