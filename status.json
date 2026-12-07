@@ -1,10 +1,11 @@
 {
-  "aktualisiert": "07.12.2026 18:36 Uhr",
-  "timestamp_iso": "2026-12-07T18:36:37.951952",
+  "aktualisiert": "07.12.2026 18:45 Uhr",
+  "timestamp_iso": "2026-12-07T18:45:14.772164",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
+  "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (GLÄTTE).",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:1.5mm, GFS:0.4mm)",
-  "spezial_warnung": "",
+  "spezial_warnung": "Amtliche DWD-Wetterwarnung aktiv (GLÄTTE).",
   "agrar": {
     "temp": -3.0,
     "temp_min": -3.9,
@@ -239,16 +240,16 @@
     }
   },
   "gefahren_index": {
-    "regen_prozent": 2.0,
-    "sturm_prozent": 8,
+    "regen_prozent": 0.0,
+    "sturm_prozent": 0,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.7,
+    "regen_3h_mm": 0.0,
     "regen_dauer_std": 0,
-    "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 7.2
+    "bodensaettigung_prozent": 0,
+    "max_boeen_kmh": 0.0
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -274,10 +275,6 @@
     }
   },
   "dwd_warnungen_freising": [
-    {
-      "event": "FROST",
-      "headline": "Amtliche WARNUNG vor FROST"
-    },
     {
       "event": "GLÄTTE",
       "headline": "Amtliche WARNUNG vor GLÄTTE"
