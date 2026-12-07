@@ -1,18 +1,18 @@
 {
-  "aktualisiert": "07.12.2026 23:38 Uhr",
-  "timestamp_iso": "2026-12-07T23:38:25.393964",
+  "aktualisiert": "07.12.2026 23:48 Uhr",
+  "timestamp_iso": "2026-12-07T23:48:27.496290",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
   "modell_check": "0/3 Modelle Regen (ICON:0.6mm, ECMWF:1.5mm, GFS:0.5mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": -3.2,
-    "temp_min": -4.0,
+    "temp": -3.1,
+    "temp_min": -3.9,
     "uv": 1.1,
-    "wind_kmh": 6.3,
+    "wind_kmh": 6.0,
     "wind_dir": "WSW",
-    "verdunstung": 0.2,
+    "verdunstung": 0.3,
     "taupunkt": -3.4,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -23,14 +23,14 @@
   "forecast_5d": [
     {
       "tag": "Mon 07.12.",
-      "t_min": -4.0,
-      "t_max": 0.1,
+      "t_min": -3.9,
+      "t_max": 0.2,
       "regen_ki": 7.6,
       "konfidenz": "Mittel",
       "boeen": 20.0,
       "wind_max": 12.0,
       "uv_max": 1.1,
-      "verdunstung": 0.2,
+      "verdunstung": 0.3,
       "boden_prozent": 76
     },
     {
@@ -268,7 +268,7 @@
     "regen_3h_mm": 1.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 13.7
+    "max_boeen_kmh": 13.3
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -285,7 +285,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 13.7
+      "boeen_kmh": 13.3
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 2.0,
