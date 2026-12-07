@@ -1,17 +1,17 @@
 {
-  "aktualisiert": "08.12.2026 00:38 Uhr",
-  "timestamp_iso": "2026-12-08T00:38:41.028444",
+  "aktualisiert": "08.12.2026 00:48 Uhr",
+  "timestamp_iso": "2026-12-08T00:48:43.395604",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
   "modell_check": "0/3 Modelle Regen (ICON:0.6mm, ECMWF:1.3mm, GFS:0.7mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": -3.4,
-    "temp_min": -3.9,
+    "temp": -3.5,
+    "temp_min": -4.0,
     "uv": 1.1,
-    "wind_kmh": 7.7,
-    "wind_dir": "W",
+    "wind_kmh": 8.9,
+    "wind_dir": "WSW",
     "verdunstung": 0.3,
     "taupunkt": -3.7,
     "frost": true,
@@ -23,8 +23,8 @@
   "forecast_5d": [
     {
       "tag": "Tue 08.12.",
-      "t_min": -3.9,
-      "t_max": 0.2,
+      "t_min": -4.0,
+      "t_max": 0.1,
       "regen_ki": 7.1,
       "konfidenz": "Hoch",
       "boeen": 20.0,
@@ -280,7 +280,7 @@
     "regen_3h_mm": 1.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 14.8
+    "max_boeen_kmh": 15.1
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -289,7 +289,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 14.4
+      "boeen_kmh": 15.1
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 2.3,
@@ -305,7 +305,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 14.8
+      "boeen_kmh": 15.1
     }
   },
   "dwd_warnungen_freising": []
