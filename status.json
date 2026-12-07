@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "07.12.2026 22:02 Uhr",
-  "timestamp_iso": "2026-12-07T22:02:34.244706",
+  "aktualisiert": "07.12.2026 22:11 Uhr",
+  "timestamp_iso": "2026-12-07T22:11:43.957443",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
@@ -15,7 +15,10 @@
     "verdunstung": 0.2,
     "taupunkt": -3.6,
     "frost": true,
-    "spritzwetter": "Ungünstig (Wind/Regen/Frost)"
+    "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
+    "boden_aufnahme": "Eingeschränkt (Frost)",
+    "erosions_risiko": "Gering",
+    "trocken_tage": 2
   },
   "forecast_5d": [
     {
