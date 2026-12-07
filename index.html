@@ -133,7 +133,7 @@
                 document.getElementById('v-' + k).innerText = v + '%';
                 const el = document.getElementById('b-' + k); el.style.width = Math.max(4, v) + '%'; el.style.background = fW(v);
             });
-            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">KI Bewertet: ${f.konfidenz}</span></div>`).join('');
+            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;align-items:center;"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">KI Bewertet: ${f.konfidenz}</span></div><div class="sm" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span>💨 ${f.wind_max ?? '--'} (Böen ${f.boeen ?? '--'}) km/h</span><span>🌱 ${f.boden_prozent ?? '--'}%</span><span>💧 ${f.verdunstung ?? '--'}mm</span><span>☀️ UV ${f.uv_max ?? '--'}</span></div></div>`).join('');
             window._lastData = d;
             if (d.chart_24h && d.chart_24h.labels && (!window._bMode || window._bMode === "aktuell")) drawBodenAktuell(d);
             if (d.chart_24h && d.chart_24h.labels && (!window._rMode || window._rMode === "aktuell")) drawRegenAktuell(d);
