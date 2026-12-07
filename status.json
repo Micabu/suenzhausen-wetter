@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "07.12.2026 21:12 Uhr",
-  "timestamp_iso": "2026-12-07T21:12:24.245678",
+  "aktualisiert": "07.12.2026 21:22 Uhr",
+  "timestamp_iso": "2026-12-07T21:22:26.243125",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
-  "modell_check": "0/3 Modelle Regen (ICON:1.8mm, ECMWF:1.1mm, GFS:0.6mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:1.8mm, ECMWF:1.2mm, GFS:0.6mm)",
   "spezial_warnung": "",
   "agrar": {
     "temp": -3.2,
@@ -22,7 +22,7 @@
       "tag": "Mon 07.12.",
       "t_min": -3.9,
       "t_max": -0.2,
-      "regen_ki": 9.5,
+      "regen_ki": 9.8,
       "konfidenz": "Mittel",
       "boeen": 20.0,
       "wind_max": 12.0,
@@ -34,7 +34,7 @@
       "tag": "Tue 08.12.",
       "t_min": -0.7,
       "t_max": 1.9,
-      "regen_ki": 11.4,
+      "regen_ki": 10.5,
       "konfidenz": "Mittel",
       "boeen": 52.0,
       "wind_max": 30.0,
@@ -46,7 +46,7 @@
       "tag": "Wed 09.12.",
       "t_min": 2.2,
       "t_max": 6.7,
-      "regen_ki": 0.6,
+      "regen_ki": 0.8,
       "konfidenz": "Hoch",
       "boeen": 60.0,
       "wind_max": 26.0,
@@ -256,13 +256,13 @@
     }
   },
   "gefahren_index": {
-    "regen_prozent": 3.2,
+    "regen_prozent": 2.9,
     "sturm_prozent": 12,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 1.8,
+    "regen_3h_mm": 1.6,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
     "max_boeen_kmh": 11.2
@@ -283,8 +283,8 @@
       "boeen_kmh": 11.2
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 3.2,
-      "regen_3h_mm": 1.8,
+      "regen_risiko_prozent": 2.7,
+      "regen_3h_mm": 1.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 10.8
