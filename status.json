@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "07.12.2026 20:10 Uhr",
-  "timestamp_iso": "2026-12-07T20:10:42.183612",
+  "aktualisiert": "07.12.2026 20:20 Uhr",
+  "timestamp_iso": "2026-12-07T20:20:44.194050",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
-  "modell_check": "0/3 Modelle Regen (ICON:1.2mm, ECMWF:1.1mm, GFS:0.7mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:1.8mm, ECMWF:1.1mm, GFS:0.7mm)",
   "spezial_warnung": "",
   "agrar": {
     "temp": -2.9,
@@ -22,23 +22,23 @@
       "tag": "Mon 07.12.",
       "t_min": -3.9,
       "t_max": -0.2,
-      "regen_ki": 7.4,
-      "konfidenz": "Hoch",
+      "regen_ki": 9.1,
+      "konfidenz": "Mittel",
       "boeen": 20.0
     },
     {
       "tag": "Tue 08.12.",
-      "t_min": -0.8,
-      "t_max": 1.6,
-      "regen_ki": 10.3,
+      "t_min": -0.7,
+      "t_max": 1.5,
+      "regen_ki": 12.0,
       "konfidenz": "Mittel",
-      "boeen": 53.0
+      "boeen": 51.0
     },
     {
       "tag": "Wed 09.12.",
       "t_min": 1.9,
       "t_max": 6.5,
-      "regen_ki": 0.6,
+      "regen_ki": 0.8,
       "konfidenz": "Hoch",
       "boeen": 52.0
     },
@@ -240,35 +240,35 @@
     }
   },
   "gefahren_index": {
-    "regen_prozent": 3.1,
+    "regen_prozent": 3.5,
     "sturm_prozent": 11,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 1.7,
+    "regen_3h_mm": 2.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
     "max_boeen_kmh": 10.4
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 2.4,
-      "regen_3h_mm": 1.1,
+      "regen_risiko_prozent": 2.7,
+      "regen_3h_mm": 1.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 10.4
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 2.4,
-      "regen_3h_mm": 1.1,
+      "regen_risiko_prozent": 2.9,
+      "regen_3h_mm": 1.6,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 10.4
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 3.1,
-      "regen_3h_mm": 1.7,
+      "regen_risiko_prozent": 3.5,
+      "regen_3h_mm": 2.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 10.4
