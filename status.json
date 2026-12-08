@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 14:02 Uhr",
-  "timestamp_iso": "2026-12-08T14:02:02.415115",
+  "aktualisiert": "08.12.2026 14:12 Uhr",
+  "timestamp_iso": "2026-12-08T14:12:05.437250",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
@@ -49,7 +49,7 @@
       "tag": "Thu 10.12.",
       "t_min": 1.8,
       "t_max": 6.6,
-      "regen_ki": 1.3,
+      "regen_ki": 1.2,
       "konfidenz": "Hoch",
       "boeen": 59.0,
       "wind_max": 28.0,
