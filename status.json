@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "08.12.2026 19:02 Uhr",
-  "timestamp_iso": "2026-12-08T19:02:55.306410",
-  "ampel": "GELB",
-  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+  "aktualisiert": "08.12.2026 19:12 Uhr",
+  "timestamp_iso": "2026-12-08T19:12:58.291226",
+  "ampel": "ROT",
+  "titel": "AKUTE UNWETTERGEFAHR",
+  "ki_begruendung": "Sturm-Alarm: Schwere Böen bis 22.7 km/h erwartet (Schwelle 85.0 km/h).",
   "modell_check": "3/3 Modelle Regen (ICON:2.7mm, ECMWF:3.9mm, GFS:3.5mm)",
-  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+  "spezial_warnung": "Sturm-Alarm: Schwere Böen bis 22.7 km/h erwartet (Schwelle 85.0 km/h).",
   "agrar": {
     "temp": -0.3,
     "temp_min": -0.4,
@@ -301,10 +301,33 @@
     {
       "event": "LEICHTER SCHNEEFALL",
       "headline": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL"
+    },
+    {
+      "event": "WINDBÖEN",
+      "headline": "Amtliche WARNUNG vor WINDBÖEN"
+    },
+    {
+      "event": "LEICHTER SCHNEEFALL",
+      "headline": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL"
     }
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1796753578.2905853,
+        "zeit": "08.12.2026 19:12 Uhr",
+        "ampel": "ROT",
+        "titel": "AKUTE UNWETTERGEFAHR",
+        "begr": "Sturm-Alarm: Schwere Böen bis 22.7 km/h erwartet (Schwelle 85.0 km/h).",
+        "werte": {
+          "boden_pct": 76,
+          "regen_1h": 1.0,
+          "regen_3h": 3.3,
+          "boeen": 22.7,
+          "temp": -0.3,
+          "front_6h": 1.2
+        }
+      },
       {
         "ts": 1796750562.9763665,
         "zeit": "08.12.2026 18:22 Uhr",
