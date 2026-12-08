@@ -1,16 +1,16 @@
 {
-  "aktualisiert": "08.12.2026 07:00 Uhr",
-  "timestamp_iso": "2026-12-08T07:00:16.720244",
+  "aktualisiert": "08.12.2026 07:10 Uhr",
+  "timestamp_iso": "2026-12-08T07:10:19.372015",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.1mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": -3.6,
-    "temp_min": -3.6,
+    "temp": -3.7,
+    "temp_min": -3.7,
     "uv": 1.4,
-    "wind_kmh": 10.6,
+    "wind_kmh": 10.8,
     "wind_dir": "WSW",
     "verdunstung": 0.3,
     "taupunkt": -4.4,
@@ -23,7 +23,7 @@
   "forecast_5d": [
     {
       "tag": "Tue 08.12.",
-      "t_min": -3.6,
+      "t_min": -3.7,
       "t_max": -0.1,
       "regen_ki": 7.6,
       "konfidenz": "Unsicher",
@@ -35,7 +35,7 @@
     },
     {
       "tag": "Wed 09.12.",
-      "t_min": -0.3,
+      "t_min": -0.2,
       "t_max": 2.9,
       "regen_ki": 1.5,
       "konfidenz": "Hoch",
@@ -147,7 +147,7 @@
         0.0,
         0.0,
         0.0,
-        0.2,
+        0.1,
         0.0
       ],
       "Sektor Süd (Gremertshausen)": [
@@ -173,7 +173,7 @@
         0.0,
         0.0,
         0.0,
-        0.2,
+        0.1,
         0.0
       ]
     },
@@ -277,7 +277,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 18.4
+      "boeen_kmh": 18.7
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 1.6,
@@ -285,7 +285,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 18.0
+      "boeen_kmh": 18.7
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 1.6,
