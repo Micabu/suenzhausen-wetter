@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "08.12.2026 17:09 Uhr",
-  "timestamp_iso": "2026-12-08T17:09:37.372605",
+  "aktualisiert": "08.12.2026 17:18 Uhr",
+  "timestamp_iso": "2026-12-08T17:18:25.766641",
   "ampel": "GELB",
-  "titel": "ERHÖHTE AUFMERKSAMKEIT",
-  "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
+  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
   "modell_check": "3/3 Modelle Regen (ICON:2.1mm, ECMWF:3.2mm, GFS:3.0mm)",
-  "spezial_warnung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
+  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
   "agrar": {
     "temp": -0.5,
     "temp_min": -0.5,
@@ -16,6 +16,7 @@
     "taupunkt": -1.2,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
+    "front_regen_6h": 1.6,
     "boden_aufnahme": "Eingeschränkt (Frost)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -301,5 +302,25 @@
       "event": "LEICHTER SCHNEEFALL",
       "headline": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL"
     }
-  ]
+  ],
+  "meldungen": {
+    "aktuell": [
+      {
+        "ts": 1796746705.7644482,
+        "zeit": "08.12.2026 17:18 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+        "werte": {
+          "boden_pct": 76,
+          "regen_1h": 0.9,
+          "regen_3h": 2.7,
+          "boeen": 22.0,
+          "temp": -0.5,
+          "front_6h": 1.6
+        }
+      }
+    ],
+    "archiv": []
+  }
 }
