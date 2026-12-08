@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "08.12.2026 09:30 Uhr",
-  "timestamp_iso": "2026-12-08T09:30:53.453309",
-  "ampel": "GRUEN",
-  "titel": "LAGE RUHIG",
-  "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
+  "aktualisiert": "08.12.2026 09:40 Uhr",
+  "timestamp_iso": "2026-12-08T09:40:55.391154",
+  "ampel": "GELB",
+  "titel": "ERHÖHTE AUFMERKSAMKEIT",
+  "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
   "modell_check": "0/3 Modelle Regen (ICON:0.6mm, ECMWF:0.2mm, GFS:0.0mm)",
-  "spezial_warnung": "",
+  "spezial_warnung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
   "agrar": {
     "temp": -3.4,
     "temp_min": -3.4,
@@ -296,5 +296,10 @@
       "boeen_kmh": 21.6
     }
   },
-  "dwd_warnungen_freising": []
+  "dwd_warnungen_freising": [
+    {
+      "event": "LEICHTER SCHNEEFALL",
+      "headline": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL"
+    }
+  ]
 }
