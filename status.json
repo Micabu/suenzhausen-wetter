@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 09:40 Uhr",
-  "timestamp_iso": "2026-12-08T09:40:55.391154",
+  "aktualisiert": "08.12.2026 09:50 Uhr",
+  "timestamp_iso": "2026-12-08T09:50:57.434397",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
@@ -10,7 +10,7 @@
     "temp": -3.4,
     "temp_min": -3.4,
     "uv": 1.4,
-    "wind_kmh": 10.8,
+    "wind_kmh": 11.2,
     "wind_dir": "W",
     "verdunstung": 0.2,
     "taupunkt": -4.4,
@@ -119,10 +119,10 @@
         0.0,
         0.1,
         0.4,
-        0.2,
         0.4,
         0.4,
-        0.1
+        0.4,
+        0.2
       ],
       "Sektor West (Viehhausen)": [
         0.0,
@@ -144,11 +144,11 @@
         0.0,
         0.0,
         0.1,
-        0.3,
-        0.2,
         0.4,
         0.4,
-        0.1
+        0.4,
+        0.4,
+        0.3
       ],
       "Sektor Süd (Gremertshausen)": [
         0.0,
@@ -171,10 +171,10 @@
         0.0,
         0.1,
         0.4,
-        0.2,
         0.4,
         0.4,
-        0.1
+        0.4,
+        0.3
       ]
     },
     "boden": {
