@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 18:06 Uhr",
-  "timestamp_iso": "2026-12-08T18:06:21.194225",
+  "aktualisiert": "08.12.2026 18:12 Uhr",
+  "timestamp_iso": "2026-12-08T18:12:39.676992",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
@@ -323,5 +323,5 @@
     ],
     "archiv": []
   },
-  "tg_invite": ""
+  "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy"
 }
