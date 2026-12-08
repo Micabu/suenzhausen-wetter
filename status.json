@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 07:40 Uhr",
-  "timestamp_iso": "2026-12-08T07:40:25.371071",
+  "aktualisiert": "08.12.2026 07:50 Uhr",
+  "timestamp_iso": "2026-12-08T07:50:27.395841",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
@@ -119,9 +119,9 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.2,
+        0.1,
+        0.3,
+        0.1,
         0.0
       ],
       "Sektor West (Viehhausen)": [
@@ -145,8 +145,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
+        0.1,
+        0.1,
         0.1,
         0.0
       ],
@@ -171,8 +171,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
+        0.1,
+        0.3,
         0.1,
         0.0
       ]
