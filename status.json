@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 11:41 Uhr",
-  "timestamp_iso": "2026-12-08T11:41:27.379704",
+  "aktualisiert": "08.12.2026 11:51 Uhr",
+  "timestamp_iso": "2026-12-08T11:51:29.495014",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
@@ -27,7 +27,7 @@
       "t_max": 0.0,
       "regen_ki": 8.7,
       "konfidenz": "Unsicher",
-      "boeen": 25.0,
+      "boeen": 24.0,
       "wind_max": 16.0,
       "uv_max": 1.4,
       "verdunstung": 0.2,
@@ -260,7 +260,7 @@
   },
   "gefahren_index": {
     "regen_prozent": 1.8,
-    "sturm_prozent": 23,
+    "sturm_prozent": 25,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -268,7 +268,7 @@
     "regen_3h_mm": 0.4,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 22.3
+    "max_boeen_kmh": 23.8
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -277,7 +277,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 22.3
+      "boeen_kmh": 23.8
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 1.8,
@@ -285,7 +285,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 22.0
+      "boeen_kmh": 23.0
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 1.8,
@@ -293,7 +293,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 22.0
+      "boeen_kmh": 23.4
     }
   },
   "dwd_warnungen_freising": [
