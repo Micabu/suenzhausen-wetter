@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 22:17 Uhr",
-  "timestamp_iso": "2026-12-08T22:17:31.252580",
+  "aktualisiert": "08.12.2026 22:27 Uhr",
+  "timestamp_iso": "2026-12-08T22:27:33.242640",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -305,6 +305,21 @@
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1796765253.2420201,
+        "zeit": "08.12.2026 22:27 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+        "werte": {
+          "boden_pct": 76,
+          "regen_1h": 0.9,
+          "regen_3h": 1.8,
+          "boeen": 22.7,
+          "temp": -0.0,
+          "front_6h": 1.0
+        }
+      },
       {
         "ts": 1796761636.919223,
         "zeit": "08.12.2026 21:27 Uhr",
