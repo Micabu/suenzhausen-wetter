@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 08:30 Uhr",
-  "timestamp_iso": "2026-12-08T08:30:37.409835",
+  "aktualisiert": "08.12.2026 08:40 Uhr",
+  "timestamp_iso": "2026-12-08T08:40:40.399837",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
@@ -43,7 +43,7 @@
       "wind_max": 30.0,
       "uv_max": 0.8,
       "verdunstung": 0.3,
-      "boden_prozent": 82
+      "boden_prozent": 81
     },
     {
       "tag": "Thu 10.12.",
@@ -55,7 +55,7 @@
       "wind_max": 35.0,
       "uv_max": 0.4,
       "verdunstung": 0.5,
-      "boden_prozent": 97
+      "boden_prozent": 96
     },
     {
       "tag": "Fri 11.12.",
@@ -67,7 +67,7 @@
       "wind_max": 23.0,
       "uv_max": 1.4,
       "verdunstung": 0.7,
-      "boden_prozent": 93
+      "boden_prozent": 92
     }
   ],
   "chart_24h": {
