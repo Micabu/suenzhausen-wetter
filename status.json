@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "08.12.2026 03:39 Uhr",
-  "timestamp_iso": "2026-12-08T03:39:22.411436",
+  "aktualisiert": "08.12.2026 03:49 Uhr",
+  "timestamp_iso": "2026-12-08T03:49:24.401578",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Entwarnung: Bodenfeuchte bei 76%, kein kritischer Niederschlag im Anmarsch.",
@@ -13,7 +13,7 @@
     "wind_kmh": 8.0,
     "wind_dir": "W",
     "verdunstung": 0.3,
-    "taupunkt": -4.1,
+    "taupunkt": -4.2,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
     "boden_aufnahme": "Eingeschränkt (Frost)",
@@ -24,10 +24,10 @@
     {
       "tag": "Tue 08.12.",
       "t_min": -3.8,
-      "t_max": -0.0,
+      "t_max": 0.1,
       "regen_ki": 7.4,
       "konfidenz": "Mittel",
-      "boeen": 20.0,
+      "boeen": 21.0,
       "wind_max": 13.0,
       "uv_max": 1.1,
       "verdunstung": 0.3,
@@ -285,7 +285,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 18.4
+      "boeen_kmh": 18.0
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 1.8,
