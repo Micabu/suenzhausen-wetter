@@ -1,19 +1,19 @@
 {
-  "aktualisiert": "08.12.2026 09:50 Uhr",
-  "timestamp_iso": "2026-12-08T09:50:57.434397",
+  "aktualisiert": "08.12.2026 10:00 Uhr",
+  "timestamp_iso": "2026-12-08T10:00:59.387606",
   "ampel": "GELB",
   "titel": "ERHÖHTE AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
-  "modell_check": "0/3 Modelle Regen (ICON:0.6mm, ECMWF:0.2mm, GFS:0.0mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.6mm, ECMWF:0.3mm, GFS:0.0mm)",
   "spezial_warnung": "Amtliche DWD-Wetterwarnung aktiv (LEICHTER SCHNEEFALL).",
   "agrar": {
-    "temp": -3.4,
-    "temp_min": -3.4,
+    "temp": -2.9,
+    "temp_min": -2.9,
     "uv": 1.4,
-    "wind_kmh": 11.2,
+    "wind_kmh": 12.3,
     "wind_dir": "W",
     "verdunstung": 0.2,
-    "taupunkt": -4.4,
+    "taupunkt": -4.0,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
     "boden_aufnahme": "Eingeschränkt (Frost)",
@@ -23,8 +23,8 @@
   "forecast_5d": [
     {
       "tag": "Tue 08.12.",
-      "t_min": -3.4,
-      "t_max": -0.2,
+      "t_min": -2.9,
+      "t_max": -0.1,
       "regen_ki": 9.4,
       "konfidenz": "Mittel",
       "boeen": 22.0,
@@ -35,32 +35,32 @@
     },
     {
       "tag": "Wed 09.12.",
-      "t_min": -0.2,
-      "t_max": 3.1,
+      "t_min": -0.1,
+      "t_max": 3.3,
       "regen_ki": 3.7,
       "konfidenz": "Hoch",
       "boeen": 49.0,
       "wind_max": 30.0,
       "uv_max": 0.8,
       "verdunstung": 0.3,
-      "boden_prozent": 81
+      "boden_prozent": 82
     },
     {
       "tag": "Thu 10.12.",
       "t_min": 3.3,
       "t_max": 6.9,
-      "regen_ki": 1.6,
+      "regen_ki": 1.5,
       "konfidenz": "Hoch",
       "boeen": 70.0,
       "wind_max": 35.0,
       "uv_max": 0.4,
       "verdunstung": 0.5,
-      "boden_prozent": 96
+      "boden_prozent": 97
     },
     {
       "tag": "Fri 11.12.",
       "t_min": 0.3,
-      "t_max": 3.3,
+      "t_max": 3.1,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 44.0,
@@ -72,7 +72,6 @@
   ],
   "chart_24h": {
     "labels": [
-      "22:00",
       "23:00",
       "00:00",
       "01:00",
@@ -95,7 +94,8 @@
       "18:00",
       "19:00",
       "20:00",
-      "21:00"
+      "21:00",
+      "22:00"
     ],
     "regen": {
       "Sünzhausen": [
@@ -116,13 +116,13 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         0.1,
         0.4,
         0.4,
         0.4,
         0.4,
-        0.2
+        0.2,
+        0.0
       ],
       "Sektor West (Viehhausen)": [
         0.0,
@@ -142,13 +142,13 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         0.1,
         0.4,
         0.4,
         0.4,
         0.4,
-        0.3
+        0.3,
+        0.0
       ],
       "Sektor Süd (Gremertshausen)": [
         0.0,
@@ -168,13 +168,13 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         0.1,
         0.4,
         0.4,
         0.4,
         0.4,
-        0.3
+        0.3,
+        0.1
       ]
     },
     "boden": {
@@ -260,7 +260,7 @@
   },
   "gefahren_index": {
     "regen_prozent": 1.8,
-    "sturm_prozent": 23,
+    "sturm_prozent": 22,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -268,7 +268,7 @@
     "regen_3h_mm": 0.4,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 21.6
+    "max_boeen_kmh": 21.2
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -277,7 +277,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 21.6
+      "boeen_kmh": 21.2
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 1.8,
@@ -285,7 +285,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 21.2
+      "boeen_kmh": 20.9
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 1.8,
@@ -293,7 +293,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 21.6
+      "boeen_kmh": 21.2
     }
   },
   "dwd_warnungen_freising": [
