@@ -12,7 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js">(async()=>{const vp=document.getElementById("visit-pill"),c="micabu",h="goat"+"counter"+".com";
 if(!vp)return;
 if(!sessionStorage.getItem("sz_gc")){sessionStorage.setItem("sz_gc","1");new Image().src="https://"+c+"."+h+"/count?p=/";}
-setTimeout(async()=>{try{const r=await fetch("https://"+c+"."+h+"/counter/"+encodeURIComponent("/")+".json");const d=await r.json();if(d&&d.count)vp.innerHTML="👁️ <b>"+d.count+"</b> Aufrufe";}catch(e){}},800);})();
+setTimeout(async()=>{try{const r=await fetch("https://"+c+"."+h+"/counter/"+"TOTAL.json");const d=await r.json();if(d&&d.count)vp.innerHTML="👁️ <b>"+d.count+"</b> Aufrufe";}catch(e){}},800);})();
 </script>
     <style>
         * { box-sizing: border-box; }
