@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "09.12.2026 14:41 Uhr",
-  "timestamp_iso": "2026-12-09T14:41:58.237179",
+  "aktualisiert": "09.12.2026 14:52 Uhr",
+  "timestamp_iso": "2026-12-09T14:52:00.275483",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -28,7 +28,7 @@
       "t_max": 4.9,
       "regen_ki": 1.4,
       "konfidenz": "Hoch",
-      "boeen": 49.0,
+      "boeen": 50.0,
       "wind_max": 31.0,
       "uv_max": 0.8,
       "verdunstung": 0.2,
@@ -123,7 +123,7 @@
         0.4,
         0.2,
         0.2,
-        0.1
+        0.5
       ],
       "Sektor West (Viehhausen)": [
         0.1,
@@ -149,7 +149,7 @@
         0.3,
         0.2,
         0.2,
-        0.3
+        0.5
       ],
       "Sektor Süd (Gremertshausen)": [
         0.1,
@@ -175,7 +175,7 @@
         0.3,
         0.2,
         0.2,
-        0.2
+        0.5
       ]
     },
     "boden": {
@@ -261,7 +261,7 @@
   },
   "gefahren_index": {
     "regen_prozent": 1.7,
-    "sturm_prozent": 51,
+    "sturm_prozent": 52,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -269,7 +269,7 @@
     "regen_3h_mm": 0.0,
     "regen_dauer_std": 4,
     "bodensaettigung_prozent": 76,
-    "max_boeen_kmh": 48.6
+    "max_boeen_kmh": 49.7
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -278,7 +278,7 @@
       "regen_1h_mm": 0.6,
       "regen_dauer_std": 4,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 48.6
+      "boeen_kmh": 49.7
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 1.7,
@@ -286,7 +286,7 @@
       "regen_1h_mm": 0.7,
       "regen_dauer_std": 4,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 48.6
+      "boeen_kmh": 49.0
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 1.7,
@@ -294,7 +294,7 @@
       "regen_1h_mm": 0.7,
       "regen_dauer_std": 4,
       "bodensaettigung_prozent": 76,
-      "boeen_kmh": 46.8
+      "boeen_kmh": 47.9
     }
   },
   "dwd_warnungen_freising": [
