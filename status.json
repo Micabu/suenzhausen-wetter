@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "09.12.2026 18:45 Uhr",
-  "timestamp_iso": "2026-12-09T18:45:24.430079",
+  "aktualisiert": "09.12.2026 18:50 Uhr",
+  "timestamp_iso": "2026-12-09T18:50:54.679351",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -14,6 +14,8 @@
     "wind_dir": "WSW",
     "verdunstung": 0.3,
     "taupunkt": 0.0,
+    "luftfeuchte": 92,
+    "regen_prob_3h": 90,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
     "front_regen_6h": 1.5,
@@ -282,6 +284,7 @@
     }
   },
   "gefahren_index": {
+    "regen_wahrscheinlichkeit_prozent": 67,
     "regen_prozent": 2.0,
     "sturm_prozent": 49,
     "hagel_prozent": 0,
