@@ -234,9 +234,13 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         lade(); setInterval(lade, 60000);
     function setRadar(la,lo,nm){document.getElementById("radar-ort").innerText=nm;document.getElementById("radar-frame").src="https://"+"www.rainviewer"+".com/map.html?loc="+la+","+lo+",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1";}
 async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
-setRadar(48.4235,11.6885,"Sünzhausen");
-function setRadar(la,lo,nm){document.getElementById("radar-ort").innerText=nm;document.getElementById("radar-frame").src="https://"+"www.rainviewer"+".com/map.html?loc="+la+","+lo+",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1";}
-async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
 setRadar(48.4235,11.6885,"Sünzhausen");</script>
-</body>
+<script>(()=>{const vp=document.getElementById("visit-pill"),c="micabu",h="goat"+"counter"+".com";
+if(!vp)return;
+const sc=document.createElement("script");sc.async=true;
+sc.setAttribute("data-goat"+"counter","https://"+c+"."+h+"/count");
+sc.src="https://gc"+".zgo"+".at/count.js";document.head.appendChild(sc);
+const go=async()=>{try{const r=await fetch("https://"+c+"."+h+"/counter/TOTAL.json",{cache:"no-store"});
+const d=await r.json();if(d&&d.count!==undefined)vp.innerHTML="👁️ <b>"+d.count+"</b> Aufrufe";}catch(e){}};
+setTimeout(go,1500);setTimeout(go,4000);})();</script></body>
 </html>
