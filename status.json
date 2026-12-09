@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "09.12.2026 08:20 Uhr",
-  "timestamp_iso": "2026-12-09T08:20:16.238935",
+  "aktualisiert": "09.12.2026 08:30 Uhr",
+  "timestamp_iso": "2026-12-09T08:30:19.261212",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -41,7 +41,7 @@
       "regen_ki": 3.4,
       "konfidenz": "Mittel",
       "boeen": 62.0,
-      "wind_max": 32.0,
+      "wind_max": 31.0,
       "uv_max": 0.1,
       "verdunstung": 0.5,
       "boden_prozent": 98
@@ -53,9 +53,9 @@
       "regen_ki": 4.2,
       "konfidenz": "Hoch",
       "boeen": 35.0,
-      "wind_max": 17.0,
+      "wind_max": 21.0,
       "uv_max": 1.4,
-      "verdunstung": 0.4,
+      "verdunstung": 0.5,
       "boden_prozent": 93
     },
     {
@@ -65,7 +65,7 @@
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 41.0,
-      "wind_max": 20.0,
+      "wind_max": 16.0,
       "uv_max": 1.3,
       "verdunstung": 0.4,
       "boden_prozent": 91
@@ -306,6 +306,21 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1796801419.2601922,
+        "zeit": "09.12.2026 08:30 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+        "werte": {
+          "boden_pct": 76,
+          "regen_1h": 0.2,
+          "regen_3h": 2.2,
+          "boeen": 28.4,
+          "temp": -0.2,
+          "front_6h": 1.6
+        }
+      },
+      {
         "ts": 1796797799.3109965,
         "zeit": "09.12.2026 07:29 Uhr",
         "ampel": "GELB",
@@ -469,7 +484,9 @@
           "temp": -0.0,
           "front_6h": 1.2
         }
-      },
+      }
+    ],
+    "archiv": [
       {
         "ts": 1796758017.2479408,
         "zeit": "08.12.2026 20:26 Uhr",
@@ -484,9 +501,7 @@
           "temp": -0.1,
           "front_6h": 0.7
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1796753951.516646,
         "zeit": "08.12.2026 19:19 Uhr",
