@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "09.12.2026 02:38 Uhr",
-  "timestamp_iso": "2026-12-09T02:38:37.243513",
+  "aktualisiert": "09.12.2026 02:48 Uhr",
+  "timestamp_iso": "2026-12-09T02:48:40.224767",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -8,7 +8,7 @@
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
     "temp": 0.1,
-    "temp_min": -0.4,
+    "temp_min": -0.6,
     "uv": 0.8,
     "wind_kmh": 8.6,
     "wind_dir": "WSW",
@@ -16,7 +16,7 @@
     "taupunkt": -0.2,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.3,
+    "front_regen_6h": 0.4,
     "boden_aufnahme": "Mäßig (teilgesättigt)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -24,7 +24,7 @@
   "forecast_5d": [
     {
       "tag": "Wed 09.12.",
-      "t_min": -0.4,
+      "t_min": -0.6,
       "t_max": 1.7,
       "regen_ki": 7.7,
       "konfidenz": "Mittel",
@@ -112,18 +112,18 @@
         0.5,
         0.3,
         0.6,
-        0.2,
-        0.0,
-        0.2,
+        0.1,
+        0.1,
+        0.3,
         0.1,
         0.0,
         0.0,
         0.0,
         0.3,
-        0.6,
-        0.5,
+        0.7,
         0.4,
-        0.6
+        0.7,
+        0.4
       ],
       "Sektor West (Viehhausen)": [
         0.3,
@@ -138,18 +138,18 @@
         0.6,
         0.4,
         0.5,
-        0.2,
+        0.1,
         0.1,
         0.2,
-        0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
         0.3,
-        0.6,
-        0.5,
+        0.7,
         0.4,
-        0.6
+        0.6,
+        0.4
       ],
       "Sektor Süd (Gremertshausen)": [
         0.3,
@@ -164,18 +164,18 @@
         0.5,
         0.3,
         0.4,
-        0.2,
         0.1,
-        0.2,
         0.1,
+        0.3,
+        0.0,
         0.0,
         0.0,
         0.0,
         0.3,
-        0.5,
-        0.5,
+        0.7,
         0.4,
-        0.6
+        0.7,
+        0.4
       ]
     },
     "boden": {
