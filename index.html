@@ -9,7 +9,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
     <title>Unwetter-Wächter Sünzhausen</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js">(async()=>{try{const k="suenz_v_1",m=sessionStorage.getItem(k)?"":"up";sessionStorage.setItem(k,"1");const r=await fetch("https://"+"api.counterapi"+".dev/v1/micabu-suenzhausen/wetter/"+m);const d=await r.json();if(d&&d.count!==undefined)document.getElementById("visit-cnt").innerHTML="👁️ <b>"+d.count.toLocaleString("de-DE")+"</b> Seitenaufrufe";}catch(e){}})();
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">document.getElementById("hit-img").src="https://"+"hits"+".sh/micabu.github.io/suenzhausen-wetter.svg?style=flat-square&label=Aufrufe&color=2563eb&labelColor=1e293b";
 </script>
     <style>
         * { box-sizing: border-box; }
@@ -54,7 +54,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 <body>
     <div class="container">
         <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Unwetter-Wächter Sünzhausen</h1>
-        <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div><div id="live-status" style="text-align:center;margin-bottom:10px;"></div><div id="visit-cnt" style="text-align:center;font-size:.74rem;color:#94a3b8;margin:-4px 0 10px;"></div>
+        <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div><div id="live-status" style="text-align:center;margin-bottom:10px;"></div><div style="text-align:center;margin:-4px 0 10px;"><img alt="Aufrufe" style="height:20px;border-radius:99px;vertical-align:middle;" src="" id="hit-img"></div>
         <div id="ampel-card" class="card GRUEN">
             <div style="font-size:0.74rem;letter-spacing:0.05em;opacity:0.9;">KI-GESAMTBEWERTUNG FREISING/SÜNZHAUSEN</div>
             <div class="status-title" id="status-titel">Prüfe Lage...</div>
