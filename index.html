@@ -136,7 +136,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
             let al = d.spezial_warnung ? `<div class="warn-box">🚨 ${d.spezial_warnung}</div>` : '';
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
-            [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(Boolean))].forEach(h => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${h}</div>`);
+            [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(h => h && !(d.spezial_warnung || "").includes(h)))].forEach(h => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${h}</div>`);
             document.getElementById('alerts-box').innerHTML = al;
             const onl = navigator.onLine && (!d.timestamp_iso || (Date.now()-new Date(d.timestamp_iso).getTime()) < 1800000);
                         document.getElementById("live-status").innerHTML = onl ? `<span class="live-pill" style="background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(52,211,153,.35)"><span class="dot-on"></span>Live</span>` : `<span class="live-pill" style="background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)"><span class="dot-off"></span>Offline</span>`;
