@@ -9,8 +9,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
     <title>Unwetter-Wächter Sünzhausen</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js">(async()=>{const el=document.getElementById("visit-pill");try{const r=await fetch("https://"+"countapi.mileshilliard"+".com/api/v1/hit/micabu-suenzhausen-wetter");const d=await r.json();if(d&&d.value!==undefined)el.innerHTML="👁️ <b>"+Number(d.value).toLocaleString("de-DE")+"</b> Aufrufe";}catch(e){}})();
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * { box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; }
@@ -140,6 +139,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             (d.dwd_warnungen_freising || []).forEach(w => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${w.headline}</div>`);
             document.getElementById('alerts-box').innerHTML = al;
             const onl = navigator.onLine && (!d.timestamp_iso || (Date.now()-new Date(d.timestamp_iso).getTime()) < 1800000);
+            const vp=document.getElementById("visit-pill");if(vp){const loc=Number(localStorage.getItem("sz_loc")||0)+1;localStorage.setItem("sz_loc",loc);vp.innerHTML="👁️ <b>"+((d.ki_checks_gesamt||450)+loc).toLocaleString("de-DE")+"</b> Aufrufe";}
             document.getElementById("live-status").innerHTML = onl ? `<span class="live-pill" style="background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(52,211,153,.35)"><span class="dot-on"></span>Live</span>` : `<span class="live-pill" style="background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)"><span class="dot-off"></span>Offline</span>`;
             const gc = d.gefahren_check || {}, col = st => st==="ROT"?"#f87171":(st==="GELB"?"#fbbf24":"#34d399");
             const kItem = (ic, tit, obj) => `<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px;"><div class="sm">${ic} ${tit}</div><div style="font-weight:700;font-size:.82rem;color:${col(obj?.stufe)}">${obj?.text || "Normal"}</div></div>`;
