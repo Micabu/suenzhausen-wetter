@@ -9,7 +9,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
     <title>Unwetter-Wächter Sünzhausen</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js">(async()=>{const el=document.getElementById("visit-pill");try{const k="sz_v",u=sessionStorage.getItem(k)?"":"up";sessionStorage.setItem(k,"1");const r=await fetch("https://"+"api.counterapi"+".dev/v2/micabu-suenzhausen/wetter/"+u);const d=await r.json();const c=d?.data?.up_count??d?.count;if(c!==undefined)el.innerHTML="👁️ <b>"+Number(c).toLocaleString("de-DE")+"</b> Aufrufe";}catch(e){}})();
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">(async()=>{const el=document.getElementById("visit-pill");try{const r=await fetch("https://"+"countapi.mileshilliard"+".com/api/v1/hit/micabu-suenzhausen-wetter");const d=await r.json();if(d&&d.value!==undefined)el.innerHTML="👁️ <b>"+Number(d.value).toLocaleString("de-DE")+"</b> Aufrufe";}catch(e){}})();
 </script>
     <style>
         * { box-sizing: border-box; }
