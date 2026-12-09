@@ -64,6 +64,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         <div class="box" style="margin-bottom:10px;" id="ki-log-box"><div class="bh"><span>🧠 Aktuelle KI-Entscheidung & Meldungen</span><button onclick="document.getElementById('arch-m').style.display='flex'" style="background:#334155;color:#38bdf8;border:none;border-radius:7px;padding:3px 8px;font-size:0.72rem;font-weight:700;cursor:pointer;">📜 Alte Meldungen (<span id="arch-cnt">0</span>)</button></div><div id="akt-meldungen" style="font-size:0.8rem;line-height:1.45;color:#e2e8f0;">Lade KI-Protokoll...</div></div>
         <div class="sec">⚡ KI-Gefahrenindex (Nächste 3 Std.)</div>
         <div class="grid-2">
+            <div class="box"><div class="bh"><span>🌦️ Regenwahrscheinlichkeit (KI)</span><span id="v-rprob">--%</span></div><div class="bar-bg"><div id="b-rprob" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>🌧️ Regen-Risiko</span><span id="v-regen">--%</span></div><div class="bar-bg"><div id="b-regen" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>💨 Sturm/Böen</span><span id="v-sturm">--%</span></div><div class="bar-bg"><div id="b-sturm" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>🧊 Hagel</span><span id="v-hagel">--%</span></div><div class="bar-bg"><div id="b-hagel" class="bar-fill"></div></div></div>
@@ -150,8 +151,10 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             const jb = document.getElementById("tg-join-box");
             if (jb) jb.innerHTML = d.tg_invite ? `<a href="${d.tg_invite}" target="_blank" class="btn" style="background:#059669;margin-top:6px;">📲 Jetzt der Warn-Gruppe beitreten</a>` : `<div class="sm" style="color:#fde68a;margin-top:6px;">ℹ️ Hinweis für Nachbarn: Bitte den Einladungs-Link unserer Warn-Gruppe antippen.</div>`;
             document.getElementById("arch-liste").innerHTML = arch.length ? arch.map(fmtM).join("") : `<div style="color:#94a3b8;">Noch keine älteren Meldungen im Archiv (jede neue Meldung verschiebt die vorherige sofort hierher).</div>`;
+            const rp = (d.gefahren_index && d.gefahren_index.regen_wahrscheinlichkeit_prozent) ?? (ag.regen_prob_3h ?? 0);
+            document.getElementById("v-rprob").innerText = rp + "%"; document.getElementById("b-rprob").style.width = rp + "%"; document.getElementById("b-rprob").style.background = rp >= 70 ? "#38bdf8" : "#10b981";
             document.getElementById('a-temp').innerText = `${ag.temp ?? '--'}°C`;
-            document.getElementById('a-tmin').innerText = `Min: ${ag.temp_min ?? '--'}°C`;
+            document.getElementById('a-tmin').innerText = `Min: ${ag.temp_min ?? '--'}°C · Feuchte: ${ag.luftfeuchte ?? '--'}%`;
             document.getElementById('a-wind').innerText = `${ag.wind_kmh ?? '--'} km/h ${ag.wind_dir || ''}`;
             document.getElementById('a-boeen').innerText = `Böen: ${sp.max_boeen_kmh} km/h`;
             document.getElementById('a-uv').innerText = `UV ${ag.uv ?? '--'}`;
