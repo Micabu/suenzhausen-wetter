@@ -136,7 +136,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
             let al = d.spezial_warnung ? `<div class="warn-box">🚨 ${d.spezial_warnung}</div>` : '';
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
-            (d.dwd_warnungen_freising || []).forEach(w => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${w.headline}</div>`);
+            [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(Boolean))].forEach(h => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${h}</div>`);
             document.getElementById('alerts-box').innerHTML = al;
             const onl = navigator.onLine && (!d.timestamp_iso || (Date.now()-new Date(d.timestamp_iso).getTime()) < 1800000);
             const vp=document.getElementById("visit-pill");if(vp){const loc=Number(localStorage.getItem("sz_loc")||0)+1;localStorage.setItem("sz_loc",loc);vp.innerHTML="👁️ <b>"+((d.ki_checks_gesamt||450)+loc).toLocaleString("de-DE")+"</b> Aufrufe";}
