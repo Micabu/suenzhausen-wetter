@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "09.12.2026 17:23 Uhr",
-  "timestamp_iso": "2026-12-09T17:23:01.255691",
+  "aktualisiert": "09.12.2026 17:25 Uhr",
+  "timestamp_iso": "2026-12-09T17:25:00.189934",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -20,6 +20,28 @@
     "boden_aufnahme": "Mäßig (teilgesättigt)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
+  },
+  "gefahren_check": {
+    "glatteis": {
+      "stufe": "GRUEN",
+      "text": "Kein Glatteisrisiko"
+    },
+    "uv": {
+      "stufe": "GRUEN",
+      "text": "UV 0.1 · Niedrig (0-2)"
+    },
+    "waldbrand": {
+      "stufe": "GRUEN",
+      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 76%)"
+    },
+    "hitze": {
+      "stufe": "GRUEN",
+      "text": "1.0°C · Normal"
+    },
+    "spaetfrost": {
+      "stufe": "GELB",
+      "text": "Min 1.0°C · Frostgefahr"
+    }
   },
   "forecast_5d": [
     {
@@ -319,7 +341,9 @@
           "temp": 0.8,
           "front_6h": 1.5
         }
-      },
+      }
+    ],
+    "archiv": [
       {
         "ts": 1796826748.2676346,
         "zeit": "09.12.2026 15:32 Uhr",
@@ -484,9 +508,7 @@
           "temp": -0.1,
           "front_6h": 0.4
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1796786946.2769701,
         "zeit": "09.12.2026 04:29 Uhr",
