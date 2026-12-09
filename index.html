@@ -49,18 +49,18 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 .dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}
 .dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
 .klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}
-</style></head>
+</style><style>body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important}.card{border-radius:22px!important}.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}</style></head>
 <body>
     <div class="container">
         <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Unwetter-Wächter Sünzhausen</h1>
-        <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div>
+        <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div><div id="live-status" style="text-align:center;margin-bottom:10px;"></div>
         <div id="ampel-card" class="card GRUEN">
             <div style="font-size:0.74rem;letter-spacing:0.05em;opacity:0.9;">KI-GESAMTBEWERTUNG FREISING/SÜNZHAUSEN</div>
             <div class="status-title" id="status-titel">Prüfe Lage...</div>
             <div style="font-size:0.82rem;" id="spitzen-text">Lade Daten...</div>
             <div class="badge" id="modell-badge">Multi-Modell-Abgleich...</div>
         </div>
-        <div id="alerts-box"></div>
+        <div id="alerts-box"></div><div class="box" style="margin-bottom:10px;"><div class="bh"><span>🛡️ Erweiterter Gefahren-Check (Echtzeit-Einstufung)</span></div><div class="grid-2" id="gefahren-kacheln" style="margin-top:6px;"><div class="sm">Lade Gefahrenstufen...</div></div></div>
         <div class="box" style="margin-bottom:10px;" id="ki-log-box"><div class="bh"><span>🧠 Aktuelle KI-Entscheidung & Meldungen</span><button onclick="document.getElementById('arch-m').style.display='flex'" style="background:#334155;color:#38bdf8;border:none;border-radius:7px;padding:3px 8px;font-size:0.72rem;font-weight:700;cursor:pointer;">📜 Alte Meldungen (<span id="arch-cnt">0</span>)</button></div><div id="akt-meldungen" style="font-size:0.8rem;line-height:1.45;color:#e2e8f0;">Lade KI-Protokoll...</div></div>
         <div class="sec">⚡ KI-Gefahrenindex (Nächste 3 Std.)</div>
         <div class="grid-2">
@@ -137,13 +137,19 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
             (d.dwd_warnungen_freising || []).forEach(w => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${w.headline}</div>`);
             document.getElementById('alerts-box').innerHTML = al;
-            const fmtM = m => `<div style="padding:7px 0;border-bottom:1px solid #334155;"><div style="display:flex;justify-content:space-between;font-size:0.73rem;color:#94a3b8;"><span><b>${m.ampel}</b> · ${m.titel}</span><span>${m.zeit}</span></div><div style="margin:3px 0;">${m.begr}</div><div style="font-size:0.71rem;color:#38bdf8;">Auslöse-Werte: Boden ${m.werte?.boden_pct ?? '--'}% | 1h: ${m.werte?.regen_1h ?? '--'}mm | 3h: ${m.werte?.regen_3h ?? '--'}mm | Böen: ${m.werte?.boeen ?? '--'}km/h | Front 6h: ${m.werte?.front_6h ?? '--'}mm</div></div>`;
+            const onl = navigator.onLine && (!d.timestamp_iso || (Date.now()-new Date(d.timestamp_iso).getTime()) < 1800000);
+            document.getElementById("live-status").innerHTML = onl ? `<span class="live-pill" style="background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(52,211,153,.35)"><span class="dot-on"></span>Live</span>` : `<span class="live-pill" style="background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)"><span class="dot-off"></span>Offline</span>`;
+            const gc = d.gefahren_check || {}, col = st => st==="ROT"?"#f87171":(st==="GELB"?"#fbbf24":"#34d399");
+            const kItem = (ic, tit, obj) => `<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px;"><div class="sm">${ic} ${tit}</div><div style="font-weight:700;font-size:.82rem;color:${col(obj?.stufe)}">${obj?.text || "Normal"}</div></div>`;
+            document.getElementById("gefahren-kacheln").innerHTML = kItem("❄️","Glatteis & Eisregen",gc.glatteis) + kItem("☀️","UV-Strahlung",gc.uv) + kItem("🔥","Wald- & Feldbrand",gc.waldbrand) + kItem("🌡️","Hitze & Spätfrost",(gc.hitze?.stufe!=="GRUEN"?gc.hitze:gc.spaetfrost));
+            const mkTxt = m => m.klartext || `${m.begr} Boden ist zu ${m.werte?.boden_pct ?? "--"}% gesättigt, Regen 1h: ${m.werte?.regen_1h ?? 0} mm (3h: ${m.werte?.regen_3h ?? 0} mm, Front 6h: ${m.werte?.front_6h ?? 0} mm), Windböen bis ${m.werte?.boeen ?? 0} km/h.`;
+            const fmtM = m => `<div style="padding:8px 0;border-bottom:1px solid rgba(148,163,184,.2);"><div style="display:flex;justify-content:space-between;font-size:.74rem;color:#94a3b8;"><span><b>${m.ampel}</b> · ${m.titel}</span><span>${m.zeit}</span></div><div class="klartext">${mkTxt(m)}</div></div>`;
             const akt = (d.meldungen && d.meldungen.aktuell) || [], arch = (d.meldungen && d.meldungen.archiv) || [];
-            document.getElementById('akt-meldungen').innerHTML = akt.length ? akt.map(fmtM).join('') : `<div style="color:#94a3b8;">${d.ki_begruendung || 'Keine aktiven Warnmeldungen in den letzten 12 Stunden.'}</div>`;
-            document.getElementById('arch-cnt').innerText = arch.length;
-            const jb = document.getElementById('tg-join-box');
-            if (jb) jb.innerHTML = d.tg_invite ? `<a href="${d.tg_invite}" target="_blank" class="btn" style="background:#059669;margin-top:6px;">📲 Jetzt der Warn-Gruppe beitreten</a>` : `<div class="sm" style="color:#fde68a;margin-top:6px;">ℹ️ Hinweis für Nachbarn: Bitte den Einladungs-Link unserer Warn-Gruppe antippen (für den Admin: Bot in eine Telegram-Gruppe/Kanal als Admin einladen, dann erscheint hier automatisch der Direkt-Button!).</div>`;
-            document.getElementById('arch-liste').innerHTML = arch.length ? arch.map(fmtM).join('') : '<div style="color:#94a3b8;">Noch keine abgelaufenen Meldungen im Archiv (Meldungen wandern nach 12 Std. automatisch hierher).</div>';
+            document.getElementById("akt-meldungen").innerHTML = akt.length ? akt.map(fmtM).join("") : `<div class="klartext">${d.ki_begruendung || "Alles ruhig."}</div>`;
+            document.getElementById("arch-cnt").innerText = arch.length;
+            const jb = document.getElementById("tg-join-box");
+            if (jb) jb.innerHTML = d.tg_invite ? `<a href="${d.tg_invite}" target="_blank" class="btn" style="background:#059669;margin-top:6px;">📲 Jetzt der Warn-Gruppe beitreten</a>` : `<div class="sm" style="color:#fde68a;margin-top:6px;">ℹ️ Hinweis für Nachbarn: Bitte den Einladungs-Link unserer Warn-Gruppe antippen.</div>`;
+            document.getElementById("arch-liste").innerHTML = arch.length ? arch.map(fmtM).join("") : `<div style="color:#94a3b8;">Noch keine älteren Meldungen im Archiv (jede neue Meldung verschiebt die vorherige sofort hierher).</div>`;
             document.getElementById('a-temp').innerText = `${ag.temp ?? '--'}°C`;
             document.getElementById('a-tmin').innerText = `Min: ${ag.temp_min ?? '--'}°C`;
             document.getElementById('a-wind').innerText = `${ag.wind_kmh ?? '--'} km/h ${ag.wind_dir || ''}`;
@@ -220,6 +226,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
     function setRadar(la,lo,nm){document.getElementById("radar-ort").innerText=nm;document.getElementById("radar-frame").src="https://"+"www.rainviewer"+".com/map.html?loc="+la+","+lo+",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1";}
 async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
 setRadar(48.4235,11.6885,"Sünzhausen");
-</script>
+function setRadar(la,lo,nm){document.getElementById("radar-ort").innerText=nm;document.getElementById("radar-frame").src="https://"+"www.rainviewer"+".com/map.html?loc="+la+","+lo+",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1";}
+async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
+setRadar(48.4235,11.6885,"Sünzhausen");</script>
 </body>
 </html>
