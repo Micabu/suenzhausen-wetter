@@ -175,7 +175,9 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             document.getElementById("gefahren-kacheln").innerHTML = kItem("❄️","Glatteis & Eisregen",gc.glatteis) + kItem("☀️","UV-Strahlung",gc.uv) + kItem("🔥","Wald- & Feldbrand",gc.waldbrand) + kItem("🌡️","Hitze & Spätfrost",(gc.hitze?.stufe!=="GRUEN"?gc.hitze:gc.spaetfrost));
             const mkTxt = m => m.klartext || `${m.begr} Boden ist zu ${m.werte?.boden_pct ?? "--"}% gesättigt, Regen 1h: ${m.werte?.regen_1h ?? 0} mm (3h: ${m.werte?.regen_3h ?? 0} mm, Front 6h: ${m.werte?.front_6h ?? 0} mm), Windböen bis ${m.werte?.boeen ?? 0} km/h.`;
             const fmtM = m => `<div style="padding:8px 0;border-bottom:1px solid rgba(148,163,184,.2);"><div style="display:flex;justify-content:space-between;font-size:.74rem;color:#94a3b8;"><span><b>${m.ampel}</b> · ${m.titel}</span><span>${m.zeit}</span></div><div class="klartext">${mkTxt(m)}</div></div>`;
-            const akt = (d.meldungen && d.meldungen.aktuell) || [], arch = (d.meldungen && d.meldungen.archiv) || [];
+            const now = Date.now() / 1000;
+            const akt = ((d.meldungen && d.meldungen.aktuell) || []).filter(m => (now - (m.ts || now)) < 86400);
+            const arch = (d.meldungen && d.meldungen.archiv) || [];
             document.getElementById("akt-meldungen").innerHTML = akt.length ? akt.map(fmtM).join("") : `<div class="klartext">${d.ki_begruendung || "Alles ruhig."}</div>`;
             document.getElementById("arch-cnt").innerText = arch.length;
             const jb = document.getElementById("tg-join-box");
