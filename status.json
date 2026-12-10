@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "10.12.2026 16:35 Uhr",
-  "timestamp_iso": "2026-12-10T16:35:22.974530",
+  "aktualisiert": "10.12.2026 16:39 Uhr",
+  "timestamp_iso": "2026-12-10T16:39:07.201031",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -284,7 +284,8 @@
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 73,
+    "regen_wahrscheinlichkeit_prozent": 60,
+    "ensemble_regen_prozent": 0,
     "regen_prozent": 3.1,
     "sturm_prozent": 51,
     "hagel_prozent": 0,
