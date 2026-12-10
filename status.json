@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "10.12.2026 14:44 Uhr",
-  "timestamp_iso": "2026-12-10T14:44:46.258263",
+  "aktualisiert": "10.12.2026 14:54 Uhr",
+  "timestamp_iso": "2026-12-10T14:54:49.221827",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -50,7 +50,7 @@
       "tag": "Thu 10.12.",
       "t_min": 1.9,
       "t_max": 6.6,
-      "regen_ki": 2.5,
+      "regen_ki": 2.6,
       "konfidenz": "Hoch",
       "boeen": 58.0,
       "wind_max": 31.0,
@@ -285,13 +285,13 @@
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 73,
-    "regen_prozent": 3.0,
+    "regen_prozent": 2.9,
     "sturm_prozent": 47,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.3,
+    "regen_3h_mm": 0.2,
     "regen_dauer_std": 1,
     "bodensaettigung_prozent": 92,
     "max_boeen_kmh": 44.3
@@ -314,8 +314,8 @@
       "boeen_kmh": 44.3
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 3.0,
-      "regen_3h_mm": 0.3,
+      "regen_risiko_prozent": 2.9,
+      "regen_3h_mm": 0.2,
       "regen_1h_mm": 0.6,
       "regen_dauer_std": 1,
       "bodensaettigung_prozent": 92,
