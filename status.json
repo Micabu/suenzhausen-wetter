@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "10.12.2026 08:53 Uhr",
-  "timestamp_iso": "2026-12-10T08:53:08.182034",
+  "aktualisiert": "10.12.2026 09:03 Uhr",
+  "timestamp_iso": "2026-12-10T09:03:11.197787",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
-  "modell_check": "0/3 Modelle Regen (ICON:0.3mm, ECMWF:0.5mm, GFS:0.1mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.3mm, ECMWF:0.4mm, GFS:0.0mm)",
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
-    "temp": 3.7,
+    "temp": 4.1,
     "temp_min": 2.2,
     "uv": 0.2,
-    "wind_kmh": 20.9,
+    "wind_kmh": 21.6,
     "wind_dir": "WSW",
     "verdunstung": 0.5,
-    "taupunkt": 2.8,
-    "luftfeuchte": 94,
-    "regen_prob_3h": 45,
+    "taupunkt": 3.0,
+    "luftfeuchte": 93,
+    "regen_prob_3h": 63,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.0,
+    "front_regen_6h": 0.3,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "3.7°C · Normal"
+      "text": "4.1°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
@@ -62,7 +62,7 @@
       "tag": "Fri 11.12.",
       "t_min": 0.5,
       "t_max": 2.5,
-      "regen_ki": 3.6,
+      "regen_ki": 4.1,
       "konfidenz": "Hoch",
       "boeen": 42.0,
       "wind_max": 24.0,
@@ -74,7 +74,7 @@
       "tag": "Sat 12.12.",
       "t_min": -0.0,
       "t_max": 2.8,
-      "regen_ki": 9.5,
+      "regen_ki": 8.9,
       "konfidenz": "Unsicher",
       "boeen": 44.0,
       "wind_max": 19.0,
@@ -84,7 +84,7 @@
     },
     {
       "tag": "Sun 13.12.",
-      "t_min": 0.5,
+      "t_min": 0.9,
       "t_max": 4.9,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
@@ -97,7 +97,6 @@
   ],
   "chart_24h": {
     "labels": [
-      "21:00",
       "22:00",
       "23:00",
       "00:00",
@@ -120,11 +119,11 @@
       "17:00",
       "18:00",
       "19:00",
-      "20:00"
+      "20:00",
+      "21:00"
     ],
     "regen": {
       "Sünzhausen": [
-        1.1,
         0.8,
         0.1,
         0.2,
@@ -147,10 +146,10 @@
         1.0,
         1.1,
         1.5,
-        1.7
+        1.7,
+        1.3
       ],
       "Sektor West (Viehhausen)": [
-        1.0,
         0.8,
         0.1,
         0.2,
@@ -173,10 +172,10 @@
         1.1,
         1.1,
         1.5,
-        1.8
+        1.8,
+        1.4
       ],
       "Sektor Süd (Gremertshausen)": [
-        1.1,
         0.8,
         0.1,
         0.3,
@@ -199,12 +198,12 @@
         1.0,
         1.1,
         1.5,
-        1.7
+        1.7,
+        1.4
       ]
     },
     "boden": {
       "Sünzhausen": [
-        84,
         87,
         91,
         94,
@@ -227,10 +226,10 @@
         98,
         100,
         100,
+        99,
         99
       ],
       "Sektor West (Viehhausen)": [
-        84,
         87,
         91,
         94,
@@ -253,10 +252,10 @@
         98,
         100,
         100,
+        99,
         99
       ],
       "Sektor Süd (Gremertshausen)": [
-        84,
         87,
         91,
         94,
@@ -279,6 +278,7 @@
         98,
         100,
         100,
+        99,
         99
       ]
     }
