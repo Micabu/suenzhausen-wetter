@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "10.12.2026 13:04 Uhr",
-  "timestamp_iso": "2026-12-10T13:04:18.287424",
+  "aktualisiert": "10.12.2026 13:14 Uhr",
+  "timestamp_iso": "2026-12-10T13:14:21.237730",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -34,7 +34,7 @@
     },
     "waldbrand": {
       "stufe": "GRUEN",
-      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 94%)"
+      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 91%)"
     },
     "hitze": {
       "stufe": "GRUEN",
@@ -56,7 +56,7 @@
       "wind_max": 31.0,
       "uv_max": 1.4,
       "verdunstung": 0.5,
-      "boden_prozent": 98
+      "boden_prozent": 97
     },
     {
       "tag": "Fri 11.12.",
@@ -80,7 +80,7 @@
       "wind_max": 19.0,
       "uv_max": 1.4,
       "verdunstung": 0.3,
-      "boden_prozent": 91
+      "boden_prozent": 93
     },
     {
       "tag": "Sun 13.12.",
@@ -92,7 +92,7 @@
       "wind_max": 24.0,
       "uv_max": 1.4,
       "verdunstung": 0.4,
-      "boden_prozent": 95
+      "boden_prozent": 100
     }
   ],
   "chart_24h": {
@@ -211,23 +211,23 @@
         94,
         93,
         93,
-        93,
-        93,
-        93,
-        93,
-        94,
-        97,
+        92,
+        92,
+        91,
+        91,
+        91,
+        92,
+        92,
+        95,
         96,
+        99,
+        100,
+        100,
+        100,
+        98,
+        98,
         97,
-        98,
-        100,
-        100,
-        99,
-        99,
-        98,
-        98,
-        98,
-        97
+        96
       ],
       "Sektor West (Viehhausen)": [
         92,
@@ -237,23 +237,23 @@
         94,
         93,
         93,
-        93,
-        93,
-        93,
-        93,
-        94,
-        97,
+        92,
+        92,
+        91,
+        91,
+        91,
+        92,
+        92,
+        95,
         96,
+        99,
+        100,
+        100,
+        100,
+        98,
+        98,
         97,
-        98,
-        100,
-        100,
-        99,
-        99,
-        98,
-        98,
-        98,
-        97
+        96
       ],
       "Sektor Süd (Gremertshausen)": [
         92,
@@ -263,29 +263,29 @@
         94,
         93,
         93,
-        93,
-        93,
-        93,
-        93,
-        94,
-        97,
+        92,
+        92,
+        91,
+        91,
+        91,
+        92,
+        92,
+        95,
         96,
+        99,
+        100,
+        100,
+        100,
+        98,
+        98,
         97,
-        98,
-        100,
-        100,
-        99,
-        99,
-        98,
-        98,
-        98,
-        97
+        96
       ]
     }
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 73,
-    "regen_prozent": 3.0,
+    "regen_prozent": 2.8,
     "sturm_prozent": 45,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
@@ -293,32 +293,32 @@
   "spitzenwerte_trichter": {
     "regen_3h_mm": 0.2,
     "regen_dauer_std": 0,
-    "bodensaettigung_prozent": 94,
+    "bodensaettigung_prozent": 91,
     "max_boeen_kmh": 42.8
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 2.9,
+      "regen_risiko_prozent": 2.7,
       "regen_3h_mm": 0.1,
       "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 94,
+      "bodensaettigung_prozent": 91,
       "boeen_kmh": 41.0
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 2.9,
+      "regen_risiko_prozent": 2.7,
       "regen_3h_mm": 0.1,
       "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 94,
+      "bodensaettigung_prozent": 91,
       "boeen_kmh": 42.8
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 3.0,
+      "regen_risiko_prozent": 2.8,
       "regen_3h_mm": 0.2,
       "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 94,
+      "bodensaettigung_prozent": 91,
       "boeen_kmh": 41.0
     }
   },
