@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "10.12.2026 15:04 Uhr",
-  "timestamp_iso": "2026-12-10T15:04:52.190526",
+  "aktualisiert": "10.12.2026 15:14 Uhr",
+  "timestamp_iso": "2026-12-10T15:14:55.079455",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -50,9 +50,9 @@
       "tag": "Thu 10.12.",
       "t_min": 1.8,
       "t_max": 6.7,
-      "regen_ki": 2.8,
+      "regen_ki": 3.0,
       "konfidenz": "Mittel",
-      "boeen": 58.0,
+      "boeen": 53.0,
       "wind_max": 29.0,
       "uv_max": 1.4,
       "verdunstung": 0.6,
@@ -62,8 +62,8 @@
       "tag": "Fri 11.12.",
       "t_min": 0.5,
       "t_max": 2.5,
-      "regen_ki": 3.5,
-      "konfidenz": "Hoch",
+      "regen_ki": 4.6,
+      "konfidenz": "Mittel",
       "boeen": 42.0,
       "wind_max": 22.0,
       "uv_max": 1.4,
@@ -74,7 +74,7 @@
       "tag": "Sat 12.12.",
       "t_min": -0.1,
       "t_max": 4.0,
-      "regen_ki": 2.6,
+      "regen_ki": 2.1,
       "konfidenz": "Hoch",
       "boeen": 42.0,
       "wind_max": 22.0,
@@ -286,7 +286,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 73,
     "regen_prozent": 2.9,
-    "sturm_prozent": 49,
+    "sturm_prozent": 51,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -294,7 +294,7 @@
     "regen_3h_mm": 0.2,
     "regen_dauer_std": 2,
     "bodensaettigung_prozent": 92,
-    "max_boeen_kmh": 46.8
+    "max_boeen_kmh": 48.2
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -303,7 +303,7 @@
       "regen_1h_mm": 0.9,
       "regen_dauer_std": 2,
       "bodensaettigung_prozent": 92,
-      "boeen_kmh": 45.4
+      "boeen_kmh": 46.8
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 2.9,
@@ -311,7 +311,7 @@
       "regen_1h_mm": 0.9,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 92,
-      "boeen_kmh": 46.8
+      "boeen_kmh": 48.2
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 2.9,
@@ -319,7 +319,7 @@
       "regen_1h_mm": 0.9,
       "regen_dauer_std": 2,
       "bodensaettigung_prozent": 92,
-      "boeen_kmh": 45.0
+      "boeen_kmh": 46.1
     }
   },
   "dwd_warnungen_freising": [
