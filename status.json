@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "10.12.2026 03:41 Uhr",
-  "timestamp_iso": "2026-12-10T03:41:42.199660",
+  "aktualisiert": "10.12.2026 03:51 Uhr",
+  "timestamp_iso": "2026-12-10T03:51:45.194518",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -18,7 +18,7 @@
     "regen_prob_3h": 55,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.4,
+    "front_regen_6h": 0.5,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -137,17 +137,17 @@
         0.0,
         0.1,
         0.4,
-        0.0,
-        0.4,
-        0.0,
+        0.1,
+        0.5,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
         0.3,
-        0.5,
-        0.8
+        0.2,
+        0.4,
+        0.6
       ],
       "Sektor West (Viehhausen)": [
         0.1,
@@ -162,18 +162,18 @@
         0.0,
         0.0,
         0.0,
-        0.3,
-        0.0,
         0.4,
-        0.0,
+        0.1,
+        0.5,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
         0.3,
-        0.5,
-        0.6
+        0.2,
+        0.4,
+        0.5
       ],
       "Sektor Süd (Gremertshausen)": [
         0.1,
@@ -189,17 +189,17 @@
         0.0,
         0.0,
         0.4,
-        0.0,
-        0.5,
-        0.0,
-        0.0,
+        0.1,
+        0.6,
         0.0,
         0.0,
         0.0,
         0.0,
+        0.0,
+        0.2,
+        0.2,
         0.3,
-        0.5,
-        0.6
+        0.5
       ]
     },
     "boden": {
@@ -308,7 +308,7 @@
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 3.5,
       "regen_3h_mm": 0.3,
-      "regen_1h_mm": 0.3,
+      "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 99,
       "boeen_kmh": 33.8
