@@ -70,7 +70,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             <div class="box"><div class="bh"><span>🧊 Hagel</span><span id="v-hagel">--%</span></div><div class="bar-bg"><div id="b-hagel" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>⚡ Blitze</span><span id="v-blitz">--%</span></div><div class="bar-bg"><div id="b-blitz" class="bar-fill"></div></div></div>
         </div>
-        <div class="sec">🚜 Agrar-Werte (Landwirtschaft & Ackerbau)</div>
+        <div style="display:none;" id="agrar-hidden">
+<div class="sec">🚜 Agrar-Werte (Landwirtschaft & Ackerbau)</div>
         <div class="grid-3">
             <div class="box"><div class="sm">Temperatur</div><div class="big" id="a-temp">--°C</div><div class="sm" id="a-tmin">Min: --°C</div></div>
             <div class="box"><div class="sm">Wind & Richtung</div><div class="big" id="a-wind">--</div><div class="sm" id="a-boeen">Böen: -- km/h</div></div>
@@ -82,7 +83,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             <div class="box"><div class="bh"><span>☀️ Trockenphasen-Indikator</span></div><div style="font-size:0.9rem;font-weight:700;color:#38bdf8;" id="a-trocken">-- Tage</div><div class="sm" id="a-verd">Verdunstung: -- mm/Tag</div></div>
             <div class="box"><div class="bh"><span>🌾 Spritzwetter (Acker)</span></div><div style="font-size:0.86rem;font-weight:700;color:#10b981;" id="a-spritz">--</div><div class="sm">Befahrbarkeit & Drift</div></div>
         </div>
-        <div class="sec">📈 Bodensättigung (%)</div>
+        </div>
+<div class="sec">📈 Bodensättigung (%)</div>
         <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-boden">
             <button onclick="setBodenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
             <button onclick="setBodenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
@@ -156,8 +158,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             // Gefahren-Werte
             html_data += `<tr><td style="padding:6px 0;">Gewitter/Hagel (CAPE)</td><td>${fx.blitz_gewitter_prozent}% Risiko</td></tr>`;
             html_data += `<tr><td style="padding:6px 0;">Regenwahrscheinlichkeit</td><td>${fx.regen_wahrscheinlichkeit_prozent}% (Ensemble: ${fx.ensemble_regen_prozent || 0}%)</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Glatteis</td><td>${fc.glatteis?.text || 'Keins'}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Waldbrand</td><td>${fc.waldbrand?.text || 'Gering'}</td></tr>`;
+            html_data += `<tr><td style="padding:6px 0;">Glatteis</td><td>${fc.glatteis && fc.glatteis.text ? fc.glatteis.text : 'Keins'}</td></tr>`;
+            html_data += `<tr><td style="padding:6px 0;">Waldbrand</td><td>${fc.waldbrand && fc.waldbrand.text ? fc.waldbrand.text : 'Gering'}</td></tr>`;
             html_data += '</table>';
             
             document.getElementById('data-content').innerHTML = html_data;
