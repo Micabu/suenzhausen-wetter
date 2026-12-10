@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "10.12.2026 12:34 Uhr",
-  "timestamp_iso": "2026-12-10T12:34:09.252941",
+  "aktualisiert": "10.12.2026 12:44 Uhr",
+  "timestamp_iso": "2026-12-10T12:44:12.196136",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -9,7 +9,7 @@
   "agrar": {
     "temp": 5.8,
     "temp_min": 1.6,
-    "uv": 1.1,
+    "uv": 1.0,
     "wind_kmh": 19.5,
     "wind_dir": "WSW",
     "verdunstung": 0.5,
@@ -30,7 +30,7 @@
     },
     "uv": {
       "stufe": "GRUEN",
-      "text": "UV 1.1 · Niedrig (0-2)"
+      "text": "UV 1.0 · Niedrig (0-2)"
     },
     "waldbrand": {
       "stufe": "GRUEN",
@@ -54,7 +54,7 @@
       "konfidenz": "Hoch",
       "boeen": 60.0,
       "wind_max": 31.0,
-      "uv_max": 1.1,
+      "uv_max": 1.0,
       "verdunstung": 0.5,
       "boden_prozent": 98
     },
@@ -78,7 +78,7 @@
       "konfidenz": "Hoch",
       "boeen": 42.0,
       "wind_max": 19.0,
-      "uv_max": 1.1,
+      "uv_max": 1.4,
       "verdunstung": 0.3,
       "boden_prozent": 91
     },
@@ -90,7 +90,7 @@
       "konfidenz": "Hoch",
       "boeen": 49.0,
       "wind_max": 24.0,
-      "uv_max": 1.2,
+      "uv_max": 1.4,
       "verdunstung": 0.4,
       "boden_prozent": 95
     }
