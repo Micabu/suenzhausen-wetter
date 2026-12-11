@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 01:49 Uhr",
-  "timestamp_iso": "2026-12-11T01:49:20.621907",
+  "aktualisiert": "11.12.2026 01:59 Uhr",
+  "timestamp_iso": "2026-12-11T01:59:23.299832",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -8,13 +8,13 @@
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
     "temp": 6.2,
-    "temp_min": 0.6,
+    "temp_min": 0.7,
     "uv": 1.4,
-    "wind_kmh": 28.4,
+    "wind_kmh": 27.2,
     "wind_dir": "WSW",
     "verdunstung": 0.5,
-    "taupunkt": 4.3,
-    "luftfeuchte": 88,
+    "taupunkt": 4.5,
+    "luftfeuchte": 89,
     "regen_prob_3h": 100,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -42,18 +42,18 @@
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min 0.6°C · Frostgefahr"
+      "text": "Min 0.7°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Fri 11.12.",
-      "t_min": 0.6,
+      "t_min": 0.7,
       "t_max": 6.2,
       "regen_ki": 4.8,
       "konfidenz": "Mittel",
       "boeen": 55.0,
-      "wind_max": 28.0,
+      "wind_max": 27.0,
       "uv_max": 1.4,
       "verdunstung": 0.5,
       "boden_prozent": 96
