@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 00:48 Uhr",
-  "timestamp_iso": "2026-12-12T00:48:31.674464",
+  "aktualisiert": "12.12.2026 00:57 Uhr",
+  "timestamp_iso": "2026-12-12T00:57:03.341078",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.3°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -1308,5 +1308,5 @@
       "Sektor Süd (Gremertshausen)"
     ]
   },
-  "test_hinweis": "🧪 Hinweis: In 4 Tag(en) (am 16.12.) wird der jährliche Test-Alarm ausgelöst."
+  "test_hinweis": "🧪 Hinweis: In 1 Tag(en) (am 13.12.) wird der jährliche Test-Alarm ausgelöst."
 }
