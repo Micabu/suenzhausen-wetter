@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "11.12.2026 06:00 Uhr",
-  "timestamp_iso": "2026-12-11T06:00:42.063020",
+  "aktualisiert": "11.12.2026 06:10 Uhr",
+  "timestamp_iso": "2026-12-11T06:10:44.313394",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Hangabfluss- & Flutalarm: Gesättigter Boden (96%) + Starkregen (6.8mm/h, 0.2mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.6mm, GFS:0.0mm)",
   "spezial_warnung": "Hangabfluss- & Flutalarm: Gesättigter Boden (96%) + Starkregen (6.8mm/h, 0.2mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
   "agrar": {
-    "temp": 5.6,
-    "temp_min": 0.7,
+    "temp": 5.8,
+    "temp_min": 0.6,
     "uv": 1.4,
-    "wind_kmh": 22.5,
+    "wind_kmh": 25.0,
     "wind_dir": "W",
     "verdunstung": 0.5,
     "taupunkt": 4.3,
-    "luftfeuchte": 91,
+    "luftfeuchte": 90,
     "regen_prob_3h": 100,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.6,
+    "front_regen_6h": 0.1,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Hoch",
     "trocken_tage": 0
@@ -38,22 +38,22 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "5.6°C · Normal"
+      "text": "5.8°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min 0.7°C · Frostgefahr"
+      "text": "Min 0.6°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Fri 11.12.",
-      "t_min": 0.7,
-      "t_max": 5.6,
+      "t_min": 0.6,
+      "t_max": 5.8,
       "regen_ki": 5.2,
       "konfidenz": "Unsicher",
-      "boeen": 46.0,
-      "wind_max": 22.0,
+      "boeen": 49.0,
+      "wind_max": 25.0,
       "uv_max": 1.4,
       "verdunstung": 0.5,
       "boden_prozent": 95
@@ -135,11 +135,11 @@
         0.0,
         0.0,
         0.5,
-        2.1,
+        1.0,
         6.8,
-        2.2,
-        0.5,
+        2.1,
         0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -161,11 +161,11 @@
         0.0,
         0.0,
         0.3,
-        2.3,
+        1.4,
         6.4,
-        1.7,
-        0.5,
+        1.6,
         0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -187,11 +187,11 @@
         0.2,
         0.1,
         0.4,
-        2.0,
-        6.4,
-        1.9,
-        0.6,
-        0.1,
+        1.4,
+        6.5,
+        1.6,
+        0.2,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -287,7 +287,7 @@
     "regen_wahrscheinlichkeit_prozent": 60,
     "ensemble_regen_prozent": 0,
     "regen_prozent": 3.3,
-    "sturm_prozent": 49,
+    "sturm_prozent": 53,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -295,7 +295,7 @@
     "regen_3h_mm": 0.2,
     "regen_dauer_std": 2,
     "bodensaettigung_prozent": 96,
-    "max_boeen_kmh": 46.8
+    "max_boeen_kmh": 50.4
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -304,7 +304,7 @@
       "regen_1h_mm": 6.8,
       "regen_dauer_std": 2,
       "bodensaettigung_prozent": 96,
-      "boeen_kmh": 45.7
+      "boeen_kmh": 49.0
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 3.3,
@@ -312,15 +312,15 @@
       "regen_1h_mm": 6.4,
       "regen_dauer_std": 2,
       "bodensaettigung_prozent": 96,
-      "boeen_kmh": 46.8
+      "boeen_kmh": 50.4
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 3.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 6.4,
+      "regen_1h_mm": 6.5,
       "regen_dauer_std": 2,
       "bodensaettigung_prozent": 96,
-      "boeen_kmh": 45.4
+      "boeen_kmh": 48.6
     }
   },
   "dwd_warnungen_freising": [
