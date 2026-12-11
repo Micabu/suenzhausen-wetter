@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "11.12.2026 06:20 Uhr",
-  "timestamp_iso": "2026-12-11T06:20:47.323565",
-  "ampel": "ROT",
-  "titel": "AKUTE UNWETTERGEFAHR",
-  "ki_begruendung": "Hangabfluss- & Flutalarm: Gesättigter Boden (96%) + Starkregen (6.8mm/h, 0.2mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
+  "aktualisiert": "11.12.2026 06:30 Uhr",
+  "timestamp_iso": "2026-12-11T06:30:50.350347",
+  "ampel": "GELB",
+  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.6mm, GFS:0.0mm)",
-  "spezial_warnung": "Hangabfluss- & Flutalarm: Gesättigter Boden (96%) + Starkregen (6.8mm/h, 0.2mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
+  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
     "temp": 5.8,
     "temp_min": 0.6,
@@ -325,16 +325,30 @@
   },
   "dwd_warnungen_freising": [
     {
-      "event": "STARKES GEWITTER",
-      "headline": "Amtliche WARNUNG vor STARKEM GEWITTER"
-    },
-    {
       "event": "WINDBÖEN",
       "headline": "Amtliche WARNUNG vor WINDBÖEN"
     }
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1796967050.3484151,
+        "zeit": "11.12.2026 06:30 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+        "klartext": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN Der Boden ist zu 96% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 6.8 mm/h (3h: 0.2 mm, Front 6h: 0.1 mm) unkritisch. Spürbarer Wind (50.4 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 96,
+          "regen_1h": 6.8,
+          "regen_3h": 0.2,
+          "boeen": 50.4,
+          "temp": 5.8,
+          "front_6h": 0.1
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1796965242.0611005,
         "zeit": "11.12.2026 06:00 Uhr",
@@ -350,9 +364,7 @@
           "temp": 5.6,
           "front_6h": 0.6
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1796964035.332566,
         "zeit": "11.12.2026 05:40 Uhr",
