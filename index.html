@@ -49,7 +49,18 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 .dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}
 .dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
 .klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}
-</style><style>body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important}.card{border-radius:22px!important}.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}</style></head>
+</style><style>body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important}.card{border-radius:22px!important}.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}</style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        .live-pulse { width: 14px; height: 14px; background: #10b981; border-radius: 50%; box-shadow: 0 0 10px #10b981; animation: pulse-map 1.5s infinite; }
+        @keyframes pulse-map { 0% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.6; } 100% { transform: scale(0.9); opacity: 1; } }
+        .live-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
+        .live-table th, .live-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .live-table th { color: #94a3b8; font-weight: 600; }
+        .live-table td { color: #e2e8f0; font-weight: 700; }
+    </style>
+</head>
 <body>
     <div class="container">
         <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Unwetter-Wächter Sünzhausen</h1>
@@ -112,12 +123,22 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         </div>
 <div class="btn-row" style="margin-top:9px;"><button onclick="installApp()" class="btn" style="border:none;cursor:pointer;background:#059669;">📲 App auf Handy installieren</button><button onclick="document.getElementById('tg-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0284c7;">💬 Telegram Anleitung</button></div>
 <div style="margin-top:9px;"><button onclick="document.getElementById('info-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#334155;width:100%;">ℹ️  Über die App & wie die KI funktioniert</button>
-<div style="margin-top:9px;"><button onclick="document.getElementById('data-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0ea5e9;width:100%;color:#fff;">📊 Wetterdaten & Erklärungen</button></div></div>
+<div style="margin-top:9px;"><button onclick="document.getElementById('data-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0ea5e9;width:100%;color:#fff;">📊 Wetterdaten & Erklärungen</button></div>
+<div style="margin-top:9px;"><button onclick="openLiveMap()" class="btn" style="border:none;cursor:pointer;background:#10b981;width:100%;color:#fff;">🛰️ Live-Stationen & Radar</button></div></div>
 <div style="margin-top:9px;text-align:center;"><div class="sm" style="margin-bottom:6px;">Privates Nachbarschaftsprojekt ohne Gewähr · Kein Ersatz für amtliche DWD-/NINA-Warnungen · Daten: Open-Meteo (CC BY 4.0) & DWD</div><button onclick="document.getElementById('legal-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#1e293b;border:1px solid #334155;width:100%;color:#94a3b8;">⚖️ Rechtliches, Haftungsausschluss & Impressum</button></div>
 <div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>⚖️ Rechtliches, Haftungsausschluss & Impressum</h3><p><b>1. Wichtiger Haftungsausschluss (Keine Gewähr):</b><br>Diese Web-App und der zugehörige Telegram-Kanal sind ein privates, nicht-kommerzielles Informations- und Nachbarschaftsprojekt. Alle KI-Bewertungen, Prognosen und Alarme basieren auf automatisierten Wettermodellen und Sensordaten, die jederzeit ausfallen, verzögert sein oder fehlerhafte Einschätzungen liefern können. <b>Dieses System ersetzt ausdrücklich keine amtlichen Unwetter- oder Katastrophenwarnungen</b> (z. B. Deutscher Wetterdienst, NINA, KATWARN, Feuerwehr/Polizei). Bei akuter Gefahr folgen Sie bitte stets den amtlichen Warnungen und Anweisungen der Einsatzkräfte. Eine Haftung für Schäden durch ausgebliebene, verspätete oder fehlerhafte Warnungen ist ausgeschlossen.</p><p><b>2. Datenquellen & Lizenzen:</b><br>• Wettermodelle & Bodendaten: Open-Meteo (Lizenz: CC BY 4.0)<br>• Amtliche Warnmeldungen: Deutscher Wetterdienst (DWD) via Bright Sky<br>• Regenradar-Karte: RainViewer</p><p><b>3. Datenschutz-Hinweis (DSGVO):</b><br>Der Betreiber dieser Seite erhebt oder speichert selbst keine personenbezogenen Besucherdaten. Beim Aufruf der Webseite werden aus technischen Gründen (Hosting über GitHub Pages sowie Nachladen von Wetterdaten, Diagramm-Bibliothek und Regenradar) Verbindungsdaten wie Ihre IP-Adresse an die jeweiligen Server übertragen. Die Nutzung des Telegram-Warnkanals erfolgt freiwillig nach den Datenschutzbestimmungen von Telegram.</p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;"><b>4. Angaben gemäß § 5 DDG (Impressum):</b><br>Verantwortlich für dieses private Projekt:<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising / Sünzhausen<br>Kontakt: micabu3545@gmx.de</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.6;font-size:0.86rem;max-height:86vh;overflow-y:auto;"><h3>🌊 Unwetter-Wächter Sünzhausen – Wie alles funktioniert</h3><p><b>1. Wofür ist diese App da?</b><br>Der Unwetter-Wächter schützt Bürger, Nachbarn, Hausbesitzer und Landwirte vor <b>Sturzfluten, Hangabfluss, Hagel und Sturm</b>. Während normale Wetter-Apps nur melden, dass es regnet, prüft unsere KI genau, ob unsere Felder und Böden das Wasser überhaupt noch aufnehmen können – oder ob es oberflächlich von den Hängen ins Tal schießt.</p><p><b>2. Was prüft die KI alle 10 Minuten?</b><br>• <b>3-Sektoren-Trichter:</b> Überwacht Sünzhausen sowie Sektor West (Viehhausen) und Sektor Süd (Gremertshausen), um heranziehende Fronten schon vor dem Eintreffen zu erkennen.<br>• <b>3 Wettermodelle + DWD:</b> Vergleicht ICON-D2 (DWD), ECMWF und GFS mit den amtlichen Warnungen für den Landkreis Freising.<br>• <b>Bodenzustand & Agrar-Werte:</b> Berechnet Bodensättigung, Aufnahmefähigkeit, Erosionsrisiko, Trockentage und Spritzwetter.</p><p><b>3. Wann schaltet die Ampel auf Gelb oder Rot?</b><br>• <b>Grün:</b> Alles ruhig, der Boden ist aufnahmefähig.<br>• <b>Gelb (Voralarm):</b> Ab 10 mm Regen/3h, Böen ab 60 km/h oder wenn Messwerte knapp unter der Grenze liegen und bereits eine neue Front nachzieht.<br>• <b>Rot (Akuter Alarm – Flut, Hagel, Sturm):</b> Normalerweise ab <b>20 mm/h</b> oder <b>28 mm/3h</b> Regen, Böen ab <b>85 km/h</b> oder Hagelgefahr. Ist der Boden jedoch <b>über 80 % gesättigt</b>, nach 5+ Trockentagen <b>hart verkrustet (unter 22 %)</b> oder <b>gefroren (unter 0 °C)</b>, senkt die KI die Flut-Warnschwelle automatisch auf <b>12 mm/h bzw. 18 mm/3h</b>.</p><p><b>4. Nachvollziehbarkeit & Archiv:</b><br>Jede Entscheidung steht verständlich auf der Startseite. Nach 12 Stunden wandern Meldungen automatisch in das Archiv (<i>„Alte Meldungen“</i>).</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="arch-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:480px;width:100%;line-height:1.45;font-size:0.8rem;max-height:85vh;overflow-y:auto;"><h3>📜 Archiv: Alte KI- & Unwettermeldungen</h3><div id="arch-liste" style="margin-bottom:12px;">Keine alten Meldungen vorhanden.</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div>
 <div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="data-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>📊 Alle Wetterdaten & KI-Werte</h3><div id="data-content">Lade Daten...</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Schließen</button></div></div>
+
+<div id="map-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center;padding:14px;">
+    <div class="box" style="max-width:700px;width:100%;max-height:90vh;overflow-y:auto;">
+        <h3 style="margin-bottom:10px;">🛰️ Live-Kontrollzentrum (Rohdaten)</h3>
+        <div id="map" style="width:100%;height:300px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);margin-bottom:15px;"></div>
+        <div id="live-data-table"></div>
+        <button onclick="document.getElementById('map-m').style.display='none'" class="btn" style="border:none;width:100%;margin-top:15px;">Schließen</button>
+    </div>
+</div>
 <div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.6;font-size:0.86rem;max-height:86vh;overflow-y:auto;"><h3>💬 Schritt-für-Schritt: Telegram-Alarm einrichten</h3><p>Damit Ihr Handy Sie auch nachts oder in der Tasche zuverlässig weckt, nutzt der Unwetter-Wächter die kostenlose App <b>Telegram</b>:</p><p><b>Schritt 1 – App herunterladen:</b><br>Öffnen Sie auf Ihrem Handy den <b>App Store</b> (iPhone) oder <b>Google Play Store</b> (Android). Suchen Sie nach <b>Telegram</b> (blaues Symbol mit weißem Papierflieger) und tippen Sie auf <i>Installieren</i>.</p><p><b>Schritt 2 – Kurz anmelden:</b><br>Öffnen Sie Telegram, geben Sie Ihre Handynummer ein und bestätigen Sie den kurzen Code, der per SMS kommt. Tragen Sie Ihren Vornamen ein – fertig.</p><div style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #10b981;margin:8px 0;"><b>Schritt 3 – Der Warn-Gruppe beitreten (so geht es):</b><br>1. Tippen Sie hier unten auf den grünen Button <b>„📲 Jetzt der Warn-Gruppe beitreten“</b> (oder öffnen Sie den Einladungs-Link, den Sie von uns erhalten haben).<br>2. Ihr Handy fragt eventuell <i>„In Telegram öffnen?“</i> – tippen Sie auf <b>Öffnen</b>.<br>3. Unten auf dem Bildschirm erscheint nun ein blauer Balken <b>„BEITRETEN“</b> (oder <i>„Kanal abonnieren“</i>). Tippen Sie einmal darauf.<br>4. <b>Fertig!</b> Ab diesem Moment erhalten Sie alle Unwetter- und Flutwarnungen automatisch auf Ihr Handy.<div id="tg-join-box" style="margin-top:8px;"></div></div><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #38bdf8;"><b>🔊 Schritt 4 – Lauten Wecker-Ton einstellen (wichtig!):</b><br>1. Öffnen Sie in Telegram unseren Warn-Chat und tippen Sie ganz oben auf den <b>Namen der Gruppe</b>.<br>2. Tippen Sie auf <b>Mitteilungen</b> → <b>Anpassen</b> (oder <i>Ton</i>).<br>3. Wählen Sie einen <b>langen, lauten Klingelton</b> aus und aktivieren Sie – falls vorhanden – <b>„Nicht stören ignorieren“</b>.<br><i>Hinweis: Bei akutem Alarm sendet die KI dreimal hintereinander im Abstand von wenigen Sekunden eine Nachricht, damit Ihr Handy wie ein Wecker klingelt.</i></p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
     </div>
     <script>
@@ -163,6 +184,53 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             html_data += '</table>';
             
             document.getElementById('data-content').innerHTML = html_data;
+
+            // --- LIVE MAP LOGIK ---
+            window.currentLiveData = d.live || {};
+            window.currentAmpel = d.ampel || 'GRUEN';
+            
+            // Funktion zum Öffnen der Karte
+            window.openLiveMap = function() {
+                document.getElementById('map-m').style.display = 'flex';
+                if (!window.mapInitialized) {
+                    var map = L.map('map').setView([48.3896, 11.6548], 11);
+                    // Dunkler Kartenstil (CartoDB Dark Matter)
+                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                        attribution: '&copy; OpenStreetMap &copy; CARTO',
+                        subdomains: 'abcd',
+                        maxZoom: 19
+                    }).addTo(map);
+
+                    var liveIcon = L.divIcon({ className: 'live-pulse', iconSize: [14, 14], iconAnchor: [7, 7] });
+
+                    // Marker Sünzhausen
+                    L.marker([48.3896, 11.6548], {icon: liveIcon}).addTo(map)
+                        .bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b><br>Radar & Live-Daten aktiv.');
+                    
+                    // Marker Weihenstephan (DWD)
+                    L.marker([48.4024, 11.6945], {icon: liveIcon}).addTo(map)
+                        .bindPopup('<b>🌡️ DWD Station Weihenstephan</b><br>Referenz-Messstation.');
+
+                    window.mapInitialized = true;
+                }
+                
+                // Tabelle mit Rohdaten füllen
+                var ld = window.currentLiveData;
+                var tabelle = '<table class="live-table">';
+                tabelle += '<tr><th>Messkanal (Live)</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
+                tabelle += `<tr><td>🌧️ Radar / Regen</td><td>${ld.rain || 0} mm</td><td>Sofortiger Flut-Alarm bei >5mm</td></tr>`;
+                tabelle += `<tr><td>🌡️ Temperatur</td><td>${ld.temp || 0} °C</td><td>Glatteis-Gefahr bei <1°C + Regen</td></tr>`;
+                tabelle += `<tr><td>💨 Wind / Böen</td><td>${ld.wind || 0} / ${ld.gusts || 0} km/h</td><td>Sturm-Alarm ab 85 km/h</td></tr>`;
+                tabelle += `<tr><td>📉 Luftdruck</td><td>${ld.pressure || 0} hPa</td><td>Sturm-Gefahr bei Fall > 2.5 hPa/3h</td></tr>`;
+                tabelle += `<tr><td>⚠️ Drucktrend (3h)</td><td>${ld.press_drop > 0 ? '-' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? '🚨 Sturm naht!' : 'Stabil'}</td></tr>`;
+                tabelle += '</table>';
+                
+                document.getElementById('live-data-table').innerHTML = tabelle;
+                
+                // Karte neu zeichnen lassen (wichtig, da sie in einem versteckten Modal liegt)
+                setTimeout(function() { window.mapInitialized && map.invalidateSize(); }, 100);
+            };
+
             document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
             let al = d.spezial_warnung ? `<div class="warn-box">🚨 ${d.spezial_warnung}</div>` : '';
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
