@@ -214,6 +214,25 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                     L.marker([48.4024, 11.6945], {icon: liveIcon}).addTo(map)
                         .bindPopup('<b>🌡️ DWD Station Weihenstephan</b><br>Referenz-Messstation.');
 
+                    
+                    var liveIcon = L.divIcon({ className: 'live-pulse', iconSize: [14, 14], iconAnchor: [7, 7] });
+
+                    // 1. Sünzhausen (KI-Zentrale)
+                    L.marker([48.3896, 11.6548], {icon: liveIcon}).addTo(map)
+                        .bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b><br>Radar & Live-Daten aktiv.');
+
+                    // 2. Sektor West (Viehhausen - ca. 3km westlich)
+                    L.marker([48.376, 11.60], {icon: liveIcon}).addTo(map)
+                        .bindPopup('<b>📍 Sektor West (Viehhausen)</b><br>Trichter-Überwachung.');
+
+                    // 3. Sektor Süd (Gremertshausen - ca. 3km südlich)
+                    L.marker([48.353, 11.65], {icon: liveIcon}).addTo(map)
+                        .bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b><br>Hangabfluss-Überwachung.');
+
+                    // 4. DWD Station Weihenstephan
+                    L.marker([48.4024, 11.6945], {icon: liveIcon}).addTo(map)
+                        .bindPopup('<b>🌡️ DWD Station Weihenstephan</b><br>Referenz-Messstation.');
+
                     window.mapInitialized = true;
                 }
                 
