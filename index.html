@@ -54,11 +54,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <style>
         
-        .live-pulse { width: 8px; height: 8px; border-radius: 50%; animation: pulse-map 1.5s infinite; }
-        .live-red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
-        .live-green { background: #10b981; box-shadow: 0 0 6px #10b981; }
-        .live-blue { background: #3b82f6; box-shadow: 0 0 6px #3b82f6; }
-        .live-yellow { background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
+        .station-marker { font-size: 24px; text-shadow: 0 0 5px #000; filter: drop-shadow(0px 0px 4px rgba(0,0,0,0.8)); animation: pulse-map 2s infinite; }
+        @keyframes pulse-map { 0% { transform: scale(0.9); } 50% { transform: scale(1.1); } 100% { transform: scale(0.9); } }
 
         @keyframes pulse-map { 0% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.6; } 100% { transform: scale(0.9); opacity: 1; } }
         .live-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
@@ -271,7 +268,13 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 document.getElementById('live-data-table').innerHTML = tabelle;
                 
                 // Karte neu zeichnen lassen (wichtig, da sie in einem versteckten Modal liegt)
-                setTimeout(function() { window.mapInitialized && map.invalidateSize(); }, 100);
+                
+                setTimeout(function() { 
+                    if (window.mapInitialized) {
+                        map.invalidateSize(); 
+                        map.setView([48.3896, 11.6548], 13); // Zentriert auf Sünzhausen mit Zoom 13
+                    } 
+                }, 200);
             };
 
             document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
