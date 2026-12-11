@@ -60,6 +60,10 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         .live-table th { color: #94a3b8; font-weight: 600; }
         .live-table td { color: #e2e8f0; font-weight: 700; }
     </style>
+
+    <style>
+        #map .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%); }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -195,9 +199,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 if (!window.mapInitialized) {
                     var map = L.map('map').setView([48.3896, 11.6548], 11);
                     // Dunkler Kartenstil (CartoDB Dark Matter)
-                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                        attribution: '&copy; OpenStreetMap &copy; CARTO',
-                        subdomains: 'abcd',
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap',
                         maxZoom: 19
                     }).addTo(map);
 
