@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 06:30 Uhr",
-  "timestamp_iso": "2026-12-11T06:30:50.350347",
+  "aktualisiert": "11.12.2026 06:39 Uhr",
+  "timestamp_iso": "2026-12-11T06:39:29.481416",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -62,11 +62,11 @@
       "tag": "Sat 12.12.",
       "t_min": -0.5,
       "t_max": 3.2,
-      "regen_ki": 5.1,
-      "konfidenz": "Mittel",
+      "regen_ki": 5.9,
+      "konfidenz": "Unsicher",
       "boeen": 34.0,
       "wind_max": 19.0,
-      "uv_max": 1.4,
+      "uv_max": 1.0,
       "verdunstung": 0.3,
       "boden_prozent": 95
     },
@@ -74,11 +74,11 @@
       "tag": "Sun 13.12.",
       "t_min": 0.6,
       "t_max": 5.5,
-      "regen_ki": 1.2,
-      "konfidenz": "Mittel",
+      "regen_ki": 0.6,
+      "konfidenz": "Hoch",
       "boeen": 53.0,
       "wind_max": 25.0,
-      "uv_max": 0.5,
+      "uv_max": 0.2,
       "verdunstung": 0.5,
       "boden_prozent": 96
     },
@@ -90,7 +90,7 @@
       "konfidenz": "Hoch",
       "boeen": 44.0,
       "wind_max": 21.0,
-      "uv_max": 0.3,
+      "uv_max": 0.1,
       "verdunstung": 0.4,
       "boden_prozent": 97
     }
