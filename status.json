@@ -1,20 +1,20 @@
 {
-  "aktualisiert": "11.12.2026 07:41 Uhr",
-  "timestamp_iso": "2026-12-11T07:41:07.665398",
+  "aktualisiert": "11.12.2026 07:51 Uhr",
+  "timestamp_iso": "2026-12-11T07:51:10.337133",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:1.1mm, GFS:0.1mm)",
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
-    "temp": 1.2,
-    "temp_min": 0.6,
+    "temp": 1.5,
+    "temp_min": 0.7,
     "uv": 1.4,
-    "wind_kmh": 15.0,
+    "wind_kmh": 18.7,
     "wind_dir": "W",
     "verdunstung": 0.5,
-    "taupunkt": 0.9,
-    "luftfeuchte": 98,
+    "taupunkt": 1.0,
+    "luftfeuchte": 97,
     "regen_prob_3h": 100,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -38,25 +38,25 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "1.2°C · Normal"
+      "text": "1.5°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min 0.6°C · Frostgefahr"
+      "text": "Min 0.7°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Fri 11.12.",
-      "t_min": 0.6,
-      "t_max": 3.1,
+      "t_min": 0.7,
+      "t_max": 3.4,
       "regen_ki": 5.5,
       "konfidenz": "Unsicher",
       "boeen": 46.0,
-      "wind_max": 23.0,
+      "wind_max": 24.0,
       "uv_max": 1.4,
       "verdunstung": 0.5,
-      "boden_prozent": 95
+      "boden_prozent": 96
     },
     {
       "tag": "Sat 12.12.",
@@ -80,7 +80,7 @@
       "wind_max": 25.0,
       "uv_max": 0.2,
       "verdunstung": 0.5,
-      "boden_prozent": 96
+      "boden_prozent": 98
     },
     {
       "tag": "Mon 14.12.",
@@ -136,8 +136,8 @@
         0.5,
         1.0,
         6.5,
-        2.8,
-        0.9,
+        1.2,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -162,8 +162,7 @@
         0.3,
         1.4,
         6.2,
-        2.6,
-        0.8,
+        0.9,
         0.0,
         0.0,
         0.0,
@@ -173,7 +172,8 @@
         0.0,
         0.0,
         0.0,
-        0.3
+        0.0,
+        0.6
       ],
       "Sektor Süd (Gremertshausen)": [
         0.6,
@@ -188,7 +188,6 @@
         0.4,
         1.4,
         6.3,
-        2.8,
         1.1,
         0.0,
         0.0,
@@ -199,7 +198,8 @@
         0.0,
         0.0,
         0.0,
-        0.3
+        0.0,
+        0.5
       ]
     },
     "boden": {
@@ -209,25 +209,25 @@
         99,
         99,
         98,
+        99,
+        99,
         97,
-        96,
-        95,
-        95,
-        95,
-        96,
+        98,
+        99,
         100,
         100,
         100,
         100,
+        100,
+        99,
         98,
         97,
+        97,
         96,
         96,
         95,
-        94,
-        94,
-        94,
-        93
+        95,
+        95
       ],
       "Sektor West (Viehhausen)": [
         100,
@@ -235,25 +235,25 @@
         99,
         99,
         98,
+        99,
+        99,
         97,
-        96,
-        95,
-        95,
-        95,
-        96,
+        98,
+        99,
         100,
         100,
         100,
         100,
+        100,
+        99,
         98,
         97,
+        97,
         96,
         96,
         95,
-        94,
-        94,
-        94,
-        93
+        95,
+        95
       ],
       "Sektor Süd (Gremertshausen)": [
         100,
@@ -261,32 +261,32 @@
         99,
         99,
         98,
+        99,
+        99,
         97,
-        96,
-        95,
-        95,
-        95,
-        96,
+        98,
+        99,
         100,
         100,
         100,
         100,
+        100,
+        99,
         98,
         97,
+        97,
         96,
         96,
         95,
-        94,
-        94,
-        94,
-        93
+        95,
+        95
       ]
     }
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 75,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 4.0,
+    "regen_prozent": 4.3,
     "sturm_prozent": 52,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
@@ -299,7 +299,7 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 4.0,
+      "regen_risiko_prozent": 4.3,
       "regen_3h_mm": 0.4,
       "regen_1h_mm": 6.5,
       "regen_dauer_std": 3,
@@ -307,7 +307,7 @@
       "boeen_kmh": 46.1
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 4.0,
+      "regen_risiko_prozent": 4.3,
       "regen_3h_mm": 0.4,
       "regen_1h_mm": 6.2,
       "regen_dauer_std": 3,
@@ -315,7 +315,7 @@
       "boeen_kmh": 49.3
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 3.5,
+      "regen_risiko_prozent": 3.8,
       "regen_3h_mm": 0.1,
       "regen_1h_mm": 6.3,
       "regen_dauer_std": 3,
@@ -873,7 +873,7 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 1.2,
+    "temp": 1.5,
     "pressure": 1013.0,
     "wind": 0.0,
     "gusts": 0.0,
