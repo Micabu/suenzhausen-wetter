@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 22:17 Uhr",
-  "timestamp_iso": "2026-12-11T22:17:58.894064",
+  "aktualisiert": "11.12.2026 22:28 Uhr",
+  "timestamp_iso": "2026-12-11T22:28:02.950980",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 91% (aufnahmefähig), Regen 0.8mm/3h, Böen 43.9km/h.",
@@ -15,7 +15,7 @@
     "verdunstung": 0.5,
     "taupunkt": -0.7,
     "luftfeuchte": 85,
-    "regen_prob_3h": 43,
+    "regen_prob_3h": 70,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
     "front_regen_6h": 0.2,
@@ -61,7 +61,7 @@
     {
       "tag": "Sat 12.12.",
       "t_min": -0.0,
-      "t_max": 5.4,
+      "t_max": 5.0,
       "regen_ki": 3.7,
       "konfidenz": "Mittel",
       "boeen": 52.0,
@@ -72,11 +72,11 @@
     },
     {
       "tag": "Sun 13.12.",
-      "t_min": 3.8,
-      "t_max": 5.2,
+      "t_min": 3.6,
+      "t_max": 5.0,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 51.0,
+      "boeen": 48.0,
       "wind_max": 24.0,
       "uv_max": 0.1,
       "verdunstung": 0.3,
@@ -84,14 +84,14 @@
     },
     {
       "tag": "Mon 14.12.",
-      "t_min": 4.5,
-      "t_max": 7.6,
+      "t_min": 4.7,
+      "t_max": 7.2,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 26.0,
-      "wind_max": 13.0,
+      "boeen": 35.0,
+      "wind_max": 18.0,
       "uv_max": 0.1,
-      "verdunstung": 0.2,
+      "verdunstung": 0.3,
       "boden_prozent": 94
     }
   ],
@@ -284,7 +284,7 @@
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 75,
+    "regen_wahrscheinlichkeit_prozent": 68,
     "ensemble_regen_prozent": 0,
     "regen_prozent": 3.9,
     "sturm_prozent": 46,
