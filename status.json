@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 02:09 Uhr",
-  "timestamp_iso": "2026-12-11T02:09:26.295359",
+  "aktualisiert": "11.12.2026 02:19 Uhr",
+  "timestamp_iso": "2026-12-11T02:19:29.519103",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 96%, 1h 0.6mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+6.0mm/6h, West 0.0mm).",
@@ -60,11 +60,11 @@
     },
     {
       "tag": "Sat 12.12.",
-      "t_min": -0.2,
-      "t_max": 2.6,
+      "t_min": -0.3,
+      "t_max": 2.7,
       "regen_ki": 5.5,
       "konfidenz": "Unsicher",
-      "boeen": 34.0,
+      "boeen": 33.0,
       "wind_max": 19.0,
       "uv_max": 1.4,
       "verdunstung": 0.3,
