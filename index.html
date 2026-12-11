@@ -216,13 +216,15 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                         maxZoom: 19
                     }).addTo(map);
 
-                    var iconSunz = L.divIcon({ className: 'station-marker', html: '📍', iconSize: [32, 32], iconAnchor: [16, 16] });
-                    var iconWeih = L.divIcon({ className: 'station-marker', html: '🌡️', iconSize: [32, 32], iconAnchor: [16, 16] });
+                    // Marker als Kreise definieren
+                    var sunzMarker = { radius: 10, color: '#ffffff', weight: 2, fillColor: '#ef4444', fillOpacity: 1 };
+                    var weihMarker = { radius: 10, color: '#ffffff', weight: 2, fillColor: '#10b981', fillOpacity: 1 };
+                    var sektMarker = { radius: 8, color: '#ffffff', weight: 2, fillColor: '#3b82f6', fillOpacity: 1 };
 
-                    L.marker([48.3896, 11.6548], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b>');
-                    L.marker([48.376, 11.60], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor West (Viehhausen)</b>');
-                    L.marker([48.353, 11.65], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b>');
-                    L.marker([48.4024, 11.6945], {icon: iconWeih}).addTo(map).bindPopup('<b>🌡️ DWD Station Weihenstephan</b>');
+                    L.circleMarker([48.3896, 11.6548], sunzMarker).addTo(map).bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b>');
+                    L.circleMarker([48.376, 11.60], sektMarker).addTo(map).bindPopup('<b>📍 Sektor West (Viehhausen)</b>');
+                    L.circleMarker([48.353, 11.65], sektMarker).addTo(map).bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b>');
+                    L.circleMarker([48.4024, 11.6945], weihMarker).addTo(map).bindPopup('<b>🌡️ DWD Station Weihenstephan</b>');
 
                     window.mapObj = map;
                     window.mapInitialized = true;
