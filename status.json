@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "11.12.2026 03:39 Uhr",
-  "timestamp_iso": "2026-12-11T03:39:53.324705",
+  "aktualisiert": "11.12.2026 03:49 Uhr",
+  "timestamp_iso": "2026-12-11T03:49:56.296251",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.5mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+10.7mm/6h, West 0.0mm).",
+  "ki_begruendung": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.2mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+9.4mm/6h, West 0.0mm).",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.5mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+10.7mm/6h, West 0.0mm).",
+  "spezial_warnung": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.2mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+9.4mm/6h, West 0.0mm).",
   "agrar": {
-    "temp": 6.0,
-    "temp_min": 0.8,
+    "temp": 5.9,
+    "temp_min": 0.6,
     "uv": 1.4,
-    "wind_kmh": 24.8,
+    "wind_kmh": 25.0,
     "wind_dir": "WSW",
     "verdunstung": 0.6,
-    "taupunkt": 4.3,
+    "taupunkt": 4.2,
     "luftfeuchte": 89,
     "regen_prob_3h": 98,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 10.7,
+    "front_regen_6h": 9.4,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Hoch",
     "trocken_tage": 0
@@ -38,22 +38,22 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "6.0°C · Normal"
+      "text": "5.9°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min 0.8°C · Frostgefahr"
+      "text": "Min 0.6°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Fri 11.12.",
-      "t_min": 0.8,
-      "t_max": 6.0,
+      "t_min": 0.6,
+      "t_max": 5.9,
       "regen_ki": 4.3,
       "konfidenz": "Mittel",
-      "boeen": 49.0,
-      "wind_max": 27.0,
+      "boeen": 48.0,
+      "wind_max": 25.0,
       "uv_max": 1.4,
       "verdunstung": 0.6,
       "boden_prozent": 95
@@ -137,11 +137,11 @@
         0.5,
         0.0,
         0.0,
-        0.5,
-        3.6,
-        4.4,
-        2.7,
-        0.2,
+        0.0,
+        1.1,
+        5.8,
+        2.5,
+        0.4,
         0.0,
         0.0,
         0.0,
@@ -163,11 +163,11 @@
         0.4,
         0.0,
         0.0,
-        0.3,
-        3.7,
-        3.9,
-        2.4,
-        0.2,
+        0.0,
+        1.5,
+        5.9,
+        2.1,
+        0.5,
         0.0,
         0.0,
         0.0,
@@ -188,12 +188,12 @@
         0.7,
         0.3,
         0.2,
+        0.1,
         0.0,
-        0.3,
-        3.4,
-        4.2,
-        2.5,
-        0.2,
+        1.6,
+        5.9,
+        2.3,
+        0.5,
         0.0,
         0.0,
         0.0,
@@ -301,7 +301,7 @@
     "Sünzhausen": {
       "regen_risiko_prozent": 3.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.5,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 95,
       "boeen_kmh": 48.2
@@ -309,7 +309,7 @@
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 3.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.3,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 95,
       "boeen_kmh": 49.0
@@ -317,7 +317,7 @@
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 3.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.3,
+      "regen_1h_mm": 0.2,
       "regen_dauer_std": 14,
       "bodensaettigung_prozent": 95,
       "boeen_kmh": 47.9
@@ -331,6 +331,24 @@
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1796957396.2944753,
+        "zeit": "11.12.2026 03:49 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.2mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+9.4mm/6h, West 0.0mm).",
+        "klartext": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.2mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+9.4mm/6h, West 0.0mm). Der Boden ist zu 95% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.2 mm/h (3h: 0.0 mm, Front 6h: 9.4 mm) unkritisch. Spürbarer Wind (49.0 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 95,
+          "regen_1h": 0.2,
+          "regen_3h": 0.0,
+          "boeen": 49.0,
+          "temp": 5.9,
+          "front_6h": 9.4
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1796954984.3088884,
         "zeit": "11.12.2026 03:09 Uhr",
@@ -346,9 +364,7 @@
           "temp": 6.0,
           "front_6h": 10.7
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1796953778.3327656,
         "zeit": "11.12.2026 02:49 Uhr",
