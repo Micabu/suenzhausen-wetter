@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 09:22 Uhr",
-  "timestamp_iso": "2026-12-11T09:22:21.298911",
+  "aktualisiert": "11.12.2026 09:32 Uhr",
+  "timestamp_iso": "2026-12-11T09:32:23.942395",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 100% (aufnahmefähig), Regen 1.2mm/3h, Böen 34.9km/h.",
@@ -916,11 +916,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.3,
-    "pressure": 1009.7,
-    "wind": 15.8,
+    "temp": 2.2,
+    "pressure": 1010.0,
+    "wind": 15.2,
     "gusts": 25.9,
-    "press_drop": -5.0
+    "press_drop": -5.3
   },
   "station_status": {
     "radar": true,
