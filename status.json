@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "11.12.2026 05:30 Uhr",
-  "timestamp_iso": "2026-12-11T05:30:31.332957",
-  "ampel": "GELB",
-  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+  "aktualisiert": "11.12.2026 05:40 Uhr",
+  "timestamp_iso": "2026-12-11T05:40:35.333997",
+  "ampel": "ROT",
+  "titel": "AKUTE UNWETTERGEFAHR",
+  "ki_begruendung": "Hangabfluss- & Flutalarm: Gesättigter Boden (95%) + Starkregen (6.8mm/h, 0.0mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+  "spezial_warnung": "Hangabfluss- & Flutalarm: Gesättigter Boden (95%) + Starkregen (6.8mm/h, 0.0mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
   "agrar": {
     "temp": 5.8,
     "temp_min": 0.7,
@@ -60,11 +60,11 @@
     },
     {
       "tag": "Sat 12.12.",
-      "t_min": -0.3,
-      "t_max": 2.7,
+      "t_min": -0.5,
+      "t_max": 3.2,
       "regen_ki": 5.2,
       "konfidenz": "Mittel",
-      "boeen": 33.0,
+      "boeen": 34.0,
       "wind_max": 19.0,
       "uv_max": 1.4,
       "verdunstung": 0.3,
@@ -73,7 +73,7 @@
     {
       "tag": "Sun 13.12.",
       "t_min": 0.5,
-      "t_max": 5.3,
+      "t_max": 5.5,
       "regen_ki": 1.4,
       "konfidenz": "Mittel",
       "boeen": 53.0,
@@ -85,13 +85,13 @@
     {
       "tag": "Mon 14.12.",
       "t_min": 4.1,
-      "t_max": 5.4,
+      "t_max": 5.7,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 53.0,
-      "wind_max": 24.0,
+      "boeen": 44.0,
+      "wind_max": 21.0,
       "uv_max": 0.3,
-      "verdunstung": 0.5,
+      "verdunstung": 0.4,
       "boden_prozent": 97
     }
   ],
@@ -325,12 +325,34 @@
   },
   "dwd_warnungen_freising": [
     {
+      "event": "STARKES GEWITTER",
+      "headline": "Amtliche WARNUNG vor STARKEM GEWITTER"
+    },
+    {
       "event": "WINDBÖEN",
       "headline": "Amtliche WARNUNG vor WINDBÖEN"
     }
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1796964035.332566,
+        "zeit": "11.12.2026 05:40 Uhr",
+        "ampel": "ROT",
+        "titel": "AKUTE UNWETTERGEFAHR",
+        "begr": "Hangabfluss- & Flutalarm: Gesättigter Boden (95%) + Starkregen (6.8mm/h, 0.0mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt)",
+        "klartext": "Hangabfluss- & Flutalarm: Gesättigter Boden (95%) + Starkregen (6.8mm/h, 0.0mm/3h). (KI-Guardrail aktiv: Schwelle auf 12.0mm/h & 18.0mm/3h gesenkt) Der Boden ist zu 95% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 6.8 mm/h (3h: 0.0 mm, Front 6h: 2.8 mm) unkritisch. Spürbarer Wind (46.8 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 95,
+          "regen_1h": 6.8,
+          "regen_3h": 0.0,
+          "boeen": 46.8,
+          "temp": 5.8,
+          "front_6h": 2.8
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1796961622.218812,
         "zeit": "11.12.2026 05:00 Uhr",
@@ -346,9 +368,7 @@
           "temp": 5.9,
           "front_6h": 2.9
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1796958602.6029747,
         "zeit": "11.12.2026 04:10 Uhr",
