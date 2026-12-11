@@ -222,6 +222,12 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>📡 DWD Radar (Komposit)</span><span>' + (st.radar ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
                 stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>🌡️ DWD Weihenstephan</span><span>' + (st.weihstephan ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
                 stHtml += '<div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span>☁️ ICON / ECMWF / GFS</span><span>' + (st.models ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
+                
+                if (st.sektoren) {
+                    st.sektoren.forEach(function(sekt) {
+                        stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>📍 ' + sekt + '</span><span><span style="color:#10b981;">● Live</span></span></div>';
+                    });
+                }
                 stHtml += '</div>';
                 // Tabelle mit Rohdaten füllen
                 var ld = window.currentLiveData;
