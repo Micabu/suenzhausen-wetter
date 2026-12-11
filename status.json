@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 16:20 Uhr",
-  "timestamp_iso": "2026-12-11T16:20:05.972606",
+  "aktualisiert": "11.12.2026 16:32 Uhr",
+  "timestamp_iso": "2026-12-11T16:32:44.878280",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -15,7 +15,7 @@
     "verdunstung": 0.4,
     "taupunkt": -1.5,
     "luftfeuchte": 78,
-    "regen_prob_3h": 15,
+    "regen_prob_3h": 20,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
     "front_regen_6h": 1.0,
@@ -284,7 +284,7 @@
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 66,
+    "regen_wahrscheinlichkeit_prozent": 68,
     "ensemble_regen_prozent": 0,
     "regen_prozent": 4.5,
     "sturm_prozent": 36,
@@ -1156,11 +1156,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 1.8,
-    "pressure": 1013.2,
-    "wind": 19.2,
+    "temp": 1.7,
+    "pressure": 1013.4,
+    "wind": 19.0,
     "gusts": 31.3,
-    "press_drop": -0.8
+    "press_drop": -1.0
   },
   "station_status": {
     "radar": true,
@@ -1171,5 +1171,6 @@
       "Sektor West (Viehhausen)",
       "Sektor Süd (Gremertshausen)"
     ]
-  }
+  },
+  "test_hinweis": ""
 }
