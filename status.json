@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "11.12.2026 12:21 Uhr",
-  "timestamp_iso": "2026-12-11T12:21:55.605393",
+  "aktualisiert": "11.12.2026 12:25 Uhr",
+  "timestamp_iso": "2026-12-11T12:25:21.208570",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 98% (aufnahmefähig), Regen 1.5mm/3h, Böen 34.2km/h.",
+  "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.6°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.9mm, ECMWF:1.1mm, GFS:1.5mm)",
-  "spezial_warnung": "Alles im grünen Bereich: Boden bei 98% (aufnahmefähig), Regen 1.5mm/3h, Böen 34.2km/h.",
+  "spezial_warnung": "Frostwarnung: Tiefstwert bis 0.6°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "agrar": {
     "temp": 2.6,
     "temp_min": 0.6,
