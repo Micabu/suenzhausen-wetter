@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "11.12.2026 06:47 Uhr",
-  "timestamp_iso": "2026-12-11T06:47:08.071937",
+  "aktualisiert": "11.12.2026 06:51 Uhr",
+  "timestamp_iso": "2026-12-11T06:51:15.533584",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -870,5 +870,23 @@
       }
     ]
   },
-  "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy"
+  "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
+  "live": {
+    "rain": 0.0,
+    "temp": 5.8,
+    "pressure": 1013.0,
+    "wind": 0.0,
+    "gusts": 0.0,
+    "press_drop": -1013.0
+  },
+  "station_status": {
+    "radar": false,
+    "weihstephan": true,
+    "models": true,
+    "sektoren": [
+      "Sünzhausen",
+      "Sektor West (Viehhausen)",
+      "Sektor Süd (Gremertshausen)"
+    ]
+  }
 }
