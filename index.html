@@ -198,48 +198,35 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             
             // Funktion zum Öffnen der Karte
             window.openLiveMap = function() {
-                document.getElementById('map-m').style.display = 'flex';
-                if (!window.mapInitialized) {
-                    var map = L.map('map').setView([48.3896, 11.6548], 12);
-                    // Dunkler Kartenstil (CartoDB Dark Matter)
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap',
-                        maxZoom: 19
-                    }).addTo(map);
+            document.getElementById('map-m').style.display = 'flex';
+            if (!window.mapInitialized) {
+                var map = L.map('map').setView([48.3896, 11.6548], 13);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap',
+                    maxZoom: 19
+                }).addTo(map);
 
-                    var liveIcon = L.divIcon({ className: 'live-pulse', iconSize: [14, 14], iconAnchor: [7, 7] });
+                var iconSunz = L.divIcon({ className: 'station-marker', html: '📍', iconSize: [24, 24], iconAnchor: [12, 12] });
+                var iconWeih = L.divIcon({ className: 'station-marker', html: '🌡️', iconSize: [24, 24], iconAnchor: [12, 12] });
 
-                    // Marker Sünzhausen
-                    L.marker([48.3896, 11.6548], {icon: liveIcon}).addTo(map)
-                        .bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b><br>Radar & Live-Daten aktiv.');
-                    
-                    // Marker Weihenstephan (DWD)
-                    L.marker([48.4024, 11.6945], {icon: liveIcon}).addTo(map)
-                        .bindPopup('<b>🌡️ DWD Station Weihenstephan</b><br>Referenz-Messstation.');
+                L.marker([48.3896, 11.6548], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b><br>Radar & Live-Daten aktiv.');
+                L.marker([48.376, 11.60], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor West (Viehhausen)</b>');
+                L.marker([48.353, 11.65], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b>');
+                L.marker([48.4024, 11.6945], {icon: iconWeih}).addTo(map).bindPopup('<b>🌡️ DWD Station Weihenstephan</b>');
 
-                    
-                    var liveIcon = L.divIcon({ className: 'live-pulse', iconSize: [14, 14], iconAnchor: [7, 7] });
+                window.mapInitialized = true;
+                window.mapObj = map; // Referenz speichern
+            }
+            
+            // Der Trick, damit die Karte im Modal sofort lädt
+            setTimeout(function() { 
+                if (window.mapInitialized) {
+                    window.mapObj.invalidateSize(); 
+                    window.mapObj.setView([48.3896, 11.6548], 13);
+                } 
+            }, 250);
 
-                    // 1. Sünzhausen (KI-Zentrale)
-                    L.marker([48.3896, 11.6548], {icon: liveIcon}).addTo(map)
-                        .bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b><br>Radar & Live-Daten aktiv.');
-
-                    // 2. Sektor West (Viehhausen - ca. 3km westlich)
-                    L.marker([48.376, 11.60], {icon: liveIcon}).addTo(map)
-                        .bindPopup('<b>📍 Sektor West (Viehhausen)</b><br>Trichter-Überwachung.');
-
-                    // 3. Sektor Süd (Gremertshausen - ca. 3km südlich)
-                    L.marker([48.353, 11.65], {icon: liveIcon}).addTo(map)
-                        .bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b><br>Hangabfluss-Überwachung.');
-
-                    // 4. DWD Station Weihenstephan
-                    L.marker([48.4024, 11.6945], {icon: liveIcon}).addTo(map)
-                        .bindPopup('<b>🌡️ DWD Station Weihenstephan</b><br>Referenz-Messstation.');
-
-                    window.mapInitialized = true;
-                }
-                
-                // Tabelle mit Rohdaten füllen
+            // Tabelle mit Rohdaten füllen
                 var ld = window.currentLiveData;
                 var st = d.station_status || {radar: false, weihstephan: false, models: false};
                 
