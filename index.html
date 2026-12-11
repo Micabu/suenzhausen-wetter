@@ -9,7 +9,22 @@
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
     <title>Unwetter-Wächter Sünzhausen</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+            // Dynamische Banner-Farbe basierend auf der Ampel
+            const bannerEl = document.getElementById('spezial-warnung');
+            if (bannerEl && d.ampel) {
+                if (d.ampel === 'GELB') {
+                    bannerEl.style.background = 'rgba(251, 191, 36, 0.2)';
+                    bannerEl.style.borderColor = '#fbbf24';
+                    bannerEl.style.color = '#fde68a';
+                } else if (d.ampel === 'ROT') {
+                    bannerEl.style.background = 'rgba(239, 68, 68, 0.2)';
+                    bannerEl.style.borderColor = '#ef4444';
+                    bannerEl.style.color = '#fca5a5';
+                }
+            }
+
+</script>
     <style>
         * { box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; }
@@ -51,7 +66,22 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 .klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}
 </style><style>body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important}.card{border-radius:22px!important}.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}</style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+            // Dynamische Banner-Farbe basierend auf der Ampel
+            const bannerEl = document.getElementById('spezial-warnung');
+            if (bannerEl && d.ampel) {
+                if (d.ampel === 'GELB') {
+                    bannerEl.style.background = 'rgba(251, 191, 36, 0.2)';
+                    bannerEl.style.borderColor = '#fbbf24';
+                    bannerEl.style.color = '#fde68a';
+                } else if (d.ampel === 'ROT') {
+                    bannerEl.style.background = 'rgba(239, 68, 68, 0.2)';
+                    bannerEl.style.borderColor = '#ef4444';
+                    bannerEl.style.color = '#fca5a5';
+                }
+            }
+
+</script>
     
     <style>
         .station-marker { 
@@ -413,6 +443,36 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         lade(); setInterval(lade, 60000);
     function setRadar(la,lo,nm){document.getElementById("radar-ort").innerText=nm;document.getElementById("radar-frame").src="https://"+"www.rainviewer"+".com/map.html?loc="+la+","+lo+",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1";}
 async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
-setRadar(48.4235,11.6885,"Sünzhausen");</script>
-<script>(async()=>{const vp=document.getElementById("visit-pill");if(!vp)return;const h="abacus."+"jasoncameron"+".dev",k="sw_hit_v1",m=sessionStorage.getItem(k)?"get":"hit";try{const r=await fetch("https://"+h+"/"+m+"/suenzhausen-wetter/visits",{cache:"no-store"});const d=await r.json();if(d&&d.value!==undefined){sessionStorage.setItem(k,"1");vp.innerHTML="👁️ <b>"+d.value+"</b> Aufrufe";}}catch(e){}})();</script></body>
+setRadar(48.4235,11.6885,"Sünzhausen");
+            // Dynamische Banner-Farbe basierend auf der Ampel
+            const bannerEl = document.getElementById('spezial-warnung');
+            if (bannerEl && d.ampel) {
+                if (d.ampel === 'GELB') {
+                    bannerEl.style.background = 'rgba(251, 191, 36, 0.2)';
+                    bannerEl.style.borderColor = '#fbbf24';
+                    bannerEl.style.color = '#fde68a';
+                } else if (d.ampel === 'ROT') {
+                    bannerEl.style.background = 'rgba(239, 68, 68, 0.2)';
+                    bannerEl.style.borderColor = '#ef4444';
+                    bannerEl.style.color = '#fca5a5';
+                }
+            }
+
+</script>
+<script>(async()=>{const vp=document.getElementById("visit-pill");if(!vp)return;const h="abacus."+"jasoncameron"+".dev",k="sw_hit_v1",m=sessionStorage.getItem(k)?"get":"hit";try{const r=await fetch("https://"+h+"/"+m+"/suenzhausen-wetter/visits",{cache:"no-store"});const d=await r.json();if(d&&d.value!==undefined){sessionStorage.setItem(k,"1");vp.innerHTML="👁️ <b>"+d.value+"</b> Aufrufe";}}catch(e){}})();
+            // Dynamische Banner-Farbe basierend auf der Ampel
+            const bannerEl = document.getElementById('spezial-warnung');
+            if (bannerEl && d.ampel) {
+                if (d.ampel === 'GELB') {
+                    bannerEl.style.background = 'rgba(251, 191, 36, 0.2)';
+                    bannerEl.style.borderColor = '#fbbf24';
+                    bannerEl.style.color = '#fde68a';
+                } else if (d.ampel === 'ROT') {
+                    bannerEl.style.background = 'rgba(239, 68, 68, 0.2)';
+                    bannerEl.style.borderColor = '#ef4444';
+                    bannerEl.style.color = '#fca5a5';
+                }
+            }
+
+</script></body>
 </html>
