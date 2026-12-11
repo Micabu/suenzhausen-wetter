@@ -88,7 +88,8 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             <div style="font-size:0.82rem;" id="spitzen-text">Lade Daten...</div>
             <div class="badge" id="modell-badge">Multi-Modell-Abgleich...</div>
         </div>
-        <div id="alerts-box"></div><div class="box" style="margin-bottom:10px;"><div class="bh"><span>🛡️ Erweiterter Gefahren-Check (Echtzeit-Einstufung)</span></div><div class="grid-2" id="gefahren-kacheln" style="margin-top:6px;"><div class="sm">Lade Gefahrenstufen...</div></div></div>
+        <div id="test-hinweis-box" style="display:none; background:rgba(59,130,246,0.15); border:1px solid #3b82f6; color:#93c5fd; padding:12px; border-radius:12px; margin-bottom:12px; font-size:0.9rem; text-align:center;"></div>
+<div id="alerts-box"></div><div class="box" style="margin-bottom:10px;"><div class="bh"><span>🛡️ Erweiterter Gefahren-Check (Echtzeit-Einstufung)</span></div><div class="grid-2" id="gefahren-kacheln" style="margin-top:6px;"><div class="sm">Lade Gefahrenstufen...</div></div></div>
         <div class="box" style="margin-bottom:10px;" id="ki-log-box"><div class="bh"><span>🧠 Aktuelle KI-Entscheidung & Meldungen</span><button onclick="document.getElementById('arch-m').style.display='flex'" style="background:#334155;color:#38bdf8;border:none;border-radius:7px;padding:3px 8px;font-size:0.72rem;font-weight:700;cursor:pointer;">📜 Alte Meldungen (<span id="arch-cnt">0</span>)</button></div><div id="akt-meldungen" style="font-size:0.8rem;line-height:1.45;color:#e2e8f0;">Lade KI-Protokoll...</div></div>
         <div class="sec">⚡ KI-Gefahrenindex (Nächste 3 Std.)</div>
         <div class="grid-2">
@@ -322,6 +323,16 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             let bg = d.ampel === 'GELB' ? 'rgba(251, 191, 36, 0.15)' : (d.ampel === 'ROT' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)');
             let br = d.ampel === 'GELB' ? '#fbbf24' : (d.ampel === 'ROT' ? '#ef4444' : '#10b981');
             let tx = d.ampel === 'GELB' ? '#fde68a' : (d.ampel === 'ROT' ? '#fca5a5' : '#6ee7b7');
+            const thBox = document.getElementById('test-hinweis-box');
+            if (thBox) {
+                if (d.test_hinweis) {
+                    thBox.innerText = d.test_hinweis;
+                    thBox.style.display = 'block';
+                } else {
+                    thBox.style.display = 'none';
+                }
+            }
+
             let al = d.spezial_warnung ? `<div class="warn-box" style="background:${bg}; border: 1px solid ${br}; color:${tx};">🚨 ${d.spezial_warnung}</div>` : '';
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
             [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(h => h && !(d.spezial_warnung || "").includes(h)))].forEach(h => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${h}</div>`);
