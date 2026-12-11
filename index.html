@@ -52,17 +52,25 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 </style><style>body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important}.card{border-radius:22px!important}.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}</style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
     <style>
-        
-        .station-marker { font-size: 24px; text-shadow: 0 0 5px #000; filter: drop-shadow(0px 0px 4px rgba(0,0,0,0.8)); animation: pulse-map 2s infinite; }
+        .station-marker { 
+            font-size: 20px; 
+            background: #ef4444; 
+            border: 2px solid #fff; 
+            border-radius: 50%; 
+            width: 32px !important; 
+            height: 32px !important; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+            animation: pulse-map 2s infinite;
+        }
         @keyframes pulse-map { 0% { transform: scale(0.9); } 50% { transform: scale(1.1); } 100% { transform: scale(0.9); } }
-
-        @keyframes pulse-map { 0% { transform: scale(0.9); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.6; } 100% { transform: scale(0.9); opacity: 1; } }
-        .live-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
-        .live-table th, .live-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .live-table th { color: #94a3b8; font-weight: 600; }
-        .live-table td { color: #e2e8f0; font-weight: 700; }
+        #map .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%); }
     </style>
+
 
     <style>
         #map .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%); }
@@ -199,30 +207,33 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             // Funktion zum Öffnen der Karte
             window.openLiveMap = function() {
             document.getElementById('map-m').style.display = 'flex';
+            
             if (!window.mapInitialized) {
-                var map = L.map('map').setView([48.3896, 11.6548], 13);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap',
-                    maxZoom: 19
-                }).addTo(map);
+                try {
+                    var map = L.map('map').setView([48.3896, 11.6548], 13);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap',
+                        maxZoom: 19
+                    }).addTo(map);
 
-                var iconSunz = L.divIcon({ className: 'station-marker', html: '📍', iconSize: [24, 24], iconAnchor: [12, 12] });
-                var iconWeih = L.divIcon({ className: 'station-marker', html: '🌡️', iconSize: [24, 24], iconAnchor: [12, 12] });
+                    var iconSunz = L.divIcon({ className: 'station-marker', html: '📍', iconSize: [32, 32], iconAnchor: [16, 16] });
+                    var iconWeih = L.divIcon({ className: 'station-marker', html: '🌡️', iconSize: [32, 32], iconAnchor: [16, 16] });
 
-                L.marker([48.3896, 11.6548], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b><br>Radar & Live-Daten aktiv.');
-                L.marker([48.376, 11.60], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor West (Viehhausen)</b>');
-                L.marker([48.353, 11.65], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b>');
-                L.marker([48.4024, 11.6945], {icon: iconWeih}).addTo(map).bindPopup('<b>🌡️ DWD Station Weihenstephan</b>');
+                    L.marker([48.3896, 11.6548], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b>');
+                    L.marker([48.376, 11.60], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor West (Viehhausen)</b>');
+                    L.marker([48.353, 11.65], {icon: iconSunz}).addTo(map).bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b>');
+                    L.marker([48.4024, 11.6945], {icon: iconWeih}).addTo(map).bindPopup('<b>🌡️ DWD Station Weihenstephan</b>');
 
-                window.mapInitialized = true;
-                window.mapObj = map; // Referenz speichern
+                    window.mapObj = map;
+                    window.mapInitialized = true;
+                } catch(e) {
+                    console.error("Karten-Fehler:", e);
+                }
             }
             
-            // Der Trick, damit die Karte im Modal sofort lädt
             setTimeout(function() { 
-                if (window.mapInitialized) {
+                if (window.mapInitialized && window.mapObj) {
                     window.mapObj.invalidateSize(); 
-                    window.mapObj.setView([48.3896, 11.6548], 13);
                 } 
             }, 250);
 
