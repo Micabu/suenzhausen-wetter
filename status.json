@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "11.12.2026 18:56 Uhr",
-  "timestamp_iso": "2026-12-11T18:56:29.843979",
+  "aktualisiert": "11.12.2026 19:06 Uhr",
+  "timestamp_iso": "2026-12-11T19:06:32.724033",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 1.0°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
-  "modell_check": "0/3 Modelle Regen (ICON:0.3mm, ECMWF:1.0mm, GFS:0.3mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.3mm, ECMWF:1.2mm, GFS:0.4mm)",
   "spezial_warnung": "Frostwarnung: Tiefstwert bis 1.0°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "agrar": {
-    "temp": 1.9,
+    "temp": 1.6,
     "temp_min": 1.0,
     "uv": 1.1,
-    "wind_kmh": 17.8,
+    "wind_kmh": 21.8,
     "wind_dir": "WSW",
     "verdunstung": 0.5,
-    "taupunkt": -1.0,
-    "luftfeuchte": 81,
+    "taupunkt": -0.8,
+    "luftfeuchte": 84,
     "regen_prob_3h": 73,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.7,
+    "front_regen_6h": 1.0,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "1.9°C · Normal"
+      "text": "1.6°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
@@ -50,7 +50,7 @@
       "tag": "Fri 11.12.",
       "t_min": 1.0,
       "t_max": 3.4,
-      "regen_ki": 11.6,
+      "regen_ki": 11.8,
       "konfidenz": "Unsicher",
       "boeen": 44.0,
       "wind_max": 26.0,
@@ -61,8 +61,8 @@
     {
       "tag": "Sat 12.12.",
       "t_min": -0.5,
-      "t_max": 5.2,
-      "regen_ki": 6.4,
+      "t_max": 5.3,
+      "regen_ki": 6.0,
       "konfidenz": "Mittel",
       "boeen": 52.0,
       "wind_max": 31.0,
@@ -74,7 +74,7 @@
       "tag": "Sun 13.12.",
       "t_min": 3.8,
       "t_max": 5.4,
-      "regen_ki": 0.4,
+      "regen_ki": 0.3,
       "konfidenz": "Hoch",
       "boeen": 51.0,
       "wind_max": 24.0,
@@ -84,11 +84,11 @@
     },
     {
       "tag": "Mon 14.12.",
-      "t_min": 4.1,
+      "t_min": 4.2,
       "t_max": 7.6,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 30.0,
+      "boeen": 26.0,
       "wind_max": 13.0,
       "uv_max": 0.1,
       "verdunstung": 0.2,
@@ -97,7 +97,6 @@
   ],
   "chart_24h": {
     "labels": [
-      "07:00",
       "08:00",
       "09:00",
       "10:00",
@@ -120,11 +119,11 @@
       "03:00",
       "04:00",
       "05:00",
-      "06:00"
+      "06:00",
+      "07:00"
     ],
     "regen": {
       "Sünzhausen": [
-        6.5,
         1.2,
         0.3,
         0.0,
@@ -147,10 +146,10 @@
         0.0,
         0.1,
         0.1,
+        0.1,
         0.1
       ],
       "Sektor West (Viehhausen)": [
-        6.2,
         0.9,
         0.2,
         0.0,
@@ -173,10 +172,10 @@
         0.0,
         0.1,
         0.2,
-        0.1
+        0.1,
+        0.0
       ],
       "Sektor Süd (Gremertshausen)": [
-        6.3,
         1.1,
         0.2,
         0.0,
@@ -199,12 +198,12 @@
         0.0,
         0.1,
         0.2,
-        0.2
+        0.2,
+        0.0
       ]
     },
     "boden": {
       "Sünzhausen": [
-        100,
         100,
         100,
         99,
@@ -223,6 +222,7 @@
         93,
         93,
         93,
+        92,
         92,
         92,
         92,
@@ -232,7 +232,6 @@
       "Sektor West (Viehhausen)": [
         100,
         100,
-        100,
         99,
         98,
         97,
@@ -249,6 +248,7 @@
         93,
         93,
         93,
+        92,
         92,
         92,
         92,
@@ -258,7 +258,6 @@
       "Sektor Süd (Gremertshausen)": [
         100,
         100,
-        100,
         99,
         98,
         97,
@@ -275,6 +274,7 @@
         93,
         93,
         93,
+        92,
         92,
         92,
         92,
@@ -286,46 +286,64 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 89,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 3.9,
-    "sturm_prozent": 41,
+    "regen_prozent": 4.2,
+    "sturm_prozent": 47,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.6,
+    "regen_3h_mm": 0.8,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 94,
-    "max_boeen_kmh": 38.9
+    "max_boeen_kmh": 45.0
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 3.9,
-      "regen_3h_mm": 0.6,
+      "regen_risiko_prozent": 4.2,
+      "regen_3h_mm": 0.8,
       "regen_1h_mm": 0.2,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 94,
-      "boeen_kmh": 38.9
+      "boeen_kmh": 43.6
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 3.9,
-      "regen_3h_mm": 0.6,
+      "regen_risiko_prozent": 4.2,
+      "regen_3h_mm": 0.8,
       "regen_1h_mm": 0.3,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 94,
-      "boeen_kmh": 38.5
+      "boeen_kmh": 45.0
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 3.9,
-      "regen_3h_mm": 0.6,
+      "regen_risiko_prozent": 4.0,
+      "regen_3h_mm": 0.7,
       "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 94,
-      "boeen_kmh": 38.5
+      "boeen_kmh": 44.3
     }
   },
   "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797012392.7194793,
+        "zeit": "11.12.2026 19:06 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 94% (aufnahmefähig), Regen 0.8mm/3h, Böen 45.0km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 94% (aufnahmefähig), Regen 0.8mm/3h, Böen 45.0km/h. Der Boden ist zu 94% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.3 mm/h (3h: 0.8 mm, Front 6h: 1.0 mm) unkritisch. Spürbarer Wind (45.0 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 94,
+          "regen_1h": 0.3,
+          "regen_3h": 0.8,
+          "boeen": 45.0,
+          "temp": 1.6,
+          "front_6h": 1.0
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797011789.840827,
         "zeit": "11.12.2026 18:56 Uhr",
@@ -341,9 +359,7 @@
           "temp": 1.9,
           "front_6h": 0.7
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797008773.144054,
         "zeit": "11.12.2026 18:06 Uhr",
@@ -1248,32 +1264,17 @@
           "temp": -0.3,
           "front_6h": 1.2
         }
-      },
-      {
-        "ts": 1796750562.9763665,
-        "zeit": "08.12.2026 18:22 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
-        "werte": {
-          "boden_pct": 76,
-          "regen_1h": 0.7,
-          "regen_3h": 3.3,
-          "boeen": 22.0,
-          "temp": -0.4,
-          "front_6h": 0.6
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.1,
-    "temp": 1.7,
+    "rain": 0.0,
+    "temp": 1.6,
     "pressure": 1014.4,
-    "wind": 20.8,
+    "wind": 21.8,
     "gusts": 35.3,
-    "press_drop": -1.6
+    "press_drop": -1.0
   },
   "station_status": {
     "radar": true,
