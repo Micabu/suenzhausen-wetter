@@ -216,7 +216,16 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 
                 // Tabelle mit Rohdaten füllen
                 var ld = window.currentLiveData;
-                var tabelle = '<table class="live-table">';
+                var st = d.station_status || {radar: false, weihstephan: false, models: false};
+                
+                var stHtml = '<div style="margin-bottom:15px;background:rgba(0,0,0,0.2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);">';
+                stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>📡 DWD Radar (Komposit)</span><span>' + (st.radar ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
+                stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>🌡️ DWD Weihenstephan</span><span>' + (st.weihstephan ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
+                stHtml += '<div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span>☁️ ICON / ECMWF / GFS</span><span>' + (st.models ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
+                stHtml += '</div>';
+                // Tabelle mit Rohdaten füllen
+                var ld = window.currentLiveData;
+                var tabelle = stHtml + '<table class="live-table">';
                 tabelle += '<tr><th>Messkanal (Live)</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
                 tabelle += `<tr><td>🌧️ Radar / Regen</td><td>${ld.rain || 0} mm</td><td>Sofortiger Flut-Alarm bei >5mm</td></tr>`;
                 tabelle += `<tr><td>🌡️ Temperatur</td><td>${ld.temp || 0} °C</td><td>Glatteis-Gefahr bei <1°C + Regen</td></tr>`;
