@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 12:43 Uhr",
-  "timestamp_iso": "2026-12-12T12:43:18.759138",
+  "aktualisiert": "12.12.2026 12:53 Uhr",
+  "timestamp_iso": "2026-12-12T12:53:22.801942",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -10,11 +10,11 @@
     "temp": 2.7,
     "temp_min": -0.4,
     "uv": 1.2,
-    "wind_kmh": 19.5,
+    "wind_kmh": 18.8,
     "wind_dir": "W",
     "verdunstung": 0.6,
-    "taupunkt": 0.2,
-    "luftfeuchte": 84,
+    "taupunkt": 0.4,
+    "luftfeuchte": 85,
     "regen_prob_3h": 0,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -60,11 +60,11 @@
     },
     {
       "tag": "Sun 13.12.",
-      "t_min": 3.5,
+      "t_min": 3.6,
       "t_max": 4.9,
       "regen_ki": 7.2,
       "konfidenz": "Mittel",
-      "boeen": 51.0,
+      "boeen": 50.0,
       "wind_max": 30.0,
       "uv_max": 0.4,
       "verdunstung": 0.4,
@@ -287,7 +287,7 @@
     "regen_wahrscheinlichkeit_prozent": 75,
     "ensemble_regen_prozent": 0,
     "regen_prozent": 8.8,
-    "sturm_prozent": 41,
+    "sturm_prozent": 38,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -295,7 +295,7 @@
     "regen_3h_mm": 3.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 90,
-    "max_boeen_kmh": 38.9
+    "max_boeen_kmh": 36.0
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -304,7 +304,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
-      "boeen_kmh": 36.7
+      "boeen_kmh": 35.6
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 7.3,
@@ -312,7 +312,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
-      "boeen_kmh": 38.9
+      "boeen_kmh": 36.0
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 7.2,
@@ -320,12 +320,30 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
-      "boeen_kmh": 37.4
+      "boeen_kmh": 34.9
     }
   },
   "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797076402.7972143,
+        "zeit": "12.12.2026 12:53 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 3.0mm/3h, Böen 36.0km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 3.0mm/3h, Böen 36.0km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 3.0 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (36.0 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 3.0,
+          "boeen": 36.0,
+          "temp": 2.7,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797073385.8007922,
         "zeit": "12.12.2026 12:03 Uhr",
@@ -341,9 +359,7 @@
           "temp": 2.7,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797072783.286297,
         "zeit": "12.12.2026 11:53 Uhr",
@@ -1271,22 +1287,6 @@
           "temp": 2.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1796975706.0953424,
-        "zeit": "11.12.2026 08:55 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 100% (aufnahmefähig), Regen 1.2mm/3h, Böen 38.9km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 100% (aufnahmefähig), Regen 1.2mm/3h, Böen 38.9km/h. Der Boden ist zu 100% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 1.2 mm/h (3h: 1.2 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (38.9 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 100,
-          "regen_1h": 1.2,
-          "regen_3h": 1.2,
-          "boeen": 38.9,
-          "temp": 2.6,
-          "front_6h": 0.0
-        }
       }
     ]
   },
@@ -1294,10 +1294,10 @@
   "live": {
     "rain": 0.0,
     "temp": 2.9,
-    "pressure": 1021.7,
-    "wind": 19.1,
-    "gusts": 36.0,
-    "press_drop": 0.0
+    "pressure": 1021.8,
+    "wind": 20.2,
+    "gusts": 34.6,
+    "press_drop": -0.1
   },
   "station_status": {
     "radar": true,
