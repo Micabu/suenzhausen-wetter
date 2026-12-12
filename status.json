@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 23:37 Uhr",
-  "timestamp_iso": "2026-12-12T23:37:20.428668",
+  "aktualisiert": "12.12.2026 23:47 Uhr",
+  "timestamp_iso": "2026-12-12T23:47:23.688164",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -8,13 +8,13 @@
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
     "temp": 0.7,
-    "temp_min": -0.2,
+    "temp_min": -0.3,
     "uv": 0.2,
-    "wind_kmh": 14.2,
+    "wind_kmh": 13.4,
     "wind_dir": "WSW",
     "verdunstung": 0.5,
-    "taupunkt": -1.9,
-    "luftfeuchte": 83,
+    "taupunkt": -1.7,
+    "luftfeuchte": 84,
     "regen_prob_3h": 0,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -42,18 +42,18 @@
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min -0.2°C · Frostgefahr"
+      "text": "Min -0.3°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Sat 12.12.",
-      "t_min": -0.2,
-      "t_max": 5.3,
+      "t_min": -0.3,
+      "t_max": 5.4,
       "regen_ki": 8.3,
       "konfidenz": "Mittel",
       "boeen": 48.0,
-      "wind_max": 29.0,
+      "wind_max": 28.0,
       "uv_max": 0.2,
       "verdunstung": 0.5,
       "boden_prozent": 92
@@ -64,8 +64,8 @@
       "t_max": 5.1,
       "regen_ki": 5.0,
       "konfidenz": "Mittel",
-      "boeen": 41.0,
-      "wind_max": 24.0,
+      "boeen": 38.0,
+      "wind_max": 23.0,
       "uv_max": 0.1,
       "verdunstung": 0.5,
       "boden_prozent": 94
@@ -143,11 +143,11 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
         0.1,
-        0.6,
-        0.6
+        0.0,
+        0.2,
+        0.3,
+        0.4
       ],
       "Sektor West (Viehhausen)": [
         0.0,
@@ -171,9 +171,9 @@
         0.0,
         0.0,
         0.0,
-        0.1,
-        0.7,
-        0.7
+        0.2,
+        0.4,
+        0.5
       ],
       "Sektor Süd (Gremertshausen)": [
         0.0,
@@ -195,11 +195,11 @@
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
         0.1,
-        0.6,
-        0.7
+        0.0,
+        0.2,
+        0.2,
+        0.4
       ]
     },
     "boden": {
@@ -1299,10 +1299,10 @@
   "live": {
     "rain": 0.0,
     "temp": 0.5,
-    "pressure": 1022.8,
-    "wind": 14.3,
-    "gusts": 23.8,
-    "press_drop": 0.8
+    "pressure": 1022.7,
+    "wind": 13.6,
+    "gusts": 22.7,
+    "press_drop": 0.9
   },
   "station_status": {
     "radar": true,
