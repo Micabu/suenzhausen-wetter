@@ -1,20 +1,20 @@
 {
-  "aktualisiert": "12.12.2026 15:43 Uhr",
-  "timestamp_iso": "2026-12-12T15:43:57.328151",
+  "aktualisiert": "12.12.2026 15:54 Uhr",
+  "timestamp_iso": "2026-12-12T15:54:01.968132",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+  "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.3°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "modell_check": "0/3 Modelle Regen (ICON:1.8mm, ECMWF:1.5mm, GFS:1.6mm)",
-  "spezial_warnung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+  "spezial_warnung": "Frostwarnung: Tiefstwert bis -0.3°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "agrar": {
     "temp": 3.2,
-    "temp_min": -0.4,
+    "temp_min": -0.3,
     "uv": 0.5,
-    "wind_kmh": 18.0,
+    "wind_kmh": 16.3,
     "wind_dir": "W",
     "verdunstung": 0.5,
-    "taupunkt": -0.3,
-    "luftfeuchte": 78,
+    "taupunkt": -0.1,
+    "luftfeuchte": 79,
     "regen_prob_3h": 5,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -42,18 +42,18 @@
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min -0.4°C · Frostgefahr"
+      "text": "Min -0.3°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Sat 12.12.",
-      "t_min": -0.4,
+      "t_min": -0.3,
       "t_max": 4.1,
       "regen_ki": 16.5,
       "konfidenz": "Mittel",
-      "boeen": 49.0,
-      "wind_max": 28.0,
+      "boeen": 47.0,
+      "wind_max": 27.0,
       "uv_max": 0.5,
       "verdunstung": 0.5,
       "boden_prozent": 90
@@ -65,7 +65,7 @@
       "regen_ki": 10.1,
       "konfidenz": "Unsicher",
       "boeen": 44.0,
-      "wind_max": 27.0,
+      "wind_max": 26.0,
       "uv_max": 0.1,
       "verdunstung": 0.5,
       "boden_prozent": 96
@@ -1294,10 +1294,10 @@
   "live": {
     "rain": 0.0,
     "temp": 3.1,
-    "pressure": 1022.1,
-    "wind": 17.3,
-    "gusts": 29.2,
-    "press_drop": 0.3
+    "pressure": 1021.9,
+    "wind": 17.6,
+    "gusts": 29.9,
+    "press_drop": 0.5
   },
   "station_status": {
     "radar": true,
