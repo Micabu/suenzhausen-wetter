@@ -1,20 +1,20 @@
 {
-  "aktualisiert": "12.12.2026 23:58 Uhr",
-  "timestamp_iso": "2026-12-12T23:58:14.776494",
-  "ampel": "GELB",
-  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+  "aktualisiert": "13.12.2026 00:04 Uhr",
+  "timestamp_iso": "2026-12-13T00:04:02.714153",
+  "ampel": "ROT",
+  "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
-  "modell_check": "0/3 Modelle Regen (ICON:0.9mm, ECMWF:0.2mm, GFS:0.9mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.9mm, ECMWF:0.3mm, GFS:0.9mm)",
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
-    "temp": 0.7,
+    "temp": 0.4,
     "temp_min": -0.3,
     "uv": 0.2,
-    "wind_kmh": 13.4,
-    "wind_dir": "WSW",
+    "wind_kmh": 13.8,
+    "wind_dir": "W",
     "verdunstung": 0.5,
-    "taupunkt": -1.7,
-    "luftfeuchte": 84,
+    "taupunkt": -1.5,
+    "luftfeuchte": 87,
     "regen_prob_3h": 0,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -25,8 +25,8 @@
   },
   "gefahren_check": {
     "glatteis": {
-      "stufe": "GELB",
-      "text": "Reif- & Überfrierungsglätte möglich"
+      "stufe": "ROT",
+      "text": "Akute Glatteis-/Eisregengefahr"
     },
     "uv": {
       "stufe": "GRUEN",
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "0.7°C · Normal"
+      "text": "0.4°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
@@ -47,10 +47,10 @@
   },
   "forecast_5d": [
     {
-      "tag": "Sat 12.12.",
+      "tag": "Sun 13.12.",
       "t_min": -0.3,
       "t_max": 5.4,
-      "regen_ki": 8.3,
+      "regen_ki": 8.1,
       "konfidenz": "Mittel",
       "boeen": 48.0,
       "wind_max": 28.0,
@@ -59,9 +59,9 @@
       "boden_prozent": 92
     },
     {
-      "tag": "Sun 13.12.",
+      "tag": "Mon 14.12.",
       "t_min": 4.0,
-      "t_max": 5.1,
+      "t_max": 5.0,
       "regen_ki": 5.0,
       "konfidenz": "Mittel",
       "boeen": 38.0,
@@ -71,19 +71,19 @@
       "boden_prozent": 94
     },
     {
-      "tag": "Mon 14.12.",
-      "t_min": 3.7,
+      "tag": "Tue 15.12.",
+      "t_min": 3.0,
       "t_max": 8.1,
-      "regen_ki": 0.2,
-      "konfidenz": "Hoch",
-      "boeen": 33.0,
+      "regen_ki": 5.1,
+      "konfidenz": "Mittel",
+      "boeen": 29.0,
       "wind_max": 14.0,
       "uv_max": 0.1,
       "verdunstung": 0.5,
       "boden_prozent": 92
     },
     {
-      "tag": "Tue 15.12.",
+      "tag": "Wed 16.12.",
       "t_min": 1.7,
       "t_max": 3.4,
       "regen_ki": 0.0,
@@ -92,12 +92,23 @@
       "wind_max": 5.0,
       "uv_max": 1.4,
       "verdunstung": 0.2,
-      "boden_prozent": 89
+      "boden_prozent": 88
+    },
+    {
+      "tag": "Thu 17.12.",
+      "t_min": -0.9,
+      "t_max": 4.8,
+      "regen_ki": 0.0,
+      "konfidenz": "Hoch",
+      "boeen": 25.0,
+      "wind_max": 13.0,
+      "uv_max": 1.2,
+      "verdunstung": 0.3,
+      "boden_prozent": 87
     }
   ],
   "chart_24h": {
     "labels": [
-      "12:00",
       "13:00",
       "14:00",
       "15:00",
@@ -120,11 +131,11 @@
       "08:00",
       "09:00",
       "10:00",
-      "11:00"
+      "11:00",
+      "12:00"
     ],
     "regen": {
       "Sünzhausen": [
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -147,10 +158,10 @@
         0.0,
         0.2,
         0.3,
-        0.4
+        0.4,
+        0.8
       ],
       "Sektor West (Viehhausen)": [
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -173,10 +184,10 @@
         0.0,
         0.2,
         0.4,
-        0.5
+        0.5,
+        0.8
       ],
       "Sektor Süd (Gremertshausen)": [
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -199,13 +210,13 @@
         0.0,
         0.2,
         0.2,
-        0.4
+        0.4,
+        0.8
       ]
     },
     "boden": {
       "Sünzhausen": [
         90,
-        90,
         91,
         90,
         90,
@@ -227,11 +238,11 @@
         88,
         88,
         90,
-        90
+        90,
+        91
       ],
       "Sektor West (Viehhausen)": [
         90,
-        90,
         91,
         90,
         90,
@@ -253,11 +264,11 @@
         88,
         88,
         90,
-        90
+        90,
+        91
       ],
       "Sektor Süd (Gremertshausen)": [
         90,
-        90,
         91,
         90,
         90,
@@ -279,7 +290,8 @@
         88,
         88,
         90,
-        90
+        90,
+        91
       ]
     }
   },
@@ -295,7 +307,7 @@
     "regen_3h_mm": 1.1,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 89,
-    "max_boeen_kmh": 25.6
+    "max_boeen_kmh": 25.9
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -320,7 +332,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 89,
-      "boeen_kmh": 25.6
+      "boeen_kmh": 25.9
     }
   },
   "dwd_warnungen_freising": [
@@ -1298,11 +1310,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.5,
+    "temp": 0.4,
     "pressure": 1022.7,
-    "wind": 13.6,
+    "wind": 13.8,
     "gusts": 22.7,
-    "press_drop": 0.9
+    "press_drop": 0.6
   },
   "station_status": {
     "radar": true,
@@ -1314,5 +1326,5 @@
       "Sektor Süd (Gremertshausen)"
     ]
   },
-  "test_hinweis": "🧪 Hinweis: In 1 Tag(en) (am 13.12.) wird der jährliche Test-Alarm ausgelöst."
+  "test_hinweis": ""
 }
