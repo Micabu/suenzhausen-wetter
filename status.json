@@ -1,20 +1,20 @@
 {
-  "aktualisiert": "12.12.2026 14:43 Uhr",
-  "timestamp_iso": "2026-12-12T14:43:56.979404",
+  "aktualisiert": "12.12.2026 14:54 Uhr",
+  "timestamp_iso": "2026-12-12T14:54:02.187439",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "modell_check": "1/3 Modelle Regen (ICON:1.8mm, ECMWF:1.5mm, GFS:2.3mm)",
   "spezial_warnung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "agrar": {
-    "temp": 3.2,
+    "temp": 3.3,
     "temp_min": -0.4,
     "uv": 0.5,
     "wind_kmh": 20.7,
     "wind_dir": "W",
     "verdunstung": 0.5,
-    "taupunkt": -0.2,
-    "luftfeuchte": 78,
+    "taupunkt": 0.0,
+    "luftfeuchte": 79,
     "regen_prob_3h": 5,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "3.2°C · Normal"
+      "text": "3.3°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
@@ -52,7 +52,7 @@
       "t_max": 4.1,
       "regen_ki": 17.0,
       "konfidenz": "Mittel",
-      "boeen": 48.0,
+      "boeen": 49.0,
       "wind_max": 28.0,
       "uv_max": 0.5,
       "verdunstung": 0.5,
@@ -1293,11 +1293,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 3.3,
-    "pressure": 1021.8,
-    "wind": 19.1,
-    "gusts": 33.5,
-    "press_drop": 0.5
+    "temp": 3.2,
+    "pressure": 1021.6,
+    "wind": 18.7,
+    "gusts": 33.8,
+    "press_drop": 0.7
   },
   "station_status": {
     "radar": true,
