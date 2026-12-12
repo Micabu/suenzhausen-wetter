@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 21:09 Uhr",
-  "timestamp_iso": "2026-12-12T21:09:26.386247",
+  "aktualisiert": "12.12.2026 21:19 Uhr",
+  "timestamp_iso": "2026-12-12T21:19:29.846550",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -1299,10 +1299,10 @@
   "live": {
     "rain": 0.0,
     "temp": 1.1,
-    "pressure": 1022.8,
+    "pressure": 1022.7,
     "wind": 15.8,
-    "gusts": 25.6,
-    "press_drop": -0.5
+    "gusts": 26.6,
+    "press_drop": -0.4
   },
   "station_status": {
     "radar": true,
