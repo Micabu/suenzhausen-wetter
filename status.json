@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 17:04 Uhr",
-  "timestamp_iso": "2026-12-12T17:04:37.245806",
+  "aktualisiert": "12.12.2026 17:13 Uhr",
+  "timestamp_iso": "2026-12-12T17:13:04.656532",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.3°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -286,7 +286,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 75,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 6.5,
+    "regen_prozent": 7.4,
     "sturm_prozent": 31,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
@@ -299,7 +299,7 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 6.5,
+      "regen_risiko_prozent": 7.4,
       "regen_3h_mm": 2.2,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
@@ -307,7 +307,7 @@
       "boeen_kmh": 28.8
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 5.6,
+      "regen_risiko_prozent": 6.1,
       "regen_3h_mm": 1.8,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
@@ -315,7 +315,7 @@
       "boeen_kmh": 29.2
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 5.5,
+      "regen_risiko_prozent": 6.1,
       "regen_3h_mm": 1.8,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
