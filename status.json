@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "12.12.2026 09:02 Uhr",
-  "timestamp_iso": "2026-12-12T09:02:39.705679",
+  "aktualisiert": "12.12.2026 09:12 Uhr",
+  "timestamp_iso": "2026-12-12T09:12:42.708415",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
-  "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.5mm, GFS:1.6mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.2mm, GFS:1.6mm)",
   "spezial_warnung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "agrar": {
     "temp": 1.4,
@@ -50,7 +50,7 @@
       "tag": "Sat 12.12.",
       "t_min": -0.4,
       "t_max": 3.5,
-      "regen_ki": 10.6,
+      "regen_ki": 10.7,
       "konfidenz": "Unsicher",
       "boeen": 35.0,
       "wind_max": 21.0,
@@ -286,29 +286,29 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 75,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 3.9,
+    "regen_prozent": 3.7,
     "sturm_prozent": 37,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.9,
+    "regen_3h_mm": 0.8,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 90,
     "max_boeen_kmh": 34.9
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 3.9,
-      "regen_3h_mm": 0.9,
+      "regen_risiko_prozent": 3.7,
+      "regen_3h_mm": 0.8,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
       "boeen_kmh": 34.2
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 3.6,
-      "regen_3h_mm": 0.7,
+      "regen_risiko_prozent": 3.4,
+      "regen_3h_mm": 0.6,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
@@ -327,6 +327,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797063162.7042985,
+        "zeit": "12.12.2026 09:12 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 0.8mm/3h, Böen 34.9km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 0.8mm/3h, Böen 34.9km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 0.8 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (34.9 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.8,
+          "boeen": 34.9,
+          "temp": 1.4,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797062559.7007291,
         "zeit": "12.12.2026 09:02 Uhr",
         "ampel": "GRUEN",
@@ -341,9 +359,7 @@
           "temp": 1.4,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797061664.8441656,
         "zeit": "12.12.2026 08:47 Uhr",
@@ -1270,22 +1286,6 @@
           "boeen": 49.0,
           "temp": 5.9,
           "front_6h": 9.4
-        }
-      },
-      {
-        "ts": 1796954984.3088884,
-        "zeit": "11.12.2026 03:09 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.5mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+10.7mm/6h, West 0.0mm).",
-        "klartext": "KI-Voralarm: Werte liegen knapp unter Grenzwert (Boden 95%, 1h 0.5mm, Böen 49.0km/h) und es zieht eine weitere Front nach (+10.7mm/6h, West 0.0mm). Der Boden ist zu 95% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Es fallen 0.5 mm/h (0.0 mm in 3h) mit Nachschub von 10.7 mm/6h – Gefahr von Hangabfluss und vollen Gräben. Spürbarer Wind (49.0 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 95,
-          "regen_1h": 0.5,
-          "regen_3h": 0.0,
-          "boeen": 49.0,
-          "temp": 6.0,
-          "front_6h": 10.7
         }
       }
     ]
