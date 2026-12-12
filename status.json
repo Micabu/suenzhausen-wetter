@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 01:07 Uhr",
-  "timestamp_iso": "2026-12-12T01:07:47.559581",
+  "aktualisiert": "12.12.2026 01:17 Uhr",
+  "timestamp_iso": "2026-12-12T01:17:50.494004",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -1282,10 +1282,10 @@
   "live": {
     "rain": 0.0,
     "temp": 1.6,
-    "pressure": 1018.4,
+    "pressure": 1018.5,
     "wind": 20.6,
     "gusts": 35.3,
-    "press_drop": -1.9
+    "press_drop": -2.0
   },
   "station_status": {
     "radar": true,
