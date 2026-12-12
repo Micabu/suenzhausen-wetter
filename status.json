@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "12.12.2026 08:00 Uhr",
-  "timestamp_iso": "2026-12-12T08:00:37.842322",
+  "aktualisiert": "12.12.2026 08:10 Uhr",
+  "timestamp_iso": "2026-12-12T08:10:41.512025",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -61,7 +61,7 @@
     {
       "tag": "Sun 13.12.",
       "t_min": 1.0,
-      "t_max": 5.2,
+      "t_max": 5.1,
       "regen_ki": 2.9,
       "konfidenz": "Mittel",
       "boeen": 53.0,
