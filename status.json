@@ -1,19 +1,19 @@
 {
-  "aktualisiert": "12.12.2026 19:45 Uhr",
-  "timestamp_iso": "2026-12-12T19:45:56.927450",
+  "aktualisiert": "12.12.2026 19:56 Uhr",
+  "timestamp_iso": "2026-12-12T19:56:07.955880",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "modell_check": "1/3 Modelle Regen (ICON:2.1mm, ECMWF:1.5mm, GFS:1.1mm)",
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
   "agrar": {
-    "temp": 1.3,
-    "temp_min": -0.3,
+    "temp": 1.5,
+    "temp_min": -0.2,
     "uv": 0.2,
-    "wind_kmh": 13.4,
+    "wind_kmh": 13.8,
     "wind_dir": "W",
     "verdunstung": 0.5,
-    "taupunkt": -0.8,
+    "taupunkt": -0.6,
     "luftfeuchte": 86,
     "regen_prob_3h": 0,
     "frost": true,
@@ -38,22 +38,22 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "1.3°C · Normal"
+      "text": "1.5°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GELB",
-      "text": "Min -0.3°C · Frostgefahr"
+      "text": "Min -0.2°C · Frostgefahr"
     }
   },
   "forecast_5d": [
     {
       "tag": "Sat 12.12.",
-      "t_min": -0.3,
-      "t_max": 4.7,
+      "t_min": -0.2,
+      "t_max": 5.1,
       "regen_ki": 16.6,
       "konfidenz": "Unsicher",
-      "boeen": 49.0,
-      "wind_max": 29.0,
+      "boeen": 50.0,
+      "wind_max": 30.0,
       "uv_max": 0.2,
       "verdunstung": 0.5,
       "boden_prozent": 90
@@ -61,7 +61,7 @@
     {
       "tag": "Sun 13.12.",
       "t_min": 4.1,
-      "t_max": 5.1,
+      "t_max": 5.2,
       "regen_ki": 11.8,
       "konfidenz": "Unsicher",
       "boeen": 37.0,
@@ -1298,11 +1298,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 1.1,
-    "pressure": 1023.2,
-    "wind": 13.0,
-    "gusts": 22.3,
-    "press_drop": -1.2
+    "temp": 1.3,
+    "pressure": 1022.9,
+    "wind": 13.1,
+    "gusts": 22.7,
+    "press_drop": -0.9
   },
   "station_status": {
     "radar": true,
