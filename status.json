@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "13.12.2026 02:20 Uhr",
-  "timestamp_iso": "2026-12-13T02:20:06.977168",
+  "aktualisiert": "13.12.2026 02:30 Uhr",
+  "timestamp_iso": "2026-12-13T02:30:10.915765",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -1298,9 +1298,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.0,
+    "temp": -0.1,
     "pressure": 1021.8,
-    "wind": 16.0,
+    "wind": 16.7,
     "gusts": 29.9,
     "press_drop": 0.7
   },
