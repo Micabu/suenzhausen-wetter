@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "13.12.2026 02:40 Uhr",
-  "timestamp_iso": "2026-12-13T02:40:13.951801",
+  "aktualisiert": "13.12.2026 02:50 Uhr",
+  "timestamp_iso": "2026-12-13T02:50:19.236264",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -10,11 +10,11 @@
     "temp": -0.0,
     "temp_min": -0.2,
     "uv": 0.1,
-    "wind_kmh": 15.7,
-    "wind_dir": "W",
+    "wind_kmh": 15.5,
+    "wind_dir": "WSW",
     "verdunstung": 0.6,
-    "taupunkt": -1.6,
-    "luftfeuchte": 89,
+    "taupunkt": -1.5,
+    "luftfeuchte": 90,
     "regen_prob_3h": 0,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
@@ -49,11 +49,11 @@
     {
       "tag": "Sun 13.12.",
       "t_min": -0.2,
-      "t_max": 5.4,
+      "t_max": 5.3,
       "regen_ki": 7.3,
       "konfidenz": "Mittel",
-      "boeen": 51.0,
-      "wind_max": 29.0,
+      "boeen": 53.0,
+      "wind_max": 31.0,
       "uv_max": 0.1,
       "verdunstung": 0.6,
       "boden_prozent": 90
@@ -64,7 +64,7 @@
       "t_max": 5.1,
       "regen_ki": 5.0,
       "konfidenz": "Mittel",
-      "boeen": 35.0,
+      "boeen": 37.0,
       "wind_max": 21.0,
       "uv_max": 0.1,
       "verdunstung": 0.4,
@@ -143,11 +143,11 @@
         0.0,
         0.0,
         0.0,
-        0.1,
-        0.2,
+        0.3,
+        0.4,
+        1.4,
         1.0,
-        0.9,
-        0.9
+        0.7
       ],
       "Sektor West (Viehhausen)": [
         0.0,
@@ -169,11 +169,11 @@
         0.0,
         0.0,
         0.0,
-        0.1,
         0.4,
-        1.2,
-        1.1,
-        0.9
+        0.5,
+        1.5,
+        1.0,
+        0.7
       ],
       "Sektor Süd (Gremertshausen)": [
         0.0,
@@ -195,11 +195,11 @@
         0.0,
         0.0,
         0.0,
-        0.1,
-        0.3,
-        1.2,
-        1.0,
-        0.9
+        0.4,
+        0.5,
+        1.4,
+        1.1,
+        0.6
       ]
     },
     "boden": {
@@ -304,7 +304,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 89,
-      "boeen_kmh": 29.9
+      "boeen_kmh": 30.2
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 5.1,
@@ -1300,8 +1300,8 @@
     "rain": 0.0,
     "temp": -0.1,
     "pressure": 1021.8,
-    "wind": 16.7,
-    "gusts": 29.9,
+    "wind": 17.1,
+    "gusts": 30.2,
     "press_drop": 0.7
   },
   "station_status": {
