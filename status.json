@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "13.12.2026 03:27 Uhr",
-  "timestamp_iso": "2026-12-13T03:27:37.684872",
+  "aktualisiert": "13.12.2026 03:33 Uhr",
+  "timestamp_iso": "2026-12-13T03:33:40.474816",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
-  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+  "ki_begruendung": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
   "modell_check": "0/3 Modelle Regen (ICON:0.9mm, ECMWF:0.6mm, GFS:1.7mm)",
-  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+  "spezial_warnung": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
   "agrar": {
     "temp": -0.1,
     "temp_min": -0.2,
@@ -332,6 +332,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797129220.462655,
+        "zeit": "13.12.2026 03:33 Uhr",
+        "ampel": "ROT",
+        "titel": "AKUTE UNWETTERGEFAHR",
+        "begr": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
+        "klartext": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)! Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.7 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (30.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 1.7,
+          "boeen": 30.2,
+          "temp": -0.1,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797093747.1307323,
         "zeit": "12.12.2026 17:42 Uhr",
         "ampel": "GELB",
@@ -346,9 +364,7 @@
           "temp": 2.4,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797092427.2367759,
         "zeit": "12.12.2026 17:20 Uhr",
@@ -1276,33 +1292,17 @@
           "temp": 3.1,
           "front_6h": 0.2
         }
-      },
-      {
-        "ts": 1796990765.667411,
-        "zeit": "11.12.2026 13:06 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 96% (aufnahmefähig), Regen 1.2mm/3h, Böen 37.4km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 96% (aufnahmefähig), Regen 1.2mm/3h, Böen 37.4km/h. Der Boden ist zu 96% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.2 mm, Front 6h: 0.1 mm) unkritisch. Spürbarer Wind (37.4 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 96,
-          "regen_1h": 0.0,
-          "regen_3h": 1.2,
-          "boeen": 37.4,
-          "temp": 3.2,
-          "front_6h": 0.1
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.1,
-    "pressure": 1021.7,
-    "wind": 17.0,
+    "temp": -0.2,
+    "pressure": 1021.6,
+    "wind": 16.7,
     "gusts": 27.7,
-    "press_drop": 1.7
+    "press_drop": 1.8
   },
   "station_status": {
     "radar": true,
