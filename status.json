@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "13.12.2026 03:33 Uhr",
-  "timestamp_iso": "2026-12-13T03:33:40.474816",
+  "aktualisiert": "13.12.2026 03:34 Uhr",
+  "timestamp_iso": "2026-12-13T03:34:11.242905",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
@@ -332,8 +332,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797129220.462655,
-        "zeit": "13.12.2026 03:33 Uhr",
+        "ts": 1797129251.2383747,
+        "zeit": "13.12.2026 03:34 Uhr",
         "ampel": "ROT",
         "titel": "AKUTE UNWETTERGEFAHR",
         "begr": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
@@ -349,6 +349,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797129251.2343414,
+        "zeit": "13.12.2026 03:34 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+        "klartext": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.7 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (30.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 1.7,
+          "boeen": 30.2,
+          "temp": -0.1,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797129220.462655,
+        "zeit": "13.12.2026 03:33 Uhr",
+        "ampel": "ROT",
+        "titel": "AKUTE UNWETTERGEFAHR",
+        "begr": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
+        "klartext": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)! Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.7 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (30.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 1.7,
+          "boeen": 30.2,
+          "temp": -0.1,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797093747.1307323,
         "zeit": "12.12.2026 17:42 Uhr",
@@ -1259,38 +1291,6 @@
           "boeen": 38.5,
           "temp": 3.1,
           "front_6h": 0.5
-        }
-      },
-      {
-        "ts": 1796994384.5696375,
-        "zeit": "11.12.2026 14:06 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 96% (aufnahmefähig), Regen 0.8mm/3h, Böen 38.5km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 96% (aufnahmefähig), Regen 0.8mm/3h, Böen 38.5km/h. Der Boden ist zu 96% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.1 mm/h (3h: 0.8 mm, Front 6h: 0.5 mm) unkritisch. Spürbarer Wind (38.5 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 96,
-          "regen_1h": 0.1,
-          "regen_3h": 0.8,
-          "boeen": 38.5,
-          "temp": 3.1,
-          "front_6h": 0.5
-        }
-      },
-      {
-        "ts": 1796993781.5027285,
-        "zeit": "11.12.2026 13:56 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 96% (aufnahmefähig), Regen 1.2mm/3h, Böen 38.5km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 96% (aufnahmefähig), Regen 1.2mm/3h, Böen 38.5km/h. Der Boden ist zu 96% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.2 mm, Front 6h: 0.2 mm) unkritisch. Spürbarer Wind (38.5 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 96,
-          "regen_1h": 0.0,
-          "regen_3h": 1.2,
-          "boeen": 38.5,
-          "temp": 3.1,
-          "front_6h": 0.2
         }
       }
     ]
