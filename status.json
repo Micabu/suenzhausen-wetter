@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "13.12.2026 02:09 Uhr",
-  "timestamp_iso": "2026-12-13T02:09:53.339100",
+  "aktualisiert": "13.12.2026 02:20 Uhr",
+  "timestamp_iso": "2026-12-13T02:20:06.977168",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -60,14 +60,14 @@
     },
     {
       "tag": "Mon 14.12.",
-      "t_min": 4.0,
-      "t_max": 5.0,
+      "t_min": 4.1,
+      "t_max": 5.1,
       "regen_ki": 5.0,
       "konfidenz": "Mittel",
       "boeen": 35.0,
       "wind_max": 21.0,
       "uv_max": 0.1,
-      "verdunstung": 0.5,
+      "verdunstung": 0.4,
       "boden_prozent": 93
     },
     {
@@ -1299,10 +1299,10 @@
   "live": {
     "rain": 0.0,
     "temp": -0.0,
-    "pressure": 1021.9,
-    "wind": 15.7,
-    "gusts": 25.6,
-    "press_drop": 0.6
+    "pressure": 1021.8,
+    "wind": 16.0,
+    "gusts": 29.9,
+    "press_drop": 0.7
   },
   "station_status": {
     "radar": true,
