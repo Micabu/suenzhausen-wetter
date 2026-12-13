@@ -11,7 +11,7 @@ def load(path):
     y = np.array([float(r["label"]) for r in rows])
     return names, X, y
  
-def fit(X, y, C=1.0, iters=100):
+def fit(X, y, C=0.1, iters=100):
     n, pos = len(y), y.sum()
     if not 0 < pos < n:
         raise SystemExit("Labels brauchen beide Klassen (0 und 1).")
