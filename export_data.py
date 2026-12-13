@@ -3,7 +3,7 @@ from datetime import timedelta
 
 DB_PATH = "/config/.storage/unwetter_ki_daten.db"
 EVENTS_DATEI = "/config/custom_components/unwetter_ki/gelernte_ereignisse.json"
-CSV_PATH = "/homeassistant/suenzhausen_ki/daten.csv"
+CSV_PATH = "/config/suenzhausen_ki/daten.csv"
 
 STANDARD_EREIGNISSE = []
 def lade_ereignisse():
