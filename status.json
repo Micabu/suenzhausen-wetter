@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "13.12.2026 03:42 Uhr",
-  "timestamp_iso": "2026-12-13T03:42:14.192801",
+  "aktualisiert": "13.12.2026 03:48 Uhr",
+  "timestamp_iso": "2026-12-13T03:48:19.985209",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+  "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.2°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.9mm, ECMWF:0.6mm, GFS:1.7mm)",
-  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
+  "spezial_warnung": "Frostwarnung: Tiefstwert bis -0.2°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
   "agrar": {
     "temp": -0.1,
     "temp_min": -0.2,
@@ -323,14 +323,27 @@
       "boeen_kmh": 30.2
     }
   },
-  "dwd_warnungen_freising": [
-    {
-      "event": "WINDBÖEN",
-      "headline": "Amtliche WARNUNG vor WINDBÖEN"
-    }
-  ],
+  "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797130099.9808276,
+        "zeit": "13.12.2026 03:48 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 89% (aufnahmefähig), Regen 1.7mm/3h, Böen 30.2km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 89% (aufnahmefähig), Regen 1.7mm/3h, Böen 30.2km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.7 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (30.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 1.7,
+          "boeen": 30.2,
+          "temp": -0.1,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797129734.1857662,
         "zeit": "13.12.2026 03:42 Uhr",
@@ -346,9 +359,7 @@
           "temp": -0.1,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797129444.3362296,
         "zeit": "13.12.2026 03:37 Uhr",
@@ -1276,22 +1287,6 @@
           "temp": 1.4,
           "front_6h": 1.1
         }
-      },
-      {
-        "ts": 1797005146.3693013,
-        "zeit": "11.12.2026 17:05 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 94% (aufnahmefähig), Regen 1.4mm/3h, Böen 34.6km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 94% (aufnahmefähig), Regen 1.4mm/3h, Böen 34.6km/h. Der Boden ist zu 94% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.2 mm/h (3h: 1.4 mm, Front 6h: 1.1 mm) unkritisch. Spürbarer Wind (34.6 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 94,
-          "regen_1h": 0.2,
-          "regen_3h": 1.4,
-          "boeen": 34.6,
-          "temp": 1.4,
-          "front_6h": 1.1
-        }
       }
     ]
   },
@@ -1300,7 +1295,7 @@
     "rain": 0.0,
     "temp": -0.2,
     "pressure": 1021.6,
-    "wind": 16.7,
+    "wind": 15.9,
     "gusts": 27.7,
     "press_drop": 1.8
   },
