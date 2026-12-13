@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "13.12.2026 22:41 Uhr",
-  "timestamp_iso": "2026-12-13T22:41:59.858320",
+  "aktualisiert": "13.12.2026 22:52 Uhr",
+  "timestamp_iso": "2026-12-13T22:52:04.079199",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 98% (aufnahmefähig), Regen 0.0mm/3h, Böen 41.8km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": 5.6,
+    "temp": 5.8,
     "temp_min": 4.1,
     "uv": 0.2,
-    "wind_kmh": 21.2,
+    "wind_kmh": 22.0,
     "wind_dir": "W",
     "verdunstung": 0.4,
-    "taupunkt": 3.8,
+    "taupunkt": 3.9,
     "luftfeuchte": 88,
     "regen_prob_3h": 28,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.6,
+    "front_regen_6h": 1.0,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "5.6°C · Normal"
+      "text": "5.8°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
@@ -49,11 +49,11 @@
     {
       "tag": "Sun 13.12.",
       "t_min": 4.1,
-      "t_max": 5.6,
+      "t_max": 5.8,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 41.0,
-      "wind_max": 21.0,
+      "wind_max": 22.0,
       "uv_max": 0.2,
       "verdunstung": 0.4,
       "boden_prozent": 95
@@ -64,7 +64,7 @@
       "t_max": 7.9,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 30.0,
+      "boeen": 29.0,
       "wind_max": 17.0,
       "uv_max": 1.4,
       "verdunstung": 0.5,
@@ -136,18 +136,18 @@
         0.2,
         0.4,
         0.1,
-        0.7,
-        0.3,
-        0.3,
-        0.3,
+        0.4,
+        0.4,
+        0.6,
+        0.4,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.2,
-        0.2
+        0.0,
+        0.0
       ],
       "Sektor West (Viehhausen)": [
         0.6,
@@ -162,18 +162,18 @@
         0.1,
         0.4,
         0.0,
+        0.3,
+        0.4,
+        0.4,
         0.5,
-        0.2,
-        0.2,
-        0.2,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.2,
-        0.1
+        0.0,
+        0.0
       ],
       "Sektor Süd (Gremertshausen)": [
         0.6,
@@ -188,18 +188,18 @@
         0.1,
         0.4,
         0.1,
-        0.5,
         0.3,
-        0.2,
-        0.2,
+        0.4,
+        0.4,
+        0.4,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.2,
-        0.1
+        0.0,
+        0.0
       ]
     },
     "boden": {
@@ -301,7 +301,7 @@
     "Sünzhausen": {
       "regen_risiko_prozent": 6.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.7,
+      "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 98,
       "boeen_kmh": 41.0
@@ -309,7 +309,7 @@
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 5.7,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.5,
+      "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 98,
       "boeen_kmh": 41.8
@@ -317,7 +317,7 @@
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 6.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.5,
+      "regen_1h_mm": 0.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 98,
       "boeen_kmh": 41.0
@@ -1293,11 +1293,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.1,
-    "temp": 5.5,
-    "pressure": 1018.9,
-    "wind": 19.1,
-    "gusts": 36.4,
-    "press_drop": -3.2
+    "temp": 5.6,
+    "pressure": 1019.1,
+    "wind": 19.5,
+    "gusts": 39.2,
+    "press_drop": -3.4
   },
   "station_status": {
     "radar": true,
