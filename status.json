@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "13.12.2026 19:39 Uhr",
-  "timestamp_iso": "2026-12-13T19:39:50.624249",
+  "aktualisiert": "13.12.2026 19:49 Uhr",
+  "timestamp_iso": "2026-12-13T19:49:54.161347",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 99% (aufnahmefähig), Regen 0.0mm/3h, Böen 43.2km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 99% (aufnahmefähig), Regen 0.0mm/3h, Böen 44.3km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": 5.6,
-    "temp_min": 3.9,
+    "temp": 5.7,
+    "temp_min": 4.0,
     "uv": 0.2,
-    "wind_kmh": 22.9,
+    "wind_kmh": 23.3,
     "wind_dir": "W",
     "verdunstung": 0.4,
-    "taupunkt": 4.2,
-    "luftfeuchte": 91,
+    "taupunkt": 4.5,
+    "luftfeuchte": 92,
     "regen_prob_3h": 60,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.0,
+    "front_regen_6h": 0.2,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -38,18 +38,18 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "5.6°C · Normal"
+      "text": "5.7°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
-      "text": "Min 3.9°C · Kein Frost"
+      "text": "Min 4.0°C · Kein Frost"
     }
   },
   "forecast_5d": [
     {
       "tag": "Sun 13.12.",
-      "t_min": 3.9,
-      "t_max": 5.7,
+      "t_min": 4.0,
+      "t_max": 5.9,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 44.0,
@@ -60,11 +60,11 @@
     },
     {
       "tag": "Mon 14.12.",
-      "t_min": 4.4,
+      "t_min": 4.5,
       "t_max": 8.4,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 29.0,
+      "boeen": 30.0,
       "wind_max": 18.0,
       "uv_max": 1.4,
       "verdunstung": 0.5,
@@ -136,10 +136,10 @@
         1.4,
         0.3,
         0.1,
-        0.0,
+        0.2,
         0.2,
         0.0,
-        0.0,
+        0.2,
         0.0,
         0.0,
         0.1,
@@ -147,7 +147,7 @@
         0.0,
         0.0,
         0.0,
-        0.1
+        0.0
       ],
       "Sektor West (Viehhausen)": [
         0.1,
@@ -162,18 +162,18 @@
         1.5,
         0.3,
         0.1,
+        0.1,
+        0.2,
+        0.0,
+        0.2,
+        0.0,
         0.0,
         0.1,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.1,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.2
+        0.0
       ],
       "Sektor Süd (Gremertshausen)": [
         0.1,
@@ -188,18 +188,18 @@
         1.6,
         0.3,
         0.1,
+        0.1,
+        0.2,
+        0.0,
+        0.2,
+        0.0,
         0.0,
         0.1,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.2
+        0.0
       ]
     },
     "boden": {
@@ -286,8 +286,8 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 24,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 5.6,
-    "sturm_prozent": 45,
+    "regen_prozent": 6.2,
+    "sturm_prozent": 47,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
   },
@@ -295,29 +295,29 @@
     "regen_3h_mm": 0.0,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 99,
-    "max_boeen_kmh": 43.2
+    "max_boeen_kmh": 44.3
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 5.6,
+      "regen_risiko_prozent": 5.7,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.2,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 99,
-      "boeen_kmh": 42.5
+      "boeen_kmh": 43.6
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 5.1,
+      "regen_risiko_prozent": 5.4,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.1,
+      "regen_1h_mm": 0.2,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 99,
-      "boeen_kmh": 43.2
+      "boeen_kmh": 44.3
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 5.6,
+      "regen_risiko_prozent": 6.2,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.1,
+      "regen_1h_mm": 0.2,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 99,
       "boeen_kmh": 42.1
@@ -326,6 +326,24 @@
   "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797187794.1563368,
+        "zeit": "13.12.2026 19:49 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 99% (aufnahmefähig), Regen 0.0mm/3h, Böen 44.3km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 99% (aufnahmefähig), Regen 0.0mm/3h, Böen 44.3km/h. Der Boden ist zu 99% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.2 mm/h (3h: 0.0 mm, Front 6h: 0.2 mm) unkritisch. Spürbarer Wind (44.3 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 99,
+          "regen_1h": 0.2,
+          "regen_3h": 0.0,
+          "boeen": 44.3,
+          "temp": 5.7,
+          "front_6h": 0.2
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797187190.6191673,
         "zeit": "13.12.2026 19:39 Uhr",
@@ -341,9 +359,7 @@
           "temp": 5.6,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797184769.1289802,
         "zeit": "13.12.2026 18:59 Uhr",
@@ -1271,33 +1287,17 @@
           "temp": 1.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797055217.594649,
-        "zeit": "12.12.2026 07:00 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 91% (aufnahmefähig), Regen 1.0mm/3h, Böen 33.8km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 91% (aufnahmefähig), Regen 1.0mm/3h, Böen 33.8km/h. Der Boden ist zu 91% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.3 mm/h (3h: 1.0 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (33.8 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 91,
-          "regen_1h": 0.3,
-          "regen_3h": 1.0,
-          "boeen": 33.8,
-          "temp": 1.3,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.30000000000000004,
-    "temp": 5.7,
-    "pressure": 1016.2,
-    "wind": 23.6,
-    "gusts": 42.5,
-    "press_drop": -1.5
+    "rain": 0.4,
+    "temp": 5.8,
+    "pressure": 1016.0,
+    "wind": 23.5,
+    "gusts": 40.3,
+    "press_drop": -1.3
   },
   "station_status": {
     "radar": true,
