@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "13.12.2026 13:01 Uhr",
-  "timestamp_iso": "2026-12-13T13:01:00.274067",
+  "aktualisiert": "13.12.2026 13:11 Uhr",
+  "timestamp_iso": "2026-12-13T13:11:04.318219",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 97% (aufnahmefähig), Regen 0.0mm/3h, Böen 48.2km/h.",
@@ -286,7 +286,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 39,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 12.5,
+    "regen_prozent": 12.8,
     "sturm_prozent": 51,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0
@@ -299,7 +299,7 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 12.5,
+      "regen_risiko_prozent": 12.8,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.9,
       "regen_dauer_std": 5,
@@ -307,7 +307,7 @@
       "boeen_kmh": 47.9
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 12.5,
+      "regen_risiko_prozent": 12.8,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 1.0,
       "regen_dauer_std": 5,
@@ -315,7 +315,7 @@
       "boeen_kmh": 48.2
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 12.5,
+      "regen_risiko_prozent": 12.8,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.9,
       "regen_dauer_std": 5,
@@ -1292,7 +1292,7 @@
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 1.1,
+    "rain": 1.4000000000000001,
     "temp": 4.0,
     "pressure": 1015.0,
     "wind": 25.9,
