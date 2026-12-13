@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "13.12.2026 11:59 Uhr",
-  "timestamp_iso": "2026-12-13T11:59:06.508296",
+  "aktualisiert": "13.12.2026 12:09 Uhr",
+  "timestamp_iso": "2026-12-13T12:09:12.282088",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 89% (aufnahmefähig), Regen 0.0mm/3h, Böen 51.1km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 0.0mm/3h, Böen 51.1km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": 3.9,
+    "temp": 4.0,
     "temp_min": 3.6,
-    "uv": 0.2,
-    "wind_kmh": 23.5,
+    "uv": 0.3,
+    "wind_kmh": 28.1,
     "wind_dir": "WSW",
-    "verdunstung": 0.6,
-    "taupunkt": -0.3,
-    "luftfeuchte": 74,
+    "verdunstung": 0.5,
+    "taupunkt": 0.7,
+    "luftfeuchte": 79,
     "regen_prob_3h": 100,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.1,
+    "front_regen_6h": 1.5,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -30,15 +30,15 @@
     },
     "uv": {
       "stufe": "GRUEN",
-      "text": "UV 0.2 · Niedrig (0-2)"
+      "text": "UV 0.3 · Niedrig (0-2)"
     },
     "waldbrand": {
       "stufe": "GRUEN",
-      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 89%)"
+      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 90%)"
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "3.9°C · Normal"
+      "text": "4.0°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
@@ -54,19 +54,19 @@
       "konfidenz": "Hoch",
       "boeen": 50.0,
       "wind_max": 28.0,
-      "uv_max": 0.2,
-      "verdunstung": 0.6,
+      "uv_max": 0.3,
+      "verdunstung": 0.5,
       "boden_prozent": 93
     },
     {
       "tag": "Mon 14.12.",
       "t_min": 3.8,
-      "t_max": 5.1,
+      "t_max": 5.5,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 31.0,
       "wind_max": 18.0,
-      "uv_max": 0.6,
+      "uv_max": 1.1,
       "verdunstung": 0.4,
       "boden_prozent": 92
     },
@@ -77,9 +77,9 @@
       "regen_ki": 1.5,
       "konfidenz": "Hoch",
       "boeen": 23.0,
-      "wind_max": 11.0,
+      "wind_max": 10.0,
       "uv_max": 1.4,
-      "verdunstung": 0.4,
+      "verdunstung": 0.3,
       "boden_prozent": 89
     },
     {
@@ -97,7 +97,6 @@
   ],
   "chart_24h": {
     "labels": [
-      "00:00",
       "01:00",
       "02:00",
       "03:00",
@@ -120,11 +119,11 @@
       "20:00",
       "21:00",
       "22:00",
-      "23:00"
+      "23:00",
+      "00:00"
     ],
     "regen": {
       "Sünzhausen": [
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -147,10 +146,10 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ],
       "Sektor West (Viehhausen)": [
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -173,10 +172,10 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ],
       "Sektor Süd (Gremertshausen)": [
-        0.0,
         0.0,
         0.0,
         0.0,
@@ -199,6 +198,7 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ]
     },
@@ -209,7 +209,6 @@
         89,
         89,
         89,
-        89,
         88,
         88,
         88,
@@ -227,6 +226,7 @@
         96,
         96,
         96,
+        95,
         95
       ],
       "Sektor West (Viehhausen)": [
@@ -235,7 +235,6 @@
         89,
         89,
         89,
-        89,
         88,
         88,
         88,
@@ -253,6 +252,7 @@
         96,
         96,
         96,
+        95,
         95
       ],
       "Sektor Süd (Gremertshausen)": [
@@ -261,7 +261,6 @@
         89,
         89,
         89,
-        89,
         88,
         88,
         88,
@@ -279,6 +278,7 @@
         96,
         96,
         96,
+        95,
         95
       ]
     }
@@ -293,8 +293,8 @@
   },
   "spitzenwerte_trichter": {
     "regen_3h_mm": 0.0,
-    "regen_dauer_std": 3,
-    "bodensaettigung_prozent": 89,
+    "regen_dauer_std": 4,
+    "bodensaettigung_prozent": 90,
     "max_boeen_kmh": 51.1
   },
   "trichter_vergleich": {
@@ -302,30 +302,48 @@
       "regen_risiko_prozent": 2.2,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.8,
-      "regen_dauer_std": 3,
-      "bodensaettigung_prozent": 89,
+      "regen_dauer_std": 4,
+      "bodensaettigung_prozent": 90,
       "boeen_kmh": 49.7
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 2.2,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.9,
-      "regen_dauer_std": 3,
-      "bodensaettigung_prozent": 89,
+      "regen_dauer_std": 4,
+      "bodensaettigung_prozent": 90,
       "boeen_kmh": 51.1
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 2.2,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.8,
-      "regen_dauer_std": 3,
-      "bodensaettigung_prozent": 89,
+      "regen_dauer_std": 4,
+      "bodensaettigung_prozent": 90,
       "boeen_kmh": 49.0
     }
   },
   "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797160152.277708,
+        "zeit": "13.12.2026 12:09 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 0.0mm/3h, Böen 51.1km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (aufnahmefähig), Regen 0.0mm/3h, Böen 51.1km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.9 mm/h (3h: 0.0 mm, Front 6h: 1.5 mm) unkritisch. Spürbarer Wind (51.1 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.9,
+          "regen_3h": 0.0,
+          "boeen": 51.1,
+          "temp": 4.0,
+          "front_6h": 1.5
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797159546.5031312,
         "zeit": "13.12.2026 11:59 Uhr",
@@ -341,9 +359,7 @@
           "temp": 3.9,
           "front_6h": 0.1
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797157732.5897331,
         "zeit": "13.12.2026 11:28 Uhr",
@@ -1271,33 +1287,17 @@
           "temp": 1.4,
           "front_6h": 0.4
         }
-      },
-      {
-        "ts": 1797038288.4888954,
-        "zeit": "12.12.2026 02:18 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 91% (aufnahmefähig), Regen 1.0mm/3h, Böen 35.6km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 91% (aufnahmefähig), Regen 1.0mm/3h, Böen 35.6km/h. Der Boden ist zu 91% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.1 mm/h (3h: 1.0 mm, Front 6h: 0.6 mm) unkritisch. Spürbarer Wind (35.6 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 91,
-          "regen_1h": 0.1,
-          "regen_3h": 1.0,
-          "boeen": 35.6,
-          "temp": 1.7,
-          "front_6h": 0.6
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.2,
+    "rain": 0.4,
     "temp": 4.0,
-    "pressure": 1016.3,
-    "wind": 27.5,
+    "pressure": 1016.1,
+    "wind": 28.1,
     "gusts": 49.7,
-    "press_drop": 1.9
+    "press_drop": 2.0
   },
   "station_status": {
     "radar": true,
