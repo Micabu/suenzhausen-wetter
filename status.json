@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "14.12.2026 11:47 Uhr",
-  "timestamp_iso": "2026-12-14T11:47:44.953435",
+  "aktualisiert": "14.12.2026 11:57 Uhr",
+  "timestamp_iso": "2026-12-14T11:57:49.293668",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (aufnahmefähig), Regen 0.0mm/3h, Böen 33.8km/h.",
@@ -18,7 +18,7 @@
     "regen_prob_3h": 100,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 1.7,
+    "front_regen_6h": 1.4,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -136,18 +136,18 @@
         0.2,
         0.1,
         0.5,
-        0.6,
-        0.6,
-        0.8,
-        0.6,
-        0.3,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
         0.4,
+        0.6,
+        0.6,
+        0.6,
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
         0.4,
-        0.6
+        0.4
       ],
       "Sektor West (Viehhausen)": [
         0.3,
@@ -163,17 +163,17 @@
         0.1,
         0.4,
         0.4,
-        0.4,
-        0.8,
+        0.6,
         0.5,
-        0.3,
-        0.0,
-        0.0,
-        0.0,
-        0.0,
-        0.3,
         0.4,
-        0.4
+        0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.4,
+        0.3
       ],
       "Sektor Süd (Gremertshausen)": [
         0.3,
@@ -188,18 +188,18 @@
         0.2,
         0.1,
         0.5,
+        0.4,
+        0.6,
         0.5,
         0.4,
-        0.8,
-        0.5,
-        0.3,
+        0.1,
         0.0,
         0.0,
         0.0,
         0.0,
-        0.3,
+        0.1,
         0.4,
-        0.5
+        0.3
       ]
     },
     "boden": {
@@ -309,7 +309,7 @@
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 4.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.4,
+      "regen_1h_mm": 0.6,
       "regen_dauer_std": 1,
       "bodensaettigung_prozent": 93,
       "boeen_kmh": 33.8
@@ -317,7 +317,7 @@
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 4.0,
       "regen_3h_mm": 0.0,
-      "regen_1h_mm": 0.5,
+      "regen_1h_mm": 0.6,
       "regen_dauer_std": 1,
       "bodensaettigung_prozent": 93,
       "boeen_kmh": 33.8
@@ -1292,7 +1292,7 @@
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.4,
+    "rain": 0.5,
     "temp": 5.2,
     "pressure": 1024.1,
     "wind": 18.7,
