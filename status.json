@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "14.12.2026 03:43 Uhr",
-  "timestamp_iso": "2026-12-14T03:43:52.839401",
+  "aktualisiert": "14.12.2026 03:53 Uhr",
+  "timestamp_iso": "2026-12-14T03:53:56.282523",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 95% (aufnahmefähig), Regen 0.0mm/3h, Böen 37.1km/h.",
@@ -8,9 +8,9 @@
   "spezial_warnung": "",
   "agrar": {
     "temp": 4.9,
-    "temp_min": 3.9,
+    "temp_min": 4.0,
     "uv": 0.5,
-    "wind_kmh": 20.5,
+    "wind_kmh": 21.2,
     "wind_dir": "W",
     "verdunstung": 0.4,
     "taupunkt": 2.7,
@@ -18,7 +18,7 @@
     "regen_prob_3h": 3,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.2,
+    "front_regen_6h": 0.0,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -42,18 +42,18 @@
     },
     "spaetfrost": {
       "stufe": "GRUEN",
-      "text": "Min 3.9°C · Kein Frost"
+      "text": "Min 4.0°C · Kein Frost"
     }
   },
   "forecast_5d": [
     {
       "tag": "Mon 14.12.",
-      "t_min": 3.9,
-      "t_max": 5.3,
+      "t_min": 4.0,
+      "t_max": 5.4,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 37.0,
-      "wind_max": 20.0,
+      "wind_max": 21.0,
       "uv_max": 0.5,
       "verdunstung": 0.4,
       "boden_prozent": 94
@@ -140,14 +140,14 @@
         0.0,
         0.0,
         0.0,
-        0.2,
         0.0,
         0.0,
-        0.3,
-        0.2,
+        0.1,
+        0.4,
+        0.4,
         0.6,
-        0.8,
-        0.8
+        0.6,
+        0.6
       ],
       "Sektor West (Viehhausen)": [
         0.1,
@@ -166,14 +166,14 @@
         0.0,
         0.0,
         0.0,
-        0.2,
         0.0,
         0.0,
-        0.2,
-        0.2,
+        0.0,
+        0.4,
+        0.4,
+        0.5,
         0.6,
-        0.7,
-        0.8
+        0.6
       ],
       "Sektor Süd (Gremertshausen)": [
         0.1,
@@ -192,14 +192,14 @@
         0.0,
         0.0,
         0.0,
-        0.2,
         0.0,
         0.0,
-        0.2,
-        0.2,
-        0.6,
-        0.7,
-        0.8
+        0.0,
+        0.4,
+        0.4,
+        0.5,
+        0.5,
+        0.5
       ]
     },
     "boden": {
@@ -1293,11 +1293,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 4.7,
-    "pressure": 1022.1,
-    "wind": 20.5,
-    "gusts": 34.6,
-    "press_drop": -1.8
+    "temp": 4.8,
+    "pressure": 1021.7,
+    "wind": 20.9,
+    "gusts": 35.3,
+    "press_drop": -1.4
   },
   "station_status": {
     "radar": true,
