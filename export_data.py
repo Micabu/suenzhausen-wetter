@@ -33,7 +33,7 @@ for s, e in lade_ereignisse():
 
 feats = ['rain_1h', 'rain_3h', 'rain_24h', 'soil_moisture_0', 'runoff_index', 'wind_gusts_max', 'pressure_drop_3h']
 df_daily = df_max.groupby(df_max['time'].dt.strftime('%Y-%m-%d')).agg({**{k: 'max' for k in feats}, 'label': 'max'}).reset_index()
-df_daily.to_csv(CSV_PATH, index=False)
+df_daily.rename(columns={"time": "datum"}).to_csv(CSV_PATH, index=False)
 print(f"Erfolg! {len(df_daily)} Tage mit {len(feats)} Booster-Features exportiert.")
 
 mos = {"bias": {}, "treffer_quote": {}, "modell_gewichte": {"icon_d2": 70, "ecmwf_ifs025": 20, "gfs_seamless": 10}}
