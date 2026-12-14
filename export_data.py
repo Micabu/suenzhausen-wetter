@@ -35,3 +35,22 @@ feats = ['rain_1h', 'rain_3h', 'rain_24h', 'soil_moisture_0', 'runoff_index', 'w
 df_daily = df_max.groupby(df_max['time'].dt.strftime('%Y-%m-%d')).agg({**{k: 'max' for k in feats}, 'label': 'max'}).reset_index()
 df_daily.to_csv(CSV_PATH, index=False)
 print(f"Erfolg! {len(df_daily)} Tage mit {len(feats)} Booster-Features exportiert.")
+
+mos = {"bias": {}, "treffer_quote": {}, "modell_gewichte": {"icon_d2": 70, "ecmwf_ifs025": 20, "gfs_seamless": 10}}
+n_valid = df[df["precipitation"].notna() & (df["icon_rain"].notna())]
+for m_col, m_key in [("icon_rain", "icon_d2"), ("ecmwf_rain", "ecmwf_ifs025"), ("gfs_rain", "gfs_seamless")]:
+    sub = n_valid[n_valid[m_col].notna()]
+    if len(sub) >= 24:
+        obs, pred = sub["precipitation"].clip(lower=0), sub[m_col].clip(lower=0)
+        ratio = float((obs.sum() + 5.0) / (pred.sum() + 5.0))
+        mos["bias"][m_key] = round(min(1.5, max(0.6, ratio)), 3)
+        hits = ((obs >= 0.5) == (pred >= 0.5)).mean() * 100.0
+        mos["treffer_quote"][m_key] = round(float(hits), 1)
+    else:
+        mos["bias"][m_key], mos["treffer_quote"][m_key] = 1.0, 82.0
+tot_q = sum(mos["treffer_quote"].values()) or 1.0
+for k in mos["modell_gewichte"]:
+    mos["modell_gewichte"][k] = round((mos["treffer_quote"][k] / tot_q) * 100)
+with open(("/config/.storage/unwetter_ki_mos.json" if os.path.exists("/config/.storage") else "/homeassistant/.storage/unwetter_ki_mos.json"), "w", encoding="utf-8") as f:
+    json.dump(mos, f, ensure_ascii=False, indent=2)
+print("KI-MOS gespeichert:", mos)
