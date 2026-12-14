@@ -98,6 +98,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             <div class="box"><div class="bh"><span>💨 Sturm/Böen</span><span id="v-sturm">--%</span></div><div class="bar-bg"><div id="b-sturm" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>🧊 Hagel</span><span id="v-hagel">--%</span></div><div class="bar-bg"><div id="b-hagel" class="bar-fill"></div></div></div>
             <div class="box"><div class="bh"><span>⚡ Blitze</span><span id="v-blitz">--%</span></div><div class="bar-bg"><div id="b-blitz" class="bar-fill"></div></div></div>
+            <div class="box"><div class="bh"><span>🔥 Waldbrandgefahr</span><span id="v-waldbrand">--%</span></div><div class="bar-bg"><div id="b-waldbrand" class="bar-fill"></div></div></div>
         </div>
         <div style="display:none;" id="agrar-hidden">
 <div class="sec">🚜 Agrar-Werte (Landwirtschaft & Ackerbau)</div>
@@ -130,8 +131,26 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             <button onclick="setRegenMode('jahr',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Jahr Gesamt</button>
         </div>
         <div class="box"><canvas id="regenChart" height="145"></canvas><div class="sm" id="regen-summe" style="margin-top:6px;text-align:right;font-weight:700;color:#38bdf8;"></div></div>
-        <div class="sec">📅 5-Tage-Vorhersage (KI-Ensemble: ICON · ECMWF · GFS)</div>
-        <div class="box" id="fc-liste">Lade 5-Tage-Prognose...</div>
+        <div class="sec" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>📅 7-Tage-Vorhersage (Meteoblue-Stil · KI-MOS)</span>
+            <span class="sm" id="mos-badge" style="color:#38bdf8;"></span>
+        </div>
+        <div class="box" style="padding:10px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+                <button onclick="shiftFc(-1)" title="Vorheriger Tag" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:800;">&lt;</button>
+                <div id="fc-cards" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1;"></div>
+                <button onclick="shiftFc(1)" title="Nächster Tag" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:800;">&gt;</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);">
+                <span class="sm" id="fc-day-title" style="font-weight:700;color:#e2e8f0;">Tagesverlauf</span>
+                <div style="display:flex;gap:4px;">
+                    <button id="btn-step-1h" onclick="setFcStep(1)" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">1h</button>
+                    <button id="btn-step-3h" onclick="setFcStep(3)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">3h</button>
+                </div>
+            </div>
+            <div style="margin-top:6px;"><canvas id="fcDayChart" height="150"></canvas></div>
+            <div id="fc-day-details" class="sm" style="margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
+        </div>
         <div class="sec" style="display:flex;justify-content:space-between;align-items:center;"><span>🗺️ Live-Regenradar (<span id="radar-ort">Sünzhausen</span>)</span><button onclick="setRadar(48.4235,11.6885,'Sünzhausen')" style="background:#334155;color:#38bdf8;border:none;border-radius:8px;padding:3px 9px;font-size:.74rem;cursor:pointer;">↩ Sünzhausen</button></div>
 <div style="display:flex;gap:6px;margin-bottom:8px;"><input id="radar-in" placeholder="Ort oder PLZ eingeben (z. B. Freising, München)..." onkeydown="if(event.key==='Enter')sucheRadar()" style="flex:1;background:#0f172a;border:1px solid rgba(148,163,184,.3);color:#fff;padding:8px 11px;border-radius:11px;font-size:.82rem;"><button onclick="sucheRadar()" style="background:#2563eb;color:#fff;border:none;border-radius:11px;padding:8px 13px;font-weight:700;cursor:pointer;">Suchen</button></div>
 <iframe id="radar-frame" style="width:100%;height:280px;border:0;border-radius:16px;" loading="lazy"></iframe>
@@ -370,11 +389,16 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             const er = ag.erosions_risiko || 'Gering', erEl = document.getElementById('a-erosion'); erEl.innerText = er; erEl.style.color = er === 'Hoch' ? '#ef4444' : (er === 'Mittel' ? '#f59e0b' : '#10b981');
             document.getElementById('a-trocken').innerText = `${ag.trocken_tage ?? 0} Tage trocken`;
             const g = d.gefahren_index;
-            [['regen', g.regen_prozent], ['sturm', g.sturm_prozent], ['hagel', g.hagel_prozent], ['blitz', g.blitz_gewitter_prozent]].forEach(([k, v]) => {
+            [['regen', g.regen_prozent], ['sturm', g.sturm_prozent], ['hagel', g.hagel_prozent], ['blitz', g.blitz_gewitter_prozent], ['waldbrand', g.waldbrand_prozent ?? 0]].forEach(([k, v]) => {
                 document.getElementById('v-' + k).innerText = v + '%';
                 const el = document.getElementById('b-' + k); el.style.width = Math.max(4, v) + '%'; el.style.background = fW(v);
             });
-            document.getElementById('fc-liste').innerHTML = (d.forecast_5d || []).map(f => `<div class="fc-row" style="flex-direction:column;align-items:stretch;gap:4px;"><div style="display:flex;justify-content:space-between;align-items:center;"><b>${f.tag}</b><span>${f.t_min}° / ${f.t_max}°C</span><span>🌧️ ${f.regen_ki}mm</span><span class="konf">KI Bewertet: ${f.konfidenz}</span></div><div class="sm" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span>💨 ${f.wind_max ?? '--'} (Böen ${f.boeen ?? '--'}) km/h</span><span>🌱 ${f.boden_prozent ?? '--'}%</span><span>💧 ${f.verdunstung ?? '--'}mm</span><span>☀️ UV ${f.uv_max ?? '--'}</span></div></div>`).join('');
+            if (d.ki_mos && d.ki_mos.treffer_quote) { const q = d.ki_mos.treffer_quote; document.getElementById('mos-badge').innerText = `MOS: ICON ${q.icon_d2}% · ECMWF ${q.ecmwf_ifs025}% · GFS ${q.gfs_seamless}%`; }
+            window._fc7d = (d.forecast_7d && d.forecast_7d.length) ? d.forecast_7d : (d.forecast_5d || []);
+            if (window._fcOffset === undefined) window._fcOffset = 0;
+            if (window._fcSel === undefined) window._fcSel = 0;
+            if (window._fcStep === undefined) window._fcStep = 1;
+            renderFc7d();
             window._lastData = d;
             if (d.chart_24h && d.chart_24h.labels && (!window._bMode || window._bMode === "aktuell")) drawBodenAktuell(d);
             if (d.chart_24h && d.chart_24h.labels && (!window._rMode || window._rMode === "aktuell")) drawRegenAktuell(d);
@@ -383,6 +407,26 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         const cols = ["#38bdf8", "#10b981", "#f59e0b"];
         const mkSet = (obj) => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i%3], tension: 0.35, pointRadius: 1 }));
         function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").forEach(b => { b.style.background = "#1e293b"; b.style.color = "#cbd5e1"; }); if (btn) { btn.style.background = "#2563eb"; btn.style.color = "#fff"; } }
+        let cFcDay = null;
+        function shiftFc(dir) { const m = Math.max(0, (window._fc7d||[]).length - 5); window._fcOffset = Math.min(m, Math.max(0, (window._fcOffset||0) + dir)); renderFc7d(); }
+        function selectFcDay(idx) { window._fcSel = idx; renderFc7d(); }
+        function setFcStep(st) { window._fcStep = st; document.getElementById("btn-step-1h").style.background = st===1?"#2563eb":"#1e293b"; document.getElementById("btn-step-3h").style.background = st===3?"#2563eb":"#1e293b"; renderFc7d(); }
+        function renderFc7d() {
+            const list = window._fc7d || []; if (!list.length) return;
+            const off = Math.min(Math.max(0, list.length - 5), window._fcOffset || 0), vis = list.slice(off, off + 5);
+            document.getElementById("fc-cards").innerHTML = vis.map((f, i) => {
+                const idx = off + i, act = idx === window._fcSel, bC = f.treffsicherheit_balken || 3;
+                const ico = f.regen_ki >= 8 ? "⛈️" : (f.regen_ki >= 1.5 ? "🌧️" : ((f.sonne_std||0) >= 5 ? "☀️" : "⛅"));
+                const bars = [1,2,3,4].map(n => `<span style="display:inline-block;width:4px;height:${4+n*2}px;border-radius:1px;background:${n<=bC?(bC>=3?"#34d399":"#fbbf24"):"#334155"};margin-right:1px;"></span>`).join("");
+                return `<div onclick="selectFcDay(${idx})" title="Klick für Stundenverlauf · Konfidenz: ${f.konfidenz}" style="cursor:pointer;background:${act?"rgba(37,99,235,0.28)":"#0f172a"};border:1px solid ${act?"#38bdf8":"rgba(148,163,184,0.25)"};border-radius:10px;padding:7px 4px;text-align:center;font-size:0.72rem;"><div style="font-weight:800;color:#f8fafc;">${f.tag}</div><div style="font-size:1.25rem;margin:2px 0;" title="Wetterlage">${ico}</div><div><span style="color:#f87171;font-weight:700;" title="Max-Temp">${f.t_max}°</span> / <span style="color:#60a5fa;" title="Min-Temp">${f.t_min}°</span></div><div style="color:#38bdf8;margin-top:2px;" title="KI-Niederschlag">💧 ${f.regen_ki}mm</div><div style="color:#cbd5e1;font-size:0.66rem;" title="Wind & Böen">💨 ${f.wind_max} (${f.boeen}) ${f.wind_dir||""}</div><div style="color:#facc15;font-size:0.66rem;" title="Sonnenstunden">☀️ ${f.sonne_std ?? "--"}h</div><div style="margin-top:3px;" title="KI-Treffsicherheit (${bC}/4 Balken · ${f.konfidenz})">${bars}</div></div>`;
+            }).join("");
+            const sel = list[window._fcSel] || list[0], st = window._fcStep || 1;
+            document.getElementById("fc-day-title").innerText = `Verlauf ${sel.tag} (${st}h-Raster)`;
+            document.getElementById("fc-day-details").innerHTML = `<span title="Luftdruck">🧭 ${sel.druck_hpa ?? "--"} hPa</span><span title="Bodenfeuchte">🌱 Boden ${sel.boden_prozent ?? "--"}%</span><span title="Verdunstung">♨️ ET0 ${sel.verdunstung ?? "--"} mm</span><span title="Max. UV">☀️ UV ${sel.uv_max ?? "--"}</span>`;
+            const hr = (sel.hourly || []).filter((_, i) => i % st === 0);
+            if (cFcDay) cFcDay.destroy();
+            if (hr.length) cFcDay = new Chart(document.getElementById("fcDayChart"), { type: "bar", data: { labels: hr.map(x => x.time), datasets: [{ type: "line", label: "Temp (°C)", data: hr.map(x => x.temp), borderColor: "#f87171", backgroundColor: "#f87171", yAxisID: "y", tension: 0.3, pointRadius: 2 }, { type: "bar", label: "Regen (mm)", data: hr.map(x => x.precip), backgroundColor: "rgba(56,189,248,0.6)", yAxisID: "y1" }, { type: "line", label: "Böen (km/h)", data: hr.map(x => x.gusts), borderColor: "#a78bfa", borderDash:, yAxisID: "y1", tension: 0.3, pointRadius: 1 }] }, options: { plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { position: "left", ticks: { color: "#f87171" } }, y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#38bdf8" } } } } });
+        }
         function drawBodenAktuell(d) { if (cBoden) cBoden.destroy(); cBoden = new Chart(document.getElementById("bodenChart"), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt }); }
         function drawRegenAktuell(d) { if (cRegen) cRegen.destroy(); cRegen = new Chart(document.getElementById("regenChart"), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt }); const s = (d.chart_24h.regen["Sünzhausen"] || Object.values(d.chart_24h.regen)[0] || []).reduce((a,b)=>a+b,0); document.getElementById("regen-summe").innerText = "Summe 24h: " + s.toFixed(1) + " mm"; }
         async function setBodenMode(m, btn) {
