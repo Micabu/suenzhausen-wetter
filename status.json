@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 00:24 Uhr",
-  "timestamp_iso": "2026-12-15T00:24:05.197417",
+  "aktualisiert": "15.12.2026 00:34 Uhr",
+  "timestamp_iso": "2026-12-15T00:34:12.313315",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.2mm/h (3h: 0.2mm), Böen 31.0km/h.",
@@ -9,7 +9,7 @@
   "agrar": {
     "temp": 5.2,
     "temp_min": 2.5,
-    "uv": 1.3,
+    "uv": 1.4,
     "wind_kmh": 15.3,
     "wind_dir": "W",
     "verdunstung": 0.5,
@@ -30,7 +30,7 @@
     },
     "uv": {
       "stufe": "GRUEN",
-      "text": "UV 1.3 · Niedrig (0-2)"
+      "text": "UV 1.4 · Niedrig (0-2)"
     },
     "waldbrand": {
       "stufe": "GRUEN",
@@ -54,7 +54,7 @@
       "konfidenz": "Hoch",
       "boeen": 33.0,
       "wind_max": 20.0,
-      "uv_max": 1.3,
+      "uv_max": 1.4,
       "verdunstung": 0.5,
       "boden_prozent": 91
     },
@@ -78,7 +78,7 @@
       "konfidenz": "Hoch",
       "boeen": 8.0,
       "wind_max": 4.0,
-      "uv_max": 1.2,
+      "uv_max": 1.3,
       "verdunstung": 0.4,
       "boden_prozent": 86
     },
@@ -90,7 +90,7 @@
       "konfidenz": "Hoch",
       "boeen": 24.0,
       "wind_max": 12.0,
-      "uv_max": 1.4,
+      "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 84
     },
@@ -102,7 +102,7 @@
       "konfidenz": "Hoch",
       "boeen": 10.0,
       "wind_max": 4.0,
-      "uv_max": 1.4,
+      "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 84
     }
@@ -1307,7 +1307,7 @@
     "rain": 0.0,
     "temp": 5.2,
     "pressure": 1027.9,
-    "wind": 16.1,
+    "wind": 17.3,
     "gusts": 30.2,
     "press_drop": -1.0
   },
