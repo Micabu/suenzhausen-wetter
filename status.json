@@ -1,24 +1,24 @@
 {
-  "aktualisiert": "14.12.2026 13:48 Uhr",
-  "timestamp_iso": "2026-12-14T13:48:35.656372",
+  "aktualisiert": "14.12.2026 13:58 Uhr",
+  "timestamp_iso": "2026-12-14T13:58:40.030396",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 92% (aufnahmefähig), Regen 0.0mm/3h, Böen 35.3km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
-    "temp": 5.3,
+    "temp": 5.4,
     "temp_min": 4.7,
     "uv": 1.3,
-    "wind_kmh": 19.9,
+    "wind_kmh": 20.2,
     "wind_dir": "W",
     "verdunstung": 0.5,
-    "taupunkt": 3.3,
-    "luftfeuchte": 87,
+    "taupunkt": 3.6,
+    "luftfeuchte": 88,
     "regen_prob_3h": 100,
     "frost": false,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
-    "front_regen_6h": 0.8,
+    "front_regen_6h": 0.7,
     "boden_aufnahme": "Kritisch (kaum Aufnahme)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "5.3°C · Normal"
+      "text": "5.4°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
@@ -49,7 +49,7 @@
     {
       "tag": "Mon 14.12.",
       "t_min": 4.7,
-      "t_max": 7.4,
+      "t_max": 7.3,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "boeen": 35.0,
@@ -61,11 +61,11 @@
     {
       "tag": "Tue 15.12.",
       "t_min": 2.2,
-      "t_max": 8.4,
+      "t_max": 8.3,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 19.0,
-      "wind_max": 10.0,
+      "boeen": 17.0,
+      "wind_max": 9.0,
       "uv_max": 1.4,
       "verdunstung": 0.3,
       "boden_prozent": 89
@@ -136,18 +136,18 @@
         0.5,
         0.4,
         0.5,
-        0.6,
+        0.3,
         0.6,
         0.4,
-        0.4,
+        0.3,
         0.0,
         0.1,
         0.0,
+        0.0,
+        0.0,
+        0.1,
         0.2,
-        0.1,
-        0.1,
-        0.4,
-        0.9
+        0.0
       ],
       "Sektor West (Viehhausen)": [
         0.0,
@@ -162,18 +162,18 @@
         0.4,
         0.4,
         0.5,
-        0.4,
+        0.3,
         0.6,
         0.4,
-        0.4,
+        0.3,
         0.0,
         0.1,
         0.0,
-        0.1,
         0.0,
-        0.1,
-        0.4,
-        0.7
+        0.0,
+        0.2,
+        0.2,
+        0.0
       ],
       "Sektor Süd (Gremertshausen)": [
         0.0,
@@ -188,18 +188,18 @@
         0.5,
         0.4,
         0.5,
-        0.4,
+        0.3,
         0.6,
         0.4,
-        0.4,
+        0.3,
         0.0,
         0.1,
         0.0,
-        0.1,
+        0.0,
         0.0,
         0.1,
-        0.4,
-        0.7
+        0.2,
+        0.0
       ]
     },
     "boden": {
@@ -1293,11 +1293,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.30000000000000004,
-    "temp": 5.2,
-    "pressure": 1024.6,
-    "wind": 19.5,
-    "gusts": 33.5,
-    "press_drop": -0.4
+    "temp": 5.4,
+    "pressure": 1024.4,
+    "wind": 19.1,
+    "gusts": 33.8,
+    "press_drop": -0.2
   },
   "station_status": {
     "radar": true,
