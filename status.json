@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "14.12.2026 09:06 Uhr",
-  "timestamp_iso": "2026-12-14T09:06:35.082236",
+  "aktualisiert": "14.12.2026 09:16 Uhr",
+  "timestamp_iso": "2026-12-14T09:16:40.090875",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 92% (aufnahmefähig), Regen 0.0mm/3h, Böen 29.9km/h.",
@@ -1292,12 +1292,12 @@
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.1,
-    "temp": 4.6,
-    "pressure": 1023.2,
-    "wind": 17.3,
-    "gusts": 29.2,
-    "press_drop": -0.3
+    "rain": 0.0,
+    "temp": 4.7,
+    "pressure": 1023.4,
+    "wind": 16.9,
+    "gusts": 28.4,
+    "press_drop": -0.5
   },
   "station_status": {
     "radar": true,
