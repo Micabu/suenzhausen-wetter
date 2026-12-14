@@ -1,9 +1,9 @@
 {
-  "aktualisiert": "14.12.2026 15:49 Uhr",
-  "timestamp_iso": "2026-12-14T15:49:39.332861",
+  "aktualisiert": "14.12.2026 15:58 Uhr",
+  "timestamp_iso": "2026-12-14T15:58:26.922675",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (aufnahmefähig), Regen 0.0mm/3h, Böen 34.2km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.5mm/h (3h: 0.5mm), Böen 34.2km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
@@ -284,7 +284,7 @@
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 40,
+    "regen_wahrscheinlichkeit_prozent": 75,
     "ensemble_regen_prozent": 0,
     "regen_prozent": 6.2,
     "sturm_prozent": 36,
@@ -292,7 +292,7 @@
     "blitz_gewitter_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.0,
+    "regen_3h_mm": 0.5,
     "regen_dauer_std": 5,
     "bodensaettigung_prozent": 93,
     "max_boeen_kmh": 34.2
@@ -300,7 +300,7 @@
   "trichter_vergleich": {
     "Sünzhausen": {
       "regen_risiko_prozent": 6.1,
-      "regen_3h_mm": 0.0,
+      "regen_3h_mm": 0.5,
       "regen_1h_mm": 0.5,
       "regen_dauer_std": 5,
       "bodensaettigung_prozent": 93,
@@ -308,7 +308,7 @@
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 5.9,
-      "regen_3h_mm": 0.0,
+      "regen_3h_mm": 0.5,
       "regen_1h_mm": 0.5,
       "regen_dauer_std": 5,
       "bodensaettigung_prozent": 93,
@@ -316,7 +316,7 @@
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 6.2,
-      "regen_3h_mm": 0.0,
+      "regen_3h_mm": 0.5,
       "regen_1h_mm": 0.5,
       "regen_dauer_std": 5,
       "bodensaettigung_prozent": 93,
@@ -326,6 +326,24 @@
   "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797260306.91801,
+        "zeit": "14.12.2026 15:58 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.5mm/h (3h: 0.5mm), Böen 34.2km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.5mm/h (3h: 0.5mm), Böen 34.2km/h. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.5 mm/h (3h-Prognose: 0.5 mm, Front 6h: 0.4 mm) und bleibt unkritisch. Spürbarer Wind (34.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 93,
+          "regen_1h": 0.5,
+          "regen_3h": 0.5,
+          "boeen": 34.2,
+          "temp": 5.3,
+          "front_6h": 0.4
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797257349.387969,
         "zeit": "14.12.2026 15:09 Uhr",
@@ -341,9 +359,7 @@
           "temp": 5.3,
           "front_6h": 0.4
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797256138.8434837,
         "zeit": "14.12.2026 14:48 Uhr",
@@ -1271,28 +1287,12 @@
           "temp": -0.1,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797129381.8581896,
-        "zeit": "13.12.2026 03:36 Uhr",
-        "ampel": "ROT",
-        "titel": "AKUTE UNWETTERGEFAHR",
-        "begr": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)!",
-        "klartext": "Glatteis-Alarm: Akute Glatteis-/Eisregengefahr bei -0.1°C und Niederschlag (1.7mm/3h)! Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.0 mm/h (3h: 1.7 mm, Front 6h: 0.0 mm) unkritisch. Spürbarer Wind (30.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 1.7,
-          "boeen": 30.2,
-          "temp": -0.1,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.30000000000000004,
+    "rain": 0.5,
     "temp": 5.2,
     "pressure": 1025.4,
     "wind": 16.6,
