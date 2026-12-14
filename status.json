@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 00:13 Uhr",
-  "timestamp_iso": "2026-12-15T00:13:59.032989",
+  "aktualisiert": "15.12.2026 00:24 Uhr",
+  "timestamp_iso": "2026-12-15T00:24:05.197417",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.2mm/h (3h: 0.2mm), Böen 31.0km/h.",
@@ -60,7 +60,7 @@
     },
     {
       "tag": "Wed 16.12.",
-      "t_min": 0.9,
+      "t_min": 1.0,
       "t_max": 2.8,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
@@ -72,8 +72,8 @@
     },
     {
       "tag": "Thu 17.12.",
-      "t_min": 0.1,
-      "t_max": 7.0,
+      "t_min": -0.7,
+      "t_max": 6.4,
       "regen_ki": 0.1,
       "konfidenz": "Hoch",
       "boeen": 8.0,
@@ -84,24 +84,24 @@
     },
     {
       "tag": "Fri 18.12.",
-      "t_min": -0.3,
-      "t_max": 2.8,
+      "t_min": -0.7,
+      "t_max": 3.0,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 25.0,
+      "boeen": 24.0,
       "wind_max": 12.0,
       "uv_max": 1.4,
-      "verdunstung": 0.2,
+      "verdunstung": 0.3,
       "boden_prozent": 84
     },
     {
       "tag": "Sat 19.12.",
       "t_min": -0.8,
-      "t_max": 6.3,
+      "t_max": 3.5,
       "regen_ki": 0.0,
       "konfidenz": "Hoch",
-      "boeen": 11.0,
-      "wind_max": 5.0,
+      "boeen": 10.0,
+      "wind_max": 4.0,
       "uv_max": 1.4,
       "verdunstung": 0.3,
       "boden_prozent": 84
@@ -1306,10 +1306,10 @@
   "live": {
     "rain": 0.0,
     "temp": 5.2,
-    "pressure": 1027.8,
-    "wind": 15.3,
-    "gusts": 26.3,
-    "press_drop": -0.9
+    "pressure": 1027.9,
+    "wind": 16.1,
+    "gusts": 30.2,
+    "press_drop": -1.0
   },
   "station_status": {
     "radar": true,
