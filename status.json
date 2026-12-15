@@ -1,19 +1,19 @@
 {
-  "aktualisiert": "15.12.2026 22:57 Uhr",
-  "timestamp_iso": "2026-12-15T22:57:58.660802",
+  "aktualisiert": "15.12.2026 23:08 Uhr",
+  "timestamp_iso": "2026-12-15T23:08:05.746636",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Glättegefahr: Temperaturen um 0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "ki_begruendung": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "Glättegefahr: Temperaturen um 0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "spezial_warnung": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
-    "temp": 0.4,
+    "temp": 0.1,
     "temp_min": -1.7,
     "uv": 1.4,
-    "wind_kmh": 0.8,
-    "wind_dir": "WNW",
+    "wind_kmh": 1.1,
+    "wind_dir": "N",
     "verdunstung": 0.3,
-    "taupunkt": 0.4,
+    "taupunkt": 0.1,
     "luftfeuchte": 100,
     "regen_prob_3h": 0,
     "frost": true,
@@ -38,7 +38,7 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "0.4°C · Normal"
+      "text": "0.1°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
@@ -58,7 +58,7 @@
       "wind_max": 4.0,
       "wind_dir": "OSO",
       "sonne_std": 6.1,
-      "druck_hpa": 1028.6,
+      "druck_hpa": 1028.3,
       "uv_max": 1.4,
       "verdunstung": 0.3,
       "boden_prozent": 87
@@ -75,7 +75,7 @@
       "wind_max": 4.0,
       "wind_dir": "OSO",
       "sonne_std": 0.5,
-      "druck_hpa": 1021.0,
+      "druck_hpa": 1020.7,
       "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 85
@@ -85,14 +85,14 @@
       "datum_iso": "2026-12-17",
       "t_min": -0.0,
       "t_max": 4.0,
-      "regen_ki": 0.1,
+      "regen_ki": 0.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 25.0,
       "wind_max": 13.0,
       "wind_dir": "O",
       "sonne_std": 0.2,
-      "druck_hpa": 1011.3,
+      "druck_hpa": 1011.0,
       "uv_max": 0.9,
       "verdunstung": 0.2,
       "boden_prozent": 84
@@ -109,7 +109,7 @@
       "wind_max": 6.0,
       "wind_dir": "O",
       "sonne_std": 7.0,
-      "druck_hpa": 1006.0,
+      "druck_hpa": 1005.7,
       "uv_max": 1.3,
       "verdunstung": 0.4,
       "boden_prozent": 83
@@ -126,7 +126,7 @@
       "wind_max": 16.0,
       "wind_dir": "O",
       "sonne_std": 7.9,
-      "druck_hpa": 999.5,
+      "druck_hpa": 999.6,
       "uv_max": 1.1,
       "verdunstung": 0.7,
       "boden_prozent": 82
@@ -145,23 +145,11 @@
       "wind_max": 4.0,
       "wind_dir": "OSO",
       "sonne_std": 6.1,
-      "druck_hpa": 1028.6,
+      "druck_hpa": 1028.3,
       "uv_max": 1.4,
       "verdunstung": 0.3,
       "boden_prozent": 87,
       "hourly": [
-        {
-          "time": "22:00",
-          "temp": 0.4,
-          "dew": 0.4,
-          "humidity": 100,
-          "precip": 0.0,
-          "precip_prob": 0,
-          "wind": 0.8,
-          "gusts": 1.8,
-          "wind_dir": "WNW",
-          "pressure": 1031.0
-        },
         {
           "time": "23:00",
           "temp": 0.1,
@@ -437,6 +425,18 @@
           "gusts": 4.3,
           "wind_dir": "ONO",
           "pressure": 1024.8
+        },
+        {
+          "time": "22:00",
+          "temp": -0.7,
+          "dew": -0.7,
+          "humidity": 100,
+          "precip": 0.0,
+          "precip_prob": 0,
+          "wind": 2.4,
+          "gusts": 4.0,
+          "wind_dir": "ONO",
+          "pressure": 1024.4
         }
       ]
     },
@@ -452,23 +452,11 @@
       "wind_max": 4.0,
       "wind_dir": "OSO",
       "sonne_std": 0.5,
-      "druck_hpa": 1021.0,
+      "druck_hpa": 1020.7,
       "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 85,
       "hourly": [
-        {
-          "time": "22:00",
-          "temp": -0.7,
-          "dew": -0.7,
-          "humidity": 100,
-          "precip": 0.0,
-          "precip_prob": 0,
-          "wind": 2.4,
-          "gusts": 4.0,
-          "wind_dir": "ONO",
-          "pressure": 1024.4
-        },
         {
           "time": "23:00",
           "temp": -0.7,
@@ -744,26 +732,7 @@
           "gusts": 7.9,
           "wind_dir": "O",
           "pressure": 1018.0
-        }
-      ]
-    },
-    {
-      "tag": "Thu 17.12.",
-      "datum_iso": "2026-12-17",
-      "t_min": -0.0,
-      "t_max": 4.0,
-      "regen_ki": 0.1,
-      "konfidenz": "Hoch",
-      "treffsicherheit_balken": 4,
-      "boeen": 25.0,
-      "wind_max": 13.0,
-      "wind_dir": "O",
-      "sonne_std": 0.2,
-      "druck_hpa": 1011.3,
-      "uv_max": 0.9,
-      "verdunstung": 0.2,
-      "boden_prozent": 84,
-      "hourly": [
+        },
         {
           "time": "22:00",
           "temp": 0.7,
@@ -775,7 +744,26 @@
           "gusts": 7.9,
           "wind_dir": "O",
           "pressure": 1017.6
-        },
+        }
+      ]
+    },
+    {
+      "tag": "Thu 17.12.",
+      "datum_iso": "2026-12-17",
+      "t_min": -0.0,
+      "t_max": 4.0,
+      "regen_ki": 0.2,
+      "konfidenz": "Hoch",
+      "treffsicherheit_balken": 4,
+      "boeen": 25.0,
+      "wind_max": 13.0,
+      "wind_dir": "O",
+      "sonne_std": 0.2,
+      "druck_hpa": 1011.0,
+      "uv_max": 0.9,
+      "verdunstung": 0.2,
+      "boden_prozent": 84,
+      "hourly": [
         {
           "time": "23:00",
           "temp": 0.7,
@@ -1051,6 +1039,18 @@
           "gusts": 6.5,
           "wind_dir": "WSW",
           "pressure": 1009.2
+        },
+        {
+          "time": "22:00",
+          "temp": 0.5,
+          "dew": -0.2,
+          "humidity": 95,
+          "precip": 0.0,
+          "precip_prob": 0,
+          "wind": 3.2,
+          "gusts": 6.5,
+          "wind_dir": "W",
+          "pressure": 1009.4
         }
       ]
     },
@@ -1066,23 +1066,11 @@
       "wind_max": 6.0,
       "wind_dir": "O",
       "sonne_std": 7.0,
-      "druck_hpa": 1006.0,
+      "druck_hpa": 1005.7,
       "uv_max": 1.3,
       "verdunstung": 0.4,
       "boden_prozent": 83,
       "hourly": [
-        {
-          "time": "22:00",
-          "temp": 0.5,
-          "dew": -0.2,
-          "humidity": 95,
-          "precip": 0.0,
-          "precip_prob": 0,
-          "wind": 3.2,
-          "gusts": 6.5,
-          "wind_dir": "W",
-          "pressure": 1009.4
-        },
         {
           "time": "23:00",
           "temp": 0.5,
@@ -1358,6 +1346,18 @@
           "gusts": 6.1,
           "wind_dir": "ONO",
           "pressure": 1001.5
+        },
+        {
+          "time": "22:00",
+          "temp": 3.0,
+          "dew": 0.5,
+          "humidity": 84,
+          "precip": 0.0,
+          "precip_prob": 0,
+          "wind": 2.6,
+          "gusts": 6.1,
+          "wind_dir": "NO",
+          "pressure": 1001.5
         }
       ]
     },
@@ -1373,23 +1373,11 @@
       "wind_max": 16.0,
       "wind_dir": "O",
       "sonne_std": 7.9,
-      "druck_hpa": 999.5,
+      "druck_hpa": 999.6,
       "uv_max": 1.1,
       "verdunstung": 0.7,
       "boden_prozent": 82,
       "hourly": [
-        {
-          "time": "22:00",
-          "temp": 3.0,
-          "dew": 0.5,
-          "humidity": 84,
-          "precip": 0.0,
-          "precip_prob": 0,
-          "wind": 2.6,
-          "gusts": 6.1,
-          "wind_dir": "NO",
-          "pressure": 1001.5
-        },
         {
           "time": "23:00",
           "temp": 2.9,
@@ -1665,26 +1653,7 @@
           "gusts": 20.9,
           "wind_dir": "WSW",
           "pressure": 1003.3
-        }
-      ]
-    },
-    {
-      "tag": "Sun 20.12.",
-      "datum_iso": "2026-12-20",
-      "t_min": 0.6,
-      "t_max": 7.0,
-      "regen_ki": 0.0,
-      "konfidenz": "Hoch",
-      "treffsicherheit_balken": 2,
-      "boeen": 21.0,
-      "wind_max": 12.0,
-      "wind_dir": "SW",
-      "sonne_std": 6.4,
-      "druck_hpa": 1008.5,
-      "uv_max": 0.3,
-      "verdunstung": 0.4,
-      "boden_prozent": 83,
-      "hourly": [
+        },
         {
           "time": "22:00",
           "temp": 2.9,
@@ -1696,7 +1665,26 @@
           "gusts": 20.9,
           "wind_dir": "WSW",
           "pressure": 1004.1
-        },
+        }
+      ]
+    },
+    {
+      "tag": "Sun 20.12.",
+      "datum_iso": "2026-12-20",
+      "t_min": 0.0,
+      "t_max": 7.0,
+      "regen_ki": 0.0,
+      "konfidenz": "Hoch",
+      "treffsicherheit_balken": 2,
+      "boeen": 19.0,
+      "wind_max": 11.0,
+      "wind_dir": "SW",
+      "sonne_std": 6.4,
+      "druck_hpa": 1008.8,
+      "uv_max": 0.3,
+      "verdunstung": 0.4,
+      "boden_prozent": 83,
+      "hourly": [
         {
           "time": "23:00",
           "temp": 2.9,
@@ -1972,6 +1960,18 @@
           "gusts": 3.6,
           "wind_dir": "SO",
           "pressure": 1010.2
+        },
+        {
+          "time": "22:00",
+          "temp": 0.0,
+          "dew": -0.1,
+          "humidity": 99,
+          "precip": 0.0,
+          "precip_prob": 26,
+          "wind": 2.3,
+          "gusts": 3.6,
+          "wind_dir": "SO",
+          "pressure": 1009.9
         }
       ]
     }
@@ -1995,7 +1995,6 @@
   },
   "chart_24h": {
     "labels": [
-      "11:00",
       "12:00",
       "13:00",
       "14:00",
@@ -2018,7 +2017,8 @@
       "07:00",
       "08:00",
       "09:00",
-      "10:00"
+      "10:00",
+      "11:00"
     ],
     "regen": {
       "Sünzhausen": [
@@ -2259,7 +2259,6 @@
     "boden": {
       "Sünzhausen": [
         90,
-        90,
         89,
         89,
         89,
@@ -2277,6 +2276,7 @@
         88,
         88,
         88,
+        87,
         87,
         87,
         87,
@@ -2285,7 +2285,6 @@
       ],
       "Sektor Nord (Paunzhausen)": [
         92,
-        92,
         90,
         90,
         90,
@@ -2299,6 +2298,7 @@
         89,
         89,
         89,
+        88,
         88,
         88,
         88,
@@ -2310,7 +2310,6 @@
         88
       ],
       "Sektor Ost (Weihenstephan)": [
-        92,
         91,
         91,
         91,
@@ -2333,11 +2332,11 @@
         89,
         89,
         89,
-        89
+        89,
+        88
       ],
       "Sektor Süd (Gremertshausen)": [
         90,
-        90,
         89,
         89,
         89,
@@ -2355,6 +2354,7 @@
         88,
         88,
         88,
+        87,
         87,
         87,
         87,
@@ -2363,7 +2363,6 @@
       ],
       "Sektor West (Viehhausen)": [
         90,
-        90,
         89,
         89,
         89,
@@ -2381,6 +2380,7 @@
         88,
         88,
         88,
+        87,
         87,
         87,
         87,
@@ -2390,7 +2390,6 @@
       "Fern NW (Pfaffenhofen)": [
         91,
         91,
-        91,
         90,
         90,
         90,
@@ -2402,6 +2401,7 @@
         90,
         90,
         90,
+        89,
         89,
         89,
         89,
@@ -2415,7 +2415,6 @@
       ],
       "Fern NO (Au Hallertau)": [
         92,
-        92,
         91,
         91,
         90,
@@ -2428,6 +2427,7 @@
         90,
         90,
         90,
+        89,
         89,
         89,
         89,
@@ -2441,7 +2441,6 @@
       ],
       "Fern SO (Moosburg)": [
         94,
-        94,
         92,
         91,
         91,
@@ -2463,10 +2462,10 @@
         89,
         89,
         89,
+        89,
         89
       ],
       "Fern SW (Petershausen)": [
-        90,
         90,
         88,
         88,
@@ -2489,6 +2488,7 @@
         87,
         87,
         86,
+        86,
         86
       ]
     }
@@ -2496,7 +2496,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 0,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 20.2,
+    "regen_prozent": 19.9,
     "sturm_prozent": 8,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
@@ -2515,7 +2515,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 88,
-      "boeen_kmh": 2.9
+      "boeen_kmh": 4.3
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 18.4,
@@ -2526,12 +2526,12 @@
       "boeen_kmh": 3.6
     },
     "Sektor Ost (Weihenstephan)": {
-      "regen_risiko_prozent": 19.6,
+      "regen_risiko_prozent": 19.3,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
-      "boeen_kmh": 3.6
+      "boeen_kmh": 5.4
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 17.6,
@@ -2539,7 +2539,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 88,
-      "boeen_kmh": 2.9
+      "boeen_kmh": 4.3
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 17.6,
@@ -2547,10 +2547,10 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 88,
-      "boeen_kmh": 3.2
+      "boeen_kmh": 3.6
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 19.6,
+      "regen_risiko_prozent": 19.3,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
@@ -2558,7 +2558,7 @@
       "boeen_kmh": 7.6
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 19.6,
+      "regen_risiko_prozent": 19.3,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
@@ -2566,15 +2566,15 @@
       "boeen_kmh": 6.5
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 20.2,
+      "regen_risiko_prozent": 19.9,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 90,
-      "boeen_kmh": 4.7
+      "boeen_kmh": 4.0
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 16.8,
+      "regen_risiko_prozent": 16.5,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
@@ -2585,6 +2585,40 @@
   "dwd_warnungen_freising": [],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797372484.700547,
+        "zeit": "15.12.2026 23:08 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": 0.1,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
+        "ts": 1797372484.696429,
+        "zeit": "15.12.2026 23:08 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": 0.1,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797371878.6566448,
         "zeit": "15.12.2026 22:57 Uhr",
@@ -2600,9 +2634,7 @@
           "temp": 0.4,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797371878.652517,
         "zeit": "15.12.2026 22:57 Uhr",
@@ -3514,49 +3546,17 @@
           "temp": 8.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797349545.1270602,
-        "zeit": "15.12.2026 16:45 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 6.1,
-          "temp": 8.3,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797348940.8367195,
-        "zeit": "15.12.2026 16:35 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
-        "klartext": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 6.1,
-          "temp": 8.3,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.2,
-    "pressure": 1030.8,
+    "temp": 0.1,
+    "pressure": 1030.7,
     "wind": 1.1,
     "gusts": 1.1,
-    "press_drop": 0.0
+    "press_drop": 0.2
   },
   "station_status": {
     "radar": true,
@@ -3588,7 +3588,7 @@
       "min_cm": 35,
       "max_cm": 150,
       "trend": "fallend",
-      "diff_cm": -8.0
+      "diff_cm": -5.0
     },
     "Amper (Inkofen)": {
       "cm": 78.0,
