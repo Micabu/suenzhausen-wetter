@@ -1,10 +1,12 @@
-import subprocess, json, os, shutil
+import subprocess, json, os
 from datetime import datetime
 
 BASE = "/config/suenzhausen_ki"
 VENV = f"{BASE}/venv/bin/python"
-MODEL_PATH = f"{BASE}/model.json"
-HA_MODEL_PATH = "/config/custom_components/unwetter_ki/model.json"
+# FIX K5: Trainiertes Modell liegt in /config/unwetter_ki_daten (außerhalb Git-Klon & custom_components),
+# die Komponente liest es direkt von dort. Kein "git reset --hard"/HACS-Update überschreibt es mehr.
+DATEN_DIR = "/config/unwetter_ki_daten"
+MODEL_PATH = f"{DATEN_DIR}/model.json"
 LOG_DATEI = "/config/.storage/unwetter_ki_lern_log.json"
 SETTINGS_PATH = "/config/.storage/unwetter_ki_settings.json"
 JUSTAGE_PATH = "/config/.storage/unwetter_ki_ki_justage.json"
@@ -37,10 +39,10 @@ def calc_ki_justage(model, s):
     }
 
 try:
+    os.makedirs(DATEN_DIR, exist_ok=True)
     old_model = json.load(open(MODEL_PATH)) if os.path.exists(MODEL_PATH) else None
     run_step([VENV, f"{BASE}/export_data.py"])
     run_step([VENV, f"{BASE}/train.py", f"{BASE}/daten.csv", MODEL_PATH])
-    shutil.copy2(MODEL_PATH, HA_MODEL_PATH)
     table_output = run_step([VENV, f"{BASE}/evaluate.py", f"{BASE}/daten.csv"]).stdout
     new_model = json.load(open(MODEL_PATH)) if os.path.exists(MODEL_PATH) else {}
     settings = json.load(open(SETTINGS_PATH)) if os.path.exists(SETTINGS_PATH) else {}

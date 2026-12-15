@@ -6,7 +6,7 @@ import numpy as np
 def load(path):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
-    names = [k for k in rows[0] if k not in ("datum", "label")]
+    names = [k for k in rows[0] if k not in ("datum", "time", "label")]
     X = np.array([[float(r[k]) for k in names] for r in rows])
     y = np.array([float(r["label"]) for r in rows])
     return names, X, y

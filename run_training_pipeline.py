@@ -10,7 +10,8 @@ try:
     # 1. Daten exportieren
     subprocess.run([venv, f"{base}/export_data.py"], check=True, capture_output=True)
     # 2. Modell trainieren
-    subprocess.run([venv, f"{base}/train.py", f"{base}/daten.csv", f"{base}/model.json"], check=True, capture_output=True)
+    # FIX K5: Modell nach /config/unwetter_ki_daten (wird von der Komponente gelesen)
+    subprocess.run([venv, f"{base}/train.py", f"{base}/daten.csv", "/config/unwetter_ki_daten/model.json"], check=True, capture_output=True)
     # 3. AUC berechnen
     res = subprocess.run([venv, f"{base}/evaluate.py", f"{base}/daten.csv"], check=True, capture_output=True, text=True)
     
