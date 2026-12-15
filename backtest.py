@@ -22,7 +22,14 @@ EREIGNISSE = [  # (Name, Start, Ende) – auch nicht gelabelte Vergleichstage 20
     ("Starkregen Sep 2024 (1)", "2024-09-01", "2024-09-02"),
     ("Starkregen Sep 2024 (2)", "2024-09-23", "2024-09-24"),
 ]
-S = {"boden_schwelle": 80.0, "regen_hinweis": 10.0, "regen_1h_alarm": 20.0, "regen_alarm": 28.0, "empfindlichkeit": 50.0}
+S = {"boden_schwelle": 80.0, "regen_hinweis": 10.0, "regen_1h_alarm": 20.0, "regen_alarm": 28.0, "empfindlichkeit": 50.0,
+     "dauerregen_hinweis": 30.0, "dauerregen_alarm": 45.0}
+ALT = "--alt" in sys.argv  # alte Logik (Boden/0.42, ohne Dauerregen-Regel) zum Vergleich
+
+
+def boden_pct(sm):
+    """Wie in der Komponente: 0.15 m³/m³ = 0 % (trocken), 0.45 = 100 % (gesättigt). Alt: sm/0.42."""
+    return min(100, max(0, round(sm / 0.42 * 100))) if ALT else min(100, max(0, round((sm - 0.15) / 0.30 * 100)))
 
 
 def lade(pfad):
@@ -42,14 +49,16 @@ def ki_prob(d, feats, maske_test):
     return 1 / (1 + np.exp(-((X - mean) / scale @ coef + b)))
 
 
-def ampel(r1, r3, soil, risiko):
-    saett = min(100, max(0, round(soil / 0.42 * 100)))
+def ampel(r1, r3, soil, risiko, r24=0.0):
+    saett = boden_pct(soil)
     voll = saett >= S["boden_schwelle"]
     eff1 = 12.0 if voll else S["regen_1h_alarm"]
     eff3 = 18.0 if voll else S["regen_alarm"]
-    if r1 >= eff1 or r3 >= eff3 or (risiko >= 80 and (r3 >= 8 or r1 >= 5)):
+    dauer_rot = not ALT and voll and r24 >= S["dauerregen_alarm"]
+    dauer_gelb = not ALT and voll and r24 >= S["dauerregen_hinweis"]
+    if r1 >= eff1 or r3 >= eff3 or dauer_rot or (risiko >= 80 and (r3 >= 8 or r1 >= 5)):
         return "ROT", saett
-    if r3 >= S["regen_hinweis"] or r1 >= 12 or risiko >= 70:
+    if r3 >= S["regen_hinweis"] or r1 >= 12 or dauer_gelb or risiko >= 70:
         return "GELB", saett
     return "GRUEN", saett
 
@@ -64,7 +73,7 @@ def bewerte(d, feats):
     rest = d.prob.isna().to_numpy()
     d.loc[rest, "prob"] = ki_prob(d, feats, np.zeros(len(d), bool))[rest]
     d["risiko"] = (d.prob * 100 * S["empfindlichkeit"] / 50).clip(upper=100).round(1)
-    erg = d.apply(lambda r: ampel(r.rain_1h, r.rain_3h, r.soil_moisture_0, r.risiko), axis=1)
+    erg = d.apply(lambda r: ampel(r.rain_1h, r.rain_3h, r.soil_moisture_0, r.risiko, r.get("rain_24h", 0.0)), axis=1)
     d["ampel"], d["boden_pct"] = [e[0] for e in erg], [e[1] for e in erg]
     return d
 
@@ -86,4 +95,4 @@ def main(pfad="daten.csv"):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:2])
+    main(*[a for a in sys.argv[1:2] if not a.startswith("--")])
