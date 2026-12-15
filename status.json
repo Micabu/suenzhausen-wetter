@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 12:24 Uhr",
-  "timestamp_iso": "2026-12-15T12:24:33.976222",
+  "aktualisiert": "15.12.2026 12:34 Uhr",
+  "timestamp_iso": "2026-12-15T12:34:39.713642",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -93,7 +93,7 @@
       "wind_dir": "O",
       "sonne_std": 3.1,
       "druck_hpa": 1014.7,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 84
     },
@@ -110,7 +110,7 @@
       "wind_dir": "O",
       "sonne_std": 3.0,
       "druck_hpa": 1004.0,
-      "uv_max": 1.0,
+      "uv_max": 0.8,
       "verdunstung": 0.3,
       "boden_prozent": 83
     },
@@ -127,7 +127,7 @@
       "wind_dir": "NO",
       "sonne_std": 2.8,
       "druck_hpa": 996.6,
-      "uv_max": 1.2,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 82
     }
@@ -760,7 +760,7 @@
       "wind_dir": "O",
       "sonne_std": 3.1,
       "druck_hpa": 1014.7,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 84,
       "hourly": [
@@ -1067,7 +1067,7 @@
       "wind_dir": "O",
       "sonne_std": 3.0,
       "druck_hpa": 1004.0,
-      "uv_max": 1.0,
+      "uv_max": 0.8,
       "verdunstung": 0.3,
       "boden_prozent": 83,
       "hourly": [
@@ -1374,7 +1374,7 @@
       "wind_dir": "NO",
       "sonne_std": 2.8,
       "druck_hpa": 996.6,
-      "uv_max": 1.2,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 82,
       "hourly": [
@@ -1681,7 +1681,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1003.4,
-      "uv_max": 1.0,
+      "uv_max": 1.1,
       "verdunstung": 0.2,
       "boden_prozent": 91,
       "hourly": [
@@ -2226,8 +2226,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797333873.971993,
-        "zeit": "15.12.2026 12:24 Uhr",
+        "ts": 1797334478.6175447,
+        "zeit": "15.12.2026 12:34 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -2243,6 +2243,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797334478.613946,
+        "zeit": "15.12.2026 12:34 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 21.2km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 21.2km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (21.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 21.2,
+          "temp": 8.1,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797333873.971993,
+        "zeit": "15.12.2026 12:24 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+        "klartext": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (21.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 21.2,
+          "temp": 8.1,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797333873.967886,
         "zeit": "15.12.2026 12:24 Uhr",
@@ -3154,49 +3186,17 @@
           "temp": 5.3,
           "front_6h": 0.8
         }
-      },
-      {
-        "ts": 1797292465.919062,
-        "zeit": "15.12.2026 00:54 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.1mm/h (3h: 0.1mm), Böen 31.7km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.1mm/h (3h: 0.1mm), Böen 31.7km/h. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.1 mm/h (3h-Prognose: 0.1 mm, Front 6h: 0.8 mm) und bleibt unkritisch. Spürbarer Wind (31.7 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 93,
-          "regen_1h": 0.1,
-          "regen_3h": 0.1,
-          "boeen": 31.7,
-          "temp": 5.2,
-          "front_6h": 0.8
-        }
-      },
-      {
-        "ts": 1797289431.4953666,
-        "zeit": "15.12.2026 00:03 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.2mm/h (3h: 0.2mm), Böen 31.0km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.2mm/h (3h: 0.2mm), Böen 31.0km/h. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.2 mm/h (3h-Prognose: 0.2 mm, Front 6h: 0.9 mm) und bleibt unkritisch. Spürbarer Wind (31.0 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 93,
-          "regen_1h": 0.2,
-          "regen_3h": 0.2,
-          "boeen": 31.0,
-          "temp": 5.2,
-          "front_6h": 0.9
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 8.3,
-    "pressure": 1029.6,
-    "wind": 11.2,
+    "temp": 8.5,
+    "pressure": 1029.7,
+    "wind": 10.8,
     "gusts": 20.5,
-    "press_drop": 0.2
+    "press_drop": 0.1
   },
   "station_status": {
     "radar": true,
@@ -3221,5 +3221,11 @@
       "diff_cm": -1.0
     }
   },
-  "nachbar_warnungen": []
+  "nachbar_warnungen": [
+    "Dachau: FROST",
+    "Pfaffenhofen: FROST",
+    "Erding: FROST",
+    "Landshut: FROST",
+    "München-Nord: FROST"
+  ]
 }
