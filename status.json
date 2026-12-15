@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 22:27 Uhr",
-  "timestamp_iso": "2026-12-15T22:27:18.850142",
+  "aktualisiert": "15.12.2026 22:37 Uhr",
+  "timestamp_iso": "2026-12-15T22:37:46.427247",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um 0.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2336,30 +2336,30 @@
         89
       ],
       "Sektor Süd (Gremertshausen)": [
-        90,
-        90,
-        89,
-        89,
-        89,
-        89,
-        89,
-        89,
-        89,
-        88,
-        88,
-        88,
-        88,
-        88,
-        88,
-        88,
-        88,
-        88,
-        88,
-        87,
-        87,
-        87,
-        87,
-        87
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "Sektor West (Viehhausen)": [
         90,
@@ -2534,12 +2534,12 @@
       "boeen_kmh": 4.7
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 17.6,
+      "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 88,
-      "boeen_kmh": 4.0
+      "bodensaettigung_prozent": 0,
+      "boeen_kmh": 0.0
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 17.6,
@@ -2586,8 +2586,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797370037.7524655,
-        "zeit": "15.12.2026 22:27 Uhr",
+        "ts": 1797370666.4224012,
+        "zeit": "15.12.2026 22:37 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Glättegefahr: Temperaturen um 0.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2603,6 +2603,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797370666.4185526,
+        "zeit": "15.12.2026 22:37 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.5km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.5km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.5 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 6.5,
+          "temp": 0.5,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797370037.7524655,
+        "zeit": "15.12.2026 22:27 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Temperaturen um 0.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Temperaturen um 0.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.5 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 6.5,
+          "temp": 0.5,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797370037.7472808,
         "zeit": "15.12.2026 22:27 Uhr",
@@ -3514,49 +3546,17 @@
           "temp": 8.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797347765.293085,
-        "zeit": "15.12.2026 16:16 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 6.1,
-          "temp": 8.3,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797347157.2297218,
-        "zeit": "15.12.2026 16:05 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
-        "klartext": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 6.1,
-          "temp": 8.3,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.4,
-    "pressure": 1030.6,
-    "wind": 0.5,
+    "temp": 0.3,
+    "pressure": 1030.7,
+    "wind": 0.8,
     "gusts": 3.2,
-    "press_drop": 0.2
+    "press_drop": 0.1
   },
   "station_status": {
     "radar": true,
