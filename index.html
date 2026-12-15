@@ -368,7 +368,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 const m = tv["Sünzhausen"]||{};
                 const merc = (la, lo) => { const r = la * Math.PI / 180; return [(lo + 180) / 360 * 262144, (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 262144]; };
                 const [mx0, my0] = merc(48.4235, 11.6885);
-                const toXY = (la, lo) => { const [px, py] = merc(la, lo); return [170 + (px - mx0), 152 + (py - my0)]; };
+                const toXY = (la, lo) => { const [px, py] = merc(la, lo); return [170 + (px - mx0) * 0.82, 152 + (py - my0) * 0.82]; };
                 const inner = [["N","Sektor Nord (Paunzhausen)","Paunzhausen",48.4680,11.6780],["O","Sektor Ost (Weihenstephan)","Weihenstephan",48.4050,11.7450],["S","Sektor Süd (Gremertshausen)","Gremertshausen",48.3820,11.6750],["W","Sektor West (Viehhausen)","Viehhausen",48.4250,11.6250]];
                 const outer = [["NW","Fern NW (Pfaffenhofen)","Pfaffenhofen",48.5280,11.5150],["NO","Fern NO (Au Hallertau)","Au Hallertau",48.5560,11.7420],["SO","Fern SO (Moosburg)","Moosburg",48.4680,11.9350],["SW","Fern SW (Petershausen)","Petershausen",48.4100,11.4720]];
                 const allPts = [...inner, ...outer];
@@ -376,7 +376,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 const actDirs = allPts.filter(([_,key]) => { const o = tv[key]||{}; return (o.regen_3h_mm||0) > (m.regen_3h_mm||0) + 1.5 || (o.regen_1h_mm||0) >= 2.0; }).map(([dir]) => dir);
                 document.getElementById("tr-status").innerHTML = actDirs.length ? `<span style="color:#fbbf24;font-weight:800;">⚡ Zulauf: ${actDirs.join(" · ")}</span>` : `<span style="color:#34d399;font-weight:700;">✅ 5km &amp; 14km Ruhig</span>`;
                 const host = ["tile", "openstreetmap", "org"].join(".");
-                const tiles = [544,545,546].flatMap(tx => [351,352,353].map(ty => `<img src="https://${host}/10/${tx}/${ty}.png" style="position:absolute;left:${((tx*256 - mx0 + 170)/3.4).toFixed(2)}%;top:${((ty*256 - my0 + 152)/3.04).toFixed(2)}%;width:75.3%;height:84.2%;filter:invert(92%) hue-rotate(185deg) brightness(86%) contrast(108%);opacity:0.8;pointer-events:none;"/>`)).join("");
+                const tiles = [544,545,546].flatMap(tx => [351,352,353].map(ty => `<img src="https://${host}/10/${tx}/${ty}.png" style="position:absolute;left:${(((tx*256 - mx0)*0.82 + 170)/3.4).toFixed(2)}%;top:${(((ty*256 - my0)*0.82 + 152)/3.04).toFixed(2)}%;width:61.7%;height:69.1%;filter:invert(92%) hue-rotate(185deg) brightness(86%) contrast(108%);opacity:0.8;pointer-events:none;"/>`)).join("");
                 const drawNode = ([dir,key,lbl,la,lo], isOut) => {
                     const [cx, cy] = toXY(la, lo), o = tv[key]||{}, act = actDirs.includes(dir), sc = col(o), sel = k === key, rad = isOut ? 14 : 15.5;
                     const ty = (dir==="N"||dir==="NW"||dir==="NO") ? cy - rad - 4 : cy + rad + 9.5;
