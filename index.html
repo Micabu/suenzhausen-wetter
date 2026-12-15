@@ -66,11 +66,22 @@ section{margin-top:clamp(18px,2.6vw,28px)}
 .orb{width:clamp(108px,22vw,150px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
 background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--amp) 85%,#fff),var(--amp) 45%,color-mix(in srgb,var(--amp) 50%,#000) 100%);
 box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px color-mix(in srgb,var(--amp) 55%,transparent)}
-.orb::before,.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--amp);opacity:0;animation:ripple 3s ease-out infinite}
-.orb::after{animation-delay:1.5s}
-@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.22);opacity:0}}
-.orb b{font:700 clamp(17px,3.4vw,22px)/1 var(--head);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35);letter-spacing:.02em}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.orb b{position:absolute;left:0;right:0;bottom:17%;text-align:center;font:700 clamp(12px,2.2vw,14px)/1 var(--head);color:#fff;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .GELB .orb b{color:#1a1405;text-shadow:none}
+.orb::before,.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--amp);opacity:0;pointer-events:none}
+/* Puls je Stufe: Gruen ruhig, Gelb kraeftig, Rot nervoes, Grau Stillstand */
+.GRUEN .orb{animation:pG 4.5s ease-in-out infinite}.GRUEN .orb::before,.GRUEN .orb::after{animation:rip 4.5s ease-out infinite}.GRUEN .orb::after{animation-delay:2.25s}
+.GELB .orb{animation:pY 2s ease-in-out infinite}.GELB .orb::before,.GELB .orb::after{animation:ripY 2s ease-out infinite}.GELB .orb::after{animation-delay:1s}
+.ROT .orb{animation:pR .62s linear infinite}.ROT .orb::before,.ROT .orb::after{animation:ripR .9s ease-out infinite}.ROT .orb::after{animation-delay:.45s}
+#ampel-card.STALE .orb,#ampel-card.STALE .orb::before,#ampel-card.STALE .orb::after{animation:none!important}
+#ampel-card.STALE .orb{filter:grayscale(1) brightness(.8);box-shadow:0 0 0 8px rgba(124,135,150,.12)}
+@keyframes pG{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes pY{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes pR{0%{transform:scale(1) translate(0,0)}15%{transform:scale(1.07) translate(1px,-1px)}30%{transform:scale(.98) translate(-1px,1px)}45%{transform:scale(1.06) translate(1px,1px)}60%{transform:scale(1) translate(-1px,0)}80%{transform:scale(1.04) translate(0,-1px)}100%{transform:scale(1) translate(0,0)}}
+@keyframes rip{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.15);opacity:0}}
+@keyframes ripY{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+@keyframes ripR{0%{transform:scale(1);opacity:.95;border-width:3px}100%{transform:scale(1.3);opacity:0;border-width:1px}}
 .stufe{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:color-mix(in srgb,var(--amp) 70%,#fff)}
 .lamp{display:inline-flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
 .lamp i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
@@ -229,7 +240,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 <section class="hero g2 wide">
  <div id="ampel-card" class="panel GRUEN">
   <div class="ampel-in">
-   <div class="orb" aria-hidden="true"><b id="orb-txt">…</b></div>
+   <div class="orb" aria-hidden="true"><svg id="orb-svg" viewBox="0 0 100 100"><defs><clipPath id="kiClip"><text x="50" y="62" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="50" letter-spacing="-1">KI</text></clipPath></defs>
+<path d="M0 84 L8 84 L8 78 L13 74 L18 78 L18 84 L24 84 L24 76 L30 71 L36 76 L36 84 L44 84 L44 70 L46.5 61 L49 70 L49 84 L55 84 L55 77 L61 72 L67 77 L67 84 L73 84 L73 79 L78 75 L83 79 L83 84 L100 84 L100 100 L0 100 Z" fill="rgba(0,0,0,.2)" transform="translate(0,4)"/>
+<path d="M0 88 Q12 85 25 88 T50 88 T75 88 T100 88 L100 100 L0 100 Z" fill="rgba(255,255,255,.12)"><animateTransform attributeName="transform" type="translate" values="0 0;-6 0;0 0" dur="6s" repeatCount="indefinite"/></path>
+<text x="50" y="62" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="50" letter-spacing="-1" fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".8">KI</text>
+<g clip-path="url(#kiClip)"><g id="ki-fill" transform="translate(0,40)"><path d="M-100 30 Q-87.5 26 -75 30 T-50 30 T-25 30 T0 30 T25 30 T50 30 T75 30 T100 30 T125 30 T150 30 T175 30 T200 30 L200 120 L-100 120 Z" fill="rgba(255,255,255,.42)"><animateTransform attributeName="transform" type="translate" values="0 0;50 0" dur="3s" repeatCount="indefinite"/></path></g></g>
+</svg><b id="orb-txt">…</b></div>
    <div>
     <div class="stufe"><span class="lamp"><i class="lg"></i><i class="ly"></i><i class="lr"></i></span><span id="amp-stufe">Lage wird geprüft</span></div>
     <h1 id="status-titel">Prüfe Lage…</h1>
@@ -592,6 +608,9 @@ function zeitAnzeige() {
   $('cycle').style.width = alt ? "100%" : `${Math.min(100, (diff % 10) * 10)}%`;
   $('ampel-card').className = 'panel ' + amp + (alt ? ' STALE' : '');
   $('orb-txt').innerText = alt ? "?" : (ORB[amp] || amp);
+  const lvl = alt ? 1 : Math.max(0.3, Math.min(1, 0.3 + (diff % 10) * 0.078));
+  $('ki-fill').setAttribute('transform', `translate(0,${(36 - lvl * 40).toFixed(1)})`);
+  const osv = $('orb-svg'); if (osv.pauseAnimations) { alt ? osv.pauseAnimations() : osv.unpauseAnimations(); }
   $('amp-stufe').innerText = alt ? "Keine aktuelle Bewertung" : (STUFE[amp] || amp);
   $('status-titel').innerText = alt ? "Daten veraltet" : ($('status-titel').dataset.t || "");
   const ab = $('amp-alt'); ab.style.display = alt ? 'block' : 'none';
