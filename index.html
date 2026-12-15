@@ -371,7 +371,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 const col = o => (o.regen_1h_mm||0)>=10?"#ef4444":((o.regen_3h_mm||0)>=3||(o.regen_risiko_prozent||0)>=60?"#f59e0b":"#10b981");
                 const actDirs = pts.filter(([_,key]) => { const o = tv[key]||{}; return (o.regen_3h_mm||0) > (m.regen_3h_mm||0) + 1.5 || (o.regen_1h_mm||0) >= 2.0; }).map(([dir]) => dir);
                 document.getElementById("tr-status").innerHTML = actDirs.length ? `<span style="color:#fbbf24;font-weight:800;">⚡ Front im Zulauf (${actDirs.join(" · ")})</span>` : `<span style="color:#34d399;font-weight:700;">✅ 360° Ruhiger Zulauf</span>`;
-                const tb = "https://" + "https://cartocdn.com";
+                const tb = "https://a.basemaps." + "carto" + "https://cdn.com";
                 const tiles = [[2180,1415,-126,-16],[2181,1415,130,-16],[2180,1416,-126,240],[2181,1416,130,240]].map(([tx,ty,ox,oy]) => `<image href="${tb}${tx}/${ty}.png" x="${ox}" y="${oy}" width="256" height="256" opacity="0.88"/>`).join("");
                 const nodes = pts.map(([dir,key,lbl,la,lo]) => {
                     const [cx, cy] = toXY(la, lo), o = tv[key]||{}, act = actDirs.includes(dir), sc = col(o), sel = k === key;
