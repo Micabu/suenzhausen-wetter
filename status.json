@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 16:26 Uhr",
-  "timestamp_iso": "2026-12-15T16:26:10.682311",
+  "aktualisiert": "15.12.2026 16:35 Uhr",
+  "timestamp_iso": "2026-12-15T16:35:40.841000",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -2226,8 +2226,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797348369.4736083,
-        "zeit": "15.12.2026 16:26 Uhr",
+        "ts": 1797348940.8367195,
+        "zeit": "15.12.2026 16:35 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -2243,6 +2243,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797348940.8329585,
+        "zeit": "15.12.2026 16:35 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 6.1,
+          "temp": 8.3,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797348369.4736083,
+        "zeit": "15.12.2026 16:26 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+        "klartext": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 6.1,
+          "temp": 8.3,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797348369.4694622,
         "zeit": "15.12.2026 16:26 Uhr",
@@ -3154,49 +3186,17 @@
           "temp": 8.1,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797333873.967886,
-        "zeit": "15.12.2026 12:24 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 21.2km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 21.2km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (21.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 21.2,
-          "temp": 8.1,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797333269.8947327,
-        "zeit": "15.12.2026 12:14 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
-        "klartext": "Frostwarnung: Tiefstwert bis 0.1°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (21.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 21.2,
-          "temp": 8.1,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 8.1,
-    "pressure": 1029.7,
-    "wind": 1.3,
+    "temp": 7.9,
+    "pressure": 1029.8,
+    "wind": 1.0,
     "gusts": 1.8,
-    "press_drop": 0.2
+    "press_drop": 0.1
   },
   "station_status": {
     "radar": true,
@@ -3245,5 +3245,19 @@
     "Erding: FROST",
     "Landshut: FROST",
     "München-Nord: FROST"
-  ]
+  ],
+  "lern_log": {
+    "info": "3 Spezial-Modelle trainiert (15.12.2026 15:36 Uhr)",
+    "raw_output": "📊 Multi-Hazard AUC: 🌊 Flut: AUC 0.82 | 💨 Sturm: AUC 0.83 · Δ 'wind_gusts_max' (-0.80→0.60) | 🧊 Hagel: AUC 0.86 · Δ 'convective_burst' (-0.94→1.32)\n🎛️  Justage: Boden 79.0%, Regen 19.8/27.6mm, Sturm 58.5/83.0km/h.\n\n=== 🌊 Flut (AUC 0.82) ===\n2175 Tage, 12 kritisch, AUC 0.82 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   12 von 12         0        1626\n    20 %   11 von 12         1        1088\n    30 %    8 von 12         4         711\n    40 %    7 von 12         5         489\n    50 %    6 von 12         6         330\n    60 %    6 von 12         6         200\n    70 %    6 von 12         6         104\n    80 %    6 von 12         6          47\n    90 %    6 von 12         6          11\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\n=== 💨 Sturm (AUC 0.83) ===\n2175 Tage, 15 kritisch, AUC 0.83 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   15 von 15         0        1887\n    20 %   14 von 15         1        1158\n    30 %   13 von 15         2         738\n    40 %   11 von 15         4         500\n    50 %   10 von 15         5         354\n    60 %    9 von 15         6         243\n    70 %    7 von 15         8         167\n    80 %    6 von 15         9         121\n    90 %    5 von 15        10          65\n\nAchtung: Nur 15 kritische Tage, die Zahlen sind sehr unsicher.\n\n=== 🧊 Hagel (AUC 0.86) ===\n2175 Tage, 13 kritisch, AUC 0.86 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   13 von 13         0        2161\n    20 %   13 von 13         0        1385\n    30 %   11 von 13         2         650\n    40 %    9 von 13         4         357\n    50 %    8 von 13         5         226\n    60 %    7 von 13         6         149\n    70 %    7 von 13         6         103\n    80 %    5 von 13         8          70\n    90 %    5 von 13         8          54\n\nAchtung: Nur 13 kritische Tage, die Zahlen sind sehr unsicher.",
+    "timestamp": "2026-12-15T15:36:55.784752"
+  },
+  "ki_justage": {
+    "boden_schwelle_ki": 79.0,
+    "boden_trocken_ki": 22.4,
+    "regen_hinweis_ki": 9.8,
+    "regen_1h_alarm_ki": 19.8,
+    "regen_alarm_ki": 27.6,
+    "sturm_hinweis_ki": 58.5,
+    "sturm_alarm_ki": 83.0
+  }
 }
