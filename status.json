@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "15.12.2026 14:15 Uhr",
-  "timestamp_iso": "2026-12-15T14:15:17.565729",
+  "aktualisiert": "15.12.2026 14:25 Uhr",
+  "timestamp_iso": "2026-12-15T14:25:21.518199",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+  "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche TEST-WARNUNG",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "Frostwarnung: Tiefstwert bis -0.7°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+  "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche TEST-WARNUNG",
   "agrar": {
     "temp": 9.2,
     "temp_min": -0.7,
@@ -2222,9 +2222,32 @@
       "boeen_kmh": 16.6
     }
   },
-  "dwd_warnungen_freising": [],
+  "dwd_warnungen_freising": [
+    {
+      "event": "TEST-WARNUNG",
+      "headline": "Amtliche TEST-WARNUNG"
+    }
+  ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1797341121.5129387,
+        "zeit": "15.12.2026 14:25 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung aktiv: Amtliche TEST-WARNUNG",
+        "klartext": "Amtliche DWD-Warnung aktiv: Amtliche TEST-WARNUNG Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (16.9 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 89,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 16.9,
+          "temp": 9.2,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1797340516.5146065,
         "zeit": "15.12.2026 14:15 Uhr",
@@ -2240,9 +2263,7 @@
           "temp": 9.2,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797340516.5104387,
         "zeit": "15.12.2026 14:15 Uhr",
@@ -3168,22 +3189,6 @@
           "regen_3h": 0.0,
           "boeen": 27.0,
           "temp": 5.6,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797319482.1268928,
-        "zeit": "15.12.2026 08:24 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 27.7km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 27.7km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (27.7 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 90,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 27.7,
-          "temp": 5.7,
           "front_6h": 0.0
         }
       }
