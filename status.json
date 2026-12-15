@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 23:18 Uhr",
-  "timestamp_iso": "2026-12-15T23:18:10.771475",
+  "aktualisiert": "15.12.2026 23:28 Uhr",
+  "timestamp_iso": "2026-12-15T23:28:18.040554",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2586,8 +2586,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797373090.7674558,
-        "zeit": "15.12.2026 23:18 Uhr",
+        "ts": 1797373696.9938781,
+        "zeit": "15.12.2026 23:28 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2603,6 +2603,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797373696.988949,
+        "zeit": "15.12.2026 23:28 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": 0.1,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797373090.7674558,
+        "zeit": "15.12.2026 23:18 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Temperaturen um 0.1°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": 0.1,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797373090.7641573,
         "zeit": "15.12.2026 23:18 Uhr",
@@ -3512,38 +3544,6 @@
           "regen_3h": 0.0,
           "boeen": 7.2,
           "temp": 6.6,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797350419.5383956,
-        "zeit": "15.12.2026 17:00 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.6,
-          "temp": 7.5,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797350150.001465,
-        "zeit": "15.12.2026 16:55 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
-        "klartext": "Frostwarnung: Tiefstwert bis -0.4°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 89% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (6.1 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 89,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 6.1,
-          "temp": 8.4,
           "front_6h": 0.0
         }
       }
