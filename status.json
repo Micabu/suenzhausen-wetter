@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 06:23 Uhr",
-  "timestamp_iso": "2026-12-15T06:23:35.164990",
+  "aktualisiert": "15.12.2026 06:33 Uhr",
+  "timestamp_iso": "2026-12-15T06:33:41.511621",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.8°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -93,7 +93,7 @@
       "wind_dir": "OSO",
       "sonne_std": 3.7,
       "druck_hpa": 1016.7,
-      "uv_max": 1.3,
+      "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 85
     },
@@ -102,7 +102,7 @@
       "datum_iso": "2026-12-18",
       "t_min": 0.2,
       "t_max": 5.3,
-      "regen_ki": 0.5,
+      "regen_ki": 0.4,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 24.0,
@@ -110,7 +110,7 @@
       "wind_dir": "O",
       "sonne_std": 4.3,
       "druck_hpa": 1002.7,
-      "uv_max": 1.1,
+      "uv_max": 1.0,
       "verdunstung": 0.4,
       "boden_prozent": 84
     },
@@ -127,7 +127,7 @@
       "wind_dir": "SW",
       "sonne_std": 5.3,
       "druck_hpa": 999.8,
-      "uv_max": 1.1,
+      "uv_max": 1.2,
       "verdunstung": 0.4,
       "boden_prozent": 83
     }
@@ -760,7 +760,7 @@
       "wind_dir": "OSO",
       "sonne_std": 3.7,
       "druck_hpa": 1016.7,
-      "uv_max": 1.3,
+      "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 85,
       "hourly": [
@@ -1059,7 +1059,7 @@
       "datum_iso": "2026-12-18",
       "t_min": 0.2,
       "t_max": 5.3,
-      "regen_ki": 0.5,
+      "regen_ki": 0.4,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 24.0,
@@ -1067,7 +1067,7 @@
       "wind_dir": "O",
       "sonne_std": 4.3,
       "druck_hpa": 1002.7,
-      "uv_max": 1.1,
+      "uv_max": 1.0,
       "verdunstung": 0.4,
       "boden_prozent": 84,
       "hourly": [
@@ -1374,7 +1374,7 @@
       "wind_dir": "SW",
       "sonne_std": 5.3,
       "druck_hpa": 999.8,
-      "uv_max": 1.1,
+      "uv_max": 1.2,
       "verdunstung": 0.4,
       "boden_prozent": 83,
       "hourly": [
@@ -1681,7 +1681,7 @@
       "wind_dir": "WSW",
       "sonne_std": 4.1,
       "druck_hpa": 999.3,
-      "uv_max": 0.9,
+      "uv_max": 1.0,
       "verdunstung": 0.4,
       "boden_prozent": 84,
       "hourly": [
@@ -3193,10 +3193,10 @@
   "live": {
     "rain": 0.0,
     "temp": 5.6,
-    "pressure": 1029.1,
-    "wind": 19.3,
+    "pressure": 1029.2,
+    "wind": 18.8,
     "gusts": 31.3,
-    "press_drop": -0.3
+    "press_drop": -0.4
   },
   "station_status": {
     "radar": true,
