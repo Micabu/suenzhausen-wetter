@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 10:09 Uhr",
-  "timestamp_iso": "2026-12-15T10:09:46.600765",
+  "aktualisiert": "15.12.2026 10:13 Uhr",
+  "timestamp_iso": "2026-12-15T10:13:32.486463",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Frostwarnung: Tiefstwert bis 0.8°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -1978,7 +1978,7 @@
   ],
   "ki_mos": {
     "bias": {
-      "icon_d2": 1.492,
+      "icon_d2": 1.493,
       "ecmwf_ifs025": 1.5,
       "gfs_seamless": 0.846
     },
@@ -2226,8 +2226,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797325785.4811666,
-        "zeit": "15.12.2026 10:09 Uhr",
+        "ts": 1797326012.4821956,
+        "zeit": "15.12.2026 10:13 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Frostwarnung: Tiefstwert bis 0.8°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
@@ -2243,6 +2243,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797326012.479263,
+        "zeit": "15.12.2026 10:13 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 21.2km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 21.2km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (21.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 21.2,
+          "temp": 6.2,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797325785.4811666,
+        "zeit": "15.12.2026 10:09 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Frostwarnung: Tiefstwert bis 0.8°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen.",
+        "klartext": "Frostwarnung: Tiefstwert bis 0.8°C erwartet. Der Boden kann Niederschlag nicht mehr aufnehmen. Bitte empfindliche Pflanzen schützen. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (21.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 90,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 21.2,
+          "temp": 6.2,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797325785.4770486,
         "zeit": "15.12.2026 10:09 Uhr",
@@ -3153,38 +3185,6 @@
           "boeen": 30.6,
           "temp": 5.1,
           "front_6h": 0.3
-        }
-      },
-      {
-        "ts": 1797260306.91801,
-        "zeit": "14.12.2026 15:58 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.5mm/h (3h: 0.5mm), Böen 34.2km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.5mm/h (3h: 0.5mm), Böen 34.2km/h. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.5 mm/h (3h-Prognose: 0.5 mm, Front 6h: 0.4 mm) und bleibt unkritisch. Spürbarer Wind (34.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 93,
-          "regen_1h": 0.5,
-          "regen_3h": 0.5,
-          "boeen": 34.2,
-          "temp": 5.3,
-          "front_6h": 0.4
-        }
-      },
-      {
-        "ts": 1797257349.387969,
-        "zeit": "14.12.2026 15:09 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 93% (aufnahmefähig), Regen 0.0mm/3h, Böen 34.2km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 93% (aufnahmefähig), Regen 0.0mm/3h, Böen 34.2km/h. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.5 mm/h (3h: 0.0 mm, Front 6h: 0.4 mm) unkritisch. Spürbarer Wind (34.2 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 93,
-          "regen_1h": 0.5,
-          "regen_3h": 0.0,
-          "boeen": 34.2,
-          "temp": 5.3,
-          "front_6h": 0.4
         }
       }
     ]
