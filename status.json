@@ -1,9 +1,9 @@
 {
-  "aktualisiert": "15.12.2026 03:32 Uhr",
-  "timestamp_iso": "2026-12-15T03:32:02.892895",
+  "aktualisiert": "15.12.2026 03:42 Uhr",
+  "timestamp_iso": "2026-12-15T03:42:08.195640",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 92% (randvoll), Regen 1.2mm/h (3h: 1.2mm), Böen 33.5km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 92% (randvoll), Regen 1.1mm/h (3h: 1.1mm), Böen 33.5km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
@@ -2191,7 +2191,7 @@
     "waldbrand_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 1.2,
+    "regen_3h_mm": 1.1,
     "regen_dauer_std": 1,
     "bodensaettigung_prozent": 92,
     "max_boeen_kmh": 33.5
@@ -2199,8 +2199,8 @@
   "trichter_vergleich": {
     "Sünzhausen": {
       "regen_risiko_prozent": 6.0,
-      "regen_3h_mm": 1.2,
-      "regen_1h_mm": 1.2,
+      "regen_3h_mm": 1.1,
+      "regen_1h_mm": 1.1,
       "regen_dauer_std": 1,
       "bodensaettigung_prozent": 92,
       "boeen_kmh": 33.5
@@ -2226,6 +2226,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797302528.1904855,
+        "zeit": "15.12.2026 03:42 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 92% (randvoll), Regen 1.1mm/h (3h: 1.1mm), Böen 33.5km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 92% (randvoll), Regen 1.1mm/h (3h: 1.1mm), Böen 33.5km/h. Der Boden ist zu 92% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 1.1 mm/h (3h-Prognose: 1.1 mm, Front 6h: 0.1 mm) und bleibt unkritisch. Spürbarer Wind (33.5 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 92,
+          "regen_1h": 1.1,
+          "regen_3h": 1.1,
+          "boeen": 33.5,
+          "temp": 5.4,
+          "front_6h": 0.1
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797301922.8877203,
         "zeit": "15.12.2026 03:32 Uhr",
         "ampel": "GRUEN",
@@ -2240,9 +2258,7 @@
           "temp": 5.4,
           "front_6h": 0.1
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797301320.1418684,
         "zeit": "15.12.2026 03:22 Uhr",
@@ -3170,28 +3186,12 @@
           "temp": 5.3,
           "front_6h": 0.2
         }
-      },
-      {
-        "ts": 1797181741.0238705,
-        "zeit": "13.12.2026 18:09 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 100% (aufnahmefähig), Regen 0.0mm/3h, Böen 45.0km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 100% (aufnahmefähig), Regen 0.0mm/3h, Böen 45.0km/h. Der Boden ist zu 100% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag bleibt mit 0.3 mm/h (3h: 0.0 mm, Front 6h: 0.2 mm) unkritisch. Spürbarer Wind (45.0 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 100,
-          "regen_1h": 0.3,
-          "regen_3h": 0.0,
-          "boeen": 45.0,
-          "temp": 5.2,
-          "front_6h": 0.2
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 1.2000000000000002,
+    "rain": 1.1,
     "temp": 5.4,
     "pressure": 1028.5,
     "wind": 19.4,
