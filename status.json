@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "15.12.2026 14:25 Uhr",
-  "timestamp_iso": "2026-12-15T14:25:21.518199",
+  "aktualisiert": "15.12.2026 14:35 Uhr",
+  "timestamp_iso": "2026-12-15T14:35:25.544176",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche TEST-WARNUNG",
@@ -3197,11 +3197,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 9.2,
-    "pressure": 1029.4,
-    "wind": 7.6,
+    "temp": 9.1,
+    "pressure": 1029.3,
+    "wind": 6.8,
     "gusts": 13.7,
-    "press_drop": 1.9
+    "press_drop": 2.0
   },
   "station_status": {
     "radar": true,
@@ -3228,9 +3228,13 @@
   },
   "nachbar_warnungen": [
     "Dachau: FROST",
+    "Dachau: TEST-WARNUNG",
     "Pfaffenhofen: FROST",
+    "Pfaffenhofen: TEST-WARNUNG",
     "Erding: FROST",
+    "Erding: TEST-WARNUNG",
     "Landshut: FROST",
-    "München-Nord: FROST"
+    "München-Nord: FROST",
+    "München-Nord: TEST-WARNUNG"
   ]
 }
