@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0b1120">
+    <meta name="theme-color" content="#0f1216">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon.png">
     <title>Unwetter-Wächter Sünzhausen</title>
@@ -89,16 +89,91 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 .trichter-box{background:radial-gradient(circle at 75% 42%,rgba(14,165,233,.14),rgba(15,23,42,.88) 70%);border:1px solid rgba(56,189,248,.28);border-radius:18px;padding:12px;margin-bottom:10px}
 .tr-node{cursor:pointer;transition:transform .2s}
 .tr-pulse{animation:radarPulse 1.6s ease-in-out infinite}
-.tr-detail{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:.76rem;color:#e2e8f0}</style></head>
+.tr-detail{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:.76rem;color:#e2e8f0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="design-v3">
+/* Design v3: ruhiges Graphit-Layout. Ueberschreibt alte Farben, Logik bleibt unveraendert. */
+:root{--bg:#0f1216;--card:#171b20;--card2:#1d2228;--line:#2a3038;--ink:#eef1f3;--mute:#98a2ad;--acc:#3b82f6;--g:#1f8a52;--y:#e0a40b;--r:#d9342b}
+html,body{overflow-x:clip}
+html body{background:var(--bg)!important;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 24px}
+body .container{max-width:640px;padding:0 16px}
+h1,h3,.status-title{font-family:"Inter Tight",Inter,system-ui,sans-serif}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 12px}
+.kopf h1{text-align:left;font-size:19px;font-weight:700;margin:0;justify-content:flex-start;letter-spacing:-.01em}
+.kopf h1 img{width:30px!important;height:30px!important;border-radius:8px!important}
+.kopf #live-status{margin:0!important}.kopf .live-pill{margin:0}
+/* Ampel-Band */
+body #ampel-card{text-align:left;border:0!important;border-radius:18px!important;padding:20px 20px 18px;box-shadow:none!important;color:#fff;animation:none}
+body #ampel-card.GRUEN{background:var(--g)}
+body #ampel-card.GELB{background:var(--y);color:#15181c}
+body #ampel-card.ROT{background:var(--r);animation:rotPuls 2s ease-in-out infinite}
+body #ampel-card.STALE{background:#4b535c!important;color:#fff;animation:none}
+@keyframes rotPuls{0%,100%{box-shadow:0 0 0 0 rgba(217,52,43,.55)}50%{box-shadow:0 0 0 8px rgba(217,52,43,0)}}
+.amp-top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.lamp{display:inline-flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.22)}
+.lamp i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.28)}
+.GRUEN .lamp i.lg,.GELB .lamp i.ly,.ROT .lamp i.lr{background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.GELB .lamp{background:rgba(0,0,0,.14)}.GELB .lamp i{background:rgba(0,0,0,.18)}.GELB .lamp i.ly{background:#15181c;box-shadow:none}
+body #ampel-card .status-title{font-size:clamp(26px,7vw,34px);font-weight:700;line-height:1.1;margin:12px 0 8px}
+.amp-satz{font-size:17px;line-height:1.45;margin:0 0 12px}
+.amp-stand{font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:4px 14px}
+.amp-alt{margin-top:12px;background:#fff;color:#15181c;border-radius:10px;padding:10px 12px;font-size:15px;font-weight:600}
+.amp-werte{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.amp-werte span{background:rgba(0,0,0,.18);border-radius:8px;padding:4px 9px;font-size:13px;font-weight:600}
+.GELB .amp-werte span,.GELB .badge{background:rgba(0,0,0,.12)!important}
+body #ampel-card .badge{font-size:13px;margin-top:8px;border-radius:8px;background:rgba(0,0,0,.18)}
+/* Karten und Kaesten */
+html body .box,body .trichter-box,body .pegel-card{background:var(--card)!important;backdrop-filter:none!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+body .box{padding:14px}
+body .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}body .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+body .bh>span{min-width:0}body .bh>span:last-child{white-space:nowrap}
+body .grid-2 .bh{font-size:13px}body .sec button{white-space:nowrap}
+body .bh{font-size:15px;font-weight:600;align-items:center;gap:8px}
+body .sm{font-size:13px;color:var(--mute)}
+body .sec{font:600 17px/1.3 "Inter Tight",Inter,sans-serif;color:var(--ink);text-transform:none;letter-spacing:0;margin:26px 0 10px}
+body .klartext{background:var(--card2);border-left:3px solid var(--acc);font-size:15px;color:#dfe4e8;line-height:1.5}
+body .bar-bg{background:#0c0f12;height:8px}
+body .warn-box,body .frost-box,body .dwd-box{border-radius:12px;font-size:15px;padding:12px 14px}
+body .frost-box{background:#14212c;border:1px solid #2f5f86;color:#cfe6fa}
+body .dwd-box{background:#2a2310;border:1px solid #7a5a12;color:#f6e3a8}
+body .tr-detail{background:var(--card2);border-color:var(--line);font-size:13px}
+body .nb-pill{background:#2a2310;border-color:#7a5a12;color:#f6e3a8;font-size:13px}
+body .pegel-grid{gap:10px}
+/* alte Navy-Toene aus Inline-Styles auf Graphit umlenken */
+[style*="#0f172a"],[style*="15,23,42"]{background-color:var(--card2)!important}
+[style*="background:#1e293b"],[style*="background:#334155"]{background-color:#232931!important}
+[style*="#334155"]{border-color:var(--line)!important}
+/* Umschalter (Tabs) */
+#tabs-boden button,#tabs-regen button,#btn-step-1h,#btn-step-3h{background:#20262d!important;color:#c9d1d9!important;border:1px solid var(--line)!important;border-radius:8px!important;min-height:36px;padding:6px 12px!important;font:600 13px Inter,sans-serif!important}
+#tabs-boden button.on,#tabs-regen button.on,#btn-step-1h.on,#btn-step-3h.on{background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+#fc-cards>div{border-radius:10px!important}
+#radar-in{font-size:16px!important;background:var(--card2)!important;border-color:var(--line)!important}
+#radar-frame{border-radius:14px!important;border:1px solid var(--line)!important}
+/* Knoepfe unten */
+body .btn-row{gap:10px}
+body .btn{background:#20262d!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:12px;font:600 15px Inter,sans-serif;padding:13px 10px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:6px}
+body .btn:hover{background:#272e36!important}
+body #btn-alarm{background:#5a1a16!important;border-color:#8a2a22!important}
+body #tg-join-box .btn{background:var(--g)!important;border-color:var(--g)!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.notfall{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:22px}
+.notfall b.n112{font:700 34px/1 "Inter Tight",sans-serif;color:#ff5a4f}
+.notfall p{margin:0;font-size:14px;color:#c9d1d9;line-height:1.45}
+@media(prefers-reduced-motion:reduce){body #ampel-card.ROT,.pegel-wave{animation:none!important}}
+</style>
+</head>
 <body>
     <div class="container">
-        <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Unwetter-Wächter Sünzhausen</h1>
-        <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div><div id="live-status" style="text-align:center;margin-bottom:10px;"></div><div style="text-align:center;margin:-4px 0 10px;"><span id="visit-pill" class="live-pill" style="background:rgba(37,99,235,.18);color:#93c5fd;border:1px solid rgba(59,130,246,.35)">👁️ Live-Zähler</span></div>
+        <div class="kopf"><h1><img src="icon.png" alt="">Unwetter-Wächter Sünzhausen</h1><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span id="live-status"></span><span id="visit-pill" class="live-pill" style="background:rgba(59,130,246,.14);color:#93c5fd;border:1px solid rgba(59,130,246,.35)">Aufrufe</span></div></div>
         <div id="ampel-card" class="card GRUEN">
-            <div style="font-size:0.74rem;letter-spacing:0.05em;opacity:0.9;">KI-GESAMTBEWERTUNG FREISING/SÜNZHAUSEN</div>
+            <div class="amp-top"><span class="lamp"><i class="lg"></i><i class="ly"></i><i class="lr"></i></span><span id="amp-stufe">Lage wird geprüft</span></div>
             <div class="status-title" id="status-titel">Prüfe Lage...</div>
-            <div style="font-size:0.82rem;" id="spitzen-text">Lade Daten...</div>
-            <div class="badge" id="modell-badge">Multi-Modell-Abgleich...</div>
+            <p class="amp-satz" id="amp-satz"></p>
+            <div class="amp-stand"><span id="update-zeit">Verbinde mit KI-Station...</span><span>Prüfung alle 10 Minuten</span></div>
+            <div class="amp-alt" id="amp-alt" style="display:none"></div>
+            <div class="amp-werte" id="spitzen-text"></div>
+            <div class="badge" id="modell-badge">Wettermodelle werden verglichen...</div>
         </div>
         <div id="test-hinweis-box" style="display:none; background:rgba(59,130,246,0.15); border:1px solid #3b82f6; color:#93c5fd; padding:12px; border-radius:12px; margin-bottom:12px; font-size:0.9rem; text-align:center;"></div>
 <div id="alerts-box"></div><div class="box" style="margin-bottom:10px;"><div class="bh"><span>🛡️ Erweiterter Gefahren-Check (Echtzeit-Einstufung)</span></div><div class="grid-2" id="gefahren-kacheln" style="margin-top:6px;"><div class="sm">Lade Gefahrenstufen...</div></div></div>
@@ -133,7 +208,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         </div>
 <div class="sec">📈 Bodensättigung (%)</div>
         <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-boden">
-            <button onclick="setBodenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
+            <button class="on" onclick="setBodenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
             <button onclick="setBodenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
             <button onclick="setBodenMode('woche',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Woche</button>
             <button onclick="setBodenMode('monat',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Monat</button>
@@ -141,7 +216,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         <div class="box"><canvas id="bodenChart" height="155"></canvas></div>
         <div class="sec">🌧️ Niederschlagsmenge (mm)</div>
         <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-regen">
-            <button onclick="setRegenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
+            <button class="on" onclick="setRegenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
             <button onclick="setRegenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
             <button onclick="setRegenMode('woche',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Woche</button>
             <button onclick="setRegenMode('monat',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Monat</button>
@@ -161,7 +236,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);">
                 <span class="sm" id="fc-day-title" style="font-weight:700;color:#e2e8f0;">Tagesverlauf</span>
                 <div style="display:flex;gap:4px;">
-                    <button id="btn-step-1h" onclick="setFcStep(1)" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">1h</button>
+                    <button id="btn-step-1h" class="on" onclick="setFcStep(1)" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">1h</button>
                     <button id="btn-step-3h" onclick="setFcStep(3)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">3h</button>
                 </div>
             </div>
@@ -179,8 +254,9 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 <div style="margin-top:9px;"><button onclick="document.getElementById('info-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#334155;width:100%;">ℹ️  Über die App & wie die KI funktioniert</button>
 <div style="margin-top:9px;"><button onclick="document.getElementById('data-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0ea5e9;width:100%;color:#fff;">📊 Wetterdaten & Erklärungen</button></div>
 <div style="margin-top:9px;"><button onclick="openLiveMap()" class="btn" style="border:none;cursor:pointer;background:#10b981;width:100%;color:#fff;">🛰️ Live-Stationen & Radar</button></div></div>
+<div class="notfall"><b class="n112">112</b><p>Bei Gefahr für Leib und Leben sofort Feuerwehr und Rettungsdienst rufen. Amtliche Warnungen kostenlos in den Apps <b>DWD WarnWetter</b> und <b>NINA</b>. Dieser Wächter ergänzt sie, ersetzt sie aber nicht.</p></div>
 <div style="margin-top:9px;text-align:center;"><div class="sm" style="margin-bottom:6px;">Privates Nachbarschaftsprojekt ohne Gewähr · Kein Ersatz für amtliche DWD-/NINA-Warnungen · Daten: Open-Meteo (CC BY 4.0) & DWD</div><button onclick="document.getElementById('legal-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#1e293b;border:1px solid #334155;width:100%;color:#94a3b8;">⚖️ Rechtliches, Haftungsausschluss & Impressum</button></div>
-<div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>⚖️ Rechtliches, Haftungsausschluss & Impressum</h3><p><b>1. Wichtiger Haftungsausschluss (Keine Gewähr):</b><br>Diese Web-App und der zugehörige Telegram-Kanal sind ein privates, nicht-kommerzielles Informations- und Nachbarschaftsprojekt. Alle KI-Bewertungen, Prognosen und Alarme basieren auf automatisierten Wettermodellen und Sensordaten, die jederzeit ausfallen, verzögert sein oder fehlerhafte Einschätzungen liefern können. <b>Dieses System ersetzt ausdrücklich keine amtlichen Unwetter- oder Katastrophenwarnungen</b> (z. B. Deutscher Wetterdienst, NINA, KATWARN, Feuerwehr/Polizei). Bei akuter Gefahr folgen Sie bitte stets den amtlichen Warnungen und Anweisungen der Einsatzkräfte. Eine Haftung für Schäden durch ausgebliebene, verspätete oder fehlerhafte Warnungen ist ausgeschlossen.</p><p><b>2. Datenquellen & Lizenzen:</b><br>• Wettermodelle & Bodendaten: Open-Meteo (Lizenz: CC BY 4.0)<br>• Amtliche Warnmeldungen: Deutscher Wetterdienst (DWD) via Bright Sky<br>• Regenradar-Karte: RainViewer</p><p><b>3. Datenschutz-Hinweis (DSGVO):</b><br>Der Betreiber dieser Seite erhebt oder speichert selbst keine personenbezogenen Besucherdaten. Beim Aufruf der Webseite werden aus technischen Gründen (Hosting über GitHub Pages sowie Nachladen von Wetterdaten, Diagramm-Bibliothek und Regenradar) Verbindungsdaten wie Ihre IP-Adresse an die jeweiligen Server übertragen. Die Nutzung des Telegram-Warnkanals erfolgt freiwillig nach den Datenschutzbestimmungen von Telegram.</p><p><b>Open Source & Download:</b><br>Diese Web-App und die zugehörige Home-Assistant-Integration sind Open Source. Du kannst den Quellcode und das aktuelle Release (v2.0.0) auf GitHub herunterladen und für deine eigene Region anpassen:<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:bold;">⬇️ Zum GitHub Release (v2.0.0)</a></p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;"><b>4. Angaben gemäß § 5 DDG (Impressum):</b><br>Verantwortlich für dieses private Projekt:<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising / Sünzhausen<br>Kontakt: micabu3545@gmx.de</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
+<div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>⚖️ Rechtliches, Haftungsausschluss & Impressum</h3><p><b>1. Wichtiger Haftungsausschluss (Keine Gewähr):</b><br>Diese Web-App und der zugehörige Telegram-Kanal sind ein privates, nicht-kommerzielles Informations- und Nachbarschaftsprojekt. Alle KI-Bewertungen, Prognosen und Alarme basieren auf automatisierten Wettermodellen und Sensordaten, die jederzeit ausfallen, verzögert sein oder fehlerhafte Einschätzungen liefern können. <b>Dieses System ersetzt ausdrücklich keine amtlichen Unwetter- oder Katastrophenwarnungen</b> (z. B. Deutscher Wetterdienst, NINA, KATWARN, Feuerwehr/Polizei). Bei akuter Gefahr folgen Sie bitte stets den amtlichen Warnungen und Anweisungen der Einsatzkräfte. Eine Haftung für Schäden durch ausgebliebene, verspätete oder fehlerhafte Warnungen ist ausgeschlossen.</p><p><b>2. Datenquellen & Lizenzen:</b><br>• Wettermodelle & Bodendaten: Open-Meteo (Lizenz: CC BY 4.0)<br>• Amtliche Warnmeldungen: Deutscher Wetterdienst (DWD) via Bright Sky<br>• Regenradar-Karte: RainViewer</p><p><b>3. Datenschutz-Hinweis (DSGVO):</b><br>Der Betreiber dieser Seite erhebt oder speichert selbst keine personenbezogenen Besucherdaten. Beim Aufruf der Webseite werden aus technischen Gründen (Hosting über GitHub Pages sowie Nachladen von Wetterdaten, Diagramm-Bibliothek, Regenradar und ein anonymer Aufrufzähler über abacus.jasoncameron.dev) Verbindungsdaten wie Ihre IP-Adresse an die jeweiligen Server übertragen. Die Nutzung des Telegram-Warnkanals erfolgt freiwillig nach den Datenschutzbestimmungen von Telegram.</p><p><b>Open Source & Download:</b><br>Diese Web-App und die zugehörige Home-Assistant-Integration sind Open Source. Du kannst den Quellcode und das aktuelle Release (v2.0.0) auf GitHub herunterladen und für deine eigene Region anpassen:<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:bold;">⬇️ Zum GitHub Release (v2.0.0)</a></p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;"><b>4. Angaben gemäß § 5 DDG (Impressum):</b><br>Verantwortlich für dieses private Projekt:<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising / Sünzhausen<br>Kontakt: micabu3545@gmx.de</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box" style="max-width:640px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;text-align:justify;">
 <h3 style="text-align:left;margin-bottom:14px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v2.4.0) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
@@ -225,15 +301,40 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});async function installApp(){if(dp){dp.prompt();dp=null;}else{document.getElementById('in-m').style.display='flex';}}
         const fW = p => p >= 60 ? '#ef4444' : (p >= 25 ? '#f59e0b' : '#10b981');
         let cBoden, cRegen;
+        if (window.Chart) { Chart.defaults.font.family = 'Inter, system-ui, sans-serif'; Chart.defaults.color = '#98a2ad'; Chart.defaults.borderColor = '#262c33'; }
+        const TAGE = {Mon:"Mo",Tue:"Di",Wed:"Mi",Thu:"Do",Fri:"Fr",Sat:"Sa",Sun:"So"};
+        function saeubern(o) {
+            if (typeof o === "number") return Object.is(Math.round(o * 10) / 10, -0) ? 0 : o;
+            if (typeof o === "string") return o.replace(/-0\.0(?![0-9])/g, "0.0").replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, (m, t) => TAGE[t] + " ");
+            if (Array.isArray(o)) return o.map(saeubern);
+            if (o && typeof o === "object") { for (const k in o) o[k] = saeubern(o[k]); }
+            return o;
+        }
+        function modellText(t) {
+            const m = /^(\d)\/(\d) Modelle/.exec(t || ""); if (!m) return t || "";
+            const n = +m[1], g = +m[2];
+            if (n === 0) return `Alle ${g} Wettermodelle erwarten in den nächsten Stunden keinen Regen.`;
+            if (n === g) return `Alle ${g} Wettermodelle erwarten Regen. Die Vorhersage ist sehr sicher.`;
+            return `${n} von ${g} Wettermodellen erwarten Regen. Die Modelle sind sich noch uneinig.`;
+        }
+        const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ROT:"Stufe Rot · Jetzt handeln"};
+        const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten, Hinweis unten beachten.", ROT:"Für Sie heißt das: Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten, bei Gefahr 112 rufen."};
         async function lade() {
-            const d = await (await fetch('status.json?t=' + Date.now())).json();
+            const d = saeubern(await (await fetch('status.json?t=' + Date.now())).json());
             const diff = d.timestamp_iso ? Math.round((Date.now() - new Date(d.timestamp_iso)) / 60000) : 0;
-            document.getElementById('update-zeit').innerText = `KI-Update: ${d.aktualisiert}` + (diff > 25 ? ` ⚠️ ALT (${diff}m)` : '');
-            document.getElementById('status-titel').innerText = d.titel;
-            document.getElementById('ampel-card').className = 'card ' + d.ampel;
+            const alt = diff > 30;
+            const dz = Math.max(0, diff);
+            document.getElementById('update-zeit').innerText = `Datenstand: ${d.aktualisiert} (vor ${dz} Min.)`;
+            document.getElementById('status-titel').innerText = alt ? 'Daten veraltet' : d.titel;
+            document.getElementById('ampel-card').className = 'card ' + d.ampel + (alt ? ' STALE' : '');
+            document.getElementById('amp-stufe').innerText = alt ? 'Keine aktuelle Bewertung' : (STUFE[d.ampel] || d.ampel);
+            document.getElementById('amp-satz').innerText = (TUN[d.ampel] || '') + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
+            const ab = document.getElementById('amp-alt');
+            ab.style.display = alt ? 'block' : 'none';
+            ab.innerText = `Seit ${diff} Minuten keine neuen Daten. Die Lage kann sich geändert haben. Bitte amtliche Warnungen prüfen (DWD WarnWetter, NINA). Zuletzt: ${STUFE[d.ampel] || d.ampel}.`;
             if (d.ampel === 'ROT' && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
             if (d.ampel !== 'ROT') window._alarmPlayed = false;
-            document.getElementById('modell-badge').innerText = d.modell_check || '';
+            document.getElementById('modell-badge').innerText = modellText(d.modell_check);
             const sp = d.spitzenwerte_trichter, ag = d.agrar || {};
             
             // Neues Modal befüllen
@@ -339,7 +440,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 }, 200);
             };
 
-            document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
+            document.getElementById('spitzen-text').innerHTML = [`Regen 3 Std.: ${sp.regen_3h_mm} mm`, `Boden: ${sp.bodensaettigung_prozent} %`, `Böen: ${sp.max_boeen_kmh} km/h`, `Temperatur: ${ag.temp ?? "--"} °C`].map(t => `<span>${t}</span>`).join("");
             let bg = d.ampel === 'GELB' ? 'rgba(251, 191, 36, 0.15)' : (d.ampel === 'ROT' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)');
             let br = d.ampel === 'GELB' ? '#fbbf24' : (d.ampel === 'ROT' ? '#ef4444' : '#10b981');
             let tx = d.ampel === 'GELB' ? '#fde68a' : (d.ampel === 'ROT' ? '#fca5a5' : '#6ee7b7');
@@ -353,7 +454,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                 }
             }
 
-            let al = d.spezial_warnung ? `<div class="warn-box" style="background:${bg}; border: 1px solid ${br}; color:${tx};">🚨 ${d.spezial_warnung}</div>` : '';
+            let al = (d.spezial_warnung && d.spezial_warnung !== d.ki_begruendung) ? `<div class="warn-box" style="background:${bg}; border: 1px solid ${br}; color:${tx};">🚨 ${d.spezial_warnung}</div>` : '';
             if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
             [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(h => h && !(d.spezial_warnung || "").includes(h)))].forEach(h => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${h}</div>`);
             document.getElementById('alerts-box').innerHTML = al;
@@ -361,7 +462,7 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
                         document.getElementById("live-status").innerHTML = onl ? `<span class="live-pill" style="background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(52,211,153,.35)"><span class="dot-on"></span>Live</span>` : `<span class="live-pill" style="background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)"><span class="dot-off"></span>Offline</span>`;
             const gc = d.gefahren_check || {}, col = st => st==="ROT"?"#f87171":(st==="GELB"?"#fbbf24":"#34d399");
             const kItem = (ic, tit, obj) => `<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px;"><div class="sm">${ic} ${tit}</div><div style="font-weight:700;font-size:.82rem;color:${col(obj?.stufe)}">${obj?.text || "Normal"}</div></div>`;
-            document.getElementById("gefahren-kacheln").innerHTML = kItem("❄️","Glatteis & Eisregen",gc.glatteis) + kItem("☀️","UV-Strahlung",gc.uv) + kItem("🔥","Wald- & Feldbrand",gc.waldbrand) + kItem("🌡️","Hitze & Spätfrost",(gc.hitze?.stufe!=="GRUEN"?gc.hitze:gc.spaetfrost));
+            document.getElementById("gefahren-kacheln").innerHTML = kItem("❄️","Glatteis & Eisregen",gc.glatteis) + kItem("☀️","UV-Strahlung",gc.uv) + kItem("🔥","Wald- & Feldbrand",gc.waldbrand) + kItem("🌡️","Hitze & Frost",(gc.hitze?.stufe!=="GRUEN"?gc.hitze:((ag.frost && gc.spaetfrost?.stufe==="GRUEN")?{stufe:"GELB",text:`Frost · Tiefstwert ${ag.temp_min} °C`}:gc.spaetfrost)));
             window._trData = d.trichter_vergleich || {};
             window.selTrichter = k => {
                 const tv = window._trData, v = tv[k] || {}, c = (v.regen_1h_mm||0)>=10?"#ef4444":((v.regen_3h_mm||0)>=3||(v.regen_risiko_prozent||0)>=60?"#f59e0b":"#38bdf8");
@@ -443,11 +544,11 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
         const opt = { plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { ticks: { color: "#94a3b8" } } } };
         const cols = ["#38bdf8", "#10b981", "#f59e0b"];
         const mkSet = (obj) => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i%3], tension: 0.35, pointRadius: 1 }));
-        function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").forEach(b => { b.style.background = "#1e293b"; b.style.color = "#cbd5e1"; }); if (btn) { btn.style.background = "#2563eb"; btn.style.color = "#fff"; } }
+        function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").forEach(b => b.classList.remove("on")); if (btn) btn.classList.add("on"); }
         let cFcDay = null;
         function shiftFc(dir) { const m = Math.max(0, (window._fc7d||[]).length - 5); window._fcOffset = Math.min(m, Math.max(0, (window._fcOffset||0) + dir)); renderFc7d(); }
         function selectFcDay(idx) { window._fcSel = idx; renderFc7d(); }
-        function setFcStep(st) { window._fcStep = st; document.getElementById("btn-step-1h").style.background = st===1?"#2563eb":"#1e293b"; document.getElementById("btn-step-3h").style.background = st===3?"#2563eb":"#1e293b"; renderFc7d(); }
+        function setFcStep(st) { window._fcStep = st; document.getElementById("btn-step-1h").classList.toggle("on", st===1); document.getElementById("btn-step-3h").classList.toggle("on", st===3); renderFc7d(); }
         function renderFc7d() {
             const list = window._fc7d || []; if (!list.length) return;
             const off = Math.min(Math.max(0, list.length - 5), window._fcOffset || 0), vis = list.slice(off, off + 5);
@@ -512,6 +613,6 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
 async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
 setRadar(48.4235,11.6885,"Sünzhausen");
 </script>
-<script>(async()=>{const vp=document.getElementById("visit-pill");if(!vp)return;const h="abacus."+"jasoncameron"+".dev",k="sw_hit_v1",m=sessionStorage.getItem(k)?"get":"hit";try{const r=await fetch("https://"+h+"/"+m+"/suenzhausen-wetter/visits",{cache:"no-store"});const d=await r.json();if(d&&d.value!==undefined){sessionStorage.setItem(k,"1");vp.innerHTML="👁️ <b>"+d.value+"</b> Aufrufe";}}catch(e){}})();
+<script>(async()=>{const vp=document.getElementById("visit-pill");if(!vp)return;const h="abacus."+"jasoncameron"+".dev",k="sw_hit_v1",m=sessionStorage.getItem(k)?"get":"hit";try{const r=await fetch("https://"+h+"/"+m+"/suenzhausen-wetter/visits",{cache:"no-store"});const d=await r.json();if(d&&d.value!==undefined){sessionStorage.setItem(k,"1");const n=Number(d.value);if(Number.isFinite(n))vp.textContent=n.toLocaleString("de-DE")+" Aufrufe";}}catch(e){}})();
 </script></body>
 </html>
