@@ -3,12 +3,14 @@ from datetime import timedelta
 
 DB_PATH = sys.argv[1] if len(sys.argv) > 1 else "/config/.storage/unwetter_ki_daten.db"
 CSV_PATH = sys.argv[2] if len(sys.argv) > 2 else "/config/suenzhausen_ki/daten.csv"
-EVENTS_DATEI = "/config/custom_components/unwetter_ki/gelernte_ereignisse.json"
+# FIX K5: Ereignisse liegen jetzt in /config/unwetter_ki_daten (Fallback: alter Ort im Komponentenordner)
+EVENTS_DATEIEN = ["/config/unwetter_ki_daten/gelernte_ereignisse.json", "/config/custom_components/unwetter_ki/gelernte_ereignisse.json"]
 
 def lade_ereignisse():
-    if os.path.exists(EVENTS_DATEI):
-        try: return json.load(open(EVENTS_DATEI, "r", encoding="utf-8"))
-        except Exception: pass
+    for pfad in EVENTS_DATEIEN:
+        if os.path.exists(pfad):
+            try: return json.load(open(pfad, "r", encoding="utf-8"))
+            except Exception: pass
     return []
 
 con = sqlite3.connect(DB_PATH)
