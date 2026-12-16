@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 01:47 Uhr",
-  "timestamp_iso": "2026-12-16T01:47:04.439230",
+  "aktualisiert": "16.12.2026 01:57 Uhr",
+  "timestamp_iso": "2026-12-16T01:57:09.382001",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2596,8 +2596,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797382023.427147,
-        "zeit": "16.12.2026 01:47 Uhr",
+        "ts": 1797382629.378703,
+        "zeit": "16.12.2026 01:57 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Glättegefahr: Temperaturen um -0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2613,6 +2613,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797382629.374493,
+        "zeit": "16.12.2026 01:57 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h. Der Boden ist zu 76% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 76,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": -0.4,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797382023.427147,
+        "zeit": "16.12.2026 01:47 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Temperaturen um -0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Temperaturen um -0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 76% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 76,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": -0.4,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797382023.4236753,
         "zeit": "16.12.2026 01:47 Uhr",
@@ -3512,38 +3544,6 @@
       {
         "ts": 1797365536.2845092,
         "zeit": "15.12.2026 21:12 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 88% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 4.0km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 88% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 4.0km/h. Der Boden ist zu 88% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (4.0 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 88,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 4.0,
-          "temp": 0.8,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797364931.9032593,
-        "zeit": "15.12.2026 21:02 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Temperaturen um 0.8°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Temperaturen um 0.8°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 88% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (4.0 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 88,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 4.0,
-          "temp": 0.8,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797364931.8998024,
-        "zeit": "15.12.2026 21:02 Uhr",
         "ampel": "GRUEN",
         "titel": "LAGE RUHIG",
         "begr": "Alles im grünen Bereich: Boden bei 88% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 4.0km/h.",
