@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 23:15 Uhr",
-  "timestamp_iso": "2026-12-16T23:15:26.105102",
+  "aktualisiert": "16.12.2026 23:25 Uhr",
+  "timestamp_iso": "2026-12-16T23:25:30.725359",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -1.8°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 15 Min."
+        "text": "Messung vor 26 Min."
       },
       {
         "check": "Temperatur",
