@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 19:00 Uhr",
-  "timestamp_iso": "2026-12-16T19:00:43.553474",
+  "aktualisiert": "16.12.2026 19:10 Uhr",
+  "timestamp_iso": "2026-12-16T19:10:49.917351",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um 1.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3773,20 +3773,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-16T17:30:00+00:00",
-    "temp": 1.4,
-    "taupunkt": 1.3,
-    "feuchte": 99.0,
+    "zeit": "2026-12-16T18:00:00+00:00",
+    "temp": 0.6,
+    "taupunkt": 0.4,
+    "feuchte": 98.0,
     "druck": 1025.0,
-    "wind": 0.0,
-    "richtung": "N",
-    "boeen": 1.8,
+    "wind": 1.4,
+    "richtung": "NO",
+    "boeen": 2.5,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 38.0,
-    "sicht_km": 3.1,
-    "wetter": "dry"
+    "wolken": 0.0,
+    "sicht_km": 0.7,
+    "wetter": "fog"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -3805,12 +3805,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 1.5 °C, gemessen 1.4 °C (Abweichung 0.1 °C)"
+        "text": "Modell 1.5 °C, gemessen 0.6 °C (Abweichung 0.9 °C)"
       },
       {
         "check": "Luftdruck",
@@ -3897,11 +3897,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 45.0,
+      "cm": 46.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 1.0
     },
     "Amper (Inkofen)": {
       "cm": 78.0,
@@ -3911,11 +3911,11 @@
       "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 24.0,
+      "cm": 23.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": -2.0
     }
   },
   "nachbar_warnungen": [
