@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 17:37 Uhr",
-  "timestamp_iso": "2026-12-16T17:37:28.919840",
+  "aktualisiert": "16.12.2026 17:47 Uhr",
+  "timestamp_iso": "2026-12-16T17:47:34.989977",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 74% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
@@ -57,7 +57,7 @@
       "boeen": 5.0,
       "wind_max": 3.0,
       "wind_dir": "O",
-      "sonne_std": 6.0,
+      "sonne_std": 5.9,
       "druck_hpa": 1022.1,
       "uv_max": 1.1,
       "verdunstung": 0.4,
@@ -144,7 +144,7 @@
       "boeen": 5.0,
       "wind_max": 3.0,
       "wind_dir": "O",
-      "sonne_std": 6.0,
+      "sonne_std": 5.9,
       "druck_hpa": 1022.1,
       "uv_max": 1.1,
       "verdunstung": 0.4,
@@ -3562,9 +3562,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 3.6,
+    "temp": 3.3,
     "pressure": 1024.8,
-    "wind": 2.6,
+    "wind": 2.9,
     "gusts": 4.3,
     "press_drop": 0.5
   },
