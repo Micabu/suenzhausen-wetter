@@ -9,9 +9,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Unwetter-Wächter Sünzhausen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="vendor/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <style>
 :root{color-scheme:dark;--bg:#05080f;--glass:rgba(16,24,38,.62);--glass2:rgba(22,32,50,.72);--line:rgba(120,170,230,.16);--line2:rgba(120,170,230,.3);
 --ink:#eaf2ff;--mute:#8da0b8;--cy:#22d3ee;--bl:#3b82f6;--vi:#8b5cf6;--g:#10b981;--y:#f5b50a;--r:#ef4444;--amp:var(--g);
@@ -226,6 +225,34 @@ footer button{background:none;border:0;color:#b6c6da;text-decoration:underline;c
 #map .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%)}
 button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Infostation & Karte (v2.5.0) */
+.isec{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.isec h5{margin:0 0 8px;font:600 .9rem var(--head);color:var(--ink);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.isec h5 small{font:500 .7rem var(--mono);color:var(--cy);text-transform:uppercase;letter-spacing:.06em}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 14px}
+.kv>div{display:flex;flex-direction:column;border-top:1px solid rgba(120,170,230,.08);padding:4px 0}
+.kv span{color:var(--mute);font-size:.72rem}
+.kv b{font:600 .8rem var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.pcard{border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:4px solid var(--c);border-radius:12px;padding:8px 10px;background:rgba(5,8,15,.4)}
+.pcard h6{margin:0 0 4px;font:600 .82rem var(--head);color:var(--c)}
+.ihint{color:var(--mute);font-size:.76rem;margin:4px 0 10px}
+.tbl-wrap{overflow-x:auto}
+.ststat{margin-bottom:15px;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:14px;line-height:2}
+.ststat div{display:flex;justify-content:space-between;gap:10px}
+.map-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--mute);margin-bottom:8px;align-items:center}
+.map-leg i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;border:1.5px solid #fff;margin-right:-6px}
+.leaflet-tooltip.lbl{background:rgba(5,8,15,.82);color:#eaf2ff;border:1px solid rgba(120,170,230,.35);font:600 11px Inter,system-ui,sans-serif;padding:1px 6px;box-shadow:none;border-radius:6px}
+.leaflet-tooltip.lbl:before{display:none}
+.leaflet-tooltip.lbl-p{color:#7dd3fc}
+.leaflet-popup-content .kv{grid-template-columns:1fr 1fr;gap:0 10px}
+.legal h4,.doku h4{font:600 .95rem var(--head);color:#38bdf8;margin:16px 0 6px}
+.doku p{text-align:justify}
+.doku .abstract{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.3);border-radius:12px;padding:10px 12px;text-align:left}
+.doku .lit{font-size:.78rem;text-align:left;padding-left:1.2em;text-indent:-1.2em}
+.doc-t td,.doc-t th{font-size:.76rem;vertical-align:top}
+@media(max-width:600px){#map{height:max(340px,100vw)!important}}
 </style>
 </head>
 <body>
@@ -345,47 +372,151 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 
 <section class="panel sos"><div class="n">112</div><p><b>Bei Gefahr für Leib und Leben sofort Feuerwehr und Rettungsdienst rufen.</b> Amtliche Warnungen erhalten Sie kostenlos in den Apps DWD WarnWetter und NINA. Dieser Wächter ist ein privates Nachbarschaftsprojekt: Er ergänzt amtliche Warnungen, er ersetzt sie nicht.</p></section>
 </main>
-<footer><div class="wrap">Privates Nachbarschaftsprojekt ohne Gewähr · Daten: Open-Meteo (CC BY 4.0), Deutscher Wetterdienst, HND Bayern, RainViewer · <button onclick="document.getElementById('legal-m').style.display='flex'">Impressum &amp; Datenschutz</button></div></footer>
-<div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>⚖️ Rechtliches, Haftungsausschluss & Impressum</h3><p><b>1. Wichtiger Haftungsausschluss (Keine Gewähr):</b><br>Diese Web-App und der zugehörige Telegram-Kanal sind ein privates, nicht-kommerzielles Informations- und Nachbarschaftsprojekt. Alle KI-Bewertungen, Prognosen und Alarme basieren auf automatisierten Wettermodellen und Sensordaten, die jederzeit ausfallen, verzögert sein oder fehlerhafte Einschätzungen liefern können. <b>Dieses System ersetzt ausdrücklich keine amtlichen Unwetter- oder Katastrophenwarnungen</b> (z. B. Deutscher Wetterdienst, NINA, KATWARN, Feuerwehr/Polizei). Bei akuter Gefahr folgen Sie bitte stets den amtlichen Warnungen und Anweisungen der Einsatzkräfte. Eine Haftung für Schäden durch ausgebliebene, verspätete oder fehlerhafte Warnungen ist ausgeschlossen.</p><p><b>2. Datenquellen & Lizenzen:</b><br>• Wettermodelle & Bodendaten: Open-Meteo (Lizenz: CC BY 4.0)<br>• Amtliche Warnmeldungen: Deutscher Wetterdienst (DWD) via Bright Sky<br>• Regenradar-Karte: RainViewer</p><p><b>3. Datenschutz-Hinweis (DSGVO):</b><br>Der Betreiber dieser Seite erhebt oder speichert selbst keine personenbezogenen Besucherdaten. Beim Aufruf der Webseite werden aus technischen Gründen (Hosting über GitHub Pages sowie Nachladen von Wetterdaten, Diagramm-Bibliothek, Schriftarten von Google Fonts, Regenradar und ein anonymer Aufrufzähler über abacus.jasoncameron.dev) Verbindungsdaten wie Ihre IP-Adresse an die jeweiligen Server übertragen. Die Nutzung des Telegram-Warnkanals erfolgt freiwillig nach den Datenschutzbestimmungen von Telegram.</p><p><b>Open Source & Download:</b><br>Diese Web-App und die zugehörige Home-Assistant-Integration sind Open Source. Du kannst den Quellcode und das aktuelle Release (v2.0.0) auf GitHub herunterladen und für deine eigene Region anpassen:<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:bold;">⬇️ Zum GitHub Release (v2.0.0)</a></p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;"><b>4. Angaben gemäß § 5 DDG (Impressum):</b><br>Verantwortlich für dieses private Projekt:<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising / Sünzhausen<br>Kontakt: micabu3545@gmx.de</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
+<footer><div class="wrap">Privates Nachbarschaftsprojekt ohne Gewähr · Daten: Open-Meteo (CC BY 4.0), Deutscher Wetterdienst, LfU/HND Bayern, RainViewer, © OpenStreetMap-Mitwirkende · <button onclick="document.getElementById('legal-m').style.display='flex'">Impressum &amp; Datenschutz</button></div></footer>
+<div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box legal" style="max-width:640px;width:100%;line-height:1.6;font-size:0.84rem;max-height:88vh;overflow-y:auto;">
+<h3>⚖️ Rechtliches, Haftungsausschluss &amp; Impressum</h3>
+<p style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);padding:10px;border-radius:10px;"><b>Bei Gefahr für Leib und Leben: Notruf 112.</b> Verbindlich sind ausschließlich die amtlichen Warnungen: Deutscher Wetterdienst (App „WarnWetter“, dwd.de), Warn-App NINA bzw. KATWARN, Cell Broadcast, Hochwassernachrichtendienst Bayern (hnd.bayern.de) sowie die Anweisungen von Feuerwehr, Polizei und Katastrophenschutz.</p>
+
+<h4>1. Impressum</h4>
+<p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG) und verantwortlich für den Inhalt nach § 18 Abs. 2 Medienstaatsvertrag (MStV):<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising (Sünzhausen)<br>E-Mail: micabu3545@gmx.de</p>
+<p>Privates, nicht-kommerzielles Nachbarschaftsprojekt ohne Gewinnerzielungsabsicht. Keine Werbung, keine Bezahlfunktionen.</p>
+
+<h4>2. Haftungsausschluss für Warnungen und Prognosen</h4>
+<p>Der Unwetter-Wächter ist ein <b>privates, experimentelles Informationsangebot</b>. Ampel, KI-Bewertungen, Prognosen, Pegelanzeigen und Telegram-Alarme werden vollautomatisch aus frei verfügbaren Modell-, Radar- und Messdaten berechnet. Diese Daten und die Technik dahinter (Internet, Server, Home-Assistant-Rechner, Telegram, GitHub) können jederzeit ausfallen, verspätet sein oder falsche Werte liefern. Das System kann daher <b>Gefahren übersehen (ausbleibender Alarm)</b>, zu spät warnen oder <b>Fehlalarme</b> auslösen. Es gibt keine Bereitschaft, keine Rund-um-die-Uhr-Überwachung durch Menschen und keinen Anspruch auf Verfügbarkeit.</p>
+<p><b>Der Wächter ersetzt keine amtlichen Warnungen</b> und keine eigene Vorsorge (Rückstauklappen, Kellerschutz, Elementarschadenversicherung). Entscheidungen zum Schutz von Personen und Sachwerten treffen Sie bitte immer auf Grundlage der amtlichen Warnungen und Ihrer eigenen Beobachtung. Die Pegelanzeigen sind nur informativ; maßgeblich ist der Hochwassernachrichtendienst Bayern.</p>
+<p>Das Angebot wird unentgeltlich bereitgestellt. Eine Haftung für Schäden, die aus der Nutzung oder Nichtnutzung der Informationen, aus ausgebliebenen, verspäteten oder fehlerhaften Warnungen entstehen, ist – soweit gesetzlich zulässig – ausgeschlossen. Unberührt bleibt die Haftung für Vorsatz und grobe Fahrlässigkeit sowie für Schäden aus der Verletzung von Leben, Körper oder Gesundheit nach den gesetzlichen Vorschriften.</p>
+
+<h4>3. Haftung für Links</h4>
+<p>Diese Seite verlinkt auf Angebote Dritter (z. B. DWD, Blitzortung, Telegram, GitHub). Für deren Inhalte sind ausschließlich die jeweiligen Anbieter verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werden entsprechende Links umgehend entfernt.</p>
+
+<h4>4. Datenquellen, Lizenzen &amp; Urheberrecht</h4>
+<p>• Wettermodelle, Bodenfeuchte, Ensemble: <b>Open-Meteo.com</b> (Lizenz CC BY 4.0), auf Basis von Daten des DWD, ECMWF und NOAA.<br>
+• Amtliche Warnungen, Radar (RADOLAN) und Stationsmessungen: <b>Quelle: Deutscher Wetterdienst</b> (Geodaten nach GeoNutzV), abgerufen über opendata.dwd.de und Bright Sky (brightsky.dev).<br>
+• Pegelstände: <b>Bayerisches Landesamt für Umwelt</b>, Hochwassernachrichtendienst Bayern (hnd.bayern.de). Daten ungeprüft, ohne Gewähr.<br>
+• Kartenkacheln: <b>© OpenStreetMap-Mitwirkende</b> (Daten unter ODbL).<br>
+• Regenradar-Karte: RainViewer (rainviewer.com).<br>
+• Bibliotheken &amp; Schriften (lokal ausgeliefert): Leaflet (BSD-2), Chart.js (MIT), Inter, Space Grotesk, JetBrains Mono (SIL Open Font License).<br>
+Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). Eigene Texte und Grafiken dieser Seite dürfen nur mit Zustimmung des Betreibers weiterverwendet werden.</p>
+
+<h4>5. Datenschutzerklärung (DSGVO)</h4>
+<p><b>Verantwortlicher:</b> siehe Impressum (Punkt 1).</p>
+<p><b>Was der Betreiber selbst speichert:</b> nichts. Es gibt keine Anmeldung, keine Formulare, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher.</p>
+<p><b>Was technisch beim Aufruf passiert:</b> Ihr Browser verbindet sich direkt mit den folgenden Diensten. Dabei werden technisch notwendige Verbindungsdaten übertragen (IP-Adresse, Datum/Uhrzeit, aufgerufene Adresse, Browser-Kennung). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer funktionierenden, aktuellen Warnseite).</p>
+<p>• <b>GitHub Pages</b> (GitHub Inc., USA; Hosting der Seite und der Statusdatei). GitHub kann Zugriffe in Server-Logs speichern. Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework.<br>
+• <b>OpenStreetMap-Kachelserver</b> (OpenStreetMap Foundation, Großbritannien; Kartenhintergrund). Für Großbritannien besteht ein Angemessenheitsbeschluss der EU.<br>
+• <b>RainViewer</b> (eingebettete Regenradar-Karte; Anbieter außerhalb der EU, eigene Datenschutzbestimmungen).<br>
+• <b>Open-Meteo</b> (Schweiz; Bodenfeuchte- und Regenverlauf, Ortssuche im Radar). Für die Schweiz besteht ein Angemessenheitsbeschluss.<br>
+• <b>Aufrufzähler</b> über abacus.jasoncameron.dev (Drittanbieter, USA): Es wird nur ein Gesamtzähler erhöht; die Seite merkt sich für die Dauer der Browsersitzung im Sitzungsspeicher (sessionStorage) des Browsers, dass bereits gezählt wurde, damit ein Neuladen nicht doppelt zählt. Diese Angabe wird beim Schließen des Browsers gelöscht und nicht an den Betreiber übertragen.<br>
+• Der Service-Worker der installierbaren App lädt Inhalte nur aus dem Netz und speichert keine personenbezogenen Daten.</p>
+<p><b>Telegram-Warnkanal:</b> freiwillig. Bei Beitritt gelten die Datenschutzbestimmungen von Telegram (Telegram Messenger Inc., außerhalb der EU). Mitglieder einer Telegram-Gruppe sehen sich gegenseitig; wer das nicht möchte, sollte in Telegram einen Kanal statt einer Gruppe abonnieren oder die Sichtbarkeit der Telefonnummer einschränken.</p>
+<p><b>Ihre Rechte:</b> Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Widerspruch (Art. 21) sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde, z. B. dem Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach. Da der Betreiber selbst keine Besucherdaten speichert, richten sich Auskunftsanfragen zu Server-Logs an die oben genannten Anbieter.</p>
+
+<h4>6. Quellcode</h4>
+<p>Der Quellcode der Web-App und der Home-Assistant-Integration ist öffentlich einsehbar. Eine Weiterverwendung ist nur im Rahmen der im jeweiligen Repository angegebenen Lizenz erlaubt.<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases/latest" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:bold;">⬇️ Aktuelles Release auf GitHub</a> · <a href="https://github.com/Micabu/suenzhausen-wetter" target="_blank" rel="noopener" style="color:#38bdf8;">Web-App-Quellcode</a></p>
+
+<p style="font-size:.74rem;color:#8da0b8;">Stand: Dezember 2026.</p>
+<button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
-<div class="box" style="max-width:640px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;text-align:justify;">
-<h3 style="text-align:left;margin-bottom:14px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v2.4.0) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
-<p><b>1. Einleitung &amp; Hydrometeorologische Zielsetzung</b><br>Der Unwetter-Wächter Sünzhausen ist ein autonom operierendes, auf künstlicher Intelligenz (KI) basierendes Frühwarnsystem zur Echtzeit-Detektion von Sturzfluten, Hangabfluss, Hagel, Schwergewittern und Sturmereignissen. Die Topografie des Ortsteils Sünzhausen ist durch umliegende Hanglagen geprägt, wodurch konvektive Starkregenereignisse bei ungünstigen Bodenverhältnissen rasch zu oberflächlichem Wasserabfluss und vollgelaufenen Kellern führen können. Herkömmliche Wetterapplikationen vernachlässigen diesen mikroregionalen und bodenphysikalischen Kontext. Ziel dieses Systems ist es, durch die Fusionierung von globalen und lokal hochaufgelösten numerischen Wettervorhersagemodellen (NWP), realen Radarniederschlagsdaten, hydrologischen Pegelständen sowie spezialisierten Modellen des maschinellen Lernens (ML) eine präzise, standortbezogene Gefahrenlage zu berechnen.</p>
-<p><b>2. Räumliche Methodik: Das 2-stufige 360°-Radar-Modell (9 Sektoren) &amp; Umkreis-Frühwarnung</b><br>Um heranziehende Niederschlags- und Gewitterfronten frühzeitig zu erfassen, evaluiert das System nicht nur die exakten Koordinaten von Sünzhausen, sondern ein geometrisches Einzugsgebietsmodell aus drei Sektoren: dem Zentrum (Sünzhausen), dem Sektor West (Viehhausen) und dem Sektor Süd (Gremertshausen). Da die vorherrschende Westwinddrift Tiefdruckausläufer und Gewitterzellen meist aus westlicher bis südwestlicher Richtung heranführt, ermöglicht dieser räumliche Versatz eine wertvolle Vorwarnzeit von 15 bis 30 Minuten, bevor das Unwetter das eigentliche Wohngebiet erreicht. Ergänzend überwacht ein automatischer Umkreis-Scanner alle 15 Minuten die amtlichen Warnmeldungen des Deutschen Wetterdienstes (DWD) in fünf umliegenden Nachbarlandkreisen (Dachau, Pfaffenhofen, Erding, Landshut und München-Nord) sowie die aktuellen Wasserstände von vier regionalen Gewässerpegeln (Moosach, Glonn, Amper und Isar) über den Hochwassernachrichtendienst (HND) Bayern.</p>
-<p><b>3. Multi-Modell-Fusion, Ensemble-Vorhersage (EPS) &amp; KI-MOS-Korrektur</b><br>Statt sich auf einen einzelnen deterministischen Wetterlauf zu verlassen, kombiniert das System drei führende internationale Wettermodelle: das hochauflösende Lokalmodell Icosahedral Nonhydrostatic – Deutschland (ICON-D2, 2,2 km Gitterweite), das europäische Modell des European Centre for Medium-Range Weather Forecasts (ECMWF) sowie das amerikanische Global Forecast System (GFS). Zusätzlich wertet die KI das Ensemble Prediction System (EPS) des DWD aus, bei dem 19 verschiedene Modellläufe mit leicht variierten Anfangsbedingungen berechnet werden, um eine echte statistische Eintrittswahrscheinlichkeit für Niederschlag zu ermitteln. Über ein tägliches Verfahren der Model Output Statistics (MOS) – kurz KI-MOS – gleicht das System vergangene Modellvorhersagen laufend mit den tatsächlichen Messwerten vor Ort ab, erkennt systematische Über- oder Unterschätzungen (Bias) und passt die Modell-Gewichtungen dynamisch an.</p>
-<p><b>4. Meteorologischer Reality-Check: DWD-Radar &amp; Live-Messwerte</b><br>Ein wesentlicher Nachteil numerischer Wettermodelle ist ihre zeitliche und räumliche Trägheit bei kleinräumigen Gewitterzellen. Aus diesem Grund führt die Integration alle 10 Minuten einen zweistufigen Reality-Check durch: Zunächst wird das nationale Radarkomposit Radar-Online-Aneichung – Routineverfahren (RADOLAN-RW) des DWD im Hierarchical Data Format Version 5 (HDF5) in exakter polar-stereografischer Projektion heruntergeladen und auf 1,1 km genau für Sünzhausen ausgewertet. Detektiert das Radar realen Niederschlag, übersteuert diese Messung trockene Modellprognosen sofort. Parallel dazu fließen die aktuellen Bodenmesswerte der nur 3 km entfernten DWD-Referenzstation Weihenstephan (Temperatur, Taupunkt, Luftdruckabfall, Windgeschwindigkeit und Spitzenböen) direkt in die Bewertung ein.</p>
+<div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
+<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v2.5.0) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand: 16.12.2026 · Komponente <code>unwetter_ki</code> v2.5.0 · Web-App v4</p>
+<p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radarkomposit RADOLAN-RW, modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden alle drei Großlagen erkannt; lokale Gewitterzellen sind nur über das Radar erfassbar.</p>
+
+<h4>1. Einleitung und Zielsetzung</h4>
+<p>Sünzhausen liegt in einer Hanglage des Tertiärhügellands nördlich von Freising. Bei konvektivem Starkregen auf gesättigte, gefrorene oder verkrustete Böden entsteht rasch Oberflächenabfluss, der sich in Mulden und Gräben sammelt; zwei solche Sturzfluten haben das Dorf bereits getroffen. Sturzfluten in kleinen Einzugsgebieten (&lt; 10 km²) haben Reaktionszeiten von unter einer Stunde und werden von Flusspegeln nicht erfasst (Doswell et al., 1996). Allgemeine Wetter-Apps und Landkreis-Warnungen berücksichtigen weder den lokalen Bodenzustand noch die Zugbahn über das konkrete Einzugsgebiet. Ziel ist eine standortgenaue, nachvollziehbare und ausfallsichere Gefahreneinschätzung, die amtliche Warnungen ergänzt, aber nicht ersetzt.</p>
+
+<h4>2. Untersuchungsgebiet und räumliches Design</h4>
+<p>Ausgewertet werden neun Punkte in zwei Ringen: das Zentrum Sünzhausen, ein <b>Nahring</b> (ca. 5 km) mit den Sektoren Nord (Paunzhausen), Ost (Weihenstephan), Süd (Gremertshausen) und West (Viehhausen) sowie ein <b>Fernring</b> (ca. 15–19 km) mit Pfaffenhofen (NW), Au i. d. Hallertau (NO), Moosburg (SO) und Petershausen (SW). Bei typischen Zuggeschwindigkeiten konvektiver Zellen von 30–50 km/h entspricht der Fernring einer Vorlaufzeit von etwa 15–30 Minuten, der Nahring von 5–10 Minuten. Ein Zulauf gilt als erkannt, wenn ein Ringpunkt mindestens 1,5 mm mehr 3-h-Niederschlag als das Zentrum oder ≥ 2 mm/h aufweist. Ergänzend werden die DWD-Warnungen für fünf Nachbarkreise (Dachau, Pfaffenhofen, Erding, Landshut, München-Nord) und vier Pegel (Moosach/Freising, Glonn/Hohenkammer, Amper/Inkofen, Isar/Freising) abgefragt; die Pegel sind rein informativ, da Sturzfluten im Dorf unabhängig von den Flusspegeln auftreten.</p>
+
+<h4>3. Datenquellen</h4>
+<div class="tbl-wrap"><table class="live-table doc-t"><tr><th>Quelle</th><th>Größen</th><th>Auflösung / Takt</th><th>Rolle</th></tr>
+<tr><td>Open-Meteo „Best Match“</td><td>Niederschlag, Temperatur, Taupunkt, rel. Feuchte, Wind, Böen, Richtung, Luftdruck, CAPE, UV, ET₀ (FAO-56), Regenwahrscheinlichkeit, Sonnenscheindauer, Bodenfeuchte 0–7 cm und 7–28 cm</td><td>stündlich, −48 h bis +7 Tage, alle 9 Punkte</td><td>Hauptdatensatz</td></tr>
+<tr><td>ICON-D2 (DWD)</td><td>Niederschlag</td><td>2,2 km, Horizont 48 h</td><td>Modellvergleich, Fusion</td></tr>
+<tr><td>ECMWF IFS 0,25°</td><td>Niederschlag</td><td>ca. 25 km, 7 Tage</td><td>Modellvergleich, Fusion</td></tr>
+<tr><td>GFS (NOAA)</td><td>Niederschlag</td><td>ca. 25 km, 7 Tage</td><td>Modellvergleich, Fusion</td></tr>
+<tr><td>ICON-D2-EPS (Open-Meteo Ensemble-API)</td><td>Niederschlag, 20 Läufe</td><td>2,2 km, 48 h, nur Zentrum</td><td>Eintrittswahrscheinlichkeit</td></tr>
+<tr><td>DWD RADOLAN-RW (opendata.dwd.de)</td><td>radargestützte, an Bodenstationen angeeichte Stundensumme</td><td>1 km, stündlich, 5 Nahpunkte (3×3-Pixel-Maximum)</td><td>Echtzeit-Abgleich („Reality-Check“)</td></tr>
+<tr><td>DWD-Station Weihenstephan (über Bright Sky)</td><td>gemessene Temperatur, Taupunkt, Feuchte, Druck, Wind, Böen, Niederschlag 10/60 min, Sonne, Bewölkung, Sicht</td><td>10–60 min</td><td>Plausibilisierung, Anzeige</td></tr>
+<tr><td>DWD-Warnungen (über Bright Sky)</td><td>amtliche Warnmeldungen</td><td>Freising + 5 Nachbarkreise</td><td>Regel-Eingang</td></tr>
+<tr><td>HND Bayern (LfU)</td><td>Wasserstände</td><td>4 Pegel, 15-min-Cache</td><td>Information</td></tr></table></div>
+
+<h4>4. Vorverarbeitung</h4>
+<p>Alle Zeitreihen werden über den Zeitstempel auf eine gemeinsame Stundenachse gelegt; Lücken eines Einzelmodells (z. B. jenseits des 48-h-Horizonts von ICON-D2) werden mit der Best-Match-Reihe gefüllt. Die volumetrische Bodenfeuchte θ (m³/m³) der Schicht 0–7 cm wird linear auf einen Sättigungsindex S = (θ − 0,15)/(0,45 − 0,15)·100 % abgebildet; 0,15 entspricht etwa dem Welkepunkt, 0,45 der Sättigung lehmiger Böden. Diese Kalibrierung ersetzt den früheren Teiler θ/0,42, der an 71 % aller Tage „≥ 80 % voll“ ergab (jetzt 31 %). Abgeleitet werden Regendauer (zusammenhängende Stunden ≥ 0,2 mm), 1-h-, 3-h- und gleitende 24-h-Summen (−23 h bis +24 h), der 3-h-Luftdruckabfall und ein Abflussindex R<sub>3h</sub>·θ. Meldet das Radar an einem Nahpunkt Niederschlag, wird der größere Wert aus Radar und Modell verwendet; Radarbilder älter als 120 Minuten gelten als Ausfall.</p>
+
+<h4>5. Modelle und Entscheidungslogik</h4>
+<p><b>5.1 Multi-Modell-Fusion.</b> Der 3-h-Niederschlag wird je nach Strategie als gewichtetes Mittel (Standard: ICON-D2 70 %, ECMWF 20 %, GFS 10 %), als Median („konservativ“) oder als Maximum („vorsichtig“) der drei Modelle gebildet. Für die 7-Tage-Prognose werden die Tagessummen zusätzlich mit einem Bias-Faktor je Modell (begrenzt auf 0,6–1,5) korrigiert, der täglich aus dem Verhältnis vergangener Vorhersagen zur nachträglichen Analyse geschätzt wird – ein vereinfachtes Model-Output-Statistics-Verfahren (Glahn &amp; Lowry, 1972). Die Spannweite der drei Modelle bestimmt die angezeigte Treffsicherheit.</p>
+<p><b>5.2 Ensemble-Wahrscheinlichkeit.</b> P(R<sub>3h</sub> ≥ 0,5 mm) wird als Anteil der ICON-D2-EPS-Läufe geschätzt, die diesen Wert überschreiten (Leutbecher &amp; Palmer, 2008).</p>
+<p><b>5.3 Logistische Regression.</b> Für jede Gefahr gilt p = 1 / (1 + e<sup>−z</sup>) mit z = β₀ + Σ βᵢ·(xᵢ − μᵢ)/σᵢ. Merkmale (Stand der ausgelieferten Modelle): Flut – R<sub>1h</sub>, R<sub>3h</sub>, R<sub>24h</sub>, Bodenfeuchte 0–7 cm, Abflussindex; Sturm – Spitzenböe, 3-h-Druckabfall, R<sub>3h</sub>; Hagel – konvektive Niederschlagsspitze (nur April–September), 3-h-Druckabfall, Bodenfeuchte. CAPE geht nicht ins Hagelmodell, sondern über die Regeln (5.4) ein. Das Hagelmodell wird nur ausgewertet, wenn CAPE ≥ 600 J/kg oder im Sommerhalbjahr ≥ 5 mm/h fallen; das Sturmmodell ab Böen ≥ 45 km/h. Die Parameter werden mit gewichteter, L2-regularisierter Maximum-Likelihood (Newton-Raphson mit Schrittweitensteuerung, Klassengewichte „balanced“, C = 0,1) ausschließlich mit numpy geschätzt (Hosmer et al., 2013). Grundlage sind 2.175 Tage (2021–2026) stündlicher Archivdaten, aggregiert auf Tageswerte; positive Labels stammen aus dokumentierten Ereignissen und Rückmeldungen über Telegram („Treffer“/„Fehlalarm“). Neutraining erfolgt täglich um 03:00 Uhr sowie nach jeder Rückmeldung. Aus den Koeffizienten werden die Schwellenwerte innerhalb fester Grenzen nachjustiert („KI-Justage“); jeder Wert lässt sich in Home Assistant sperren.</p>
+<p><b>5.4 Deterministische Regeln (Guardrails).</b> ROT bei R<sub>1h</sub> ≥ 20 mm oder R<sub>3h</sub> ≥ 28 mm (Standard, KI-justiert). Bei extremem Bodenzustand – S ≥ 80 %, gefroren (T ≤ 0 °C) oder verkrustet (S ≤ 22 % und ≥ 5 Trockentage) – sinken die Schwellen auf 12 mm/h bzw. 18 mm/3 h. Dauerregen: bei vollem Boden GELB ab 30 mm, ROT ab 45 mm in 24 h (Nahbereich). Sturm: GELB ab 60, ROT ab 85 km/h Böen. Hagel/Gewitter: ROT bei CAPE ≥ 1.500 J/kg und einsetzendem Niederschlag (vgl. Craven &amp; Brooks, 2004). DWD-Warnungen zu Starkregen, Unwetter, Hagel oder Orkan fließen direkt ein. Ein „KI-Voralarm“ (GELB) entsteht, wenn Werte bei mindestens 80 % einer Schwelle liegen und eine Front nachzieht. Nebengefahren (Glätte, UV, Wald-/Feldbrand, Hitze, Spätfrost) werden regelbasiert bewertet. Die Ampel ist das Maximum aller Teilgefahren.</p>
+
 <div style="background:rgba(15,23,42,0.85);border:1px solid #334155;border-radius:12px;padding:12px;margin:14px 0;font-size:0.78rem;text-align:center;">
-<div style="font-weight:bold;color:#94a3b8;margin-bottom:8px;">DATENFLUSS &amp; MULTI-HAZARD-KI-ARCHITEKTUR (v2.4.0)</div>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;">
-<div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">19x ICON EPS<br>&amp; KI-MOS</div><div>➔</div>
-<div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">DWD Radar<br>(RADOLAN-RW)</div><div>➔</div>
-<div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">Station Weihenstephan<br>&amp; HND-Pegel</div>
+<div style="font-weight:bold;color:#94a3b8;margin-bottom:8px;">DATENFLUSS (v2.5.0)</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;">
+<div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">ICON-D2 · ECMWF · GFS<br>+ 20× ICON-D2-EPS</div><div>➔</div>
+<div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">DWD-Radar RADOLAN<br>(5 Nahpunkte)</div><div>➔</div>
+<div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">Bodenfeuchte · DWD-Warnungen<br>Station · Pegel</div>
 </div>
 <div style="margin:7px 0;">⬇</div>
-<div style="background:#0284c7;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">3 Spezial-Modelle (Flut · Sturm · Hagel) &amp; Boden-Guardrails</div>
+<div style="background:#0284c7;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">3 ML-Modelle (Flut · Sturm · Hagel) + Boden-Guardrails</div>
 <div style="margin:7px 0;">⬇</div>
-<div style="background:#10b981;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">Ampel-Logik (Grün / Gelb / Rot) &amp; Wecker-Alarmierung</div>
+<div style="background:#10b981;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">Ampel Grün / Gelb / Rot → Web-App · Telegram · Home Assistant</div>
 </div>
-<p><b>5. Multi-Hazard-KI: Drei physikalisch getrennte Spezial-Modelle</b><br>Um gegenseitige Störeffekte zwischen völlig unterschiedlichen Wetterphänomenen (sogenannte Feature Interference) auszuschließen, arbeitet die KI seit Version 2.4.0 mit drei physikalisch getrennten Modellen der Logistischen Regression, die auf über 5 Jahren (mehr als 2.175 Tagen) historischer Reanalyse- und Live-Daten trainiert wurden. Die Trennschärfe jedes Modells wird dabei über die Area Under the Curve (AUC, ein statistisches Gütemaß von 0,5 = Zufall bis 1,0 = perfekt) gemessen:<br>• <b>🌊 Spezial-Modell 1 – Flut &amp; Hangabfluss (AUC = 0,82):</b> Bewertet 1-Stunden-, 3-Stunden- und 24-Stunden-Niederschlagssummen, die Oberbodenfeuchte sowie den daraus berechneten Oberflächenabfluss-Index.<br>• <b>💨 Spezial-Modell 2 – Sturm &amp; Orkan (AUC = 0,83):</b> Analysiert Spitzenwindböen, den 3-stündigen Luftdruckabfall als Indikator für Schnellläufer-Tiefs sowie den begleitenden Sturmtief-Niederschlag.<br>• <b>🧊 Spezial-Modell 3 – Hagel &amp; Konvektion (AUC = 0,86):</b> Wurde gezielt auf dokumentierte Hagel- und Superzellen-Ereignisse aus dem Raum Freising und Oberbayern trainiert und verknüpft konvektive Niederschlagsspitzen, Luftdruckabfall sowie die Convective Available Potential Energy (CAPE, verfügbare potenzielle Konvektionsenergie als Maß für Gewitterstärke).<br>Jede Nacht um 03:00 Uhr sowie nach interaktiven Rückmeldungen über Telegram (<i>✅ Treffer / ❌ Fehlalarm</i>) führen alle drei Modelle ein automatisches Neutraining durch (erklärbare künstliche Intelligenz / XAI).</p>
-<p><b>6. Deterministische KI-Guardrails (Bodenphysik) &amp; Saisonale Logik</b><br>Die ausgegebenen Ampelfarben (Grün, Gelb, Rot) basieren nicht auf starren Schwellenwerten, sondern werden durch physikalische Sicherheitsregeln (Guardrails) dynamisch angepasst. Liegt die Oberbodensättigung über 80 % (randvoll) oder ist der Boden gefroren (&le; 0 °C), kann das Erdreich kaum noch Niederschlag versickern lassen – die KI senkt die Flut-Warnschwelle daher automatisch von 20 mm/h auf 12 mm/h ab. Umgekehrt wird nach längeren Trockenperioden (Bodenverkrustung bei &le; 22 % Sättigung) ein erhöhtes Erosions- und Sturzflutrisiko berücksichtigt. Zudem unterscheidet die KI sauber zwischen normalem Winterfrost und gefährlichem Spätfrost in der Vegetationsperiode (April bis Oktober) und filtert pauschale Windwarnungen unterhalb lokaler Schwellenwerte heraus.</p>
-<p><b>7. Mehrstufige Wecker-Alarmierung &amp; 24/7-Ausfallsicherheit</b><br>Die Visualisierung erfolgt über diese Progressive Web App (PWA) sowie direkt in Home Assistant (HA). Bei akuter Gefahr (Ampel Rot) versendet das System eine dreifache Alarmserie über den verschlüsselten Messenger Telegram inklusive persönlicher <b>@Benutzername</b>-Erwähnung (wodurch stummgeschaltete Gruppen zuverlässig durchbrochen werden) sowie optional einen kritischen Wecker-Push über die Home Assistant Companion App. Für maximale Betriebssicherheit verfügt das System über eine automatische Ausweichschnittstelle (Fallback) auf die Programmierschnittstelle (API) von Bright Sky bei Störungen von Open-Meteo sowie über einen externen Überwachungs-Ping (Heartbeat / Dead-Man’s-Switch), der bei einem Ausfall der Internetverbindung oder des Raspberry Pi 5 sofort alarmiert.</p>
+
+<h4>6. Validierung</h4>
+<p><b>6.1 Kreuzvalidierung.</b> Wegen der zeitlichen Autokorrelation wird blockweise kreuzvalidiert (zusammenhängende Zeitblöcke statt zufälliger Tage; Roberts et al., 2017). Die Trennschärfe beträgt AUC = 0,82 (Flut), 0,83 (Sturm) und 0,86 (Hagel); 0,5 entspricht Zufall, 1,0 perfekter Trennung (Fawcett, 2006). Bei nur 12 kritischen Flut-Tagen (Basisrate 0,55 %) ist die AUC allein wenig aussagekräftig: Bei einer Schwelle von 10 % werden 12 von 12 Ereignissen erkannt, aber an rund 1.600 Tagen erhöhte Werte ausgegeben. Deshalb entscheidet nicht das ML-Modell allein, sondern die Kombination mit den physikalischen Regeln (Saito &amp; Rehmsmeier, 2015).</p>
+<p><b>6.2 Rückwärtstest (Hindcast).</b> Für sechs dokumentierte Ereignisse wurde das Modell jeweils ohne das betreffende Ereignis (±3 Tage) trainiert und die Ampel mit denselben Regeln nachgerechnet:</p>
+<div class="tbl-wrap"><table class="live-table doc-t"><tr><th>Ereignis</th><th>Ergebnis</th><th>Vortag</th></tr>
+<tr><td>Unwetter 26.–27.08.2023</td><td>ROT (36 mm/h)</td><td>ROT</td></tr>
+<tr><td>Hochwasser 31.05.–04.06.2024</td><td>ROT (nach Kalibrierung 3 Tage)</td><td>GELB</td></tr>
+<tr><td>Starkregen 23.–24.09.2024</td><td>ROT (33 mm/h)</td><td>GRÜN</td></tr>
+<tr><td>Starkregen 01.–02.09.2024 (13,5 mm/h lokal)</td><td>in Modellen verpasst; mit Radar an den Nahpunkten ROT</td><td>GRÜN</td></tr>
+<tr><td>Dauerregen 21.–23.12.2023</td><td>verpasst; mit Dauerregen-Regel GELB</td><td>GRÜN</td></tr>
+<tr><td>Starkregen 04.–06.08.2023</td><td>verpasst (Modelle max. 3 mm/3 h)</td><td>GRÜN</td></tr></table></div>
+<p>An Tagen ohne eingetragenes Ereignis ergaben sich nach der Kalibrierung etwa 9,8 ROT- und 18 GELB-Tage pro Jahr; ein Teil davon sind reale, nicht dokumentierte Unwetter. Einschränkung: Der Rückwärtstest nutzt Tageswerte ohne Radar und ohne DWD-Warnungen und ist daher keine echte stündliche Vorhersageprüfung.</p>
+
+<h4>7. Alarmierung und Betriebssicherheit</h4>
+<p>Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Die Web-App zeigt Daten, die älter als 30 Minuten sind, grau als „veraltet“ an. Ein externer Überwachungs-Ping (Heartbeat) kann konfiguriert werden, um einen Ausfall des Rechners oder der Internetverbindung zu melden. Ein jährlicher Test-Alarm prüft die Alarmkette.</p>
+
+<h4>8. Grenzen und Unsicherheiten</h4>
+<p>• <b>Kleine Stichprobe:</b> 12 positive Flut-Tage reichen für robuste Wahrscheinlichkeiten nicht aus; Koeffizienten und AUC haben große Unsicherheit.<br>
+• <b>Keine lokale Messung im Dorf:</b> Niederschlag stammt aus Modellen und Radar, die Bodenfeuchte ist modelliert, die Station Weihenstephan liegt ca. 3 km entfernt.<br>
+• <b>Radar:</b> RADOLAN-RW ist eine Stundensumme und erscheint mit Verzögerung; sehr kurze, kleinräumige Zellen können unterschätzt werden.<br>
+• <b>Bias-Korrektur:</b> Referenz ist die nachträgliche Modell-Analyse, keine Regenmessung vor Ort.<br>
+• <b>Vorhersagbarkeit:</b> Ort und Zeitpunkt einzelner Gewitterzellen sind physikalisch nur Minuten bis wenige Stunden im Voraus bestimmbar.<br>
+• <b>Technik:</b> Strom, Internet, Home Assistant, GitHub und Telegram sind Einzelstellen, deren Ausfall Warnungen verhindert.</p>
+
+<h4>9. Literatur</h4>
+<p class="lit">Allen, R. G., Pereira, L. S., Raes, D. &amp; Smith, M. (1998): Crop evapotranspiration. FAO Irrigation and Drainage Paper 56. FAO, Rom.<br>
+Bartels, H. et al. (2004): Projekt RADOLAN – Routineverfahren zur Online-Aneichung der Radarniederschlagsdaten mit Hilfe von automatischen Bodenniederschlagsstationen. Deutscher Wetterdienst, Offenbach.<br>
+Craven, J. P. &amp; Brooks, H. E. (2004): Baseline climatology of sounding derived parameters associated with deep, moist convection. National Weather Digest 28, 13–24.<br>
+Doswell, C. A., Brooks, H. E. &amp; Maddox, R. A. (1996): Flash flood forecasting: An ingredients-based methodology. Weather and Forecasting 11, 560–581.<br>
+Fawcett, T. (2006): An introduction to ROC analysis. Pattern Recognition Letters 27, 861–874.<br>
+Glahn, H. R. &amp; Lowry, D. A. (1972): The use of Model Output Statistics (MOS) in objective weather forecasting. Journal of Applied Meteorology 11, 1203–1211.<br>
+Hosmer, D. W., Lemeshow, S. &amp; Sturdivant, R. X. (2013): Applied Logistic Regression. 3. Aufl., Wiley.<br>
+Leutbecher, M. &amp; Palmer, T. N. (2008): Ensemble forecasting. Journal of Computational Physics 227, 3515–3539.<br>
+Roberts, D. R. et al. (2017): Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography 40, 913–929.<br>
+Saito, T. &amp; Rehmsmeier, M. (2015): The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. PLoS ONE 10, e0118432.<br>
+Wilks, D. S. (2019): Statistical Methods in the Atmospheric Sciences. 4. Aufl., Elsevier.<br>
+Zängl, G., Reinert, D., Rípodas, P. &amp; Baldauf, M. (2015): The ICON modelling framework of DWD and MPI-M. Quarterly Journal of the Royal Meteorological Society 141, 563–579.<br>
+Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7970649.</p>
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Wissenschaftliche Dokumentation schließen</button>
 </div></div>
 <div id="arch-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:480px;width:100%;line-height:1.45;font-size:0.8rem;max-height:85vh;overflow-y:auto;"><h3>📜 Archiv: Alte KI- & Unwettermeldungen</h3><div id="arch-liste" style="margin-bottom:12px;">Keine alten Meldungen vorhanden.</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div>
-<div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="data-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>📊 Alle Wetterdaten & KI-Werte</h3><div id="data-content">Lade Daten...</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Schließen</button></div></div>
+<div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="data-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:920px;width:100%;line-height:1.5;font-size:0.82rem;max-height:90vh;overflow-y:auto;"><h3>📊 Alle Wetterdaten & KI-Werte</h3><div id="data-content">Lade Daten...</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Schließen</button></div></div>
 
 <div id="map-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center;padding:14px;">
-    <div class="box" style="max-width:700px;width:100%;max-height:90vh;overflow-y:auto;">
+    <div class="box" style="max-width:920px;width:100%;max-height:92vh;overflow-y:auto;">
         <h3 style="margin-bottom:10px;">🛰️ Live-Kontrollzentrum (Rohdaten)</h3>
-        <div id="map" style="width:100%;height:300px;border-radius:16px;border:1px solid rgba(255,255,255,0.1);margin-bottom:15px;"></div>
+        <div class="map-leg"><i style="--c:#10b981"></i>Messpunkt ruhig <i style="--c:#f5b50a"></i>Regen <i style="--c:#ef4444"></i>Starkregen <i style="--c:#8b5cf6"></i>DWD-Station <i style="--c:#38bdf8"></i>Pegel</div>
+        <div id="map" style="width:100%;height:min(62vh,540px);border-radius:16px;border:1px solid rgba(255,255,255,0.1);margin-bottom:15px;"></div>
         <div id="live-data-table"></div>
         <button onclick="document.getElementById('map-m').style.display='none'" class="btn" style="border:none;width:100%;margin-top:15px;">Schließen</button>
     </div>
 </div>
 <div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.6;font-size:0.86rem;max-height:86vh;overflow-y:auto;"><h3>💬 Schritt-für-Schritt: Telegram-Alarm einrichten</h3><p>Damit Ihr Handy Sie auch nachts oder in der Tasche zuverlässig weckt, nutzt der Unwetter-Wächter die kostenlose App <b>Telegram</b>:</p><p><b>Schritt 1 – App herunterladen:</b><br>Öffnen Sie auf Ihrem Handy den <b>App Store</b> (iPhone) oder <b>Google Play Store</b> (Android). Suchen Sie nach <b>Telegram</b> (blaues Symbol mit weißem Papierflieger) und tippen Sie auf <i>Installieren</i>.</p><p><b>Schritt 2 – Kurz anmelden:</b><br>Öffnen Sie Telegram, geben Sie Ihre Handynummer ein und bestätigen Sie den kurzen Code, der per SMS kommt. Tragen Sie Ihren Vornamen ein – fertig.</p><div style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #10b981;margin:8px 0;"><b>Schritt 3 – Der Warn-Gruppe beitreten (so geht es):</b><br>1. Tippen Sie hier unten auf den grünen Button <b>„📲 Jetzt der Warn-Gruppe beitreten“</b> (oder öffnen Sie den Einladungs-Link, den Sie von uns erhalten haben).<br>2. Ihr Handy fragt eventuell <i>„In Telegram öffnen?“</i> – tippen Sie auf <b>Öffnen</b>.<br>3. Unten auf dem Bildschirm erscheint nun ein blauer Balken <b>„BEITRETEN“</b> (oder <i>„Kanal abonnieren“</i>). Tippen Sie einmal darauf.<br>4. <b>Fertig!</b> Ab diesem Moment erhalten Sie alle Unwetter- und Flutwarnungen automatisch auf Ihr Handy.<div id="tg-join-box" style="margin-top:8px;"></div></div><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #38bdf8;"><b>🔊 Schritt 4 – Lauten Wecker-Ton einstellen (wichtig!):</b><br>1. Öffnen Sie in Telegram unseren Warn-Chat und tippen Sie ganz oben auf den <b>Namen der Gruppe</b>.<br>2. Tippen Sie auf <b>Mitteilungen</b> → <b>Anpassen</b> (oder <i>Ton</i>).<br>3. Wählen Sie einen <b>langen, lauten Klingelton</b> aus und aktivieren Sie – falls vorhanden – <b>„Nicht stören ignorieren“</b>.<br><i>Hinweis: Bei akutem Alarm sendet die KI dreimal hintereinander im Abstand von wenigen Sekunden eine Nachricht, damit Ihr Handy wie ein Wecker klingelt.</i></p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const $ = id => document.getElementById(id);
@@ -438,6 +569,115 @@ function gauge(label, v, sub) {
   return `<div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(L * Math.max(p, 1.5) / 100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px ${c})"/><text x="50" y="56" text-anchor="middle" fill="#eaf2ff" font-family="JetBrains Mono,monospace" font-weight="700" font-size="20">${Math.round(p)}%</text></svg><div class="lbl">${label}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
 }
 
+/* ===== Stationen, Karte & Infostation ===== */
+const PKT = {"Sünzhausen":[48.4235,11.6885],"Sektor Nord (Paunzhausen)":[48.4680,11.6780],"Sektor Ost (Weihenstephan)":[48.4050,11.7450],"Sektor Süd (Gremertshausen)":[48.3820,11.6750],"Sektor West (Viehhausen)":[48.4250,11.6250],"Fern NW (Pfaffenhofen)":[48.5280,11.5150],"Fern NO (Au Hallertau)":[48.5560,11.7420],"Fern SO (Moosburg)":[48.4680,11.9350],"Fern SW (Petershausen)":[48.4100,11.4720]};
+const PEGEL_LL = {"Moosach (Freising)":[48.4010,11.7390],"Glonn (Hohenkammer)":[48.4235,11.5240],"Amper (Inkofen)":[48.4560,11.8350],"Isar (Freising)":[48.3990,11.7560]};
+const STATION_LL = [48.4024, 11.6945];
+const fmt = (v, u = "", n) => (v === null || v === undefined || v === "" || Number.isNaN(v)) ? "–" : esc(typeof v === "number" && n !== undefined ? v.toFixed(n) : v) + (u ? " " + u : "");
+const kurz = k => k.replace(/^Sektor |^Fern /, "").replace(/ \(([^)]+)\)/, " · $1");
+const ptCol = o => (o.regen_1h_mm || 0) >= 10 ? C.r : ((o.regen_3h_mm || 0) >= 3 || (o.regen_risiko_prozent || 0) >= 60 ? C.y : C.g);
+const kv = rows => '<div class="kv">' + rows.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("") + '</div>';
+const sec = (t, inner, sub = "") => `<section class="isec"><h5>${t}${sub ? `<small>${sub}</small>` : ""}</h5>${inner}</section>`;
+
+function punktZeilen(o) {
+  const mo = o.modelle_3h_mm || {};
+  return [["Regen 1 Std. (Modell/Radar)", fmt(o.regen_1h_mm, "mm")], ["Regen 3 Std.", fmt(o.regen_3h_mm, "mm")], ["Regen 24 Std.", fmt(o.regen_24h_mm, "mm")],
+    ["Regen jetzt (Modell)", fmt(o.regen_jetzt_mm, "mm/h")], ["Radar (DWD)", o.radar_mm_h == null ? "–" : fmt(o.radar_mm_h, "mm/h")], ["Regendauer", fmt(o.regen_dauer_std, "Std.")],
+    ["Regenwahrscheinlichkeit", fmt(o.regen_prob_pct, "%")], ["Ensemble (20 Läufe)", o.ensemble_pct == null ? "–" : fmt(o.ensemble_pct, "%")],
+    ["ICON / ECMWF / GFS (3 Std.)", mo.icon_d2 == null ? "–" : `${fmt(mo.icon_d2)} / ${fmt(mo.ecmwf_ifs025)} / ${fmt(mo.gfs_seamless)} mm`],
+    ["KI-Flutrisiko", fmt(o.regen_risiko_prozent, "%")], ["Boden 0–7 cm", fmt(o.bodensaettigung_prozent, "%")], ["Boden 7–28 cm", fmt(o.boden_tief_pct, "%")],
+    ["Temperatur", fmt(o.temp_c, "°C")], ["Taupunkt", fmt(o.taupunkt_c, "°C")], ["Luftfeuchte", fmt(o.luftfeuchte_pct, "%")], ["Luftdruck", fmt(o.druck_hpa, "hPa")],
+    ["Wind", o.wind_kmh == null ? "–" : `${fmt(o.wind_kmh, "km/h")} ${esc(o.wind_dir || "")}`], ["Böen jetzt / max. 3 Std.", `${fmt(o.boeen_jetzt_kmh)} / ${fmt(o.boeen_kmh, "km/h")}`],
+    ["Gewitterenergie (CAPE)", fmt(o.cape, "J/kg")], ["UV-Index", fmt(o.uv)], ["Datenquelle", fmt(o.quelle || "Open-Meteo")]];
+}
+
+function renderInfo(d) {
+  const ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {}, st = d.station || {}, tv = d.trichter_vergleich || {}, lv = d.live || {};
+  const mos = d.ki_mos || {}, kj = d.ki_justage || {}, sp = d.spitzenwerte_trichter || {}, pg = d.pegel_region || {};
+  const alter = window._ts ? Math.round((Date.now() - window._ts) / 60000) : null;
+  let h = `<p class="ihint">Alle Werte, die der Wächter bei der letzten Prüfung (${esc(d.aktualisiert || "–")}${alter != null ? `, vor ${alter} Min.` : ""}) von den einzelnen Stationen und Quellen erhalten hat.</p>`;
+  h += sec("📡 DWD-Messstation " + esc(st.name || "Weihenstephan"), st.temp != null ? kv([["Temperatur", fmt(st.temp, "°C")], ["Taupunkt", fmt(st.taupunkt, "°C")], ["Luftfeuchte", fmt(st.feuchte, "%")], ["Luftdruck", fmt(st.druck, "hPa")],
+    ["Wind", `${fmt(st.wind, "km/h")} ${esc(st.richtung || "")}`], ["Böen", fmt(st.boeen, "km/h")], ["Niederschlag 10 Min.", fmt(st.regen_10min, "mm")], ["Niederschlag 60 Min.", fmt(st.regen_60min, "mm")],
+    ["Sonne letzte Std.", fmt(st.sonne_60min, "Min.")], ["Bewölkung", fmt(st.wolken, "%")], ["Sichtweite", fmt(st.sicht_km, "km")], ["Wetter", fmt(({dry: "trocken", fog: "Nebel", rain: "Regen", sleet: "Schneeregen", snow: "Schnee", hail: "Hagel", thunderstorm: "Gewitter"})[st.wetter] || st.wetter)],
+    ["Messzeit", st.zeit ? esc(new Date(st.zeit).toLocaleString("de-DE", {dateStyle: "short", timeStyle: "short"})) : "–"], ["Abstand / Höhe", `${fmt(st.abstand_km, "km")} / ${fmt(st.hoehe_m, "m")}`]])
+    : '<p class="ihint">Noch keine Stationsdaten (kommen mit Version 2.5.0 der Home-Assistant-Integration).</p>', "echte Messung");
+  h += sec("📍 Sünzhausen · aktuelle Stunde", kv([["Temperatur", fmt(ag.temp, "°C")], ["Tiefstwert 24 Std.", fmt(ag.temp_min, "°C")], ["Taupunkt", fmt(ag.taupunkt, "°C")], ["Luftfeuchte", fmt(ag.luftfeuchte, "%")],
+    ["Luftdruck", fmt(lv.pressure, "hPa")], ["Drucktrend 3 Std.", lv.press_drop == null ? "–" : `${lv.press_drop > 0 ? "−" : "+"}${Math.abs(lv.press_drop)} hPa`], ["Wind", `${fmt(ag.wind_kmh, "km/h")} ${esc(ag.wind_dir || "")}`], ["Böen (live)", fmt(lv.gusts, "km/h")],
+    ["Regen jetzt", fmt(lv.rain, "mm")], ["Regenwahrsch. 3 Std.", fmt(ag.regen_prob_3h, "%")], ["Front-Regen (3–6 Std.)", fmt(ag.front_regen_6h, "mm")], ["UV-Index (max.)", fmt(ag.uv)],
+    ["Verdunstung (ET₀)", fmt(ag.verdunstung, "mm/Tag")], ["Trockentage", fmt(ag.trocken_tage)], ["Bodenaufnahme", fmt(ag.boden_aufnahme)], ["Erosionsrisiko", fmt(ag.erosions_risiko)], ["Spritzwetter", fmt(ag.spritzwetter)]]), "Modell Open-Meteo");
+  h += sec("🧠 KI-Gefahrenindex", kv([["Regenwahrscheinlichkeit", fmt(fx.regen_wahrscheinlichkeit_prozent, "%")], ["Ensemble ICON-D2-EPS", fmt(fx.ensemble_regen_prozent, "%")], ["Starkregen / Flut", fmt(fx.regen_prozent, "%")],
+    ["Sturm", fmt(fx.sturm_prozent, "%")], ["Hagel", fmt(fx.hagel_prozent, "%")], ["Gewitter & Blitz", fmt(fx.blitz_gewitter_prozent, "%")], ["Wald- & Feldbrand", fmt(fx.waldbrand_prozent, "%")],
+    ["Glätte", fmt(gc.glatteis?.text)], ["UV", fmt(gc.uv?.text)], ["Waldbrand", fmt(gc.waldbrand?.text)], ["Hitze", fmt(gc.hitze?.text)], ["Spätfrost", fmt(gc.spaetfrost?.text)],
+    ["Spitze Regen 3 / 24 Std.", `${fmt(sp.regen_3h_mm)} / ${fmt(sp.regen_24h_mm, "mm")}`], ["Spitze Boden / Böen", `${fmt(sp.bodensaettigung_prozent, "%")} / ${fmt(sp.max_boeen_kmh, "km/h")}`]]));
+  const mn = {icon_d2: "ICON-D2", ecmwf_ifs025: "ECMWF", gfs_seamless: "GFS"};
+  h += sec("🛰️ Wettermodelle & Lernstand", kv([["Modellabgleich", fmt(d.modell_check)], ...Object.keys(mn).map(k => [mn[k] + " Korrektur / Treffer / Gewicht", `×${fmt(mos.bias?.[k])} / ${fmt(mos.treffer_quote?.[k], "%")} / ${fmt(mos.modell_gewichte?.[k], "%")}`]),
+    ["Letztes Training", fmt(d.lern_log?.info)], ["Schwelle Boden voll", fmt(kj.boden_schwelle_ki, "%")], ["Schwelle Regen 1 Std. / 3 Std.", `${fmt(kj.regen_1h_alarm_ki)} / ${fmt(kj.regen_alarm_ki, "mm")}`], ["Schwelle Sturm Hinweis / Alarm", `${fmt(kj.sturm_hinweis_ki)} / ${fmt(kj.sturm_alarm_ki, "km/h")}`]]));
+  h += sec("🗺️ Alle 9 Messpunkte", '<div class="pgrid">' + Object.keys(tv).map(k => `<div class="pcard" style="--c:${ptCol(tv[k])}"><h6>${esc(kurz(k))}</h6>${kv(punktZeilen(tv[k]))}</div>`).join("") + '</div>', "Modell + Radar je Punkt");
+  h += sec("🌊 Pegel (HND Bayern, nur informativ)", kv(Object.keys(pg).map(k => [esc(k), `${fmt(pg[k].cm, "cm")} · ${esc(pg[k].trend || "")} (${pg[k].diff_cm > 0 ? "+" : ""}${fmt(pg[k].diff_cm, "cm")}) · Bereich ${pg[k].min_cm}–${pg[k].max_cm} cm`])));
+  const dw = (d.dwd_warnungen_freising || []).map(w => esc(w.headline)).join("<br>") || "keine";
+  h += sec("⚠️ Amtliche Warnungen (DWD)", kv([["Landkreis Freising", dw], ["Nachbarkreise", (d.nachbar_warnungen || []).map(esc).join(", ") || "keine"]]));
+  const ss = d.station_status || {};
+  h += sec("🔌 Systemstatus", kv([["DWD-Radar", ss.radar ? "● erreichbar" : "● Ausfall"], ["DWD-Station", ss.weihstephan ? "● erreichbar" : "● keine Daten"], ["Wettermodelle", ss.models ? "● erreichbar" : "● Ausfall"],
+    ["Ausgewertete Punkte", `${(ss.sektoren || []).length} von 9`], ["Version", fmt(d.version || "2.4")], ["Datenalter", alter == null ? "–" : `${alter} Min.`]]));
+  $('data-content').innerHTML = h;
+}
+
+function zeichneKarte(d) {
+  const map = window.mapObj, lay = window.mapLayer, tv = d.trichter_vergleich || {}, ko = d.koordinaten || {}, pg = d.pegel_region || {}, st = d.station || {};
+  lay.clearLayers();
+  const gross = map.getContainer().clientWidth >= 600;  // Handy: nur Hauptnamen dauerhaft, Rest per Antippen
+  const ll = k => ko[k] || PKT[k] || (tv[k]?.lat ? [tv[k].lat, tv[k].lon] : null);
+  const mitte = ll("Sünzhausen") || PKT["Sünzhausen"], pts = [mitte];
+  [[5000, "Nahring ca. 5 km"], [17000, "Fernring ca. 17 km"]].forEach(([r, t]) => L.circle(mitte, {radius: r, color: "#22d3ee", weight: 1, opacity: .5, dashArray: "4 6", fill: false, interactive: false}).addTo(lay));
+  const namen = [...new Set([...Object.keys(PKT), ...Object.keys(tv)])];
+  namen.forEach(k => {
+    const p = ll(k); if (!p) return; pts.push(p);
+    const o = tv[k] || {}, z = k === "Sünzhausen", c = tv[k] ? ptCol(o) : "#64748b";
+    const m = L.circleMarker(p, {radius: z ? 12 : (k.startsWith("Fern") ? 8 : 10), color: "#fff", weight: 2, fillColor: c, fillOpacity: .95}).addTo(lay);
+    m.bindTooltip(esc(z ? "Sünzhausen" : kurz(k).split(" · ")[1] || kurz(k)), {permanent: gross || z || k.startsWith("Fern"), direction: "top", offset: [0, -10], className: "lbl"});
+    m.bindPopup(`<b>${esc(k)}</b>${tv[k] ? kv(punktZeilen(o).slice(0, 12)) : "<br>keine Daten"}`, {maxWidth: 300});
+  });
+  const sll = (st.lat && st.lon) ? [st.lat, st.lon] : STATION_LL; pts.push(sll);
+  L.circleMarker(sll, {radius: 8, color: "#fff", weight: 2, fillColor: "#8b5cf6", fillOpacity: 1}).addTo(lay)
+    .bindTooltip("DWD-Station", {permanent: gross, direction: "right", offset: [10, 0], className: "lbl"})
+    .bindPopup(`<b>DWD-Station ${esc(st.name || "Weihenstephan")}</b><br>${st.temp != null ? `${fmt(st.temp, "°C")} · ${fmt(st.druck, "hPa")} · Wind ${fmt(st.wind, "km/h")} · Böen ${fmt(st.boeen, "km/h")} · Regen 1 Std. ${fmt(st.regen_60min, "mm")}` : "Messwerte ab Integration v2.5.0"}`);
+  Object.keys(PEGEL_LL).forEach(k => {
+    const p = PEGEL_LL[k], v = pg[k]; pts.push(p);
+    L.circleMarker(p, {radius: 7, color: "#fff", weight: 2, fillColor: "#38bdf8", fillOpacity: 1}).addTo(lay)
+      .bindTooltip("Pegel " + esc(k.split(" (")[0]), {direction: "bottom", offset: [0, 9], className: "lbl lbl-p"})
+      .bindPopup(`<b>Pegel ${esc(k)}</b><br>${v ? `${fmt(v.cm, "cm")} · ${esc(v.trend)}` : "keine Daten"}<br><small>Lage ungefähr</small>`);
+  });
+  window._mapBounds = L.latLngBounds(pts);
+}
+
+window.openLiveMap = function () {
+  $('map-m').style.display = 'flex';
+  const d = window._lastD || {};
+  if (window.L) {
+    try {
+      if (!window.mapObj) {
+        window.mapObj = L.map('map', {scrollWheelZoom: false, zoomSnap: 0.25});
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap-Mitwirkende', maxZoom: 18}).addTo(window.mapObj);
+        window.mapLayer = L.layerGroup().addTo(window.mapObj);
+      }
+      zeichneKarte(d);
+      setTimeout(() => { window.mapObj.invalidateSize(); window.mapObj.fitBounds(window._mapBounds, {padding: [26, 26]}); }, 260);
+    } catch (e) { console.error("Karten-Fehler:", e); }
+  } else { $('map').innerHTML = '<p style="padding:20px">Karte konnte nicht geladen werden.</p>'; }
+  const st = d.station_status || {}, ld = d.live || {}, sw = d.station || {};
+  const on = (b, t = "Live") => b ? `<span style="color:#10b981;">● ${t}</span>` : '<span style="color:#ef4444;">● Offline</span>';
+  let h = '<div class="ststat">';
+  h += `<div><span>DWD-Radar (RADOLAN, 5 Nahpunkte)</span>${on(st.radar)}</div><div><span>DWD-Station ${esc(sw.name || "Weihenstephan")}</span>${on(st.weihstephan)}</div><div><span>ICON-D2 / ECMWF / GFS</span>${on(st.models)}</div>`;
+  (st.sektoren || []).forEach(s => h += `<div><span>${esc(s)}</span>${on(true)}</div>`);
+  h += '</div><div class="tbl-wrap"><table class="live-table"><tr><th>Messkanal</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
+  h += `<tr><td>Radar / Regen</td><td>${fmt(ld.rain, "mm")}</td><td>Radar übersteuert trockene Modelle</td></tr><tr><td>Temperatur</td><td>${fmt(ld.temp, "°C")}</td><td>Glätte bei &lt; 1 °C + Niederschlag</td></tr>`;
+  h += `<tr><td>Wind / Böen</td><td>${fmt(ld.wind)} / ${fmt(ld.gusts, "km/h")}</td><td>Sturm-Alarm ab 85 km/h</td></tr><tr><td>Luftdruck</td><td>${fmt(ld.pressure, "hPa")}</td><td>Druckfall &gt; 2,5 hPa/3 h = Sturmsignal</td></tr>`;
+  h += `<tr><td>Drucktrend (3 Std.)</td><td>${ld.press_drop > 0 ? '−' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? 'Sturm naht!' : 'Stabil'}</td></tr>`;
+  if (sw.temp != null) h += `<tr><td>Station (gemessen)</td><td>${fmt(sw.temp, "°C")} · ${fmt(sw.boeen, "km/h")} Böen</td><td>Plausibilisierung</td></tr>`;
+  h += '</table></div><p class="ihint">Punkte anklicken für alle Werte. Alle Messdaten vollständig unter „Wetterdaten“.</p>';
+  $('live-data-table').innerHTML = h;
+};
+
 let cBoden, cRegen, cFcDay = null;
 async function lade() {
   const d = saeubern(await (await fetch('status.json?t=' + Date.now())).json());
@@ -458,43 +698,9 @@ async function lade() {
   $('modell-badge').innerText = mt;
   $('mdots').innerHTML = Array.from({length: mg}, (_, i) => `<i class="${i < mn ? "on" : ""}"></i>`).join("");
 
-  /* Datenfenster (Modal) */
-  const row = (a, b) => `<tr><td style="padding:6px 0;">${a}</td><td>${esc(b)}</td></tr>`;
-  $('data-content').innerHTML = '<table class="live-table"><tr><th>Messwert</th><th>Wert</th></tr>' +
-    row("Temperatur", `${ag.temp} °C (min: ${ag.temp_min} °C)`) + row("Wind & Richtung", `${ag.wind_kmh} km/h aus ${ag.wind_dir}`) +
-    row("Luftfeuchte & Taupunkt", `${ag.luftfeuchte}% (TP: ${ag.taupunkt} °C)`) + row("UV-Index (max)", ag.uv) + row("Verdunstung (ET0)", `${ag.verdunstung} mm/Tag`) +
-    row("Spritzwetter", ag.spritzwetter) + row("Bodenaufnahme", ag.boden_aufnahme) + row("Erosionsrisiko", ag.erosions_risiko) + row("Regen Front (6h)", `${ag.front_regen_6h} mm`) +
-    row("Gewitter/Hagel (CAPE)", `${fx.blitz_gewitter_prozent}% Risiko`) + row("Regenwahrscheinlichkeit", `${fx.regen_wahrscheinlichkeit_prozent}% (Ensemble: ${fx.ensemble_regen_prozent || 0}%)`) +
-    row("Glatteis", gc.glatteis?.text || 'Keins') + row("Waldbrand", gc.waldbrand?.text || 'Gering') + '</table>';
-
-  /* Live-Stationen (Modal mit Karte) */
-  window.currentLiveData = d.live || {};
-  window.openLiveMap = function () {
-    $('map-m').style.display = 'flex';
-    if (!window.mapInitialized && window.L) {
-      try {
-        const map = L.map('map').setView([48.3896, 11.6548], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap', maxZoom: 19}).addTo(map);
-        const mk = (c, r) => ({radius: r, color: '#ffffff', weight: 2, fillColor: c, fillOpacity: 1});
-        L.circleMarker([48.3896, 11.6548], mk('#ef4444', 10)).addTo(map).bindPopup('<b>Sünzhausen (KI-Zentrale)</b>');
-        L.circleMarker([48.376, 11.60], mk('#3b82f6', 8)).addTo(map).bindPopup('<b>Sektor West (Viehhausen)</b>');
-        L.circleMarker([48.353, 11.65], mk('#3b82f6', 8)).addTo(map).bindPopup('<b>Sektor Süd (Gremertshausen)</b>');
-        L.circleMarker([48.4024, 11.6945], mk('#10b981', 10)).addTo(map).bindPopup('<b>DWD Station Weihenstephan</b>');
-        window.mapObj = map; window.mapInitialized = true;
-      } catch (e) { console.error("Karten-Fehler:", e); }
-    }
-    setTimeout(() => { if (window.mapObj) { window.mapObj.invalidateSize(); window.mapObj.setView([48.3896, 11.6548], 13); } }, 250);
-    const ld = window.currentLiveData, st = d.station_status || {};
-    const on = b => b ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>';
-    let h = '<div style="margin-bottom:15px;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:14px;line-height:2">';
-    h += `<div style="display:flex;justify-content:space-between"><span>DWD Radar (Komposit)</span>${on(st.radar)}</div><div style="display:flex;justify-content:space-between"><span>DWD Weihenstephan</span>${on(st.weihstephan)}</div><div style="display:flex;justify-content:space-between"><span>ICON / ECMWF / GFS</span>${on(st.models)}</div>`;
-    (st.sektoren || []).forEach(s => h += `<div style="display:flex;justify-content:space-between"><span>${esc(s)}</span>${on(true)}</div>`);
-    h += '</div><table class="live-table"><tr><th>Messkanal (Live)</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
-    h += `<tr><td>Radar / Regen</td><td>${ld.rain || 0} mm</td><td>Sofortiger Flut-Alarm bei >5mm</td></tr><tr><td>Temperatur</td><td>${ld.temp || 0} °C</td><td>Glatteis-Gefahr bei <1°C + Regen</td></tr>`;
-    h += `<tr><td>Wind / Böen</td><td>${ld.wind || 0} / ${ld.gusts || 0} km/h</td><td>Sturm-Alarm ab 85 km/h</td></tr><tr><td>Luftdruck</td><td>${ld.pressure || 0} hPa</td><td>Sturm-Gefahr bei Fall > 2.5 hPa/3h</td></tr>`;
-    h += `<tr><td>Drucktrend (3h)</td><td>${ld.press_drop > 0 ? '-' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? 'Sturm naht!' : 'Stabil'}</td></tr></table>`;
-    $('live-data-table').innerHTML = h;
-  };
+  /* Infostation (Modal) + Live-Kontrollzentrum: siehe renderInfo()/openLiveMap() */
+  window._lastD = d; renderInfo(d);
+  if ($('map-m').style.display === 'flex') openLiveMap();
 
   /* Hinweise */
   const thBox = $('test-hinweis-box');
