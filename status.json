@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 22:37 Uhr",
-  "timestamp_iso": "2026-12-16T22:37:27.847873",
+  "aktualisiert": "16.12.2026 22:45 Uhr",
+  "timestamp_iso": "2026-12-16T22:45:07.048382",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -1.8°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,9 +3760,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -1.8,
+    "temp": -1.7,
     "pressure": 1024.0,
-    "wind": 1.3,
+    "wind": 1.5,
     "gusts": 2.9,
     "press_drop": 0.5
   },
@@ -3785,7 +3785,7 @@
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 0.0,
-    "sicht_km": 3.2,
+    "sicht_km": 2.8,
     "wetter": "dry"
   },
   "plausi": {
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 7 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
@@ -3863,7 +3863,7 @@
       11.472
     ]
   },
-  "version": "2.7.1",
+  "version": "2.7.2",
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
