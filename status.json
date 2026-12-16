@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 00:26 Uhr",
-  "timestamp_iso": "2026-12-17T00:26:03.507549",
+  "aktualisiert": "17.12.2026 00:36 Uhr",
+  "timestamp_iso": "2026-12-17T00:36:11.341182",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -2.0°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -76,7 +76,7 @@
       "wind_dir": "O",
       "sonne_std": 4.6,
       "druck_hpa": 1009.3,
-      "uv_max": 0.9,
+      "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 67
     },
@@ -93,7 +93,7 @@
       "wind_dir": "OSO",
       "sonne_std": 0.9,
       "druck_hpa": 1002.6,
-      "uv_max": 1.1,
+      "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 66
     },
@@ -110,7 +110,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1001.4,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.2,
       "boden_prozent": 70
     },
@@ -127,7 +127,7 @@
       "wind_dir": "SSW",
       "sonne_std": 5.5,
       "druck_hpa": 1009.2,
-      "uv_max": 0.3,
+      "uv_max": 0.1,
       "verdunstung": 0.4,
       "boden_prozent": 71
     }
@@ -453,7 +453,7 @@
       "wind_dir": "O",
       "sonne_std": 4.6,
       "druck_hpa": 1009.3,
-      "uv_max": 0.9,
+      "uv_max": 1.1,
       "verdunstung": 0.3,
       "boden_prozent": 67,
       "hourly": [
@@ -760,7 +760,7 @@
       "wind_dir": "OSO",
       "sonne_std": 0.9,
       "druck_hpa": 1002.6,
-      "uv_max": 1.1,
+      "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 66,
       "hourly": [
@@ -1067,7 +1067,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1001.4,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.2,
       "boden_prozent": 70,
       "hourly": [
@@ -1374,7 +1374,7 @@
       "wind_dir": "SSW",
       "sonne_std": 5.5,
       "druck_hpa": 1009.2,
-      "uv_max": 0.3,
+      "uv_max": 0.1,
       "verdunstung": 0.4,
       "boden_prozent": 71,
       "hourly": [
@@ -1681,7 +1681,7 @@
       "wind_dir": "SSO",
       "sonne_std": 0.0,
       "druck_hpa": 1008.9,
-      "uv_max": 1.2,
+      "uv_max": 0.5,
       "verdunstung": 0.2,
       "boden_prozent": 69,
       "hourly": [
@@ -1988,7 +1988,7 @@
       "wind_dir": "SW",
       "sonne_std": 0.0,
       "druck_hpa": 1021.8,
-      "uv_max": 1.2,
+      "uv_max": 0.3,
       "verdunstung": 0.2,
       "boden_prozent": 69,
       "hourly": [
@@ -4067,9 +4067,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -2.0,
+    "temp": -2.1,
     "pressure": 1023.6,
-    "wind": 1.3,
+    "wind": 1.5,
     "gusts": 3.2,
     "press_drop": 0.4
   },
@@ -4080,20 +4080,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-16T23:00:00+00:00",
-    "temp": -1.6,
-    "taupunkt": -1.7,
+    "zeit": "2026-12-16T23:30:00+00:00",
+    "temp": -1.3,
+    "taupunkt": -1.4,
     "feuchte": 99.0,
-    "druck": 1023.8,
-    "wind": 0.7,
-    "richtung": "WSW",
-    "boeen": 1.8,
+    "druck": 1023.6,
+    "wind": 0.0,
+    "richtung": "N",
+    "boeen": 2.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 88.0,
+    "wolken": 100.0,
     "sicht_km": 0.4,
-    "wetter": "fog"
+    "wetter": "dry"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -4112,17 +4112,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 26 Min."
+        "text": "Messung vor 6 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -2.0 °C, gemessen -1.6 °C (Abweichung 0.4 °C)"
+        "text": "Modell -2.0 °C, gemessen -1.3 °C (Abweichung 0.7 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1023.6 hPa, gemessen 1023.8 hPa"
+        "text": "Modell 1023.6 hPa, gemessen 1023.6 hPa"
       },
       {
         "check": "Regen",
