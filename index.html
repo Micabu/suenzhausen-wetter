@@ -626,7 +626,8 @@ function renderInfo(d) {
   h += sec("🚦 Kontrolllicht (Plausibilitäts-Check)", pl ? `<div class="plz" style="--c:${stC(pl.stufe)}"><i></i><b>${esc(pl.text)}</b></div>` + kv((pl.pruefungen || []).map(x => [`<span style="color:${stC(x.stufe)}">●</span> ${esc(x.check)}`, esc(x.text)]))
     : '<p class="ihint">Kommt mit Version 2.6.0 der Home-Assistant-Integration.</p>', "Modell gegen echte Messung");
   const ss = d.station_status || {};
-  h += sec("🔌 Systemstatus", kv([["DWD-Radar", ss.radar ? "● erreichbar" : "● Ausfall"], ["DWD-Station", ss.weihstephan ? "● erreichbar" : "● keine Daten"], ["Wettermodelle", ss.models ? "● erreichbar" : "● Ausfall"],
+  const ok = (b, t1, t2) => `<span style="color:${b ? C.g : C.r}">● ${b ? t1 : t2}</span>`;
+  h += sec("🔌 Systemstatus", kv([["DWD-Radar", ok(ss.radar, "erreichbar", "Ausfall")], ["DWD-Station", ok(ss.weihstephan, "erreichbar", "keine Daten")], ["Wettermodelle", ok(ss.models, "erreichbar", "Ausfall")],
     ["Ausgewertete Punkte", `${(ss.sektoren || []).length} von 9`], ["Version", fmt(d.version || "2.4")], ["Datenalter", alter == null ? "–" : `${alter} Min.`]]));
   $('data-content').innerHTML = h;
 }
