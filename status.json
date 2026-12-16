@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 12:13 Uhr",
-  "timestamp_iso": "2026-12-16T12:13:50.549791",
+  "aktualisiert": "16.12.2026 12:23 Uhr",
+  "timestamp_iso": "2026-12-16T12:23:55.452462",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h.",
@@ -3562,11 +3562,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 3.8,
-    "pressure": 1027.5,
-    "wind": 1.0,
-    "gusts": 3.6,
-    "press_drop": 2.9
+    "temp": 4.3,
+    "pressure": 1027.2,
+    "wind": 1.3,
+    "gusts": 4.0,
+    "press_drop": 3.2
   },
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
