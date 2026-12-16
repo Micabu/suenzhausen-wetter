@@ -240,6 +240,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 .pcard{border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:4px solid var(--c);border-radius:12px;padding:8px 10px;background:rgba(5,8,15,.4)}
 .pcard h6{margin:0 0 4px;font:600 .82rem var(--head);color:var(--c)}
+.plz{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);margin-bottom:8px}
+.plz i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 10px var(--c)}
+.plz b{font-size:.82rem}
 .ihint{color:var(--mute);font-size:.76rem;margin:4px 0 10px}
 .tbl-wrap{overflow-x:auto}
 .ststat{margin-bottom:15px;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:14px;line-height:2}
@@ -478,7 +481,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <p>An Tagen ohne eingetragenes Ereignis ergaben sich nach der Kalibrierung etwa 9,8 ROT- und 18 GELB-Tage pro Jahr; ein Teil davon sind reale, nicht dokumentierte Unwetter. Einschränkung: Der Rückwärtstest nutzt Tageswerte ohne Radar und ohne DWD-Warnungen und ist daher keine echte stündliche Vorhersageprüfung.</p>
 
 <h4>7. Alarmierung und Betriebssicherheit</h4>
-<p>Bei ORANGE kommt einmalig eine leise Telegram-Nachricht ohne Weckton. Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Die Web-App zeigt Daten, die älter als 30 Minuten sind, grau als „veraltet“ an. Ein externer Überwachungs-Ping (Heartbeat) kann konfiguriert werden, um einen Ausfall des Rechners oder der Internetverbindung zu melden. Ein jährlicher Test-Alarm prüft die Alarmkette.</p>
+<p>Bei ORANGE kommt einmalig eine leise Telegram-Nachricht ohne Weckton. Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Die Web-App zeigt Daten, die älter als 30 Minuten sind, grau als „veraltet“ an. Ein externer Überwachungs-Ping (Heartbeat) kann konfiguriert werden, um einen Ausfall des Rechners oder der Internetverbindung zu melden. Ein jährlicher Test-Alarm prüft die Alarmkette. Seit v2.6.0 prüft ein <b>Kontrolllicht</b> (Plausibilitäts-Check) bei jedem Lauf, ob die Eingangsdaten zueinander passen: Anzahl ausgewerteter Punkte, Verfügbarkeit des Radars, Alter der Stationsmessung, Abweichung von Modell und gemessener Temperatur (GELB ab 5 °C, ROT ab 8 °C) und Luftdruck (ab 5 hPa), gemessener Regen ohne Signal in Modell und Radar sowie stark unterschätzte Böen. Das Kontrolllicht verändert die Ampel nicht, sondern zeigt, wie verlässlich die aktuelle Bewertung ist.</p>
 
 <h4>8. Grenzen und Unsicherheiten</h4>
 <p>• <b>Kleine Stichprobe:</b> 12 positive Flut-Tage reichen für robuste Wahrscheinlichkeiten nicht aus; Koeffizienten und AUC haben große Unsicherheit.<br>
@@ -619,6 +622,9 @@ function renderInfo(d) {
   h += sec("🌊 Pegel (HND Bayern, nur informativ)", kv(Object.keys(pg).map(k => [esc(k), `${fmt(pg[k].cm, "cm")} · ${esc(pg[k].trend || "")} (${pg[k].diff_cm > 0 ? "+" : ""}${fmt(pg[k].diff_cm, "cm")}) · Bereich ${pg[k].min_cm}–${pg[k].max_cm} cm`])));
   const dw = (d.dwd_warnungen_freising || []).map(w => esc(w.headline)).join("<br>") || "keine";
   h += sec("⚠️ Amtliche Warnungen (DWD)", kv([["Landkreis Freising", dw], ["Nachbarkreise", (d.nachbar_warnungen || []).map(esc).join(", ") || "keine"]]));
+  const pl = d.plausi;
+  h += sec("🚦 Kontrolllicht (Plausibilitäts-Check)", pl ? `<div class="plz" style="--c:${stC(pl.stufe)}"><i></i><b>${esc(pl.text)}</b></div>` + kv((pl.pruefungen || []).map(x => [`<span style="color:${stC(x.stufe)}">●</span> ${esc(x.check)}`, esc(x.text)]))
+    : '<p class="ihint">Kommt mit Version 2.6.0 der Home-Assistant-Integration.</p>', "Modell gegen echte Messung");
   const ss = d.station_status || {};
   h += sec("🔌 Systemstatus", kv([["DWD-Radar", ss.radar ? "● erreichbar" : "● Ausfall"], ["DWD-Station", ss.weihstephan ? "● erreichbar" : "● keine Daten"], ["Wettermodelle", ss.models ? "● erreichbar" : "● Ausfall"],
     ["Ausgewertete Punkte", `${(ss.sektoren || []).length} von 9`], ["Version", fmt(d.version || "2.4")], ["Datenalter", alter == null ? "–" : `${alter} Min.`]]));
@@ -669,7 +675,9 @@ window.openLiveMap = function () {
   } else { $('map').innerHTML = '<p style="padding:20px">Karte konnte nicht geladen werden.</p>'; }
   const st = d.station_status || {}, ld = d.live || {}, sw = d.station || {};
   const on = (b, t = "Live") => b ? `<span style="color:#10b981;">● ${t}</span>` : '<span style="color:#ef4444;">● Offline</span>';
-  let h = '<div class="ststat">';
+  const pl = d.plausi;
+  let h = pl ? `<div class="plz" style="--c:${stC(pl.stufe)};margin-bottom:10px"><i></i><b>Kontrolllicht: ${esc(pl.text)}</b></div>` : '';
+  h += '<div class="ststat">';
   h += `<div><span>DWD-Radar (RADOLAN, 5 Nahpunkte)</span>${on(st.radar)}</div><div><span>DWD-Station ${esc(sw.name || "Weihenstephan")}</span>${on(st.weihstephan)}</div><div><span>ICON-D2 / ECMWF / GFS</span>${on(st.models)}</div>`;
   (st.sektoren || []).forEach(s => h += `<div><span>${esc(s)}</span>${on(true)}</div>`);
   h += '</div><div class="tbl-wrap"><table class="live-table"><tr><th>Messkanal</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
