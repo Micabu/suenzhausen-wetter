@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 18:24 Uhr",
-  "timestamp_iso": "2026-12-16T18:24:49.239128",
+  "aktualisiert": "16.12.2026 18:34 Uhr",
+  "timestamp_iso": "2026-12-16T18:34:56.106268",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um 2.8°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -76,7 +76,7 @@
       "wind_dir": "O",
       "sonne_std": 4.6,
       "druck_hpa": 1012.4,
-      "uv_max": 1.0,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 68
     },
@@ -93,7 +93,7 @@
       "wind_dir": "SO",
       "sonne_std": 4.3,
       "druck_hpa": 1003.7,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.4,
       "boden_prozent": 66
     },
@@ -110,7 +110,7 @@
       "wind_dir": "OSO",
       "sonne_std": 0.0,
       "druck_hpa": 999.6,
-      "uv_max": 1.1,
+      "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 68
     },
@@ -119,7 +119,7 @@
       "datum_iso": "2026-12-20",
       "t_min": 3.0,
       "t_max": 7.8,
-      "regen_ki": 1.2,
+      "regen_ki": 1.4,
       "konfidenz": "Mittel",
       "treffsicherheit_balken": 3,
       "boeen": 23.0,
@@ -127,7 +127,7 @@
       "wind_dir": "WSW",
       "sonne_std": 7.1,
       "druck_hpa": 1007.3,
-      "uv_max": 0.7,
+      "uv_max": 0.3,
       "verdunstung": 0.5,
       "boden_prozent": 71
     }
@@ -453,7 +453,7 @@
       "wind_dir": "O",
       "sonne_std": 4.6,
       "druck_hpa": 1012.4,
-      "uv_max": 1.0,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 68,
       "hourly": [
@@ -760,7 +760,7 @@
       "wind_dir": "SO",
       "sonne_std": 4.3,
       "druck_hpa": 1003.7,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.4,
       "boden_prozent": 66,
       "hourly": [
@@ -1067,7 +1067,7 @@
       "wind_dir": "OSO",
       "sonne_std": 0.0,
       "druck_hpa": 999.6,
-      "uv_max": 1.1,
+      "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 68,
       "hourly": [
@@ -1366,7 +1366,7 @@
       "datum_iso": "2026-12-20",
       "t_min": 3.0,
       "t_max": 7.8,
-      "regen_ki": 1.2,
+      "regen_ki": 1.4,
       "konfidenz": "Mittel",
       "treffsicherheit_balken": 3,
       "boeen": 23.0,
@@ -1374,7 +1374,7 @@
       "wind_dir": "WSW",
       "sonne_std": 7.1,
       "druck_hpa": 1007.3,
-      "uv_max": 0.7,
+      "uv_max": 0.3,
       "verdunstung": 0.5,
       "boden_prozent": 71,
       "hourly": [
@@ -1673,7 +1673,7 @@
       "datum_iso": "2026-12-21",
       "t_min": -2.1,
       "t_max": 4.0,
-      "regen_ki": 0.2,
+      "regen_ki": 0.1,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 8.0,
@@ -3760,9 +3760,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.6,
+    "temp": 2.3,
     "pressure": 1024.8,
-    "wind": 2.9,
+    "wind": 3.0,
     "gusts": 5.0,
     "press_drop": 0.2
   },
