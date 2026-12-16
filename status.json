@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 12:23 Uhr",
-  "timestamp_iso": "2026-12-16T12:23:55.452462",
+  "aktualisiert": "16.12.2026 12:34 Uhr",
+  "timestamp_iso": "2026-12-16T12:34:02.680154",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h.",
@@ -93,7 +93,7 @@
       "wind_dir": "SSO",
       "sonne_std": 3.9,
       "druck_hpa": 1005.5,
-      "uv_max": 1.1,
+      "uv_max": 1.0,
       "verdunstung": 0.3,
       "boden_prozent": 67
     },
@@ -102,7 +102,7 @@
       "datum_iso": "2026-12-19",
       "t_min": 1.2,
       "t_max": 5.8,
-      "regen_ki": 0.3,
+      "regen_ki": 0.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 38.0,
@@ -110,7 +110,7 @@
       "wind_dir": "O",
       "sonne_std": 4.8,
       "druck_hpa": 1000.6,
-      "uv_max": 1.3,
+      "uv_max": 1.2,
       "verdunstung": 0.5,
       "boden_prozent": 65
     },
@@ -127,7 +127,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.3,
       "druck_hpa": 1002.0,
-      "uv_max": 0.7,
+      "uv_max": 1.1,
       "verdunstung": 0.4,
       "boden_prozent": 65
     }
@@ -760,7 +760,7 @@
       "wind_dir": "SSO",
       "sonne_std": 3.9,
       "druck_hpa": 1005.5,
-      "uv_max": 1.1,
+      "uv_max": 1.0,
       "verdunstung": 0.3,
       "boden_prozent": 67,
       "hourly": [
@@ -1059,7 +1059,7 @@
       "datum_iso": "2026-12-19",
       "t_min": 1.2,
       "t_max": 5.8,
-      "regen_ki": 0.3,
+      "regen_ki": 0.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 38.0,
@@ -1067,7 +1067,7 @@
       "wind_dir": "O",
       "sonne_std": 4.8,
       "druck_hpa": 1000.6,
-      "uv_max": 1.3,
+      "uv_max": 1.2,
       "verdunstung": 0.5,
       "boden_prozent": 65,
       "hourly": [
@@ -1374,7 +1374,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.3,
       "druck_hpa": 1002.0,
-      "uv_max": 0.7,
+      "uv_max": 1.1,
       "verdunstung": 0.4,
       "boden_prozent": 65,
       "hourly": [
@@ -1681,7 +1681,7 @@
       "wind_dir": "WSW",
       "sonne_std": 1.9,
       "druck_hpa": 1011.9,
-      "uv_max": 1.0,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 64,
       "hourly": [
@@ -3562,11 +3562,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 4.3,
-    "pressure": 1027.2,
+    "temp": 4.7,
+    "pressure": 1027.0,
     "wind": 1.3,
     "gusts": 4.0,
-    "press_drop": 3.2
+    "press_drop": 3.4
   },
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
