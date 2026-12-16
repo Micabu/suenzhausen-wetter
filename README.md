@@ -1,11 +1,20 @@
-# 🌊 Unwetter-Wächter Sünzhausen – Live-Web-App & PWA (v2.4.0)
+# 🌊 Unwetter-Wächter Sünzhausen – Live-Web-App & PWA (v2.6.0)
 
-Öffentliches Nachbarschafts-Dashboard für Sünzhausen / Freising (aktualisiert alle 10 Minuten durch die Home-Assistant-KI).
+Öffentliches Nachbarschafts-Dashboard für Sünzhausen / Freising. Die Daten kommen alle 10 Minuten von der Home-Assistant-Integration [ha-unwetter-ki](https://github.com/Micabu/ha-unwetter-ki).
 
-## ✨ Funktionen der Web-App (v2.4.0)
-- **Live-Gefahrenampel (Grün / Gelb / Rot):** Mikroregionale Echtzeit-Bewertung für Hangabfluss, Sturzflut, Hagel, Sturm, Glätte und Waldbrand.
-- **Multi-Hazard-KI (3 Spezial-Modelle):** Getrennte ML-Risikoberechnung für **Flut (AUC 0.82)**, **Sturm (AUC 0.83)** und **Hagel (AUC 0.86)**.
-- **Animierte Flusspegel-Kacheln (HND Bayern Live):** Echtzeit-Wasserstände für **Moosach (Freising)**, **Glonn (Hohenkammer)**, **Amper (Inkofen)** und **Isar (Freising)** mit animierter Doppel-Wasserwelle zwischen Normalwasser (Min) und offizieller Meldestufe 1 (Max).
-- **Nachbarlandkreis-Frühwarnung:** Live-Status der DWD-Warnungen in Dachau, Pfaffenhofen, Erding, Landshut und München-Nord.
-- **7-Tage-Vorhersage & 1h/3h-Verlauf:** Rollende Tageskarten inkl. KI-Treffsicherheits-Balken und interaktiven Diagrammen.
-- **PWA & Telegram-Wecker:** Direkt als App auf iOS/Android installierbar, inklusive Schritt-für-Schritt-Anleitung für den Telegram-Warnkanal mit `@Benutzername`-Erwähnung.
+> Privates Projekt ohne Gewähr. Ersetzt keine amtlichen Warnungen. Bei Gefahr: 112.
+
+## ✨ Funktionen
+- **Gefahrenampel Grün / Gelb / Orange / Rot** mit KI-Begründung und Handlungshinweis; bei veralteten Daten (> 30 min) grau.
+- **Kontrolllicht:** zeigt, ob Modell und echte Messung zusammenpassen.
+- **Zulauf-Radar:** 9 Punkte in 5- und 15-km-Ring, Zulauf-Erkennung.
+- **Live-Kontrollzentrum:** Karte mit allen Messpunkten, DWD-Station Weihenstephan und Pegeln, automatisch auf alle Punkte gezoomt.
+- **Infostation „Wetterdaten“:** alle Messwerte je Station und Quelle (Station, 9 Punkte, Modelle, Ensemble, Pegel, Warnungen, Systemstatus).
+- **KI-Gefahrenindex, 7-Tage-Vorhersage** mit Treffsicherheit, Tagesdiagramm 1 h / 3 h, Boden- und Regenverlauf.
+- **Pegel** Moosach, Glonn, Amper, Isar (HND Bayern) mit Wellen-Animation, **Nachbarkreis-Warnungen**.
+- **Wissenschaftliche Dokumentation** (Methodik, Datenquellen, Validierung, Grenzen, Literatur) und **Rechtliches** (Impressum, Haftung, Datenschutz).
+- **PWA** zum Installieren, Telegram-Warnkanal-Anleitung.
+- Schriften, Karten- und Diagrammbibliothek werden aus `vendor/` ausgeliefert (keine Google-/CDN-Verbindung).
+
+## Lizenz
+MIT-Lizenz, siehe [LICENSE](LICENSE).
