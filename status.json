@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 15:05 Uhr",
-  "timestamp_iso": "2026-12-16T15:05:30.476099",
+  "aktualisiert": "16.12.2026 15:15 Uhr",
+  "timestamp_iso": "2026-12-16T15:15:36.614556",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 74% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 6.8km/h.",
@@ -3562,11 +3562,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 6.6,
-    "pressure": 1024.9,
-    "wind": 2.1,
-    "gusts": 4.0,
-    "press_drop": 2.6
+    "temp": 6.4,
+    "pressure": 1024.8,
+    "wind": 2.2,
+    "gusts": 4.7,
+    "press_drop": 2.7
   },
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
@@ -3601,18 +3601,18 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 45.0,
+      "cm": 46.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
       "diff_cm": 0.0
     },
     "Amper (Inkofen)": {
-      "cm": 79.0,
+      "cm": 78.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": -1.0
     },
     "Isar (Freising)": {
       "cm": 25.0,
