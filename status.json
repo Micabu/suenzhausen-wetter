@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 12:03 Uhr",
-  "timestamp_iso": "2026-12-16T12:03:44.551593",
+  "aktualisiert": "16.12.2026 12:13 Uhr",
+  "timestamp_iso": "2026-12-16T12:13:50.549791",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 6.1km/h.",
@@ -3601,11 +3601,11 @@
       "diff_cm": -1.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 45.0,
+      "cm": 46.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 1.0
     },
     "Amper (Inkofen)": {
       "cm": 79.0,
@@ -3619,7 +3619,7 @@
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 0.0
     }
   },
   "nachbar_warnungen": [],
