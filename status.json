@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 21:32 Uhr",
-  "timestamp_iso": "2026-12-16T21:32:12.782586",
+  "aktualisiert": "16.12.2026 21:42 Uhr",
+  "timestamp_iso": "2026-12-16T21:42:17.120348",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um 0.6°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3773,20 +3773,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-16T20:00:00+00:00",
-    "temp": -0.1,
-    "taupunkt": -0.1,
+    "zeit": "2026-12-16T20:30:00+00:00",
+    "temp": -0.9,
+    "taupunkt": -1.0,
     "feuchte": 100.0,
-    "druck": 1024.4,
-    "wind": 1.4,
-    "richtung": "SSW",
+    "druck": 1024.5,
+    "wind": 0.0,
+    "richtung": "N",
     "boeen": 2.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 0.0,
     "sicht_km": 0.4,
-    "wetter": "fog"
+    "wetter": "dry"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 0.6 °C, gemessen -0.1 °C (Abweichung 0.7 °C)"
+        "text": "Modell 0.6 °C, gemessen -0.9 °C (Abweichung 1.5 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1024.0 hPa, gemessen 1024.4 hPa"
+        "text": "Modell 1024.0 hPa, gemessen 1024.5 hPa"
       },
       {
         "check": "Regen",
