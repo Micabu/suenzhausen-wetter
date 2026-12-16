@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 09:01 Uhr",
-  "timestamp_iso": "2026-12-16T09:01:39.528428",
+  "aktualisiert": "16.12.2026 09:12 Uhr",
+  "timestamp_iso": "2026-12-16T09:12:00.858281",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -1.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2596,8 +2596,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797408099.5252404,
-        "zeit": "16.12.2026 09:01 Uhr",
+        "ts": 1797408719.735915,
+        "zeit": "16.12.2026 09:11 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Glättegefahr: Temperaturen um -1.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2613,6 +2613,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797408719.7317066,
+        "zeit": "16.12.2026 09:11 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h. Der Boden ist zu 75% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 75,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": -1.4,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797408099.5252404,
+        "zeit": "16.12.2026 09:01 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Temperaturen um -1.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Temperaturen um -1.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 75% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 75,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.6,
+          "temp": -1.4,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797408099.5211258,
         "zeit": "16.12.2026 09:01 Uhr",
@@ -3524,38 +3556,6 @@
           "temp": -1.7,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797390503.812272,
-        "zeit": "16.12.2026 04:08 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Temperaturen um -1.7°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Temperaturen um -1.7°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 75% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.9 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 75,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.9,
-          "temp": -1.7,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797390503.806519,
-        "zeit": "16.12.2026 04:08 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.9km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.9km/h. Der Boden ist zu 75% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.9 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 75,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.9,
-          "temp": -1.7,
-          "front_6h": 0.0
-        }
       }
     ]
   },
@@ -3601,7 +3601,7 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 46.0,
+      "cm": 45.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
@@ -3615,20 +3615,14 @@
       "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 24.0,
+      "cm": 25.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     }
   },
-  "nachbar_warnungen": [
-    "Dachau: FROST",
-    "Pfaffenhofen: FROST",
-    "Erding: FROST",
-    "Landshut: FROST",
-    "München-Nord: FROST"
-  ],
+  "nachbar_warnungen": [],
   "lern_log": {
     "info": "3 Spezial-Modelle trainiert (15.12.2026 15:36 Uhr)",
     "raw_output": "📊 Multi-Hazard AUC: 🌊 Flut: AUC 0.82 | 💨 Sturm: AUC 0.83 · Δ 'wind_gusts_max' (-0.80→0.60) | 🧊 Hagel: AUC 0.86 · Δ 'convective_burst' (-0.94→1.32)\n🎛️  Justage: Boden 79.0%, Regen 19.8/27.6mm, Sturm 58.5/83.0km/h.\n\n=== 🌊 Flut (AUC 0.82) ===\n2175 Tage, 12 kritisch, AUC 0.82 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   12 von 12         0        1626\n    20 %   11 von 12         1        1088\n    30 %    8 von 12         4         711\n    40 %    7 von 12         5         489\n    50 %    6 von 12         6         330\n    60 %    6 von 12         6         200\n    70 %    6 von 12         6         104\n    80 %    6 von 12         6          47\n    90 %    6 von 12         6          11\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\n=== 💨 Sturm (AUC 0.83) ===\n2175 Tage, 15 kritisch, AUC 0.83 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   15 von 15         0        1887\n    20 %   14 von 15         1        1158\n    30 %   13 von 15         2         738\n    40 %   11 von 15         4         500\n    50 %   10 von 15         5         354\n    60 %    9 von 15         6         243\n    70 %    7 von 15         8         167\n    80 %    6 von 15         9         121\n    90 %    5 von 15        10          65\n\nAchtung: Nur 15 kritische Tage, die Zahlen sind sehr unsicher.\n\n=== 🧊 Hagel (AUC 0.86) ===\n2175 Tage, 13 kritisch, AUC 0.86 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   13 von 13         0        2161\n    20 %   13 von 13         0        1385\n    30 %   11 von 13         2         650\n    40 %    9 von 13         4         357\n    50 %    8 von 13         5         226\n    60 %    7 von 13         6         149\n    70 %    7 von 13         6         103\n    80 %    5 von 13         8          70\n    90 %    5 von 13         8          54\n\nAchtung: Nur 13 kritische Tage, die Zahlen sind sehr unsicher.",
