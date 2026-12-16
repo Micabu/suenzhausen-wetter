@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 06:49 Uhr",
-  "timestamp_iso": "2026-12-16T06:49:56.832493",
+  "aktualisiert": "16.12.2026 07:00 Uhr",
+  "timestamp_iso": "2026-12-16T07:00:27.500493",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -1.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2313,7 +2313,6 @@
         76,
         76,
         76,
-        76,
         75,
         75,
         75,
@@ -2328,6 +2327,7 @@
         74,
         74,
         74,
+        73,
         73,
         73,
         73,
@@ -2338,7 +2338,6 @@
       "Sektor Süd (Gremertshausen)": [
         74,
         74,
-        74,
         73,
         73,
         73,
@@ -2355,6 +2354,7 @@
         72,
         72,
         72,
+        71,
         71,
         71,
         71,
@@ -2362,35 +2362,34 @@
         71
       ],
       "Sektor West (Viehhausen)": [
-        74,
-        74,
-        74,
-        73,
-        73,
-        73,
-        73,
-        73,
-        73,
-        73,
-        73,
-        72,
-        72,
-        72,
-        72,
-        72,
-        72,
-        72,
-        72,
-        71,
-        71,
-        71,
-        71,
-        71
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ],
       "Fern NW (Pfaffenhofen)": [
         76,
         76,
-        76,
         75,
         75,
         75,
@@ -2407,6 +2406,7 @@
         74,
         74,
         74,
+        73,
         73,
         73,
         73,
@@ -2417,7 +2417,6 @@
         76,
         76,
         76,
-        76,
         75,
         75,
         75,
@@ -2433,6 +2432,7 @@
         74,
         74,
         74,
+        73,
         73,
         73,
         73,
@@ -2441,7 +2441,6 @@
       ],
       "Fern SO (Moosburg)": [
         77,
-        77,
         76,
         76,
         76,
@@ -2461,12 +2460,12 @@
         74,
         74,
         74,
+        73,
         73,
         73,
         73
       ],
       "Fern SW (Petershausen)": [
-        73,
         72,
         72,
         72,
@@ -2485,6 +2484,7 @@
         71,
         71,
         71,
+        70,
         70,
         70,
         70,
@@ -2535,7 +2535,7 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 74,
-      "boeen_kmh": 6.5
+      "boeen_kmh": 5.4
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 16.8,
@@ -2544,33 +2544,33 @@
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 72,
-      "boeen_kmh": 4.3
+      "boeen_kmh": 4.0
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 16.8,
+      "regen_risiko_prozent": 0.0,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 72,
-      "boeen_kmh": 6.1
+      "bodensaettigung_prozent": 0,
+      "boeen_kmh": 0.0
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 18.7,
+      "regen_risiko_prozent": 18.4,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 75,
+      "bodensaettigung_prozent": 74,
       "boeen_kmh": 6.8
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 18.7,
+      "regen_risiko_prozent": 18.4,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 75,
+      "bodensaettigung_prozent": 74,
       "boeen_kmh": 5.8
     },
     "Fern SO (Moosburg)": {
@@ -2596,8 +2596,8 @@
   "meldungen": {
     "aktuell": [
       {
-        "ts": 1797400195.787547,
-        "zeit": "16.12.2026 06:49 Uhr",
+        "ts": 1797400827.4977934,
+        "zeit": "16.12.2026 07:00 Uhr",
         "ampel": "GELB",
         "titel": "KI-VORALARM / AUFMERKSAMKEIT",
         "begr": "Glättegefahr: Temperaturen um -1.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2613,6 +2613,38 @@
       }
     ],
     "archiv": [
+      {
+        "ts": 1797400827.493866,
+        "zeit": "16.12.2026 07:00 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.2km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.2km/h. Der Boden ist zu 75% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.2 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 75,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.2,
+          "temp": -1.5,
+          "front_6h": 0.0
+        }
+      },
+      {
+        "ts": 1797400195.787547,
+        "zeit": "16.12.2026 06:49 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Temperaturen um -1.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Temperaturen um -1.5°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 75% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.2 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 75,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 7.2,
+          "temp": -1.5,
+          "front_6h": 0.0
+        }
+      },
       {
         "ts": 1797400195.7833703,
         "zeit": "16.12.2026 06:49 Uhr",
@@ -3522,38 +3554,6 @@
           "regen_3h": 0.0,
           "boeen": 7.9,
           "temp": -0.8,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797382629.378703,
-        "zeit": "16.12.2026 01:57 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Temperaturen um -0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Temperaturen um -0.4°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 76% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 76,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.6,
-          "temp": -0.4,
-          "front_6h": 0.0
-        }
-      },
-      {
-        "ts": 1797382629.374493,
-        "zeit": "16.12.2026 01:57 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 7.6km/h. Der Boden ist zu 76% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 76,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.6,
-          "temp": -0.4,
           "front_6h": 0.0
         }
       }
