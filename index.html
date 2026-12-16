@@ -1,186 +1,352 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta name="robots" content="noindex, nofollow">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#0b1120">
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.png">
-    <title>Unwetter-Wächter Sünzhausen</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js">
-</script>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 14px; display: flex; flex-direction: column; align-items: center; }
-        .container { max-width: 520px; width: 100%; }
-        h1 { font-size: 1.25rem; text-align: center; margin: 4px 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .sub { text-align: center; color: #94a3b8; font-size: 0.8rem; margin-bottom: 14px; }
-        .card { border-radius: 18px; padding: 18px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.45); margin-bottom: 12px; }
-        .GRUEN { background: linear-gradient(135deg, #064e3b, #047857); border: 1.5px solid #10b981; }
-        .GELB  { background: linear-gradient(135deg, #78650f, #b49509); border: 1.5px solid #f59e0b; }
-        .ROT   { background: linear-gradient(135deg, #7f1d1d, #dc2626); border: 1.5px solid #f87171; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.015); } }
-        .status-title { font-size: 1.25rem; font-weight: 800; margin: 5px 0; }
-        .badge { display: inline-block; background: rgba(0,0,0,0.28); padding: 4px 10px; border-radius: 99px; font-size: 0.74rem; margin-top: 6px; }
-        .warn-box { background: #dc2626; border: 1.5px solid #fca5a5; padding: 12px; border-radius: 12px; font-size: 0.84rem; font-weight: 600; margin-bottom: 10px; }
-        .frost-box { background: rgba(56, 189, 248, 0.18); border: 1px solid #38bdf8; color: #bae6fd; padding: 10px; border-radius: 12px; font-size: 0.83rem; margin-bottom: 10px; }
-        .dwd-box { background: rgba(245, 158, 11, 0.16); border: 1px solid #f59e0b; color: #fde68a; padding: 10px; border-radius: 12px; font-size: 0.82rem; margin-bottom: 10px; }
-        .sec { font-size: 0.78rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin: 16px 0 8px 0; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-        .box { background: #1e293b; padding: 12px; border-radius: 14px; border: 1px solid #334155; }
-        .bh { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; }
-        .bar-bg { background: #0f172a; height: 8px; border-radius: 99px; overflow: hidden; }
-        .bar-fill { height: 100%; border-radius: 99px; transition: width 0.5s; }
-        .big { font-size: 1.2rem; font-weight: 800; color: #38bdf8; }
-        .sm { font-size: 0.72rem; color: #94a3b8; margin-top: 2px; }
-        .fc-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; font-size: 0.81rem; }
-        .fc-row:last-child { border-bottom: none; }
-        .konf { font-size: 0.7rem; padding: 2px 7px; border-radius: 6px; background: #0f172a; color: #38bdf8; }
-        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
-        .btn { display: block; background: #2563eb; color: #fff; text-decoration: none; text-align: center; padding: 12px 8px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; }
-    </style>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05080f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Unwetter-Wächter Sünzhausen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
-.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(0,0,0,.32)}
-.card{border-radius:22px!important;box-shadow:0 14px 34px rgba(0,0,0,.4)!important}
-.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700;margin-left:8px}
-.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}
-.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}
-.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}
-</style><style>body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}.box{background:rgba(22,31,48,.78)!important;backdrop-filter:blur(14px);border:1px solid rgba(148,163,184,.22)!important;border-radius:20px!important}.card{border-radius:22px!important}.live-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:700}.dot-on{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981}.dot-off{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.klartext{background:rgba(15,23,42,.65);border-left:3px solid #38bdf8;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:.78rem;color:#cbd5e1}</style>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
-</script>
-    
-    <style>
-        .station-marker { 
-            font-size: 20px; 
-            background: #ef4444; 
-            border: 2px solid #fff; 
-            border-radius: 50%; 
-            width: 32px !important; 
-            height: 32px !important; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            box-shadow: 0 0 10px rgba(0,0,0,0.8);
-            animation: pulse-map 2s infinite;
-        }
-        @keyframes pulse-map { 0% { transform: scale(0.9); } 50% { transform: scale(1.1); } 100% { transform: scale(0.9); } }
-        #map .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%); }
-    </style>
-
-
-    <style>
-        #map .leaflet-tile-pane { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%); }
-    </style>
-<style>@keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.pegel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
-.pegel-card{position:relative;overflow:hidden;border-radius:18px;padding:12px;background:rgba(15,23,42,.82);border:1px solid rgba(56,189,248,.25);box-shadow:0 10px 24px rgba(0,0,0,.35);min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
-.pegel-water{position:absolute;left:0;right:0;bottom:0;transition:height 1.1s cubic-bezier(.22,1,.36,1);z-index:0;opacity:.36}
+:root{color-scheme:dark;--bg:#05080f;--glass:rgba(16,24,38,.62);--glass2:rgba(22,32,50,.72);--line:rgba(120,170,230,.16);--line2:rgba(120,170,230,.3);
+--ink:#eaf2ff;--mute:#8da0b8;--cy:#22d3ee;--bl:#3b82f6;--vi:#8b5cf6;--g:#10b981;--y:#f5b50a;--r:#ef4444;--amp:var(--g);
+--mono:"JetBrains Mono",ui-monospace,monospace;--head:"Space Grotesk",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:
+radial-gradient(900px 600px at 12% -5%,rgba(34,211,238,.16),transparent 60%),
+radial-gradient(800px 700px at 100% 10%,rgba(139,92,246,.14),transparent 60%),
+radial-gradient(900px 700px at 50% 110%,rgba(59,130,246,.12),transparent 60%),var(--bg)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+background-image:linear-gradient(rgba(120,170,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,230,.07) 1px,transparent 1px);background-size:44px 44px;
+-webkit-mask-image:radial-gradient(circle at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(circle at 50% 0%,#000,transparent 75%)}
+a{color:inherit}
+h2,h3{font-family:var(--head);margin:0;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+/* Kopfleiste */
+.top{position:sticky;top:0;z-index:40;background:rgba(5,8,15,.72);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:12px;flex:1}
+.brand img{width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 1px var(--line2),0 0 24px rgba(34,211,238,.25)}
+.brand b{display:block;font:700 18px/1.1 var(--head)}
+.brand small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:600px){.brand small,#uhr{display:none}.brand b{font-size:16px}.brand img{width:34px;height:34px}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Inter,sans-serif;padding:7px 11px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#cfe0f5;white-space:nowrap}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:blink 2s infinite}
+.pill.off .dot{background:var(--r);box-shadow:0 0 10px var(--r)}
+.pill.off{color:#fca5a5;border-color:rgba(239,68,68,.45)}
+#uhr{font-family:var(--mono)}
+@keyframes blink{50%{opacity:.35}}
+/* Panels */
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,24px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;box-shadow:0 20px 50px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.ph h2{font-size:clamp(19px,2.2vw,23px)}
+.ph p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.kicker{font:600 13px/1 Inter,sans-serif;color:var(--cy);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.kicker::before{content:"";width:18px;height:2px;background:var(--cy);border-radius:2px;box-shadow:0 0 8px var(--cy)}
+section{margin-top:clamp(18px,2.6vw,28px)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2vw,22px)}
+@media(min-width:980px){.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g2.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}}
+/* Hero / Ampel */
+.hero{margin-top:18px}
+#ampel-card{overflow:hidden;--amp:var(--g);display:flex;flex-direction:column}
+.stand-box{margin-top:auto;padding-top:6px}
+.readouts.mini{margin-top:10px}.readouts.mini .ro b{font-size:clamp(15px,1.8vw,18px)}
+#ampel-card.GELB{--amp:var(--y)}#ampel-card.ROT{--amp:var(--r)}#ampel-card.STALE{--amp:#7c8796}
+#ampel-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px 340px at 18% 0%,color-mix(in srgb,var(--amp) 30%,transparent),transparent 70%)}
+#ampel-card{border-color:color-mix(in srgb,var(--amp) 45%,transparent)}
+.ampel-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
+.orb{width:clamp(108px,22vw,150px);aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--amp) 85%,#fff),var(--amp) 45%,color-mix(in srgb,var(--amp) 50%,#000) 100%);
+box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px color-mix(in srgb,var(--amp) 55%,transparent)}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.orb b{position:absolute;left:0;right:0;bottom:17%;text-align:center;font:700 clamp(12px,2.2vw,14px)/1 var(--head);color:#fff;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.GELB .orb b{color:#1a1405;text-shadow:none}
+.orb::before,.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--amp);opacity:0;pointer-events:none}
+/* Puls je Stufe: Gruen ruhig, Gelb kraeftig, Rot nervoes, Grau Stillstand */
+.GRUEN .orb{animation:pG 4.5s ease-in-out infinite}.GRUEN .orb::before,.GRUEN .orb::after{animation:rip 4.5s ease-out infinite}.GRUEN .orb::after{animation-delay:2.25s}
+.GELB .orb{animation:pY 2s ease-in-out infinite}.GELB .orb::before,.GELB .orb::after{animation:ripY 2s ease-out infinite}.GELB .orb::after{animation-delay:1s}
+.ROT .orb{animation:pR .62s linear infinite}.ROT .orb::before,.ROT .orb::after{animation:ripR .9s ease-out infinite}.ROT .orb::after{animation-delay:.45s}
+#ampel-card.STALE .orb,#ampel-card.STALE .orb::before,#ampel-card.STALE .orb::after{animation:none!important}
+#ampel-card.STALE .orb{filter:grayscale(1) brightness(.8);box-shadow:0 0 0 8px rgba(124,135,150,.12)}
+@keyframes pG{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+@keyframes pY{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes pR{0%{transform:scale(1) translate(0,0)}15%{transform:scale(1.07) translate(1px,-1px)}30%{transform:scale(.98) translate(-1px,1px)}45%{transform:scale(1.06) translate(1px,1px)}60%{transform:scale(1) translate(-1px,0)}80%{transform:scale(1.04) translate(0,-1px)}100%{transform:scale(1) translate(0,0)}}
+@keyframes rip{0%{transform:scale(1);opacity:.35}100%{transform:scale(1.15);opacity:0}}
+@keyframes ripY{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+@keyframes ripR{0%{transform:scale(1);opacity:.95;border-width:3px}100%{transform:scale(1.3);opacity:0;border-width:1px}}
+.stufe{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:color-mix(in srgb,var(--amp) 70%,#fff)}
+.lamp{display:inline-flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.lamp i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
+.GRUEN .lamp .lg{background:var(--g);box-shadow:0 0 8px var(--g)}.GELB .lamp .ly{background:var(--y);box-shadow:0 0 8px var(--y)}.ROT .lamp .lr{background:var(--r);box-shadow:0 0 8px var(--r)}
+#status-titel{font:700 clamp(28px,4.6vw,46px)/1.04 var(--head);margin:8px 0 10px;letter-spacing:-.02em}
+#amp-satz{font-size:clamp(16px,1.8vw,18px);line-height:1.5;margin:0;color:#dbe6f5;max-width:44em}
+.stand{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.stand b{font-family:var(--mono);color:var(--ink);font-weight:500}
+.cycle{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.cycle i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--bl));box-shadow:0 0 10px var(--cy);transition:width .6s}
+#amp-alt{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.5);color:#fecaca;font-weight:600;font-size:15px}
+.readouts{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.ro{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ro span{display:block;color:var(--mute);font-size:13px}
+.ro b{font:700 clamp(18px,2.4vw,24px)/1.2 var(--mono)}
+.ro b small{font-size:13px;color:var(--mute);font-weight:500;margin-left:2px}
+@media(max-width:560px){.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.ampel-in{grid-template-columns:minmax(0,1fr)}.orb{margin-inline:auto}}
+.konsens{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);font-size:14px;color:#cdeff7}
+.mdots{display:flex;gap:6px}.mdots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--cy);background:transparent}.mdots i.on{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+/* Zulauf-Radar */
+.radarbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#060c18}
+.sweep{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.sweep::before{content:"";position:absolute;left:50%;top:51.3%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,rgba(34,211,238,.28),rgba(34,211,238,0) 70deg,transparent 360deg);border-radius:50%;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.tr-node{cursor:pointer}.tr-pulse{animation:blink 1.6s infinite}
+#trichter-detail{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:#cfe0f5;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+#trichter-detail b{font-family:var(--mono)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* Hinweise */
+.alert{position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;margin-top:12px;font-size:15px;border:1px solid;backdrop-filter:blur(10px)}
+.alert svg{flex:none;margin-top:2px}
+.al-r{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.45);color:#fecaca}
+.al-y{background:rgba(245,181,10,.1);border-color:rgba(245,181,10,.45);color:#fde68a}
+.al-b{background:rgba(56,189,248,.1);border-color:rgba(56,189,248,.4);color:#cdeefe}
+/* Gauges */
+.gauges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.gauges{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gauge{text-align:center;padding:14px 8px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.gauge svg{width:min(100%,104px);height:auto;display:block;margin:0 auto}
+.gauge .lbl{font-size:13px;color:#cfe0f5;margin-top:6px;font-weight:600;line-height:1.25}
+.gauge .sub{font-size:12px;color:var(--mute)}
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:900px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chk{padding:12px;border-radius:14px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-left:3px solid var(--c,var(--g))}
+.chk span{display:block;font-size:13px;color:var(--mute)}
+.chk b{display:block;font-size:14px;line-height:1.35;margin-top:3px;color:var(--c,var(--g))}
+/* KI-Entscheidung */
+.ki-now{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.ki-av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 15px var(--head);color:#04121a;background:linear-gradient(135deg,var(--cy),var(--vi));box-shadow:0 0 24px rgba(34,211,238,.35)}
+.ki-txt{font-size:16px;line-height:1.6;color:#dbe6f5;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.ki-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.tl{list-style:none;margin:14px 0 0;padding:0 0 0 18px;border-left:1px dashed var(--line2)}
+.tl li{position:relative;padding:8px 0 8px 6px;font-size:14px;color:#c4d3e6}
+.tl li::before{content:"";position:absolute;left:-24px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.tl time{font-family:var(--mono);font-size:12px;color:var(--mute);display:block}
+.acc{display:grid;gap:10px;margin-top:6px}
+.acc div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.acc .b{height:8px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.acc .b i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--bl),var(--cy))}
+.acc em{font:normal 600 13px var(--mono);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.22);border:1px solid var(--line);color:#cfe0f5}
+.chip b{font-family:var(--mono);color:var(--cy)}
+/* 7 Tage */
+.fc-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.fc{scroll-snap-align:start;cursor:pointer;text-align:center;padding:14px 10px 12px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line);transition:transform .2s,border-color .2s,background .2s;font-size:13px;color:#cfe0f5;font-family:inherit}
+.fc:hover{transform:translateY(-2px);border-color:var(--line2)}
+.fc.on{background:linear-gradient(180deg,rgba(34,211,238,.16),rgba(59,130,246,.08));border-color:rgba(34,211,238,.6);box-shadow:0 0 0 1px rgba(34,211,238,.25),0 10px 30px -10px rgba(34,211,238,.4)}
+.fc .d{font:700 15px var(--head);color:var(--ink)}
+.fc .dt{color:var(--mute);font-size:12px}
+.fc svg.wi{width:46px;height:46px;margin:6px auto 2px;display:block}
+.fc .t{font:700 17px var(--mono)}.fc .t .mx{color:#fca5a5}.fc .t .mn{color:#93c5fd;font-weight:500}
+.tbar{height:5px;border-radius:5px;background:rgba(255,255,255,.08);margin:6px 4px;position:relative}
+.tbar i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#60a5fa,#fbbf24,#f87171)}
+.fc .row{display:flex;justify-content:space-between;gap:4px;margin-top:4px;font-size:12px}
+.fc .row b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.conf{display:flex;align-items:flex-end;justify-content:center;gap:2px;margin-top:8px}
+.conf i{width:5px;border-radius:2px;background:rgba(255,255,255,.12)}
+.conf i.on{background:var(--c)}
+.conf span{margin-left:6px;font-size:11px;color:var(--mute)}
+.fc-nav{display:flex;gap:6px}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:700 18px Inter,sans-serif;cursor:pointer}
+.ib:hover{background:rgba(255,255,255,.09)}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.dayhead b{font:600 16px var(--head)}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);gap:2px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:transparent;color:#b6c6da;font:600 13px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:linear-gradient(135deg,var(--bl),var(--cy));color:#fff;box-shadow:0 4px 14px -4px rgba(34,211,238,.6)}
+.cv{position:relative;height:240px}
+.cv.sm{height:220px}
+#fc-day-details{margin-top:10px}
+/* Pegel */
+.pegel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.pegel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.pegel-card{position:relative;overflow:hidden;border-radius:18px;padding:14px;min-height:150px;background:linear-gradient(180deg,rgba(10,18,32,.9),rgba(6,12,24,.95));border:1px solid var(--line2);display:flex;flex-direction:column;justify-content:space-between}
+.pegel-water{position:absolute;left:0;right:0;bottom:0;transition:height 1.1s cubic-bezier(.22,1,.36,1);z-index:0;opacity:.42}
 .pegel-wave{position:absolute;top:-11px;left:0;width:200%;height:14px;animation:waveMove 5.5s linear infinite}
 .pegel-wave.w2{top:-8px;opacity:.55;animation-duration:8s;animation-direction:reverse}
 .pegel-body{position:relative;z-index:1}
-.nb-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.nb-pill{font-size:.73rem;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(245,158,11,.16);border:1px solid rgba(251,191,36,.45);color:#fde68a}@keyframes radarPulse{0%,100%{opacity:.95}50%{opacity:.45}}
-.trichter-box{background:radial-gradient(circle at 75% 42%,rgba(14,165,233,.14),rgba(15,23,42,.88) 70%);border:1px solid rgba(56,189,248,.28);border-radius:18px;padding:12px;margin-bottom:10px}
-.tr-node{cursor:pointer;transition:transform .2s}
-.tr-pulse{animation:radarPulse 1.6s ease-in-out infinite}
-.tr-detail{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;background:rgba(15,23,42,.7);border:1px solid rgba(148,163,184,.2);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:.76rem;color:#e2e8f0}</style></head>
+.pegel-scale{position:absolute;right:8px;top:12px;bottom:12px;width:6px;display:flex;flex-direction:column;justify-content:space-between;z-index:1}
+.pegel-scale i{height:1px;background:rgba(255,255,255,.25)}
+.pg-top{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-right:12px}
+.pg-top b{font:600 15px var(--head)}
+.pg-tr{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.45)}
+.pg-cm{font:700 clamp(26px,3vw,32px)/1 var(--mono);margin:10px 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.pg-cm small{font-size:14px;color:#cfe0f5;font-weight:500}
+.pg-ft{display:flex;justify-content:space-between;font-size:12px;color:#cfe0f5;border-top:1px solid rgba(255,255,255,.14);padding-top:6px}
+/* Nachbarn */
+.nb-pills{display:flex;flex-wrap:wrap;gap:8px}
+.nb-pill{font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(245,181,10,.1);border:1px solid rgba(245,181,10,.45);color:#fde68a}
+.nb-ok{font-size:14px;color:#6ee7b7;font-weight:600}
+/* Radar live */
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1;font:16px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;min-height:44px}
+.btn-p{min-height:44px;padding:0 16px;border-radius:12px;border:0;cursor:pointer;font:600 15px Inter,sans-serif;color:#fff;background:linear-gradient(135deg,var(--bl),var(--cy));box-shadow:0 8px 20px -8px rgba(34,211,238,.6)}
+.btn-g{min-height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);cursor:pointer;font:600 13px Inter,sans-serif;color:#cfe0f5;background:rgba(255,255,255,.04);white-space:nowrap}
+#radar-frame{width:100%;height:min(62vh,460px);border:1px solid var(--line2);border-radius:16px;background:#060c18;display:block}
+/* Werkzeuge */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tool{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:16px;border-radius:18px;background:rgba(0,0,0,.22);border:1px solid var(--line);color:var(--ink);cursor:pointer;font:inherit;text-decoration:none;min-height:112px;transition:transform .2s,border-color .2s,background .2s}
+.tool:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.04)}
+.tool .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.tool b{font:600 15px var(--head)}.tool span{font-size:13px;color:var(--mute);line-height:1.35}
+/* Notfall + Fuss */
+.sos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-color:rgba(239,68,68,.35)}
+.sos .n{font:700 clamp(44px,7vw,64px)/1 var(--head);color:#ff5a4f;text-shadow:0 0 30px rgba(255,90,79,.45)}
+.sos p{margin:0;color:#dbe6f5}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:26px 0 calc(30px + env(safe-area-inset-bottom,0px))}
+footer button{background:none;border:0;color:#b6c6da;text-decoration:underline;cursor:pointer;font:inherit;padding:6px}
+/* Modale (bestehende Inhalte) */
+[id$="-m"] .box{background:rgba(12,18,30,.96)!important;border:1px solid var(--line2)!important;border-radius:20px!important;padding:20px!important;color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+[id$="-m"]{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+[id$="-m"] h3{font-family:var(--head)}
+[id$="-m"] .btn,.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--bl),var(--cy))!important;padding:10px}
+#tg-join-box .btn{background:linear-gradient(135deg,#059669,#10b981)!important}
+.live-table{width:100%;border-collapse:collapse;font-size:14px}.live-table th,.live-table td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+.sm{font-size:13px;color:var(--mute)}.klartext{background:rgba(0,0,0,.25);border-left:3px solid var(--cy);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px;color:#cfe0f5}
+#map .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%)}
+button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
-    <div class="container">
-        <h1><img src="icon.png" style="width:28px;height:28px;border-radius:7px;">Unwetter-Wächter Sünzhausen</h1>
-        <div class="sub" id="update-zeit">Verbinde mit KI-Station...</div><div id="live-status" style="text-align:center;margin-bottom:10px;"></div><div style="text-align:center;margin:-4px 0 10px;"><span id="visit-pill" class="live-pill" style="background:rgba(37,99,235,.18);color:#93c5fd;border:1px solid rgba(59,130,246,.35)">👁️ Live-Zähler</span></div>
-        <div id="ampel-card" class="card GRUEN">
-            <div style="font-size:0.74rem;letter-spacing:0.05em;opacity:0.9;">KI-GESAMTBEWERTUNG FREISING/SÜNZHAUSEN</div>
-            <div class="status-title" id="status-titel">Prüfe Lage...</div>
-            <div style="font-size:0.82rem;" id="spitzen-text">Lade Daten...</div>
-            <div class="badge" id="modell-badge">Multi-Modell-Abgleich...</div>
-        </div>
-        <div id="test-hinweis-box" style="display:none; background:rgba(59,130,246,0.15); border:1px solid #3b82f6; color:#93c5fd; padding:12px; border-radius:12px; margin-bottom:12px; font-size:0.9rem; text-align:center;"></div>
-<div id="alerts-box"></div><div class="box" style="margin-bottom:10px;"><div class="bh"><span>🛡️ Erweiterter Gefahren-Check (Echtzeit-Einstufung)</span></div><div class="grid-2" id="gefahren-kacheln" style="margin-top:6px;"><div class="sm">Lade Gefahrenstufen...</div></div></div>
-        <div class="box" style="margin-bottom:10px;" id="ki-log-box"><div class="bh"><span>🧠 Aktuelle KI-Entscheidung & Meldungen</span><button onclick="document.getElementById('arch-m').style.display='flex'" style="background:#334155;color:#38bdf8;border:none;border-radius:7px;padding:3px 8px;font-size:0.72rem;font-weight:700;cursor:pointer;">📜 Alte Meldungen (<span id="arch-cnt">0</span>)</button></div><div id="akt-meldungen" style="font-size:0.8rem;line-height:1.45;color:#e2e8f0;">Lade KI-Protokoll...</div></div>
-        <div class="sec">📡 360°-Radar- &amp; Gewitter-Kreis (Alle Himmelsrichtungen)</div>
-<div class="trichter-box"><div class="bh"><span>🎯 Einzugsgebiet &amp; Zulauf-Sektoren</span><span id="tr-status" class="sm">Prüfe Zulauf...</span></div><div id="trichter-svg"></div><div class="tr-detail" id="trichter-detail">Tippe auf einen Sektor für Einzelwerte...</div></div>
-<div class="sec">🌊 Regionale Flusspegel (HND Bayern Live)</div>
-<div class="pegel-grid" id="pegel-kacheln"><div class="box sm">Lade Pegelstände...</div></div>
-<div class="box" style="margin-bottom:10px;"><div class="bh"><span>🧭 Nachbarlandkreis-Warnungen (Umkreis)</span><span id="nb-cnt" class="sm">--</span></div><div class="nb-pills" id="nachbar-pills"><span class="sm">Prüfe Nachbarkreise...</span></div></div>
-<div class="sec">⚡ KI-Gefahrenindex (Nächste 3 Std.)</div>
-        <div class="grid-2">
-            <div class="box"><div class="bh"><span>🌦️ Regenwahrscheinlichkeit (KI)</span><span id="v-rprob">--%</span></div><div class="bar-bg"><div id="b-rprob" class="bar-fill"></div></div></div>
-            <div class="box"><div class="bh"><span>🌧️ Regen-Risiko</span><span id="v-regen">--%</span></div><div class="bar-bg"><div id="b-regen" class="bar-fill"></div></div></div>
-            <div class="box"><div class="bh"><span>💨 Sturm/Böen</span><span id="v-sturm">--%</span></div><div class="bar-bg"><div id="b-sturm" class="bar-fill"></div></div></div>
-            <div class="box"><div class="bh"><span>🧊 Hagel</span><span id="v-hagel">--%</span></div><div class="bar-bg"><div id="b-hagel" class="bar-fill"></div></div></div>
-            <div class="box"><div class="bh"><span>⚡ Blitze</span><span id="v-blitz">--%</span></div><div class="bar-bg"><div id="b-blitz" class="bar-fill"></div></div></div>
-            <div class="box"><div class="bh"><span>🔥 Waldbrandgefahr</span><span id="v-waldbrand">--%</span></div><div class="bar-bg"><div id="b-waldbrand" class="bar-fill"></div></div></div>
-        </div>
-        <div style="display:none;" id="agrar-hidden">
-<div class="sec">🚜 Agrar-Werte (Landwirtschaft & Ackerbau)</div>
-        <div class="grid-3">
-            <div class="box"><div class="sm">Temperatur</div><div class="big" id="a-temp">--°C</div><div class="sm" id="a-tmin">Min: --°C</div></div>
-            <div class="box"><div class="sm">Wind & Richtung</div><div class="big" id="a-wind">--</div><div class="sm" id="a-boeen">Böen: -- km/h</div></div>
-            <div class="box"><div class="sm">UV & Taupunkt</div><div class="big" id="a-uv">UV --</div><div class="sm" id="a-tau">Tau: --°C</div></div>
-        </div>
-        <div class="grid-2" style="margin-top:9px;">
-            <div class="box"><div class="bh"><span>🌱 Bodenfeuchte & Sättigung</span><span id="v-boden">--%</span></div><div class="bar-bg"><div id="b-boden" class="bar-fill" style="width:0%"></div></div><div class="sm" id="a-aufnahme">Aufnahme: --</div></div>
-            <div class="box"><div class="bh"><span>⛰️ Erosions- & Abspülrisiko</span></div><div style="font-size:0.95rem;font-weight:800;" id="a-erosion">--</div><div class="sm" id="a-dauer">Regendauer: 0 Std.</div></div>
-            <div class="box"><div class="bh"><span>☀️ Trockenphasen-Indikator</span></div><div style="font-size:0.9rem;font-weight:700;color:#38bdf8;" id="a-trocken">-- Tage</div><div class="sm" id="a-verd">Verdunstung: -- mm/Tag</div></div>
-            <div class="box"><div class="bh"><span>🌾 Spritzwetter (Acker)</span></div><div style="font-size:0.86rem;font-weight:700;color:#10b981;" id="a-spritz">--</div><div class="sm">Befahrbarkeit & Drift</div></div>
-        </div>
-        </div>
-<div class="sec">📈 Bodensättigung (%)</div>
-        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-boden">
-            <button onclick="setBodenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
-            <button onclick="setBodenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
-            <button onclick="setBodenMode('woche',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Woche</button>
-            <button onclick="setBodenMode('monat',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Monat</button>
-        </div>
-        <div class="box"><canvas id="bodenChart" height="155"></canvas></div>
-        <div class="sec">🌧️ Niederschlagsmenge (mm)</div>
-        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;" id="tabs-regen">
-            <button onclick="setRegenMode('aktuell',this)" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Aktuell</button>
-            <button onclick="setRegenMode('tag',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Tag</button>
-            <button onclick="setRegenMode('woche',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Woche</button>
-            <button onclick="setRegenMode('monat',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Monat</button>
-            <button onclick="setRegenMode('jahr',this)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:0.75rem;font-weight:700;cursor:pointer;">Jahr Gesamt</button>
-        </div>
-        <div class="box"><canvas id="regenChart" height="145"></canvas><div class="sm" id="regen-summe" style="margin-top:6px;text-align:right;font-weight:700;color:#38bdf8;"></div></div>
-        <div class="sec" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <span>📅 7-Tage-Vorhersage (Meteoblue-Stil · KI-MOS)</span>
-            <span class="sm" id="mos-badge" style="color:#38bdf8;"></span>
-        </div>
-        <div class="box" style="padding:10px;">
-            <div style="display:flex;align-items:center;gap:6px;">
-                <button onclick="shiftFc(-1)" title="Vorheriger Tag" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:800;">&lt;</button>
-                <div id="fc-cards" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1;"></div>
-                <button onclick="shiftFc(1)" title="Nächster Tag" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:800;">&gt;</button>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.2);">
-                <span class="sm" id="fc-day-title" style="font-weight:700;color:#e2e8f0;">Tagesverlauf</span>
-                <div style="display:flex;gap:4px;">
-                    <button id="btn-step-1h" onclick="setFcStep(1)" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">1h</button>
-                    <button id="btn-step-3h" onclick="setFcStep(3)" style="background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:6px;padding:3px 9px;font-size:0.72rem;font-weight:700;cursor:pointer;">3h</button>
-                </div>
-            </div>
-            <div style="margin-top:6px;"><canvas id="fcDayChart" height="150"></canvas></div>
-            <div id="fc-day-details" class="sm" style="margin-top:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
-        </div>
-        <div class="sec" style="display:flex;justify-content:space-between;align-items:center;"><span>🗺️ Live-Regenradar (<span id="radar-ort">Sünzhausen</span>)</span><button onclick="setRadar(48.4235,11.6885,'Sünzhausen')" style="background:#334155;color:#38bdf8;border:none;border-radius:8px;padding:3px 9px;font-size:.74rem;cursor:pointer;">↩ Sünzhausen</button></div>
-<div style="display:flex;gap:6px;margin-bottom:8px;"><input id="radar-in" placeholder="Ort oder PLZ eingeben (z. B. Freising, München)..." onkeydown="if(event.key==='Enter')sucheRadar()" style="flex:1;background:#0f172a;border:1px solid rgba(148,163,184,.3);color:#fff;padding:8px 11px;border-radius:11px;font-size:.82rem;"><button onclick="sucheRadar()" style="background:#2563eb;color:#fff;border:none;border-radius:11px;padding:8px 13px;font-weight:700;cursor:pointer;">Suchen</button></div>
-<iframe id="radar-frame" style="width:100%;height:280px;border:0;border-radius:16px;" loading="lazy"></iframe>
-        <div class="btn-row">
-            <button onclick="playAlarm(true)" class="btn" id="btn-alarm" style="border:none;cursor:pointer;background:#dc2626;">🔊 Warnton testen</button>
-            <a class="btn" style="background:#334155;" id="btn-blitz" href="#">⚡ Live-Blitzkarte</a>
-        </div>
-<div class="btn-row" style="margin-top:9px;"><button onclick="installApp()" class="btn" style="border:none;cursor:pointer;background:#059669;">📲 App auf Handy installieren</button><button onclick="document.getElementById('tg-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0284c7;">💬 Telegram Anleitung</button></div>
-<div style="margin-top:9px;"><button onclick="document.getElementById('info-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#334155;width:100%;">ℹ️  Über die App & wie die KI funktioniert</button>
-<div style="margin-top:9px;"><button onclick="document.getElementById('data-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#0ea5e9;width:100%;color:#fff;">📊 Wetterdaten & Erklärungen</button></div>
-<div style="margin-top:9px;"><button onclick="openLiveMap()" class="btn" style="border:none;cursor:pointer;background:#10b981;width:100%;color:#fff;">🛰️ Live-Stationen & Radar</button></div></div>
-<div style="margin-top:9px;text-align:center;"><div class="sm" style="margin-bottom:6px;">Privates Nachbarschaftsprojekt ohne Gewähr · Kein Ersatz für amtliche DWD-/NINA-Warnungen · Daten: Open-Meteo (CC BY 4.0) & DWD</div><button onclick="document.getElementById('legal-m').style.display='flex'" class="btn" style="border:none;cursor:pointer;background:#1e293b;border:1px solid #334155;width:100%;color:#94a3b8;">⚖️ Rechtliches, Haftungsausschluss & Impressum</button></div>
-<div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>⚖️ Rechtliches, Haftungsausschluss & Impressum</h3><p><b>1. Wichtiger Haftungsausschluss (Keine Gewähr):</b><br>Diese Web-App und der zugehörige Telegram-Kanal sind ein privates, nicht-kommerzielles Informations- und Nachbarschaftsprojekt. Alle KI-Bewertungen, Prognosen und Alarme basieren auf automatisierten Wettermodellen und Sensordaten, die jederzeit ausfallen, verzögert sein oder fehlerhafte Einschätzungen liefern können. <b>Dieses System ersetzt ausdrücklich keine amtlichen Unwetter- oder Katastrophenwarnungen</b> (z. B. Deutscher Wetterdienst, NINA, KATWARN, Feuerwehr/Polizei). Bei akuter Gefahr folgen Sie bitte stets den amtlichen Warnungen und Anweisungen der Einsatzkräfte. Eine Haftung für Schäden durch ausgebliebene, verspätete oder fehlerhafte Warnungen ist ausgeschlossen.</p><p><b>2. Datenquellen & Lizenzen:</b><br>• Wettermodelle & Bodendaten: Open-Meteo (Lizenz: CC BY 4.0)<br>• Amtliche Warnmeldungen: Deutscher Wetterdienst (DWD) via Bright Sky<br>• Regenradar-Karte: RainViewer</p><p><b>3. Datenschutz-Hinweis (DSGVO):</b><br>Der Betreiber dieser Seite erhebt oder speichert selbst keine personenbezogenen Besucherdaten. Beim Aufruf der Webseite werden aus technischen Gründen (Hosting über GitHub Pages sowie Nachladen von Wetterdaten, Diagramm-Bibliothek und Regenradar) Verbindungsdaten wie Ihre IP-Adresse an die jeweiligen Server übertragen. Die Nutzung des Telegram-Warnkanals erfolgt freiwillig nach den Datenschutzbestimmungen von Telegram.</p><p><b>Open Source & Download:</b><br>Diese Web-App und die zugehörige Home-Assistant-Integration sind Open Source. Du kannst den Quellcode und das aktuelle Release (v2.0.0) auf GitHub herunterladen und für deine eigene Region anpassen:<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:bold;">⬇️ Zum GitHub Release (v2.0.0)</a></p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;"><b>4. Angaben gemäß § 5 DDG (Impressum):</b><br>Verantwortlich für dieses private Projekt:<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising / Sünzhausen<br>Kontakt: micabu3545@gmx.de</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
+<header class="top"><div class="wrap">
+ <div class="brand"><img src="icon.png" alt=""><div><b>Unwetter-Wächter Sünzhausen</b><small>KI-Frühwarnsystem für Starkregen, Sturzflut und Unwetter</small></div></div>
+ <div class="pills"><span id="live-status" class="pill"><span class="dot"></span>Verbinde…</span><span id="visit-pill" class="pill">Aufrufe</span><span class="pill" id="uhr">--:--</span></div>
+</div></header>
+
+<main class="wrap">
+<div id="test-hinweis-box" class="alert al-b" style="display:none"></div>
+
+<section class="hero g2 wide">
+ <div id="ampel-card" class="panel GRUEN">
+  <div class="ampel-in">
+   <div class="orb" aria-hidden="true"><svg id="orb-svg" viewBox="0 0 100 100"><defs><clipPath id="kiClip"><text x="50" y="62" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="50" letter-spacing="-1">KI</text></clipPath></defs>
+<path d="M0 84 L8 84 L8 78 L13 74 L18 78 L18 84 L24 84 L24 76 L30 71 L36 76 L36 84 L44 84 L44 70 L46.5 61 L49 70 L49 84 L55 84 L55 77 L61 72 L67 77 L67 84 L73 84 L73 79 L78 75 L83 79 L83 84 L100 84 L100 100 L0 100 Z" fill="rgba(0,0,0,.2)" transform="translate(0,4)"/>
+<path d="M0 88 Q12 85 25 88 T50 88 T75 88 T100 88 L100 100 L0 100 Z" fill="rgba(255,255,255,.12)"><animateTransform attributeName="transform" type="translate" values="0 0;-6 0;0 0" dur="6s" repeatCount="indefinite"/></path>
+<text x="50" y="62" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="50" letter-spacing="-1" fill="none" stroke="rgba(255,255,255,.4)" stroke-width=".8">KI</text>
+<g clip-path="url(#kiClip)"><g id="ki-fill" transform="translate(0,40)"><path d="M-100 30 Q-87.5 26 -75 30 T-50 30 T-25 30 T0 30 T25 30 T50 30 T75 30 T100 30 T125 30 T150 30 T175 30 T200 30 L200 120 L-100 120 Z" fill="rgba(255,255,255,.42)"><animateTransform attributeName="transform" type="translate" values="0 0;50 0" dur="3s" repeatCount="indefinite"/></path></g></g>
+</svg><b id="orb-txt">…</b></div>
+   <div>
+    <div class="stufe"><span class="lamp"><i class="lg"></i><i class="ly"></i><i class="lr"></i></span><span id="amp-stufe">Lage wird geprüft</span></div>
+    <h1 id="status-titel">Prüfe Lage…</h1>
+    <p id="amp-satz"></p>
+   </div>
+  </div>
+  <div id="amp-alt"></div>
+  <div class="readouts" id="readouts"></div>
+  <div class="readouts mini" id="readouts2"></div>
+  <div id="alerts-box"></div>
+  <div class="stand-box"><div class="konsens"><span class="mdots" id="mdots"><i></i><i></i><i></i></span><span id="modell-badge">Wettermodelle werden verglichen…</span></div>
+  <div class="stand"><span>Datenstand <b id="update-zeit">--</b></span><span>Alter <b id="alter">--</b></span><span>Nächste KI-Prüfung <b id="naechste">--</b></span></div>
+  <div class="cycle"><i id="cycle"></i></div></div>
+ </div>
+
+ <div class="panel">
+  <div class="ph"><div><div class="kicker">360°-Radar &amp; Gewitter-Kreis</div><h2>Einzugsgebiet &amp; Zulauf</h2><p>9 Messpunkte in 5 und 14 km Umkreis. Punkt antippen für Einzelwerte.</p></div><span id="tr-status" class="tag" style="--c:var(--g)">Prüfe Zulauf…</span></div>
+  <div class="radarbox"><div class="sweep"></div><div id="trichter-svg"></div></div>
+  <div id="trichter-detail">Tippe auf einen Sektor für Einzelwerte…</div>
+  <div class="legend"><span><i style="background:var(--g)"></i>ruhig</span><span><i style="background:var(--y)"></i>Regen ≥ 3 mm/3 Std.</span><span><i style="background:var(--r)"></i>Starkregen ≥ 10 mm/Std.</span></div>
+ </div>
+</section>
+
+
+<section class="panel">
+ <div class="ph"><div><div class="kicker">KI-Gefahrenindex</div><h2>Wovor gewarnt wird, nächste 3 Stunden</h2></div></div>
+ <div class="gauges" id="gauges"></div>
+ <div class="checks" id="gefahren-kacheln"></div>
+</section>
+
+<section class="g2">
+ <div class="panel">
+  <div class="ph"><div><div class="kicker">KI-Entscheidung</div><h2>Warum die KI so bewertet</h2></div><button class="btn-g" onclick="document.getElementById('arch-m').style.display='flex'">Archiv (<span id="arch-cnt">0</span>)</button></div>
+  <div class="ki-now"><div class="ki-av">KI</div><div><div class="ki-meta" id="ki-meta"></div><div class="ki-txt" id="akt-meldungen">Lade KI-Protokoll…</div></div></div>
+  <ul class="tl" id="ki-tl"></ul>
+ </div>
+ <div class="panel">
+  <div class="ph"><div><div class="kicker">KI-Genauigkeit</div><h2>Wie gut die Vorhersage trifft</h2><p>Trefferquote der Wettermodelle, von der KI täglich nachgeprüft (MOS).</p></div></div>
+  <div class="acc" id="acc"></div>
+  <div class="ph" style="margin:18px 0 10px"><div><h2 style="font-size:17px">Selbstlernende Modelle</h2><p id="lern-info">--</p></div></div>
+  <div class="chips" id="lern"></div>
+  <div class="ph" style="margin:18px 0 10px"><div><h2 style="font-size:17px">Von der KI justierte Schwellen</h2></div></div>
+  <div class="chips" id="justage"></div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="ph"><div><div class="kicker">7-Tage-Vorhersage · KI-MOS</div><h2>Die Woche im Überblick</h2><p id="mos-badge">Tag antippen für den Stundenverlauf.</p></div><div class="fc-nav"><button class="ib" onclick="shiftFc(-1)" aria-label="Zurück">‹</button><button class="ib" onclick="shiftFc(1)" aria-label="Weiter">›</button></div></div>
+ <div class="fc-strip" id="fc-cards"></div>
+ <div class="dayhead"><b id="fc-day-title">Tagesverlauf</b><div class="seg"><button id="btn-step-1h" class="on" onclick="setFcStep(1)">1 Std.</button><button id="btn-step-3h" onclick="setFcStep(3)">3 Std.</button></div></div>
+ <div class="cv"><canvas id="fcDayChart"></canvas></div>
+ <div class="chips" id="fc-day-details"></div>
+</section>
+
+<section>
+ <div class="ph"><div><div class="kicker">Flusspegel · HND Bayern live</div><h2>Gewässer in der Region</h2><p>Nur zur Information. Sturzfluten im Dorf entstehen schneller, als die Flüsse steigen.</p></div></div>
+ <div class="pegel-grid" id="pegel-kacheln"></div>
+</section>
+
+<section class="panel">
+ <div class="ph"><div><div class="kicker">Nachbarlandkreise</div><h2>Amtliche Warnungen im Umkreis</h2></div><span id="nb-cnt" class="tag" style="--c:var(--g)">--</span></div>
+ <div class="nb-pills" id="nachbar-pills"></div>
+</section>
+
+<section class="g2">
+ <div class="panel">
+  <div class="ph"><div><div class="kicker">Boden</div><h2>Bodensättigung</h2><p>Ab etwa 80 % versickert Regen schlecht.</p></div></div>
+  <div class="seg" id="tabs-boden"><button class="on" onclick="setBodenMode('aktuell',this)">24 Std.</button><button onclick="setBodenMode('tag',this)">Tag</button><button onclick="setBodenMode('woche',this)">Woche</button><button onclick="setBodenMode('monat',this)">Monat</button></div>
+  <div class="cv sm" style="margin-top:12px"><canvas id="bodenChart"></canvas></div>
+ </div>
+ <div class="panel">
+  <div class="ph"><div><div class="kicker">Niederschlag</div><h2>Regenmenge</h2><p id="regen-summe">--</p></div></div>
+  <div class="seg" id="tabs-regen"><button class="on" onclick="setRegenMode('aktuell',this)">24 Std.</button><button onclick="setRegenMode('tag',this)">Tag</button><button onclick="setRegenMode('woche',this)">Woche</button><button onclick="setRegenMode('monat',this)">Monat</button><button onclick="setRegenMode('jahr',this)">Jahr</button></div>
+  <div class="cv sm" style="margin-top:12px"><canvas id="regenChart"></canvas></div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="ph"><div><div class="kicker">Live-Regenradar</div><h2 id="radar-ort-h">Regenradar <span id="radar-ort">Sünzhausen</span></h2></div><button class="btn-g" onclick="setRadar(48.4235,11.6885,'Sünzhausen')">Zurück zu Sünzhausen</button></div>
+ <div class="search"><input id="radar-in" placeholder="Ort oder PLZ, z. B. Freising" onkeydown="if(event.key==='Enter')sucheRadar()"><button class="btn-p" onclick="sucheRadar()">Suchen</button></div>
+ <iframe id="radar-frame" loading="lazy" title="Live-Regenradar"></iframe>
+</section>
+
+<section>
+ <div class="ph"><div><div class="kicker">Werkzeuge</div><h2>Alarm, App und Hintergründe</h2></div></div>
+ <div class="tools">
+  <button class="tool" id="btn-alarm" style="--c:#ef4444" onclick="playAlarm(true)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></span><b>Warnton testen</b><span>So klingt der Alarm bei Stufe Rot.</span></button>
+  <a class="tool" id="btn-blitz" href="#" target="_blank" rel="noopener" style="--c:#f5b50a"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><b>Live-Blitzkarte</b><span>Blitze in Echtzeit rund um Freising.</span></a>
+  <button class="tool" style="--c:#10b981" onclick="installApp()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg></span><b>App installieren</b><span>Auf den Startbildschirm legen.</span></button>
+  <button class="tool" style="--c:#38bdf8" onclick="document.getElementById('tg-m').style.display='flex'"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg></span><b>Telegram-Alarm</b><span>Warnungen direkt aufs Handy.</span></button>
+  <button class="tool" style="--c:#8b5cf6" onclick="document.getElementById('info-m').style.display='flex'"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5m0-3h.01"/></svg></span><b>Über die App &amp; KI</b><span>Wie der Wächter rechnet und lernt.</span></button>
+  <button class="tool" style="--c:#22d3ee" onclick="document.getElementById('data-m').style.display='flex'"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>Wetterdaten</b><span>Alle Messwerte mit Erklärung.</span></button>
+  <button class="tool" style="--c:#3b82f6" onclick="openLiveMap()"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/></svg></span><b>Live-Stationen</b><span>Messstationen auf der Karte.</span></button>
+  <button class="tool" style="--c:#94a3b8" onclick="document.getElementById('legal-m').style.display='flex'"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M5 7l-3 7h6L5 7zm14 0-3 7h6l-3-7z"/></svg></span><b>Rechtliches</b><span>Haftung, Datenschutz, Impressum.</span></button>
+ </div>
+</section>
+
+<section class="panel sos"><div class="n">112</div><p><b>Bei Gefahr für Leib und Leben sofort Feuerwehr und Rettungsdienst rufen.</b> Amtliche Warnungen erhalten Sie kostenlos in den Apps DWD WarnWetter und NINA. Dieser Wächter ist ein privates Nachbarschaftsprojekt: Er ergänzt amtliche Warnungen, er ersetzt sie nicht.</p></section>
+</main>
+<footer><div class="wrap">Privates Nachbarschaftsprojekt ohne Gewähr · Daten: Open-Meteo (CC BY 4.0), Deutscher Wetterdienst, HND Bayern, RainViewer · <button onclick="document.getElementById('legal-m').style.display='flex'">Impressum &amp; Datenschutz</button></div></footer>
+<div id="legal-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.55;font-size:0.82rem;max-height:86vh;overflow-y:auto;"><h3>⚖️ Rechtliches, Haftungsausschluss & Impressum</h3><p><b>1. Wichtiger Haftungsausschluss (Keine Gewähr):</b><br>Diese Web-App und der zugehörige Telegram-Kanal sind ein privates, nicht-kommerzielles Informations- und Nachbarschaftsprojekt. Alle KI-Bewertungen, Prognosen und Alarme basieren auf automatisierten Wettermodellen und Sensordaten, die jederzeit ausfallen, verzögert sein oder fehlerhafte Einschätzungen liefern können. <b>Dieses System ersetzt ausdrücklich keine amtlichen Unwetter- oder Katastrophenwarnungen</b> (z. B. Deutscher Wetterdienst, NINA, KATWARN, Feuerwehr/Polizei). Bei akuter Gefahr folgen Sie bitte stets den amtlichen Warnungen und Anweisungen der Einsatzkräfte. Eine Haftung für Schäden durch ausgebliebene, verspätete oder fehlerhafte Warnungen ist ausgeschlossen.</p><p><b>2. Datenquellen & Lizenzen:</b><br>• Wettermodelle & Bodendaten: Open-Meteo (Lizenz: CC BY 4.0)<br>• Amtliche Warnmeldungen: Deutscher Wetterdienst (DWD) via Bright Sky<br>• Regenradar-Karte: RainViewer</p><p><b>3. Datenschutz-Hinweis (DSGVO):</b><br>Der Betreiber dieser Seite erhebt oder speichert selbst keine personenbezogenen Besucherdaten. Beim Aufruf der Webseite werden aus technischen Gründen (Hosting über GitHub Pages sowie Nachladen von Wetterdaten, Diagramm-Bibliothek, Schriftarten von Google Fonts, Regenradar und ein anonymer Aufrufzähler über abacus.jasoncameron.dev) Verbindungsdaten wie Ihre IP-Adresse an die jeweiligen Server übertragen. Die Nutzung des Telegram-Warnkanals erfolgt freiwillig nach den Datenschutzbestimmungen von Telegram.</p><p><b>Open Source & Download:</b><br>Diese Web-App und die zugehörige Home-Assistant-Integration sind Open Source. Du kannst den Quellcode und das aktuelle Release (v2.0.0) auf GitHub herunterladen und für deine eigene Region anpassen:<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases" target="_blank" style="color:#38bdf8;text-decoration:none;font-weight:bold;">⬇️ Zum GitHub Release (v2.0.0)</a></p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #334155;"><b>4. Angaben gemäß § 5 DDG (Impressum):</b><br>Verantwortlich für dieses private Projekt:<br><b>Michael Kratzl</b><br>Gremertshauser Str. 3<br>85354 Freising / Sünzhausen<br>Kontakt: micabu3545@gmx.de</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box" style="max-width:640px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;text-align:justify;">
 <h3 style="text-align:left;margin-bottom:14px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v2.4.0) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
@@ -217,301 +383,320 @@ body{background:radial-gradient(circle at top,#13203b 0%,#070b14 55%)!important}
     </div>
 </div>
 <div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.6;font-size:0.86rem;max-height:86vh;overflow-y:auto;"><h3>💬 Schritt-für-Schritt: Telegram-Alarm einrichten</h3><p>Damit Ihr Handy Sie auch nachts oder in der Tasche zuverlässig weckt, nutzt der Unwetter-Wächter die kostenlose App <b>Telegram</b>:</p><p><b>Schritt 1 – App herunterladen:</b><br>Öffnen Sie auf Ihrem Handy den <b>App Store</b> (iPhone) oder <b>Google Play Store</b> (Android). Suchen Sie nach <b>Telegram</b> (blaues Symbol mit weißem Papierflieger) und tippen Sie auf <i>Installieren</i>.</p><p><b>Schritt 2 – Kurz anmelden:</b><br>Öffnen Sie Telegram, geben Sie Ihre Handynummer ein und bestätigen Sie den kurzen Code, der per SMS kommt. Tragen Sie Ihren Vornamen ein – fertig.</p><div style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #10b981;margin:8px 0;"><b>Schritt 3 – Der Warn-Gruppe beitreten (so geht es):</b><br>1. Tippen Sie hier unten auf den grünen Button <b>„📲 Jetzt der Warn-Gruppe beitreten“</b> (oder öffnen Sie den Einladungs-Link, den Sie von uns erhalten haben).<br>2. Ihr Handy fragt eventuell <i>„In Telegram öffnen?“</i> – tippen Sie auf <b>Öffnen</b>.<br>3. Unten auf dem Bildschirm erscheint nun ein blauer Balken <b>„BEITRETEN“</b> (oder <i>„Kanal abonnieren“</i>). Tippen Sie einmal darauf.<br>4. <b>Fertig!</b> Ab diesem Moment erhalten Sie alle Unwetter- und Flutwarnungen automatisch auf Ihr Handy.<div id="tg-join-box" style="margin-top:8px;"></div></div><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #38bdf8;"><b>🔊 Schritt 4 – Lauten Wecker-Ton einstellen (wichtig!):</b><br>1. Öffnen Sie in Telegram unseren Warn-Chat und tippen Sie ganz oben auf den <b>Namen der Gruppe</b>.<br>2. Tippen Sie auf <b>Mitteilungen</b> → <b>Anpassen</b> (oder <i>Ton</i>).<br>3. Wählen Sie einen <b>langen, lauten Klingelton</b> aus und aktivieren Sie – falls vorhanden – <b>„Nicht stören ignorieren“</b>.<br><i>Hinweis: Bei akutem Alarm sendet die KI dreimal hintereinander im Abstand von wenigen Sekunden eine Nachricht, damit Ihr Handy wie ein Wecker klingelt.</i></p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
-    </div>
-    <script>
-        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-        
-        document.getElementById('btn-blitz').href = 'https://' + 'map.blitzortung.org/#11/48.4235/11.6885';
-        let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;});async function installApp(){if(dp){dp.prompt();dp=null;}else{document.getElementById('in-m').style.display='flex';}}
-        const fW = p => p >= 60 ? '#ef4444' : (p >= 25 ? '#f59e0b' : '#10b981');
-        let cBoden, cRegen;
-        async function lade() {
-            const d = await (await fetch('status.json?t=' + Date.now())).json();
-            const diff = d.timestamp_iso ? Math.round((Date.now() - new Date(d.timestamp_iso)) / 60000) : 0;
-            document.getElementById('update-zeit').innerText = `KI-Update: ${d.aktualisiert}` + (diff > 25 ? ` ⚠️ ALT (${diff}m)` : '');
-            document.getElementById('status-titel').innerText = d.titel;
-            document.getElementById('ampel-card').className = 'card ' + d.ampel;
-            if (d.ampel === 'ROT' && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
-            if (d.ampel !== 'ROT') window._alarmPlayed = false;
-            document.getElementById('modell-badge').innerText = d.modell_check || '';
-            const sp = d.spitzenwerte_trichter, ag = d.agrar || {};
-            
-            // Neues Modal befüllen
-            const fx = d.gefahren_index || {};
-            const fc = d.gefahren_check || {};
-            let html_data = '<table style="width:100%;border-collapse:collapse;text-align:left;margin-top:10px;">';
-            html_data += '<tr><th style="border-bottom:1px solid #334155;padding:6px 0;">Messwert</th><th style="border-bottom:1px solid #334155;padding:6px 0;">Wert</th></tr>';
-            
-            // Agrar-Werte
-            html_data += `<tr><td style="padding:6px 0;">Temperatur</td><td>${ag.temp} °C (min: ${ag.temp_min} °C)</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Wind & Richtung</td><td>${ag.wind_kmh} km/h aus ${ag.wind_dir}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Luftfeuchte & Taupunkt</td><td>${ag.luftfeuchte}% (TP: ${ag.taupunkt} °C)</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">UV-Index (max)</td><td>${ag.uv}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Verdunstung (ET0)</td><td>${ag.verdunstung} mm/Tag</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Spritzwetter</td><td>${ag.spritzwetter}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Bodenaufnahme</td><td>${ag.boden_aufnahme}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Erosionsrisiko</td><td>${ag.erosions_risiko}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Regen Front (6h)</td><td>${ag.front_regen_6h} mm</td></tr>`;
-            
-            // Gefahren-Werte
-            html_data += `<tr><td style="padding:6px 0;">Gewitter/Hagel (CAPE)</td><td>${fx.blitz_gewitter_prozent}% Risiko</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Regenwahrscheinlichkeit</td><td>${fx.regen_wahrscheinlichkeit_prozent}% (Ensemble: ${fx.ensemble_regen_prozent || 0}%)</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Glatteis</td><td>${fc.glatteis && fc.glatteis.text ? fc.glatteis.text : 'Keins'}</td></tr>`;
-            html_data += `<tr><td style="padding:6px 0;">Waldbrand</td><td>${fc.waldbrand && fc.waldbrand.text ? fc.waldbrand.text : 'Gering'}</td></tr>`;
-            html_data += '</table>';
-            
-            document.getElementById('data-content').innerHTML = html_data;
 
-            // --- LIVE MAP LOGIK ---
-            window.currentLiveData = d.live || {};
-            window.currentAmpel = d.ampel || 'GRUEN';
-            
-            // Funktion zum Öffnen der Karte
-            window.openLiveMap = function() {
-            document.getElementById('map-m').style.display = 'flex';
-            
-            if (!window.mapInitialized) {
-                try {
-                    var map = L.map('map').setView([48.3896, 11.6548], 13);
-                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                        attribution: '&copy; OpenStreetMap',
-                        maxZoom: 19
-                    }).addTo(map);
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+$('btn-blitz').href = 'https://' + 'map.blitzortung.org/#11/48.4235/11.6885';
+let dp; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; });
+async function installApp() { if (dp) { dp.prompt(); dp = null; } else { $('in-m').style.display = 'flex'; } }
+const C = {g:"#10b981", y:"#f5b50a", r:"#ef4444", cy:"#22d3ee", bl:"#3b82f6"};
+const fW = p => p >= 60 ? C.r : (p >= 25 ? C.y : C.g);
+const stC = st => st === "ROT" ? C.r : (st === "GELB" ? C.y : C.g);
+if (window.Chart) { Chart.defaults.font.family = "Inter, system-ui, sans-serif"; Chart.defaults.color = "#8da0b8"; Chart.defaults.borderColor = "rgba(120,170,230,.12)"; Chart.defaults.maintainAspectRatio = false; Chart.defaults.plugins.legend.labels.boxWidth = 12; }
 
-                    // Marker als Kreise definieren
-                    var sunzMarker = { radius: 10, color: '#ffffff', weight: 2, fillColor: '#ef4444', fillOpacity: 1 };
-                    var weihMarker = { radius: 10, color: '#ffffff', weight: 2, fillColor: '#10b981', fillOpacity: 1 };
-                    var sektMarker = { radius: 8, color: '#ffffff', weight: 2, fillColor: '#3b82f6', fillOpacity: 1 };
+/* Daten bereinigen: -0.0 und englische Wochentage */
+const TAGE = {Mon:"Mo",Tue:"Di",Wed:"Mi",Thu:"Do",Fri:"Fr",Sat:"Sa",Sun:"So"};
+function saeubern(o) {
+  if (typeof o === "number") return Object.is(Math.round(o * 10) / 10, -0) ? 0 : o;
+  if (typeof o === "string") return o.replace(/-0\.0(?![0-9])/g, "0.0").replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, (m, t) => TAGE[t] + " ");
+  if (Array.isArray(o)) return o.map(saeubern);
+  if (o && typeof o === "object") { for (const k in o) o[k] = saeubern(o[k]); }
+  return o;
+}
+function modellText(t) {
+  const m = /^(\d)\/(\d) Modelle/.exec(t || ""); if (!m) return [t || "", 0, 3];
+  const n = +m[1], g = +m[2];
+  if (n === 0) return [`Alle ${g} Wettermodelle sind sich einig: in den nächsten Stunden kein Regen.`, n, g];
+  if (n === g) return [`Alle ${g} Wettermodelle erwarten Regen. Die Vorhersage ist sehr sicher.`, n, g];
+  return [`${n} von ${g} Wettermodellen erwarten Regen. Die Modelle sind sich noch uneinig.`, n, g];
+}
+const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ROT:"Stufe Rot · Jetzt handeln"};
+const ORB = {GRUEN:"GRÜN", GELB:"GELB", ROT:"ROT"};
+const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten und den Hinweis beachten.", ROT:"Für Sie heißt das: Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten, bei Gefahr 112 rufen."};
+const ICO = {
+  warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4m0 3h.01"/></svg>',
+  frost: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>'
+};
+function wIcon(f) {
+  const r = f.regen_ki || 0, s = f.sonne_std || 0;
+  const sun = '<circle cx="20" cy="20" r="8" fill="#fbbf24"/><g stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.7 8.7l2.8 2.8M28.5 28.5l2.8 2.8M8.7 31.3l2.8-2.8M28.5 11.5l2.8-2.8"/></g>';
+  const cloud = (y, c) => `<path d="M14 ${y+16}h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 7 7 0 0 0-1 18z" fill="${c}"/>`;
+  const drops = n => [0,1,2].slice(0, n).map(i => `<path d="M${18+i*8} 38l-2 5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>`).join("");
+  let g;
+  if (r >= 8) g = cloud(12, "#64748b") + '<path d="M27 34l-4 7h5l-3 6" stroke="#facc15" stroke-width="2.5" fill="none" stroke-linecap="round"/>' + drops(1);
+  else if (r >= 1.5) g = cloud(10, "#94a3b8") + drops(3);
+  else if (s >= 5) g = sun;
+  else g = '<g transform="translate(-4,-6) scale(.8)">' + sun + '</g>' + cloud(14, "#cbd5e1");
+  return `<svg class="wi" viewBox="0 0 52 52">${g}</svg>`;
+}
+function gauge(label, v, sub) {
+  const R = 40, L = 2 * Math.PI * R, p = Math.max(0, Math.min(100, +v || 0)), c = fW(p);
+  return `<div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(L * Math.max(p, 1.5) / 100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 50 50)" style="filter:drop-shadow(0 0 6px ${c})"/><text x="50" y="56" text-anchor="middle" fill="#eaf2ff" font-family="JetBrains Mono,monospace" font-weight="700" font-size="20">${Math.round(p)}%</text></svg><div class="lbl">${label}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`;
+}
 
-                    L.circleMarker([48.3896, 11.6548], sunzMarker).addTo(map).bindPopup('<b>📍 Sünzhausen (KI-Zentrale)</b>');
-                    L.circleMarker([48.376, 11.60], sektMarker).addTo(map).bindPopup('<b>📍 Sektor West (Viehhausen)</b>');
-                    L.circleMarker([48.353, 11.65], sektMarker).addTo(map).bindPopup('<b>📍 Sektor Süd (Gremertshausen)</b>');
-                    L.circleMarker([48.4024, 11.6945], weihMarker).addTo(map).bindPopup('<b>🌡️ DWD Station Weihenstephan</b>');
+let cBoden, cRegen, cFcDay = null;
+async function lade() {
+  const d = saeubern(await (await fetch('status.json?t=' + Date.now())).json());
+  window._ts = d.timestamp_iso ? new Date(d.timestamp_iso).getTime() : Date.now();
+  window._amp = d.ampel;
+  $('update-zeit').innerText = d.aktualisiert || "--";
+  if (d.ampel === 'ROT' && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
+  if (d.ampel !== 'ROT') window._alarmPlayed = false;
+  const sp = d.spitzenwerte_trichter || {}, ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {};
+  $('status-titel').dataset.t = d.titel || "";
+  $('amp-satz').innerText = (TUN[d.ampel] || '') + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
+  $('readouts').innerHTML = [["Regen 3 Std.", sp.regen_3h_mm ?? "--", "mm"], ["Boden", sp.bodensaettigung_prozent ?? "--", "%"], ["Böen", sp.max_boeen_kmh ?? "--", "km/h"], ["Temperatur", ag.temp ?? "--", "°C"]]
+    .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
+  const lv = d.live || {};
+  $('readouts2').innerHTML = [["Luftdruck", lv.pressure ?? "--", "hPa"], ["Wind", ag.wind_kmh ?? "--", `km/h ${ag.wind_dir || ""}`], ["Luftfeuchte", ag.luftfeuchte ?? "--", "%"], ["Taupunkt", ag.taupunkt ?? "--", "°C"]]
+    .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
+  const [mt, mn, mg] = modellText(d.modell_check);
+  $('modell-badge').innerText = mt;
+  $('mdots').innerHTML = Array.from({length: mg}, (_, i) => `<i class="${i < mn ? "on" : ""}"></i>`).join("");
 
-                    window.mapObj = map;
-                    window.mapInitialized = true;
-                } catch(e) {
-                    console.error("Karten-Fehler:", e);
-                }
-            }
-            
-            setTimeout(function() { 
-                if (window.mapInitialized && window.mapObj) {
-                    window.mapObj.invalidateSize(); 
-                } 
-            }, 250);
+  /* Datenfenster (Modal) */
+  const row = (a, b) => `<tr><td style="padding:6px 0;">${a}</td><td>${esc(b)}</td></tr>`;
+  $('data-content').innerHTML = '<table class="live-table"><tr><th>Messwert</th><th>Wert</th></tr>' +
+    row("Temperatur", `${ag.temp} °C (min: ${ag.temp_min} °C)`) + row("Wind & Richtung", `${ag.wind_kmh} km/h aus ${ag.wind_dir}`) +
+    row("Luftfeuchte & Taupunkt", `${ag.luftfeuchte}% (TP: ${ag.taupunkt} °C)`) + row("UV-Index (max)", ag.uv) + row("Verdunstung (ET0)", `${ag.verdunstung} mm/Tag`) +
+    row("Spritzwetter", ag.spritzwetter) + row("Bodenaufnahme", ag.boden_aufnahme) + row("Erosionsrisiko", ag.erosions_risiko) + row("Regen Front (6h)", `${ag.front_regen_6h} mm`) +
+    row("Gewitter/Hagel (CAPE)", `${fx.blitz_gewitter_prozent}% Risiko`) + row("Regenwahrscheinlichkeit", `${fx.regen_wahrscheinlichkeit_prozent}% (Ensemble: ${fx.ensemble_regen_prozent || 0}%)`) +
+    row("Glatteis", gc.glatteis?.text || 'Keins') + row("Waldbrand", gc.waldbrand?.text || 'Gering') + '</table>';
 
-            // Tabelle mit Rohdaten füllen
-                var ld = window.currentLiveData;
-                var st = d.station_status || {radar: false, weihstephan: false, models: false};
-                
-                var stHtml = '<div style="margin-bottom:15px;background:rgba(0,0,0,0.2);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);">';
-                stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>📡 DWD Radar (Komposit)</span><span>' + (st.radar ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
-                stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>🌡️ DWD Weihenstephan</span><span>' + (st.weihstephan ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
-                stHtml += '<div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span>☁️ ICON / ECMWF / GFS</span><span>' + (st.models ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>') + '</span></div>';
-                
-                if (st.sektoren) {
-                    st.sektoren.forEach(function(sekt) {
-                        stHtml += '<div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.85rem;"><span>📍 ' + sekt + '</span><span><span style="color:#10b981;">● Live</span></span></div>';
-                    });
-                }
-                stHtml += '</div>';
-                // Tabelle mit Rohdaten füllen
-                var ld = window.currentLiveData;
-                var tabelle = stHtml + '<table class="live-table">';
-                tabelle += '<tr><th>Messkanal (Live)</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
-                tabelle += `<tr><td>🌧️ Radar / Regen</td><td>${ld.rain || 0} mm</td><td>Sofortiger Flut-Alarm bei >5mm</td></tr>`;
-                tabelle += `<tr><td>🌡️ Temperatur</td><td>${ld.temp || 0} °C</td><td>Glatteis-Gefahr bei <1°C + Regen</td></tr>`;
-                tabelle += `<tr><td>💨 Wind / Böen</td><td>${ld.wind || 0} / ${ld.gusts || 0} km/h</td><td>Sturm-Alarm ab 85 km/h</td></tr>`;
-                tabelle += `<tr><td>📉 Luftdruck</td><td>${ld.pressure || 0} hPa</td><td>Sturm-Gefahr bei Fall > 2.5 hPa/3h</td></tr>`;
-                tabelle += `<tr><td>⚠️ Drucktrend (3h)</td><td>${ld.press_drop > 0 ? '-' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? '🚨 Sturm naht!' : 'Stabil'}</td></tr>`;
-                tabelle += '</table>';
-                
-                document.getElementById('live-data-table').innerHTML = tabelle;
-                
-                // Karte neu zeichnen lassen (wichtig, da sie in einem versteckten Modal liegt)
-                
-                setTimeout(function() { 
-                    if (window.mapInitialized) {
-                        map.invalidateSize(); 
-                        map.setView([48.3896, 11.6548], 13); // Zentriert auf Sünzhausen mit Zoom 13
-                    } 
-                }, 200);
-            };
+  /* Live-Stationen (Modal mit Karte) */
+  window.currentLiveData = d.live || {};
+  window.openLiveMap = function () {
+    $('map-m').style.display = 'flex';
+    if (!window.mapInitialized && window.L) {
+      try {
+        const map = L.map('map').setView([48.3896, 11.6548], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; OpenStreetMap', maxZoom: 19}).addTo(map);
+        const mk = (c, r) => ({radius: r, color: '#ffffff', weight: 2, fillColor: c, fillOpacity: 1});
+        L.circleMarker([48.3896, 11.6548], mk('#ef4444', 10)).addTo(map).bindPopup('<b>Sünzhausen (KI-Zentrale)</b>');
+        L.circleMarker([48.376, 11.60], mk('#3b82f6', 8)).addTo(map).bindPopup('<b>Sektor West (Viehhausen)</b>');
+        L.circleMarker([48.353, 11.65], mk('#3b82f6', 8)).addTo(map).bindPopup('<b>Sektor Süd (Gremertshausen)</b>');
+        L.circleMarker([48.4024, 11.6945], mk('#10b981', 10)).addTo(map).bindPopup('<b>DWD Station Weihenstephan</b>');
+        window.mapObj = map; window.mapInitialized = true;
+      } catch (e) { console.error("Karten-Fehler:", e); }
+    }
+    setTimeout(() => { if (window.mapObj) { window.mapObj.invalidateSize(); window.mapObj.setView([48.3896, 11.6548], 13); } }, 250);
+    const ld = window.currentLiveData, st = d.station_status || {};
+    const on = b => b ? '<span style="color:#10b981;">● Live</span>' : '<span style="color:#ef4444;">● Offline</span>';
+    let h = '<div style="margin-bottom:15px;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:14px;line-height:2">';
+    h += `<div style="display:flex;justify-content:space-between"><span>DWD Radar (Komposit)</span>${on(st.radar)}</div><div style="display:flex;justify-content:space-between"><span>DWD Weihenstephan</span>${on(st.weihstephan)}</div><div style="display:flex;justify-content:space-between"><span>ICON / ECMWF / GFS</span>${on(st.models)}</div>`;
+    (st.sektoren || []).forEach(s => h += `<div style="display:flex;justify-content:space-between"><span>${esc(s)}</span>${on(true)}</div>`);
+    h += '</div><table class="live-table"><tr><th>Messkanal (Live)</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
+    h += `<tr><td>Radar / Regen</td><td>${ld.rain || 0} mm</td><td>Sofortiger Flut-Alarm bei >5mm</td></tr><tr><td>Temperatur</td><td>${ld.temp || 0} °C</td><td>Glatteis-Gefahr bei <1°C + Regen</td></tr>`;
+    h += `<tr><td>Wind / Böen</td><td>${ld.wind || 0} / ${ld.gusts || 0} km/h</td><td>Sturm-Alarm ab 85 km/h</td></tr><tr><td>Luftdruck</td><td>${ld.pressure || 0} hPa</td><td>Sturm-Gefahr bei Fall > 2.5 hPa/3h</td></tr>`;
+    h += `<tr><td>Drucktrend (3h)</td><td>${ld.press_drop > 0 ? '-' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? 'Sturm naht!' : 'Stabil'}</td></tr></table>`;
+    $('live-data-table').innerHTML = h;
+  };
 
-            document.getElementById('spitzen-text').innerText = (d.ki_begruendung ? d.ki_begruendung + " — " : "") + `Regen (3h): ${sp.regen_3h_mm} mm | Boden: ${sp.bodensaettigung_prozent}% | Böen: ${sp.max_boeen_kmh} km/h`;
-            let bg = d.ampel === 'GELB' ? 'rgba(251, 191, 36, 0.15)' : (d.ampel === 'ROT' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)');
-            let br = d.ampel === 'GELB' ? '#fbbf24' : (d.ampel === 'ROT' ? '#ef4444' : '#10b981');
-            let tx = d.ampel === 'GELB' ? '#fde68a' : (d.ampel === 'ROT' ? '#fca5a5' : '#6ee7b7');
-            const thBox = document.getElementById('test-hinweis-box');
-            if (thBox) {
-                if (d.test_hinweis) {
-                    thBox.innerText = d.test_hinweis;
-                    thBox.style.display = 'block';
-                } else {
-                    thBox.style.display = 'none';
-                }
-            }
+  /* Hinweise */
+  const thBox = $('test-hinweis-box');
+  thBox.style.display = d.test_hinweis ? 'flex' : 'none'; thBox.innerText = d.test_hinweis || '';
+  const cls = d.ampel === 'ROT' ? 'al-r' : 'al-y';
+  let al = (d.spezial_warnung && d.spezial_warnung !== d.ki_begruendung) ? `<div class="alert ${cls}">${ICO.warn}<div>${esc(d.spezial_warnung)}</div></div>` : '';
+  if (ag.frost) al += `<div class="alert al-b">${ICO.frost}<div><b>Frostwarnung:</b> Tiefstwert bis ${esc(ag.temp_min)} °C erwartet.</div></div>`;
+  [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(h => h && !(d.spezial_warnung || "").includes(h)))]
+    .forEach(h => al += `<div class="alert al-y">${ICO.warn}<div><b>DWD Freising:</b> ${esc(h)}</div></div>`);
+  $('alerts-box').innerHTML = al;
 
-            let al = d.spezial_warnung ? `<div class="warn-box" style="background:${bg}; border: 1px solid ${br}; color:${tx};">🚨 ${d.spezial_warnung}</div>` : '';
-            if (ag.frost) al += `<div class="frost-box">❄️ <b>Frostwarnung:</b> Tiefstwert bis ${ag.temp_min}°C erwartet!</div>`;
-            [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(h => h && !(d.spezial_warnung || "").includes(h)))].forEach(h => al += `<div class="dwd-box">⚠️ <b>DWD Freising:</b> ${h}</div>`);
-            document.getElementById('alerts-box').innerHTML = al;
-            const onl = navigator.onLine && (!d.timestamp_iso || (Date.now()-new Date(d.timestamp_iso).getTime()) < 1800000);
-                        document.getElementById("live-status").innerHTML = onl ? `<span class="live-pill" style="background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(52,211,153,.35)"><span class="dot-on"></span>Live</span>` : `<span class="live-pill" style="background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(248,113,113,.4)"><span class="dot-off"></span>Offline</span>`;
-            const gc = d.gefahren_check || {}, col = st => st==="ROT"?"#f87171":(st==="GELB"?"#fbbf24":"#34d399");
-            const kItem = (ic, tit, obj) => `<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px;"><div class="sm">${ic} ${tit}</div><div style="font-weight:700;font-size:.82rem;color:${col(obj?.stufe)}">${obj?.text || "Normal"}</div></div>`;
-            document.getElementById("gefahren-kacheln").innerHTML = kItem("❄️","Glatteis & Eisregen",gc.glatteis) + kItem("☀️","UV-Strahlung",gc.uv) + kItem("🔥","Wald- & Feldbrand",gc.waldbrand) + kItem("🌡️","Hitze & Spätfrost",(gc.hitze?.stufe!=="GRUEN"?gc.hitze:gc.spaetfrost));
-            window._trData = d.trichter_vergleich || {};
-            window.selTrichter = k => {
-                const tv = window._trData, v = tv[k] || {}, c = (v.regen_1h_mm||0)>=10?"#ef4444":((v.regen_3h_mm||0)>=3||(v.regen_risiko_prozent||0)>=60?"#f59e0b":"#38bdf8");
-                const m = tv["Sünzhausen"]||{};
-                const inner = [["N","Sektor Nord (Paunzhausen)","Paunzhausen",170,96],["O","Sektor Ost (Weihenstephan)","Weihenstephan",228,156],["S","Sektor Süd (Gremertshausen)","Gremertshausen",170,214],["W","Sektor West (Viehhausen)","Viehhausen",112,156]];
-                const outer = [["NW","Fern NW (Pfaffenhofen)","Pfaffenhofen",76,66],["NO","Fern NO (Au Hallertau)","Au Hallertau",254,58],["SO","Fern SO (Moosburg)","Moosburg",284,186],["SW","Fern SW (Petershausen)","Petershausen",62,192]];
-                const allPts = [...inner, ...outer];
-                const col = o => (o.regen_1h_mm||0)>=10?"#ef4444":((o.regen_3h_mm||0)>=3||(o.regen_risiko_prozent||0)>=60?"#f59e0b":"#10b981");
-                const actDirs = allPts.filter(([_,key]) => { const o = tv[key]||{}; return (o.regen_3h_mm||0) > (m.regen_3h_mm||0) + 1.5 || (o.regen_1h_mm||0) >= 2.0; }).map(([dir]) => dir);
-                document.getElementById("tr-status").innerHTML = actDirs.length ? `<span style="color:#fbbf24;font-weight:800;">⚡ Zulauf: ${actDirs.join(" · ")}</span>` : `<span style="color:#34d399;font-weight:700;">✅ 5km &amp; 14km Ruhig</span>`;
-                const host = ["tile", "openstreetmap", "org"].join(".");
-                const tiles = [544,545,546].flatMap(tx => [353,354].map((ty,yi) => `<img src="https://${host}/10/${tx}/${ty}.png" style="position:absolute;left:${((tx-544)*33.33).toFixed(2)}%;top:${(yi*50).toFixed(1)}%;width:33.34%;height:50.1%;filter:invert(92%) hue-rotate(185deg) brightness(86%) contrast(108%);opacity:0.8;pointer-events:none;"/>`)).join("");
-                const drawNode = ([dir,key,lbl,cx,cy], isOut) => {
-                    const o = tv[key]||{}, act = actDirs.includes(dir), sc = col(o), sel = k === key, rad = isOut ? 14 : 15;
-                    const ty = (dir==="N"||dir==="NW"||dir==="NO") ? cy - rad - 4 : cy + rad + 9.5;
-                    return `<line x1="${cx}" y1="${cy}" x2="170" y2="156" stroke="${act?"#f59e0b":(isOut?"rgba(56,189,248,0.28)":"rgba(148,163,184,0.48)")}" stroke-width="${act?2.8:1.2}" stroke-dasharray="${act?"5 3":"3 3"}"/><g class="tr-node ${act?"tr-pulse":""}" onclick="window._selTr='${key}';selTrichter('${key}')"><circle cx="${cx}" cy="${cy}" r="${rad}" fill="rgba(7,11,20,.93)" stroke="${sc}" stroke-width="${sel?3:1.7}"/><text x="${cx}" y="${cy-1}" text-anchor="middle" fill="#fff" font-size="${isOut?7.2:7.5}" font-weight="800">${o.regen_1h_mm??0}mm</text><text x="${cx}" y="${cy+7}" text-anchor="middle" fill="${sc}" font-size="${isOut?6.8:7.1}" font-weight="700">${o.regen_risiko_prozent??0}%</text><rect x="${cx-38}" y="${ty-8}" width="76" height="10.5" rx="3.5" fill="rgba(7,11,20,0.88)"/><text x="${cx}" y="${ty}" text-anchor="middle" fill="#f1f5f9" font-size="7" font-weight="700">${dir} · ${lbl}</text></g>`;
-                };
-                const nodes = [...outer.map(p => drawNode(p, true)), ...inner.map(p => drawNode(p, false))].join("");
-                document.getElementById("trichter-svg").innerHTML = `<div style="position:relative;width:100%;margin-top:4px;border-radius:14px;overflow:hidden;border:1px solid rgba(56,189,248,0.26);background:#09111f;">${tiles}<svg viewBox="0 0 340 304" style="position:relative;z-index:2;width:100%;height:auto;display:block;"><circle cx="170" cy="156" r="118" fill="none" stroke="rgba(56,189,248,.34)" stroke-dasharray="5 3"/><circle cx="170" cy="156" r="58" fill="none" stroke="rgba(148,163,184,.38)" stroke-dasharray="3 3"/>${nodes}<g class="tr-node" onclick="window._selTr='Sünzhausen';selTrichter('Sünzhausen')"><circle cx="170" cy="156" r="18" fill="rgba(7,11,20,.96)" stroke="${col(m)}" stroke-width="${k==="Sünzhausen"?3.4:2}"/><text x="170" y="154" text-anchor="middle" fill="#fff" font-size="8" font-weight="900">${m.regen_1h_mm??0}mm</text><text x="170" y="163" text-anchor="middle" fill="${col(m)}" font-size="7.3" font-weight="800">${m.regen_risiko_prozent??0}%</text><rect x="131" y="177" width="78" height="11.5" rx="4" fill="rgba(7,11,20,0.92)"/><text x="170" y="185.5" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="800">🎯 Sünzhausen</text></g></svg></div>`;
-                document.getElementById("trichter-detail").innerHTML = `<span style="color:${c};font-weight:800;">📍 ${k}</span><span>1h: <b>${v.regen_1h_mm??0} mm</b></span><span>3h: <b>${v.regen_3h_mm??0} mm</b></span><span>Boden: <b>${v.bodensaettigung_prozent??"--"}%</b></span><span>Böen: <b>${v.boeen_kmh??0} km/h</b></span>`;
-            };
-            selTrichter(window._selTr || "Sünzhausen");
-            const defs = {"Moosach (Freising)":[40,130],"Glonn (Hohenkammer)":[35,150],"Amper (Inkofen)":[50,220],"Isar (Freising)":[15,230]};
-            const pg = d.pegel_region || {};
-            const wSvg = c => `<svg class="pegel-wave" viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0,14 C150,28 350,0 600,14 C850,28 1050,0 1200,14 L1200,28 L0,28 Z" fill="${c}"/></svg><svg class="pegel-wave w2" viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0,14 C200,0 400,28 600,14 C800,0 1000,28 1200,14 L1200,28 L0,28 Z" fill="${c}"/></svg>`;
-            document.getElementById("pegel-kacheln").innerHTML = Object.keys(defs).map(k => {
-                const v = pg[k], [dMin, dMax] = defs[k], mn = v?.min_cm ?? dMin, mx = v?.max_cm ?? dMax, cm = v?.cm;
-                const pct = cm != null ? Math.max(8, Math.min(96, Math.round(((cm - mn) / Math.max(1, mx - mn)) * 100))) : 15;
-                const col = pct >= 85 ? "#ef4444" : (pct >= 60 ? "#f59e0b" : "#38bdf8");
-                const tr = v?.trend === "steigend" ? `↗ +${v.diff_cm}cm` : (v?.trend === "fallend" ? `↘ ${v.diff_cm}cm` : "→ stabil");
-                const [fl, ort] = k.replace(")", "").split(" (");
-                return `<div class="pegel-card" style="border-color:${col}55"><div class="pegel-water" style="height:${pct}%;background:linear-gradient(180deg,${col},${col}66)">${wSvg(col)}</div><div class="pegel-body"><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span style="font-weight:800;font-size:.86rem;color:#f8fafc;">${fl}</span><span style="font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:99px;background:rgba(15,23,42,.65);color:${col};">${tr}</span></div><div class="sm" style="margin-top:1px;">${ort || ""}</div><div style="font-size:1.35rem;font-weight:900;color:#fff;margin:6px 0 4px;">${cm != null ? cm + " cm" : "-- cm"}</div><div style="display:flex;justify-content:space-between;font-size:.67rem;color:#cbd5e1;border-top:1px solid rgba(255,255,255,.12);padding-top:4px;"><span>Min: ${mn}</span><span style="color:${col};font-weight:700;">${pct}%</span><span>Max: ${mx}</span></div></div></div>`;
-            }).join("");
-            const nbs = d.nachbar_warnungen || [];
-            document.getElementById("nb-cnt").innerText = nbs.length ? `${nbs.length} aktiv` : "Ruhig";
-            document.getElementById("nachbar-pills").innerHTML = nbs.length ? nbs.map(w => `<span class="nb-pill">⚠️ ${w}</span>`).join("") : `<span style="font-size:.75rem;color:#34d399;font-weight:700;">✅ Alle 5 Nachbarkreise (DAH, PAF, ED, LA, M-Nord) ohne Warnung</span>`;
-            const mkTxt = m => m.klartext || `${m.begr} Boden ist zu ${m.werte?.boden_pct ?? "--"}% gesättigt, Regen 1h: ${m.werte?.regen_1h ?? 0} mm (3h: ${m.werte?.regen_3h ?? 0} mm, Front 6h: ${m.werte?.front_6h ?? 0} mm), Windböen bis ${m.werte?.boeen ?? 0} km/h.`;
-            const fmtM = m => `<div style="padding:8px 0;border-bottom:1px solid rgba(148,163,184,.2);"><div style="display:flex;justify-content:space-between;font-size:.74rem;color:#94a3b8;"><span><b>${m.ampel}</b> · ${m.titel}</span><span>${m.zeit}</span></div><div class="klartext">${mkTxt(m)}</div></div>`;
-            const now = Date.now() / 1000;
-            const akt = ((d.meldungen && d.meldungen.aktuell) || []).filter(m => (now - (m.ts || now)) < 86400);
-            const arch = (d.meldungen && d.meldungen.archiv) || [];
-            document.getElementById("akt-meldungen").innerHTML = akt.length ? akt.map(fmtM).join("") : `<div class="klartext">${d.ki_begruendung || "Alles ruhig."}</div>`;
-            document.getElementById("arch-cnt").innerText = arch.length;
-            const jb = document.getElementById("tg-join-box");
-            if (jb) jb.innerHTML = d.tg_invite ? `<a href="${d.tg_invite}" target="_blank" class="btn" style="background:#059669;margin-top:6px;">📲 Jetzt der Warn-Gruppe beitreten</a>` : `<div class="sm" style="color:#fde68a;margin-top:6px;">ℹ️ Hinweis für Nachbarn: Bitte den Einladungs-Link unserer Warn-Gruppe antippen.</div>`;
-            document.getElementById("arch-liste").innerHTML = arch.length ? arch.map(fmtM).join("") : `<div style="color:#94a3b8;">Noch keine älteren Meldungen im Archiv (jede neue Meldung verschiebt die vorherige sofort hierher).</div>`;
-            const rp = (d.gefahren_index && d.gefahren_index.regen_wahrscheinlichkeit_prozent) ?? (ag.regen_prob_3h ?? 0);
-            document.getElementById("v-rprob").innerText = rp + "%"; document.getElementById("b-rprob").style.width = rp + "%"; document.getElementById("b-rprob").style.background = rp >= 70 ? "#38bdf8" : "#10b981";
-            document.getElementById('a-temp').innerText = `${ag.temp ?? '--'}°C`;
-            document.getElementById('a-tmin').innerText = `Min: ${ag.temp_min ?? '--'}°C · Feuchte: ${ag.luftfeuchte ?? '--'}%`;
-            document.getElementById('a-wind').innerText = `${ag.wind_kmh ?? '--'} km/h ${ag.wind_dir || ''}`;
-            document.getElementById('a-boeen').innerText = `Böen: ${sp.max_boeen_kmh} km/h`;
-            document.getElementById('a-uv').innerText = `UV ${ag.uv ?? '--'}`;
-            document.getElementById('a-tau').innerText = `Tau: ${ag.taupunkt ?? '--'}°C`;
-            document.getElementById('v-boden').innerText = sp.bodensaettigung_prozent + '%';
-            document.getElementById('b-boden').style.width = sp.bodensaettigung_prozent + '%';
-            document.getElementById('b-boden').style.background = sp.bodensaettigung_prozent >= 85 ? '#ef4444' : '#38bdf8';
-            document.getElementById('a-verd').innerText = `Verdunstung: ${ag.verdunstung ?? '--'} mm/Tag`;
-            document.getElementById('a-spritz').innerText = ag.spritzwetter || '--';
-            document.getElementById('a-dauer').innerText = `Regendauer: ${sp.regen_dauer_std} Std.`;
-            document.getElementById('a-aufnahme').innerText = `Aufnahme: ${ag.boden_aufnahme || '--'}`;
-            const er = ag.erosions_risiko || 'Gering', erEl = document.getElementById('a-erosion'); erEl.innerText = er; erEl.style.color = er === 'Hoch' ? '#ef4444' : (er === 'Mittel' ? '#f59e0b' : '#10b981');
-            document.getElementById('a-trocken').innerText = `${ag.trocken_tage ?? 0} Tage trocken`;
-            const g = d.gefahren_index;
-            [['regen', g.regen_prozent], ['sturm', g.sturm_prozent], ['hagel', g.hagel_prozent], ['blitz', g.blitz_gewitter_prozent], ['waldbrand', g.waldbrand_prozent ?? 0]].forEach(([k, v]) => {
-                document.getElementById('v-' + k).innerText = v + '%';
-                const el = document.getElementById('b-' + k); el.style.width = Math.max(4, v) + '%'; el.style.background = fW(v);
-            });
-            if (d.ki_mos && d.ki_mos.treffer_quote) { const q = d.ki_mos.treffer_quote; document.getElementById('mos-badge').innerText = `MOS: ICON ${q.icon_d2}% · ECMWF ${q.ecmwf_ifs025}% · GFS ${q.gfs_seamless}%`; }
-            window._fc7d = (d.forecast_7d && d.forecast_7d.length) ? d.forecast_7d : (d.forecast_5d || []);
-            if (window._fcOffset === undefined) window._fcOffset = 0;
-            if (window._fcSel === undefined) window._fcSel = 0;
-            if (window._fcStep === undefined) window._fcStep = 1;
-            renderFc7d();
-            window._lastData = d;
-            if (d.chart_24h && d.chart_24h.labels && (!window._bMode || window._bMode === "aktuell")) drawBodenAktuell(d);
-            if (d.chart_24h && d.chart_24h.labels && (!window._rMode || window._rMode === "aktuell")) drawRegenAktuell(d);
-        }
-        const opt = { plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { ticks: { color: "#94a3b8" } } } };
-        const cols = ["#38bdf8", "#10b981", "#f59e0b"];
-        const mkSet = (obj) => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i%3], tension: 0.35, pointRadius: 1 }));
-        function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").forEach(b => { b.style.background = "#1e293b"; b.style.color = "#cbd5e1"; }); if (btn) { btn.style.background = "#2563eb"; btn.style.color = "#fff"; } }
-        let cFcDay = null;
-        function shiftFc(dir) { const m = Math.max(0, (window._fc7d||[]).length - 5); window._fcOffset = Math.min(m, Math.max(0, (window._fcOffset||0) + dir)); renderFc7d(); }
-        function selectFcDay(idx) { window._fcSel = idx; renderFc7d(); }
-        function setFcStep(st) { window._fcStep = st; document.getElementById("btn-step-1h").style.background = st===1?"#2563eb":"#1e293b"; document.getElementById("btn-step-3h").style.background = st===3?"#2563eb":"#1e293b"; renderFc7d(); }
-        function renderFc7d() {
-            const list = window._fc7d || []; if (!list.length) return;
-            const off = Math.min(Math.max(0, list.length - 5), window._fcOffset || 0), vis = list.slice(off, off + 5);
-            document.getElementById("fc-cards").innerHTML = vis.map((f, i) => {
-                const idx = off + i, act = idx === window._fcSel, bC = f.treffsicherheit_balken || 3;
-                const ico = f.regen_ki >= 8 ? "⛈️" : (f.regen_ki >= 1.5 ? "🌧️" : ((f.sonne_std||0) >= 5 ? "☀️" : "⛅"));
-                const bars = [1,2,3,4].map(n => `<span style="display:inline-block;width:4px;height:${4+n*2}px;border-radius:1px;background:${n<=bC?(bC>=3?"#34d399":"#fbbf24"):"#334155"};margin-right:1px;"></span>`).join("");
-                return `<div onclick="selectFcDay(${idx})" title="Klick für Stundenverlauf · Konfidenz: ${f.konfidenz}" style="cursor:pointer;background:${act?"rgba(37,99,235,0.28)":"#0f172a"};border:1px solid ${act?"#38bdf8":"rgba(148,163,184,0.25)"};border-radius:10px;padding:7px 4px;text-align:center;font-size:0.72rem;"><div style="font-weight:800;color:#f8fafc;">${f.tag}</div><div style="font-size:1.25rem;margin:2px 0;" title="Wetterlage">${ico}</div><div><span style="color:#f87171;font-weight:700;" title="Max-Temp">${f.t_max}°</span> / <span style="color:#60a5fa;" title="Min-Temp">${f.t_min}°</span></div><div style="color:#38bdf8;margin-top:2px;" title="KI-Niederschlag">💧 ${f.regen_ki}mm</div><div style="color:#cbd5e1;font-size:0.66rem;" title="Wind & Böen">💨 ${f.wind_max} (${f.boeen}) ${f.wind_dir||""}</div><div style="color:#facc15;font-size:0.66rem;" title="Sonnenstunden">☀️ ${f.sonne_std ?? "--"}h</div><div style="margin-top:3px;" title="KI-Treffsicherheit (${bC}/4 Balken · ${f.konfidenz})">${bars}</div></div>`;
-            }).join("");
-            const sel = list[window._fcSel] || list[0], st = window._fcStep || 1;
-            document.getElementById("fc-day-title").innerText = `Verlauf ${sel.tag} (${st}h-Raster)`;
-            document.getElementById("fc-day-details").innerHTML = `<span title="Luftdruck">🧭 ${sel.druck_hpa ?? "--"} hPa</span><span title="Bodenfeuchte">🌱 Boden ${sel.boden_prozent ?? "--"}%</span><span title="Verdunstung">♨️ ET0 ${sel.verdunstung ?? "--"} mm</span><span title="Max. UV">☀️ UV ${sel.uv_max ?? "--"}</span>`;
-            const hr = (sel.hourly || []).filter((_, i) => i % st === 0);
-            if (cFcDay) cFcDay.destroy();
-            if (hr.length) cFcDay = new Chart(document.getElementById("fcDayChart"), { type: "bar", data: { labels: hr.map(x => x.time), datasets: [{ type: "line", label: "Temp (°C)", data: hr.map(x => x.temp), borderColor: "#f87171", backgroundColor: "#f87171", yAxisID: "y", tension: 0.3, pointRadius: 2 }, { type: "bar", label: "Regen (mm)", data: hr.map(x => x.precip), backgroundColor: "rgba(56,189,248,0.6)", yAxisID: "y1" }, { type: "line", label: "Böen (km/h)", data: hr.map(x => x.gusts), borderColor: "#a78bfa", borderDash: [4, 4], yAxisID: "y1", tension: 0.3, pointRadius: 1 }] }, options: { plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 10 } } } }, scales: { x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 } }, y: { position: "left", ticks: { color: "#f87171" } }, y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#38bdf8" } } } } });
-        }
-        function drawBodenAktuell(d) { if (cBoden) cBoden.destroy(); cBoden = new Chart(document.getElementById("bodenChart"), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt }); }
-        function drawRegenAktuell(d) { if (cRegen) cRegen.destroy(); cRegen = new Chart(document.getElementById("regenChart"), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt }); const s = (d.chart_24h.regen["Sünzhausen"] || Object.values(d.chart_24h.regen)[0] || []).reduce((a,b)=>a+b,0); document.getElementById("regen-summe").innerText = "Summe 24h: " + s.toFixed(1) + " mm"; }
-        async function setBodenMode(m, btn) {
-            window._bMode = m; styleTabs("tabs-boden", btn);
-            if (m === "aktuell" && window._lastData) return drawBodenAktuell(window._lastData);
-            const past = m === "tag" ? 1 : (m === "woche" ? 7 : 30);
-            const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
-            const j = await (await fetch(u)).json(); const h = j.hourly || {};
-            const vals = (h.soil_moisture_0_to_7cm || []).map(v => Math.min(100, Math.max(0, Math.round(((v||0)/0.42)*100))));
-            const lbls = (h.time || []).map(t => m === "tag" ? t.slice(11,16) : t.slice(8,10)+"."+t.slice(5,7)+".");
-            if (cBoden) cBoden.destroy();
-            cBoden = new Chart(document.getElementById("bodenChart"), { type: "line", data: { labels: lbls, datasets: [{ label: "Bodensättigung Sünzhausen (%)", data: vals, borderColor: "#38bdf8", tension: 0.3, pointRadius: 0 }] }, options: opt });
-        }
-        async function setRegenMode(m, btn) {
-            window._rMode = m; styleTabs("tabs-regen", btn);
-            if (m === "aktuell" && window._lastData) return drawRegenAktuell(window._lastData);
-            const past = m === "tag" ? 1 : (m === "woche" ? 7 : (m === "monat" ? 30 : 365));
-            const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
-            const j = await (await fetch(u)).json();
-            let lbls = [], vals = [];
-            if (m === "tag") { lbls = (j.hourly.time||[]).slice(-24).map(t=>t.slice(11,16)); vals = (j.hourly.precipitation||[]).slice(-24); }
-            else if (m === "jahr") {
-                const byM = {}; (j.daily.time||[]).forEach((t,i) => { const k = t.slice(5,7)+"."+t.slice(0,4); byM[k] = (byM[k]||0) + (j.daily.precipitation_sum[i]||0); });
-                lbls = Object.keys(byM); vals = Object.values(byM).map(v=>Math.round(v*10)/10);
-            } else { lbls = (j.daily.time||[]).map(t=>t.slice(8,10)+"."+t.slice(5,7)+"."); vals = j.daily.precipitation_sum||[]; }
-            const sum = vals.reduce((a,b)=>a+(b||0), 0);
-            document.getElementById("regen-summe").innerText = "Gesamt (" + m.toUpperCase() + "): " + sum.toFixed(1) + " mm";
-            if (cRegen) cRegen.destroy();
-            cRegen = new Chart(document.getElementById("regenChart"), { type: m === "aktuell" ? "line" : "bar", data: { labels: lbls, datasets: [{ label: "Niederschlag (mm)", data: vals, backgroundColor: "#38bdf8", borderColor: "#38bdf8" }] }, options: opt });
-        }
-        function playAlarm(manual) {
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                [0, 0.35, 0.7, 1.05].forEach((t, i) => {
-                    const o = ctx.createOscillator(), g = ctx.createGain();
-                    o.type = "sawtooth"; o.frequency.value = i % 2 === 0 ? 880 : 660;
-                    g.gain.setValueAtTime(0.25, ctx.currentTime + t);
-                    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + t + 0.3);
-                    o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.32);
-                });
-                if (manual) alert("🔊 Warnton aktiv! Bei Sturzflut-/Unwetter-Alarm (ROT) löst dieser Ton automatisch aus.");
-            } catch (e) {}
-        }
-        lade(); setInterval(lade, 60000);
-    function setRadar(la,lo,nm){document.getElementById("radar-ort").innerText=nm;document.getElementById("radar-frame").src="https://"+"www.rainviewer"+".com/map.html?loc="+la+","+lo+",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1";}
-async function sucheRadar(){const q=document.getElementById("radar-in").value.trim();if(!q)return;const r=await fetch("https://"+"geocoding-api.open-meteo"+".com/v1/search?name="+encodeURIComponent(q)+"&count=1&language=de");const d=await r.json();if(d.results&&d.results[0])setRadar(d.results[0].latitude,d.results[0].longitude,d.results[0].name);}
-setRadar(48.4235,11.6885,"Sünzhausen");
+  /* KI-Gefahrenindex */
+  const rp = fx.regen_wahrscheinlichkeit_prozent ?? (ag.regen_prob_3h ?? 0);
+  $('gauges').innerHTML = gauge("Regen-Wahrscheinlichkeit", rp, `Ensemble ${fx.ensemble_regen_prozent ?? 0} %`) + gauge("Starkregen-Risiko", fx.regen_prozent) + gauge("Sturm & Böen", fx.sturm_prozent) +
+    gauge("Hagel", fx.hagel_prozent) + gauge("Gewitter & Blitz", fx.blitz_gewitter_prozent) + gauge("Wald- & Feldbrand", fx.waldbrand_prozent ?? 0);
+  const frost = gc.hitze?.stufe !== "GRUEN" ? gc.hitze : ((ag.frost && gc.spaetfrost?.stufe === "GRUEN") ? {stufe: "GELB", text: `Frost · Tiefstwert ${ag.temp_min} °C`} : gc.spaetfrost);
+  const chk = (t, o) => `<div class="chk" style="--c:${stC(o?.stufe)}"><span>${t}</span><b>${esc(o?.text || "Normal")}</b></div>`;
+  $('gefahren-kacheln').innerHTML = chk("Glätte & Eisregen", gc.glatteis) + chk("UV-Strahlung", gc.uv) + chk("Wald- & Feldbrand", gc.waldbrand) + chk("Hitze & Frost", frost);
+
+  /* Zulauf-Radar mit Landkarte */
+  window._trData = d.trichter_vergleich || {};
+  window.selTrichter = k => {
+    const tv = window._trData, v = tv[k] || {}, m = tv["Sünzhausen"] || {};
+    const col = o => (o.regen_1h_mm || 0) >= 10 ? C.r : ((o.regen_3h_mm || 0) >= 3 || (o.regen_risiko_prozent || 0) >= 60 ? C.y : C.g);
+    const inner = [["N","Sektor Nord (Paunzhausen)","Paunzhausen",170,96],["O","Sektor Ost (Weihenstephan)","Weihenstephan",228,156],["S","Sektor Süd (Gremertshausen)","Gremertshausen",170,214],["W","Sektor West (Viehhausen)","Viehhausen",112,156]];
+    const outer = [["NW","Fern NW (Pfaffenhofen)","Pfaffenhofen",76,66],["NO","Fern NO (Au Hallertau)","Au Hallertau",254,58],["SO","Fern SO (Moosburg)","Moosburg",284,186],["SW","Fern SW (Petershausen)","Petershausen",62,192]];
+    const all = [...inner, ...outer];
+    const act = all.filter(([_, key]) => { const o = tv[key] || {}; return (o.regen_3h_mm || 0) > (m.regen_3h_mm || 0) + 1.5 || (o.regen_1h_mm || 0) >= 2.0; }).map(([dir]) => dir);
+    const ts = $('tr-status'); ts.style.setProperty('--c', act.length ? C.y : C.g); ts.innerText = act.length ? `Zulauf aus ${act.join(" · ")}` : "5 km & 14 km ruhig";
+    const host = ["tile", "openstreetmap", "org"].join(".");
+    const tiles = [544,545,546].flatMap(tx => [353,354].map((ty, yi) => `<img alt="" src="https://${host}/10/${tx}/${ty}.png" style="position:absolute;left:${((tx-544)*33.33).toFixed(2)}%;top:${(yi*50).toFixed(1)}%;width:33.34%;height:50.1%;filter:invert(92%) hue-rotate(185deg) brightness(78%) contrast(115%) saturate(60%);opacity:.75;pointer-events:none;">`)).join("");
+    const node = ([dir, key, lbl, cx, cy], out) => {
+      const o = tv[key] || {}, a = act.includes(dir), sc = col(o), sel = k === key, rad = out ? 14 : 15;
+      const ty = (dir === "N" || dir === "NW" || dir === "NO") ? cy - rad - 5 : cy + rad + 10;
+      return `<line x1="${cx}" y1="${cy}" x2="170" y2="156" stroke="${a ? C.y : "rgba(34,211,238,.35)"}" stroke-width="${a ? 2.6 : 1}" stroke-dasharray="${a ? "5 3" : "2 4"}"/><g class="tr-node ${a ? "tr-pulse" : ""}" onclick="window._selTr='${key}';selTrichter('${key}')"><circle cx="${cx}" cy="${cy}" r="${rad + 5}" fill="${sc}" opacity=".18"/><circle cx="${cx}" cy="${cy}" r="${rad}" fill="rgba(4,9,18,.92)" stroke="${sc}" stroke-width="${sel ? 3 : 1.8}"/><text x="${cx}" y="${cy-1}" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="7.4" font-weight="700">${o.regen_1h_mm ?? 0}mm</text><text x="${cx}" y="${cy+7.5}" text-anchor="middle" fill="${sc}" font-size="7" font-weight="700">${o.regen_risiko_prozent ?? 0}%</text><rect x="${cx-36}" y="${ty-8}" width="72" height="11" rx="5.5" fill="rgba(4,9,18,.85)" stroke="rgba(34,211,238,.25)" stroke-width=".6"/><text x="${cx}" y="${ty}" text-anchor="middle" fill="#e6f3ff" font-size="6.8" font-weight="600">${dir} · ${lbl}</text></g>`;
+    };
+    const nodes = [...outer.map(p => node(p, true)), ...inner.map(p => node(p, false))].join("");
+    const cm = col(m);
+    $('trichter-svg').innerHTML = `<div style="position:relative;width:100%;">${tiles}<svg viewBox="0 0 340 304" style="position:relative;z-index:2;width:100%;height:auto;display:block;"><defs><radialGradient id="vg"><stop offset="55%" stop-color="#060c18" stop-opacity="0"/><stop offset="100%" stop-color="#060c18" stop-opacity=".85"/></radialGradient></defs><rect width="340" height="304" fill="url(#vg)"/><circle cx="170" cy="156" r="118" fill="none" stroke="rgba(34,211,238,.4)" stroke-dasharray="4 4"/><circle cx="170" cy="156" r="58" fill="none" stroke="rgba(34,211,238,.5)" stroke-dasharray="2 3"/><text x="170" y="34" text-anchor="middle" fill="rgba(34,211,238,.7)" font-size="7" font-family="JetBrains Mono,monospace">14 km</text>${nodes}<g class="tr-node" onclick="window._selTr='Sünzhausen';selTrichter('Sünzhausen')"><circle cx="170" cy="156" r="26" fill="${cm}" opacity=".2"/><circle cx="170" cy="156" r="19" fill="rgba(4,9,18,.95)" stroke="${cm}" stroke-width="${k === "Sünzhausen" ? 3.4 : 2.2}"/><text x="170" y="154" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700">${m.regen_1h_mm ?? 0}mm</text><text x="170" y="163" text-anchor="middle" fill="${cm}" font-size="7.3" font-weight="700">${m.regen_risiko_prozent ?? 0}%</text><rect x="132" y="179" width="76" height="12" rx="6" fill="rgba(4,9,18,.92)" stroke="${cm}" stroke-width=".8"/><text x="170" y="187.6" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="700">Sünzhausen</text></g></svg></div>`;
+    $('trichter-detail').innerHTML = `<span style="color:${col(v)};font-weight:700">${esc(k)}</span><span>1 Std.: <b>${v.regen_1h_mm ?? 0} mm</b></span><span>3 Std.: <b>${v.regen_3h_mm ?? 0} mm</b></span><span>Boden: <b>${v.bodensaettigung_prozent ?? "--"} %</b></span><span>Böen: <b>${v.boeen_kmh ?? 0} km/h</b></span>`;
+  };
+  selTrichter(window._selTr || "Sünzhausen");
+
+  /* Pegel mit Wellen */
+  const defs = {"Moosach (Freising)":[40,130],"Glonn (Hohenkammer)":[35,150],"Amper (Inkofen)":[50,220],"Isar (Freising)":[15,230]};
+  const pg = d.pegel_region || {};
+  const wSvg = c => `<svg class="pegel-wave" viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0,14 C150,28 350,0 600,14 C850,28 1050,0 1200,14 L1200,28 L0,28 Z" fill="${c}"/></svg><svg class="pegel-wave w2" viewBox="0 0 1200 28" preserveAspectRatio="none"><path d="M0,14 C200,0 400,28 600,14 C800,0 1000,28 1200,14 L1200,28 L0,28 Z" fill="${c}"/></svg>`;
+  $('pegel-kacheln').innerHTML = Object.keys(defs).map(k => {
+    const v = pg[k], [dMin, dMax] = defs[k], mn = v?.min_cm ?? dMin, mx = v?.max_cm ?? dMax, cm = v?.cm;
+    const pct = cm != null ? Math.max(8, Math.min(96, Math.round(((cm - mn) / Math.max(1, mx - mn)) * 100))) : 15;
+    const col = pct >= 85 ? C.r : (pct >= 60 ? C.y : "#38bdf8");
+    const tr = v?.trend === "steigend" ? `↗ +${v.diff_cm} cm` : (v?.trend === "fallend" ? `↘ ${v.diff_cm} cm` : "→ stabil");
+    const [fl, ort] = k.replace(")", "").split(" (");
+    return `<div class="pegel-card" style="border-color:${col}66;box-shadow:0 0 30px -12px ${col}"><div class="pegel-water" style="height:${pct}%;background:linear-gradient(180deg,${col},${col}55)">${wSvg(col)}</div><div class="pegel-scale"><i></i><i></i><i></i><i></i><i></i></div><div class="pegel-body"><div class="pg-top"><b>${esc(fl)}</b><span class="pg-tr" style="color:${col}">${tr}</span></div><div class="sm">${esc(ort || "")}</div><div class="pg-cm">${cm != null ? cm : "--"}<small> cm</small></div><div class="pg-ft"><span>Min ${mn}</span><span style="color:${col};font-weight:700">${pct} %</span><span>Max ${mx}</span></div></div></div>`;
+  }).join("");
+
+  /* Nachbarkreise */
+  const nbs = d.nachbar_warnungen || [];
+  const nc = $('nb-cnt'); nc.innerText = nbs.length ? `${nbs.length} aktiv` : "Ruhig"; nc.style.setProperty('--c', nbs.length ? C.y : C.g);
+  $('nachbar-pills').innerHTML = nbs.length ? nbs.map(w => `<span class="nb-pill">${esc(w.replace(/: ([A-ZÄÖÜ]+)$/, (m, x) => ": " + x.charAt(0) + x.slice(1).toLowerCase()))}</span>`).join("") : `<span class="nb-ok">Alle 5 Nachbarkreise (DAH, PAF, ED, LA, M-Nord) ohne Warnung</span>`;
+
+  /* KI-Entscheidung + Verlauf */
+  const mkTxt = m => m.klartext || `${m.begr} Boden ist zu ${m.werte?.boden_pct ?? "--"}% gesättigt, Regen 1h: ${m.werte?.regen_1h ?? 0} mm (3h: ${m.werte?.regen_3h ?? 0} mm, Front 6h: ${m.werte?.front_6h ?? 0} mm), Windböen bis ${m.werte?.boeen ?? 0} km/h.`;
+  const fmtM = m => `<div style="padding:10px 0;border-bottom:1px solid rgba(120,170,230,.16);"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#8da0b8;"><span><span class="tag" style="--c:${stC(m.ampel)}">${esc(m.ampel)}</span> ${esc(m.titel)}</span><span>${esc(m.zeit)}</span></div><div class="klartext">${esc(mkTxt(m))}</div></div>`;
+  const now = Date.now() / 1000;
+  const akt = ((d.meldungen && d.meldungen.aktuell) || []).filter(m => (now - (m.ts || now)) < 86400);
+  const arch = (d.meldungen && d.meldungen.archiv) || [];
+  const a0 = akt[0];
+  $('ki-meta').innerHTML = `<span class="tag" style="--c:${stC(d.ampel)}">${esc(d.titel || "")}</span><span>${esc(a0?.zeit || d.aktualisiert || "")}</span>`;
+  $('akt-meldungen').innerText = a0 ? mkTxt(a0) : (d.ki_begruendung || "Alles ruhig.");
+  const wechsel = []; let last = d.ampel;
+  arch.forEach(m => { if (m.ampel !== last && wechsel.length < 5) { wechsel.push(m); last = m.ampel; } });
+  $('ki-tl').innerHTML = wechsel.length ? wechsel.map(m => `<li style="--c:${stC(m.ampel)}"><time>${esc(m.zeit)}</time>${esc(m.titel)}</li>`).join("") : "";
+  $('arch-cnt').innerText = arch.length;
+  $('arch-liste').innerHTML = arch.length ? arch.map(fmtM).join("") : `<div style="color:#8da0b8;">Noch keine älteren Meldungen im Archiv.</div>`;
+  const jb = $('tg-join-box');
+  if (jb) jb.innerHTML = d.tg_invite ? `<a href="${esc(d.tg_invite)}" target="_blank" rel="noopener" class="btn" style="margin-top:6px;">Jetzt der Warn-Gruppe beitreten</a>` : `<div class="sm" style="color:#fde68a;margin-top:6px;">Hinweis für Nachbarn: Bitte den Einladungs-Link unserer Warn-Gruppe antippen.</div>`;
+
+  /* KI-Genauigkeit & Lernen */
+  const mos = d.ki_mos || {}, q = mos.treffer_quote || {}, w = mos.modell_gewichte || {};
+  const MN = {icon_d2: "DWD ICON-D2", ecmwf_ifs025: "Europa ECMWF", gfs_seamless: "USA GFS"};
+  $('acc').innerHTML = Object.keys(q).map(k => `<div><span>${MN[k] || esc(k)}</span><span class="b"><i style="width:${Math.max(0, Math.min(100, q[k]))}%"></i></span><em>${q[k]}%</em></div>`).join("") +
+    (Object.keys(w).length ? `<p class="sm" style="margin:4px 0 0">Gewichtung in der KI: ${Object.keys(w).map(k => `${MN[k] || esc(k)} ${w[k]} %`).join(" · ")}</p>` : "");
+  $('mos-badge').innerText = Object.keys(q).length ? `Trefferquote der Modelle: ${Object.keys(q).map(k => `${(MN[k] || k).split(" ")[1] || k} ${q[k]} %`).join(" · ")}. Tag antippen für den Stundenverlauf.` : "Tag antippen für den Stundenverlauf.";
+  const ll = d.lern_log || {}, raw = ll.raw_output || "";
+  $('lern-info').innerText = ll.info || "Noch kein Training protokolliert.";
+  const auc = [...raw.matchAll(/(Flut|Sturm|Hagel): AUC ([0-9.]+)/g)];
+  $('lern').innerHTML = auc.length ? auc.map(([_, n, v]) => `<span class="chip">${n}-Modell · Güte <b>${Math.round(v * 100)} %</b></span>`).join("") : '<span class="chip">Keine Trainingsdaten</span>';
+  const j = d.ki_justage || {};
+  const JN = [["boden_schwelle_ki", "Boden kritisch ab", "%"], ["regen_1h_alarm_ki", "Alarm Regen 1 Std.", "mm"], ["regen_alarm_ki", "Alarm Regen 3 Std.", "mm"], ["sturm_hinweis_ki", "Sturm-Hinweis ab", "km/h"], ["sturm_alarm_ki", "Sturm-Alarm ab", "km/h"]];
+  $('justage').innerHTML = JN.filter(([k]) => j[k] != null).map(([k, l, u]) => `<span class="chip">${l} <b>${j[k]} ${u}</b></span>`).join("");
+
+  /* 7 Tage */
+  window._fc7d = (d.forecast_7d && d.forecast_7d.length) ? d.forecast_7d : (d.forecast_5d || []);
+  if (window._fcSel === undefined) window._fcSel = 0;
+  if (window._fcStep === undefined) window._fcStep = 1;
+  renderFc7d();
+  window._lastData = d;
+  if (d.chart_24h && d.chart_24h.labels && (!window._bMode || window._bMode === "aktuell")) drawBodenAktuell(d);
+  if (d.chart_24h && d.chart_24h.labels && (!window._rMode || window._rMode === "aktuell")) drawRegenAktuell(d);
+  zeitAnzeige();
+}
+
+function zeitAnzeige() {
+  const n = new Date(); $('uhr').innerText = n.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+  if (!window._ts) return;
+  const diff = Math.max(0, Math.round((Date.now() - window._ts) / 60000)), alt = diff > 30, amp = window._amp || "GRUEN";
+  $('alter').innerText = diff < 1 ? "gerade eben" : `vor ${diff} Min.`;
+  const nx = Math.max(0, 10 - (diff % 10));
+  $('naechste').innerText = alt ? "überfällig" : `in ca. ${nx} Min.`;
+  $('cycle').style.width = alt ? "100%" : `${Math.min(100, (diff % 10) * 10)}%`;
+  $('ampel-card').className = 'panel ' + amp + (alt ? ' STALE' : '');
+  $('orb-txt').innerText = alt ? "?" : (ORB[amp] || amp);
+  const lvl = alt ? 1 : Math.max(0.3, Math.min(1, 0.3 + (diff % 10) * 0.078));
+  $('ki-fill').setAttribute('transform', `translate(0,${(36 - lvl * 40).toFixed(1)})`);
+  const osv = $('orb-svg'); if (osv.pauseAnimations) { alt ? osv.pauseAnimations() : osv.unpauseAnimations(); }
+  $('amp-stufe').innerText = alt ? "Keine aktuelle Bewertung" : (STUFE[amp] || amp);
+  $('status-titel').innerText = alt ? "Daten veraltet" : ($('status-titel').dataset.t || "");
+  const ab = $('amp-alt'); ab.style.display = alt ? 'block' : 'none';
+  ab.innerText = `Seit ${diff} Minuten keine neuen Daten. Die Lage kann sich geändert haben. Bitte amtliche Warnungen prüfen (DWD WarnWetter, NINA). Zuletzt: ${STUFE[amp] || amp}.`;
+  const onl = navigator.onLine && !alt, ls = $('live-status');
+  ls.className = 'pill' + (onl ? '' : ' off'); ls.innerHTML = `<span class="dot"></span>${onl ? 'Live' : 'Offline'}`;
+}
+
+const cols = ["#22d3ee", "#10b981", "#f5b50a", "#8b5cf6", "#f472b6"];
+const opt = () => ({ interaction: {mode: "index", intersect: false}, plugins: { legend: { labels: { color: "#b6c6da", font: { size: 11 } } } }, scales: { x: { ticks: { maxTicksLimit: 8 }, grid: {display: false} }, y: { grid: {color: "rgba(120,170,230,.1)"} } } });
+const mkSet = obj => Object.entries(obj).map(([n, arr], i) => ({ label: n, data: arr, borderColor: cols[i % cols.length], backgroundColor: cols[i % cols.length] + "22", fill: i === 0, tension: 0.35, pointRadius: 0, borderWidth: i === 0 ? 2.5 : 1.5 }));
+function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").forEach(b => b.classList.remove("on")); if (btn) btn.classList.add("on"); }
+function shiftFc(dir) { $('fc-cards').scrollBy({left: dir * 150, behavior: 'smooth'}); }
+function selectFcDay(idx) { window._fcSel = idx; renderFc7d(); }
+function setFcStep(st) { window._fcStep = st; $('btn-step-1h').classList.toggle('on', st === 1); $('btn-step-3h').classList.toggle('on', st === 3); renderFc7d(); }
+function renderFc7d() {
+  const list = window._fc7d || []; if (!list.length) return;
+  const lo = Math.min(...list.map(f => f.t_min)), hi = Math.max(...list.map(f => f.t_max)), rg = Math.max(1, hi - lo);
+  $('fc-cards').innerHTML = list.map((f, idx) => {
+    const bC = f.treffsicherheit_balken || 3, cc = bC >= 3 ? C.g : C.y, [tg, dt] = String(f.tag).split(" ");
+    const bars = [1,2,3,4].map(n => `<i class="${n <= bC ? "on" : ""}" style="height:${4 + n * 3}px;--c:${cc}"></i>`).join("");
+    return `<button class="fc ${idx === window._fcSel ? "on" : ""}" onclick="selectFcDay(${idx})" title="Stundenverlauf anzeigen"><div class="d">${idx === 0 ? "Heute" : esc(tg)}</div><div class="dt">${esc(dt || "")}</div>${wIcon(f)}<div class="t"><span class="mx">${f.t_max}°</span> <span class="mn">${f.t_min}°</span></div><div class="tbar"><i style="left:${((f.t_min - lo) / rg * 100).toFixed(0)}%;right:${(100 - (f.t_max - lo) / rg * 100).toFixed(0)}%"></i></div><div class="row"><span>Regen</span><b>${f.regen_ki} mm</b></div><div class="row"><span>Wind</span><b>${f.wind_max}/${f.boeen} ${esc(f.wind_dir || "")}</b></div><div class="row"><span>Sonne</span><b>${f.sonne_std ?? "--"} h</b></div><div class="conf" title="KI-Treffsicherheit ${bC}/4 · ${esc(f.konfidenz)}">${bars}<span>${esc(f.konfidenz || "")}</span></div></button>`;
+  }).join("");
+  const sel = list[window._fcSel] || list[0], st = window._fcStep || 1;
+  $('fc-day-title').innerText = `Verlauf ${sel.tag} · ${st === 1 ? "stündlich" : "alle 3 Std."}`;
+  $('fc-day-details').innerHTML = [["Luftdruck", sel.druck_hpa, "hPa"], ["Boden", sel.boden_prozent, "%"], ["Verdunstung", sel.verdunstung, "mm"], ["UV max.", sel.uv_max, ""], ["Sonne", sel.sonne_std, "h"]]
+    .map(([l, v, u]) => `<span class="chip">${l} <b>${v ?? "--"} ${u}</b></span>`).join("");
+  const hr = (sel.hourly || []).filter((_, i) => i % st === 0);
+  if (cFcDay) cFcDay.destroy();
+  if (hr.length && window.Chart) cFcDay = new Chart($('fcDayChart'), { type: "bar", data: { labels: hr.map(x => x.time), datasets: [
+    { type: "line", label: "Temperatur (°C)", data: hr.map(x => x.temp), borderColor: "#f87171", backgroundColor: "rgba(248,113,113,.12)", fill: true, yAxisID: "y", tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+    { type: "bar", label: "Regen (mm)", data: hr.map(x => x.precip), backgroundColor: "rgba(34,211,238,.7)", borderRadius: 4, yAxisID: "y1" },
+    { type: "line", label: "Böen (km/h)", data: hr.map(x => x.gusts), borderColor: "#a78bfa", borderDash: [4, 4], yAxisID: "y1", tension: 0.35, pointRadius: 0, borderWidth: 1.8 }] },
+    options: { interaction: {mode: "index", intersect: false}, plugins: { legend: { labels: { color: "#b6c6da", font: { size: 11 } } } }, scales: { x: { ticks: { maxTicksLimit: 8 }, grid: {display: false} }, y: { position: "left", ticks: { color: "#f87171" }, grid: {color: "rgba(120,170,230,.1)"} }, y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#22d3ee" } } } } });
+}
+function drawBodenAktuell(d) { if (!window.Chart) return; if (cBoden) cBoden.destroy(); cBoden = new Chart($('bodenChart'), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt() }); }
+function drawRegenAktuell(d) { if (!window.Chart) return; if (cRegen) cRegen.destroy(); cRegen = new Chart($('regenChart'), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt() }); const s = (d.chart_24h.regen["Sünzhausen"] || Object.values(d.chart_24h.regen)[0] || []).reduce((a, b) => a + b, 0); $('regen-summe').innerText = "Summe letzte 24 Std.: " + s.toFixed(1) + " mm"; }
+async function setBodenMode(m, btn) {
+  window._bMode = m; styleTabs("tabs-boden", btn);
+  if (m === "aktuell" && window._lastData) return drawBodenAktuell(window._lastData);
+  const past = m === "tag" ? 1 : (m === "woche" ? 7 : 30);
+  const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
+  try {
+    const j = await (await fetch(u)).json(), h = j.hourly || {};
+    const vals = (h.soil_moisture_0_to_7cm || []).map(v => Math.min(100, Math.max(0, Math.round(((v || 0) / 0.42) * 100))));
+    const lbls = (h.time || []).map(t => m === "tag" ? t.slice(11, 16) : t.slice(8, 10) + "." + t.slice(5, 7) + ".");
+    if (cBoden) cBoden.destroy();
+    cBoden = new Chart($('bodenChart'), { type: "line", data: { labels: lbls, datasets: [{ label: "Bodensättigung Sünzhausen (%)", data: vals, borderColor: "#22d3ee", backgroundColor: "#22d3ee22", fill: true, tension: 0.3, pointRadius: 0 }] }, options: opt() });
+  } catch (e) {}
+}
+async function setRegenMode(m, btn) {
+  window._rMode = m; styleTabs("tabs-regen", btn);
+  if (m === "aktuell" && window._lastData) return drawRegenAktuell(window._lastData);
+  const past = m === "tag" ? 1 : (m === "woche" ? 7 : (m === "monat" ? 30 : 365));
+  const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
+  try {
+    const j = await (await fetch(u)).json();
+    let lbls = [], vals = [];
+    if (m === "tag") { lbls = (j.hourly.time || []).slice(-24).map(t => t.slice(11, 16)); vals = (j.hourly.precipitation || []).slice(-24); }
+    else if (m === "jahr") { const byM = {}; (j.daily.time || []).forEach((t, i) => { const k = t.slice(5, 7) + "." + t.slice(0, 4); byM[k] = (byM[k] || 0) + (j.daily.precipitation_sum[i] || 0); }); lbls = Object.keys(byM); vals = Object.values(byM).map(v => Math.round(v * 10) / 10); }
+    else { lbls = (j.daily.time || []).map(t => t.slice(8, 10) + "." + t.slice(5, 7) + "."); vals = j.daily.precipitation_sum || []; }
+    const sum = vals.reduce((a, b) => a + (b || 0), 0), NAME = {tag: "Tag", woche: "Woche", monat: "Monat", jahr: "Jahr"};
+    $('regen-summe').innerText = "Gesamt (" + NAME[m] + "): " + sum.toFixed(1) + " mm";
+    if (cRegen) cRegen.destroy();
+    cRegen = new Chart($('regenChart'), { type: "bar", data: { labels: lbls, datasets: [{ label: "Niederschlag (mm)", data: vals, backgroundColor: "rgba(34,211,238,.75)", borderRadius: 4 }] }, options: opt() });
+  } catch (e) {}
+}
+function playAlarm(manual) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.35, 0.7, 1.05].forEach((t, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sawtooth"; o.frequency.value = i % 2 === 0 ? 880 : 660;
+      g.gain.setValueAtTime(0.25, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + t + 0.3);
+      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.32);
+    });
+    if (manual) alert("Warnton aktiv! Bei Sturzflut-/Unwetter-Alarm (ROT) löst dieser Ton automatisch aus.");
+  } catch (e) {}
+}
+function setRadar(la, lo, nm) { $('radar-ort').innerText = nm; $('radar-frame').src = "https://" + "www.rainviewer" + ".com/map.html?loc=" + la + "," + lo + ",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"; }
+async function sucheRadar() { const q = $('radar-in').value.trim(); if (!q) return; try { const r = await fetch("https://" + "geocoding-api.open-meteo" + ".com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=de"); const d = await r.json(); if (d.results && d.results[0]) setRadar(d.results[0].latitude, d.results[0].longitude, d.results[0].name); } catch (e) {} }
+setRadar(48.4235, 11.6885, "Sünzhausen");
+lade(); setInterval(lade, 60000); setInterval(zeitAnzeige, 15000);
+(async () => { const vp = $('visit-pill'), h = "abacus." + "jasoncameron" + ".dev", k = "sw_hit_v1", m = sessionStorage.getItem(k) ? "get" : "hit";
+  try { const r = await fetch("https://" + h + "/" + m + "/suenzhausen-wetter/visits", {cache: "no-store"}); const d = await r.json(); const n = Number(d && d.value); if (Number.isFinite(n)) { sessionStorage.setItem(k, "1"); vp.textContent = n.toLocaleString("de-DE") + " Aufrufe"; } } catch (e) {} })();
 </script>
-<script>(async()=>{const vp=document.getElementById("visit-pill");if(!vp)return;const h="abacus."+"jasoncameron"+".dev",k="sw_hit_v1",m=sessionStorage.getItem(k)?"get":"hit";try{const r=await fetch("https://"+h+"/"+m+"/suenzhausen-wetter/visits",{cache:"no-store"});const d=await r.json();if(d&&d.value!==undefined){sessionStorage.setItem(k,"1");vp.innerHTML="👁️ <b>"+d.value+"</b> Aufrufe";}}catch(e){}})();
-</script></body>
+</body>
 </html>
