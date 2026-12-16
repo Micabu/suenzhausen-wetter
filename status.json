@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 21:01 Uhr",
-  "timestamp_iso": "2026-12-16T21:01:54.346564",
+  "aktualisiert": "16.12.2026 21:12 Uhr",
+  "timestamp_iso": "2026-12-16T21:12:00.107120",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um 0.6°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -85,7 +85,7 @@
       "datum_iso": "2026-12-18",
       "t_min": 0.0,
       "t_max": 7.5,
-      "regen_ki": 0.1,
+      "regen_ki": 0.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 20.0,
@@ -119,8 +119,8 @@
       "datum_iso": "2026-12-20",
       "t_min": 2.1,
       "t_max": 7.8,
-      "regen_ki": 1.4,
-      "konfidenz": "Mittel",
+      "regen_ki": 0.5,
+      "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 23.0,
       "wind_max": 12.0,
@@ -752,7 +752,7 @@
       "datum_iso": "2026-12-18",
       "t_min": 0.0,
       "t_max": 7.5,
-      "regen_ki": 0.1,
+      "regen_ki": 0.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 20.0,
@@ -1366,8 +1366,8 @@
       "datum_iso": "2026-12-20",
       "t_min": 2.1,
       "t_max": 7.8,
-      "regen_ki": 1.4,
-      "konfidenz": "Mittel",
+      "regen_ki": 0.5,
+      "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 23.0,
       "wind_max": 12.0,
@@ -1673,7 +1673,7 @@
       "datum_iso": "2026-12-21",
       "t_min": -2.1,
       "t_max": 1.6,
-      "regen_ki": 0.1,
+      "regen_ki": 0.0,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 7.0,
@@ -3773,20 +3773,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-16T19:30:00+00:00",
-    "temp": -0.5,
-    "taupunkt": -0.8,
-    "feuchte": 98.0,
-    "druck": 1024.6,
-    "wind": 0.0,
-    "richtung": "N",
-    "boeen": 2.5,
+    "zeit": "2026-12-16T20:00:00+00:00",
+    "temp": -0.1,
+    "taupunkt": -0.1,
+    "feuchte": 100.0,
+    "druck": 1024.4,
+    "wind": 1.4,
+    "richtung": "SSW",
+    "boeen": 2.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 0.0,
-    "sicht_km": 2.8,
-    "wetter": "dry"
+    "sicht_km": 0.4,
+    "wetter": "fog"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 0.6 °C, gemessen -0.5 °C (Abweichung 1.1 °C)"
+        "text": "Modell 0.6 °C, gemessen -0.1 °C (Abweichung 0.7 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1024.0 hPa, gemessen 1024.6 hPa"
+        "text": "Modell 1024.0 hPa, gemessen 1024.4 hPa"
       },
       {
         "check": "Regen",
@@ -3897,11 +3897,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 45.0,
+      "cm": 43.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": -2.0
     },
     "Amper (Inkofen)": {
       "cm": 78.0,
@@ -3911,11 +3911,11 @@
       "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 24.0,
+      "cm": 25.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     }
   },
   "nachbar_warnungen": [
