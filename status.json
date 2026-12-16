@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "16.12.2026 22:02 Uhr",
-  "timestamp_iso": "2026-12-16T22:02:31.635581",
+  "aktualisiert": "16.12.2026 22:12 Uhr",
+  "timestamp_iso": "2026-12-16T22:12:39.323714",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Temperaturen um -1.8°C bei feuchter Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3773,19 +3773,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-16T20:30:00+00:00",
-    "temp": -0.9,
-    "taupunkt": -1.0,
-    "feuchte": 100.0,
-    "druck": 1024.5,
-    "wind": 0.0,
-    "richtung": "N",
-    "boeen": 2.2,
+    "zeit": "2026-12-16T21:00:00+00:00",
+    "temp": -1.1,
+    "taupunkt": -1.3,
+    "feuchte": 99.0,
+    "druck": 1024.2,
+    "wind": 1.8,
+    "richtung": "O",
+    "boeen": 2.9,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 0.0,
-    "sicht_km": 2.2,
+    "sicht_km": 3.2,
     "wetter": "dry"
   },
   "plausi": {
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 33 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -1.8 °C, gemessen -0.9 °C (Abweichung 0.9 °C)"
+        "text": "Modell -1.8 °C, gemessen -1.1 °C (Abweichung 0.7 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1024.0 hPa, gemessen 1024.5 hPa"
+        "text": "Modell 1024.0 hPa, gemessen 1024.2 hPa"
       },
       {
         "check": "Regen",
@@ -3897,11 +3897,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 43.0,
+      "cm": 42.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "stabil",
-      "diff_cm": -2.0
+      "trend": "fallend",
+      "diff_cm": -4.0
     },
     "Amper (Inkofen)": {
       "cm": 78.0,
@@ -3915,16 +3915,22 @@
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 2.0
     }
   },
   "nachbar_warnungen": [
     "Dachau: FROST",
+    "Dachau: NEBEL",
+    "Dachau: GLÄTTE",
     "Pfaffenhofen: FROST",
     "Pfaffenhofen: NEBEL",
+    "Pfaffenhofen: GLÄTTE",
     "Erding: FROST",
+    "Erding: NEBEL",
+    "Erding: GLÄTTE",
     "Landshut: FROST",
     "Landshut: NEBEL",
+    "Landshut: GLÄTTE",
     "München-Nord: FROST"
   ],
   "lern_log": {
