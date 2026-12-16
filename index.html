@@ -58,7 +58,7 @@ section{margin-top:clamp(18px,2.6vw,28px)}
 #ampel-card{overflow:hidden;--amp:var(--g);display:flex;flex-direction:column}
 .stand-box{margin-top:auto;padding-top:6px}
 .readouts.mini{margin-top:10px}.readouts.mini .ro b{font-size:clamp(15px,1.8vw,18px)}
-#ampel-card.GELB{--amp:var(--y)}#ampel-card.ROT{--amp:var(--r)}#ampel-card.STALE{--amp:#7c8796}
+#ampel-card.GELB{--amp:var(--y)}#ampel-card.ORANGE{--amp:#f97316}#ampel-card.ROT{--amp:var(--r)}#ampel-card.STALE{--amp:#7c8796}
 #ampel-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px 340px at 18% 0%,color-mix(in srgb,var(--amp) 30%,transparent),transparent 70%)}
 #ampel-card{border-color:color-mix(in srgb,var(--amp) 45%,transparent)}
 .ampel-in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
@@ -68,6 +68,9 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .orb svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
 .orb b{position:absolute;left:0;right:0;bottom:17%;text-align:center;font:700 clamp(12px,2.2vw,14px)/1 var(--head);color:#fff;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .GELB .orb b{color:#1a1405;text-shadow:none}
+.ORANGE .orb{animation:pY 1.4s ease-in-out infinite}.ORANGE .orb::before,.ORANGE .orb::after{animation:ripY 1.4s ease-out infinite}.ORANGE .orb::after{animation-delay:.7s}
+.ORANGE .lamp .ly{background:#f97316;box-shadow:0 0 8px #f97316}
+.al-o{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.5);color:#fed7aa}
 .orb::before,.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--amp);opacity:0;pointer-events:none}
 /* Puls je Stufe: Gruen ruhig, Gelb kraeftig, Rot nervoes, Grau Stillstand */
 .GRUEN .orb{animation:pG 4.5s ease-in-out infinite}.GRUEN .orb::before,.GRUEN .orb::after{animation:rip 4.5s ease-out infinite}.GRUEN .orb::after{animation-delay:2.25s}
@@ -412,7 +415,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <p><b>Ihre Rechte:</b> Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Widerspruch (Art. 21) sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde, z. B. dem Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach. Da der Betreiber selbst keine Besucherdaten speichert, richten sich Auskunftsanfragen zu Server-Logs an die oben genannten Anbieter.</p>
 
 <h4>6. Quellcode</h4>
-<p>Der Quellcode der Web-App und der Home-Assistant-Integration ist öffentlich einsehbar. Eine Weiterverwendung ist nur im Rahmen der im jeweiligen Repository angegebenen Lizenz erlaubt.<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases/latest" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:bold;">⬇️ Aktuelles Release auf GitHub</a> · <a href="https://github.com/Micabu/suenzhausen-wetter" target="_blank" rel="noopener" style="color:#38bdf8;">Web-App-Quellcode</a></p>
+<p>Der Quellcode der Web-App und der Home-Assistant-Integration ist öffentlich einsehbar. Er steht unter der MIT-Lizenz: Er darf frei genutzt, verändert und weitergegeben werden, solange der Urheberhinweis erhalten bleibt; die Software wird ohne jede Gewähr bereitgestellt.<br><a href="https://github.com/Micabu/ha-unwetter-ki/releases/latest" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:bold;">⬇️ Aktuelles Release auf GitHub</a> · <a href="https://github.com/Micabu/suenzhausen-wetter" target="_blank" rel="noopener" style="color:#38bdf8;">Web-App-Quellcode</a></p>
 
 <p style="font-size:.74rem;color:#8da0b8;">Stand: Dezember 2026.</p>
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
@@ -447,7 +450,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <p><b>5.1 Multi-Modell-Fusion.</b> Der 3-h-Niederschlag wird je nach Strategie als gewichtetes Mittel (Standard: ICON-D2 70 %, ECMWF 20 %, GFS 10 %), als Median („konservativ“) oder als Maximum („vorsichtig“) der drei Modelle gebildet. Für die 7-Tage-Prognose werden die Tagessummen zusätzlich mit einem Bias-Faktor je Modell (begrenzt auf 0,6–1,5) korrigiert, der täglich aus dem Verhältnis vergangener Vorhersagen zur nachträglichen Analyse geschätzt wird – ein vereinfachtes Model-Output-Statistics-Verfahren (Glahn &amp; Lowry, 1972). Die Spannweite der drei Modelle bestimmt die angezeigte Treffsicherheit.</p>
 <p><b>5.2 Ensemble-Wahrscheinlichkeit.</b> P(R<sub>3h</sub> ≥ 0,5 mm) wird als Anteil der ICON-D2-EPS-Läufe geschätzt, die diesen Wert überschreiten (Leutbecher &amp; Palmer, 2008).</p>
 <p><b>5.3 Logistische Regression.</b> Für jede Gefahr gilt p = 1 / (1 + e<sup>−z</sup>) mit z = β₀ + Σ βᵢ·(xᵢ − μᵢ)/σᵢ. Merkmale (Stand der ausgelieferten Modelle): Flut – R<sub>1h</sub>, R<sub>3h</sub>, R<sub>24h</sub>, Bodenfeuchte 0–7 cm, Abflussindex; Sturm – Spitzenböe, 3-h-Druckabfall, R<sub>3h</sub>; Hagel – konvektive Niederschlagsspitze (nur April–September), 3-h-Druckabfall, Bodenfeuchte. CAPE geht nicht ins Hagelmodell, sondern über die Regeln (5.4) ein. Das Hagelmodell wird nur ausgewertet, wenn CAPE ≥ 600 J/kg oder im Sommerhalbjahr ≥ 5 mm/h fallen; das Sturmmodell ab Böen ≥ 45 km/h. Die Parameter werden mit gewichteter, L2-regularisierter Maximum-Likelihood (Newton-Raphson mit Schrittweitensteuerung, Klassengewichte „balanced“, C = 0,1) ausschließlich mit numpy geschätzt (Hosmer et al., 2013). Grundlage sind 2.175 Tage (2021–2026) stündlicher Archivdaten, aggregiert auf Tageswerte; positive Labels stammen aus dokumentierten Ereignissen und Rückmeldungen über Telegram („Treffer“/„Fehlalarm“). Neutraining erfolgt täglich um 03:00 Uhr sowie nach jeder Rückmeldung. Aus den Koeffizienten werden die Schwellenwerte innerhalb fester Grenzen nachjustiert („KI-Justage“); jeder Wert lässt sich in Home Assistant sperren.</p>
-<p><b>5.4 Deterministische Regeln (Guardrails).</b> ROT bei R<sub>1h</sub> ≥ 20 mm oder R<sub>3h</sub> ≥ 28 mm (Standard, KI-justiert). Bei extremem Bodenzustand – S ≥ 80 %, gefroren (T ≤ 0 °C) oder verkrustet (S ≤ 22 % und ≥ 5 Trockentage) – sinken die Schwellen auf 12 mm/h bzw. 18 mm/3 h. Dauerregen: bei vollem Boden GELB ab 30 mm, ROT ab 45 mm in 24 h (Nahbereich). Sturm: GELB ab 60, ROT ab 85 km/h Böen. Hagel/Gewitter: ROT bei CAPE ≥ 1.500 J/kg und einsetzendem Niederschlag (vgl. Craven &amp; Brooks, 2004). DWD-Warnungen zu Starkregen, Unwetter, Hagel oder Orkan fließen direkt ein. Ein „KI-Voralarm“ (GELB) entsteht, wenn Werte bei mindestens 80 % einer Schwelle liegen und eine Front nachzieht. Nebengefahren (Glätte, UV, Wald-/Feldbrand, Hitze, Spätfrost) werden regelbasiert bewertet. Die Ampel ist das Maximum aller Teilgefahren.</p>
+<p><b>5.4 Deterministische Regeln (Guardrails).</b> ROT bei R<sub>1h</sub> ≥ 20 mm oder R<sub>3h</sub> ≥ 28 mm (Standard, KI-justiert). Bei extremem Bodenzustand – S ≥ 80 %, gefroren (T ≤ 0 °C) oder verkrustet (S ≤ 22 % und ≥ 5 Trockentage) – sinken die Schwellen auf 12 mm/h bzw. 18 mm/3 h. Dauerregen: bei vollem Boden GELB ab 30 mm, ROT ab 45 mm in 24 h (Nahbereich). Sturm: GELB ab 60, ROT ab 85 km/h Böen. Hagel/Gewitter: ROT bei CAPE ≥ 1.500 J/kg und einsetzendem Niederschlag (vgl. Craven &amp; Brooks, 2004). DWD-Warnungen zu Starkregen, Unwetter, Hagel oder Orkan fließen direkt ein. Ein „KI-Voralarm“ (GELB) entsteht, wenn Werte bei mindestens 80 % einer Schwelle liegen und eine Front nachzieht. Nebengefahren werden regelbasiert bewertet. Akute Gefahren (Flut, Sturm, Hagel, Glatteis) können ROT auslösen. Für Wald- und Feldbrand sowie Hitze gibt es seit v2.5.0 die Zwischenstufe <b>ORANGE (Vorwarnung)</b>: Waldbrand Stufe 1–2 GRÜN, Stufe 3 GELB, Stufe 4–5 ORANGE; Hitze ab 30 °C GELB, ab 35 °C ORANGE; UV-Index ab 8 ORANGE (nur Anzeige). Diese Gefahren lösen nie ROT und keinen Weckalarm aus, weil der Waldbrandindex nur grob aus Trockentagen, Bodenfeuchte, Temperatur und Wind geschätzt wird und bei Hitze keine plötzliche Gefahr für Haus und Keller besteht. Spätfrost (April–Oktober) ergibt GELB. Die Ampel ist das Maximum aller Teilgefahren in der Reihenfolge GRÜN &lt; GELB &lt; ORANGE &lt; ROT.</p>
 
 <div style="background:rgba(15,23,42,0.85);border:1px solid #334155;border-radius:12px;padding:12px;margin:14px 0;font-size:0.78rem;text-align:center;">
 <div style="font-weight:bold;color:#94a3b8;margin-bottom:8px;">DATENFLUSS (v2.5.0)</div>
@@ -459,7 +462,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <div style="margin:7px 0;">⬇</div>
 <div style="background:#0284c7;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">3 ML-Modelle (Flut · Sturm · Hagel) + Boden-Guardrails</div>
 <div style="margin:7px 0;">⬇</div>
-<div style="background:#10b981;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">Ampel Grün / Gelb / Rot → Web-App · Telegram · Home Assistant</div>
+<div style="background:#10b981;padding:8px;border-radius:8px;color:#fff;font-weight:bold;">Ampel Grün / Gelb / Orange / Rot → Web-App · Telegram · Home Assistant</div>
 </div>
 
 <h4>6. Validierung</h4>
@@ -475,7 +478,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <p>An Tagen ohne eingetragenes Ereignis ergaben sich nach der Kalibrierung etwa 9,8 ROT- und 18 GELB-Tage pro Jahr; ein Teil davon sind reale, nicht dokumentierte Unwetter. Einschränkung: Der Rückwärtstest nutzt Tageswerte ohne Radar und ohne DWD-Warnungen und ist daher keine echte stündliche Vorhersageprüfung.</p>
 
 <h4>7. Alarmierung und Betriebssicherheit</h4>
-<p>Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Die Web-App zeigt Daten, die älter als 30 Minuten sind, grau als „veraltet“ an. Ein externer Überwachungs-Ping (Heartbeat) kann konfiguriert werden, um einen Ausfall des Rechners oder der Internetverbindung zu melden. Ein jährlicher Test-Alarm prüft die Alarmkette.</p>
+<p>Bei ORANGE kommt einmalig eine leise Telegram-Nachricht ohne Weckton. Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Die Web-App zeigt Daten, die älter als 30 Minuten sind, grau als „veraltet“ an. Ein externer Überwachungs-Ping (Heartbeat) kann konfiguriert werden, um einen Ausfall des Rechners oder der Internetverbindung zu melden. Ein jährlicher Test-Alarm prüft die Alarmkette.</p>
 
 <h4>8. Grenzen und Unsicherheiten</h4>
 <p>• <b>Kleine Stichprobe:</b> 12 positive Flut-Tage reichen für robuste Wahrscheinlichkeiten nicht aus; Koeffizienten und AUC haben große Unsicherheit.<br>
@@ -524,9 +527,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 $('btn-blitz').href = 'https://' + 'map.blitzortung.org/#11/48.4235/11.6885';
 let dp; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; });
 async function installApp() { if (dp) { dp.prompt(); dp = null; } else { $('in-m').style.display = 'flex'; } }
-const C = {g:"#10b981", y:"#f5b50a", r:"#ef4444", cy:"#22d3ee", bl:"#3b82f6"};
+const C = {g:"#10b981", y:"#f5b50a", o:"#f97316", r:"#ef4444", cy:"#22d3ee", bl:"#3b82f6"};
 const fW = p => p >= 60 ? C.r : (p >= 25 ? C.y : C.g);
-const stC = st => st === "ROT" ? C.r : (st === "GELB" ? C.y : C.g);
+const stC = st => st === "ROT" ? C.r : (st === "ORANGE" ? C.o : (st === "GELB" ? C.y : C.g));
 if (window.Chart) { Chart.defaults.font.family = "Inter, system-ui, sans-serif"; Chart.defaults.color = "#8da0b8"; Chart.defaults.borderColor = "rgba(120,170,230,.12)"; Chart.defaults.maintainAspectRatio = false; Chart.defaults.plugins.legend.labels.boxWidth = 12; }
 
 /* Daten bereinigen: -0.0 und englische Wochentage */
@@ -545,9 +548,9 @@ function modellText(t) {
   if (n === g) return [`Alle ${g} Wettermodelle erwarten Regen. Die Vorhersage ist sehr sicher.`, n, g];
   return [`${n} von ${g} Wettermodellen erwarten Regen. Die Modelle sind sich noch uneinig.`, n, g];
 }
-const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ROT:"Stufe Rot · Jetzt handeln"};
-const ORB = {GRUEN:"GRÜN", GELB:"GELB", ROT:"ROT"};
-const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten und den Hinweis beachten.", ROT:"Für Sie heißt das: Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten, bei Gefahr 112 rufen."};
+const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ORANGE:"Stufe Orange · Vorwarnung (Waldbrand/Hitze)", ROT:"Stufe Rot · Jetzt handeln"};
+const ORB = {GRUEN:"GRÜN", GELB:"GELB", ORANGE:"ORANGE", ROT:"ROT"};
+const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten und den Hinweis beachten.", ORANGE:"Für Sie heißt das: Kein Unwetter, aber erhöhte Waldbrand- oder Hitzegefahr. Kein offenes Feuer, nicht im trockenen Gras parken, viel trinken, Mittagshitze meiden.", ROT:"Für Sie heißt das: Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten, bei Gefahr 112 rufen."};
 const ICO = {
   warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4m0 3h.01"/></svg>',
   frost: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>'
@@ -705,7 +708,7 @@ async function lade() {
   /* Hinweise */
   const thBox = $('test-hinweis-box');
   thBox.style.display = d.test_hinweis ? 'flex' : 'none'; thBox.innerText = d.test_hinweis || '';
-  const cls = d.ampel === 'ROT' ? 'al-r' : 'al-y';
+  const cls = d.ampel === 'ROT' ? 'al-r' : (d.ampel === 'ORANGE' ? 'al-o' : 'al-y');
   let al = (d.spezial_warnung && d.spezial_warnung !== d.ki_begruendung) ? `<div class="alert ${cls}">${ICO.warn}<div>${esc(d.spezial_warnung)}</div></div>` : '';
   if (ag.frost) al += `<div class="alert al-b">${ICO.frost}<div><b>Frostwarnung:</b> Tiefstwert bis ${esc(ag.temp_min)} °C erwartet.</div></div>`;
   [...new Set((d.dwd_warnungen_freising || []).map(w => (w.headline || "").trim()).filter(h => h && !(d.spezial_warnung || "").includes(h)))]
