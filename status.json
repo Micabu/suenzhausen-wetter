@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 18:06 Uhr",
-  "timestamp_iso": "2026-12-17T18:06:59.507242",
+  "aktualisiert": "17.12.2026 18:12 Uhr",
+  "timestamp_iso": "2026-12-17T18:12:28.252505",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 2.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 7 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
@@ -3863,7 +3863,7 @@
       11.472
     ]
   },
-  "version": "2.7.3",
+  "version": "2.7.4",
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
@@ -3939,5 +3939,40 @@
     "regen_alarm_ki": 27.6,
     "sturm_hinweis_ki": 60.0,
     "sturm_alarm_ki": 85.0
-  }
+  },
+  "lern_archiv": [
+    {
+      "d": "2026-12-17",
+      "info": "Erfolgreich trainiert am 17.12.2026 um 03:00 Uhr.",
+      "auc": {
+        "flut": 0.76
+      },
+      "tage": 2177,
+      "krit": 12,
+      "j": {
+        "boden_schwelle_ki": 78.8,
+        "boden_trocken_ki": 22.4,
+        "regen_hinweis_ki": 9.9,
+        "regen_1h_alarm_ki": 19.8,
+        "regen_alarm_ki": 27.6,
+        "sturm_hinweis_ki": 60.0,
+        "sturm_alarm_ki": 85.0
+      },
+      "mos": {
+        "icon_d2": 94.3,
+        "ecmwf_ifs025": 94.2,
+        "gfs_seamless": 92.7
+      },
+      "bias": {
+        "icon_d2": 1.493,
+        "ecmwf_ifs025": 1.5,
+        "gfs_seamless": 0.846
+      },
+      "w": {
+        "icon_d2": 34,
+        "ecmwf_ifs025": 33,
+        "gfs_seamless": 33
+      }
+    }
+  ]
 }
