@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 15:23 Uhr",
-  "timestamp_iso": "2026-12-17T15:23:18.144163",
+  "aktualisiert": "17.12.2026 15:33 Uhr",
+  "timestamp_iso": "2026-12-17T15:33:23.004256",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 71% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 11.2km/h.",
@@ -3760,11 +3760,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 5.6,
-    "pressure": 1018.1,
-    "wind": 5.1,
+    "temp": 5.2,
+    "pressure": 1018.2,
+    "wind": 5.0,
     "gusts": 7.9,
-    "press_drop": 2.3
+    "press_drop": 2.2
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 23 Min."
+        "text": "Messung vor 33 Min."
       },
       {
         "check": "Temperatur",
@@ -3824,7 +3824,7 @@
       }
     ]
   },
-  "besucher": 25,
+  "besucher": null,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
