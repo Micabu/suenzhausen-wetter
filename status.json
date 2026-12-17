@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 09:08 Uhr",
-  "timestamp_iso": "2026-12-17T09:08:56.674747",
+  "aktualisiert": "17.12.2026 09:19 Uhr",
+  "timestamp_iso": "2026-12-17T09:19:03.756165",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.6°C erwartet (jetzt -1.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,10 +3760,10 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -1.6,
+    "temp": -1.5,
     "pressure": 1021.8,
     "wind": 2.2,
-    "gusts": 3.6,
+    "gusts": 4.0,
     "press_drop": 0.6
   },
   "station": {
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 9 Min."
+        "text": "Messung vor 19 Min."
       },
       {
         "check": "Temperatur",
