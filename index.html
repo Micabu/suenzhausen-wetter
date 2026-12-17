@@ -176,6 +176,11 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .seg button.on{background:linear-gradient(135deg,var(--bl),var(--cy));color:#fff;box-shadow:0 4px 14px -4px rgba(34,211,238,.6)}
 .cv{position:relative;height:240px}
 .cv.sm{height:220px}
+.ghost{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(139,92,246,.14));color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.ghost:hover{border-color:var(--cy);box-shadow:0 0 16px -4px rgba(34,211,238,.6)}
+.la-sum{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.la-ch{display:block;font-size:13px;color:#cfe0f5;margin-top:3px}.la-ch b{font-family:var(--mono);color:var(--cy);font-weight:600}
+.la-ch i{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
 #fc-day-details{margin-top:10px}
 /* Pegel */
 .pegel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -316,7 +321,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
   <ul class="tl" id="ki-tl"></ul>
  </div>
  <div class="panel">
-  <div class="ph"><div><div class="kicker">KI-Genauigkeit</div><h2>Wie gut die Vorhersage trifft</h2><p>Trefferquote der Wettermodelle, von der KI täglich nachgeprüft (MOS).</p></div></div>
+  <div class="ph"><div><div class="kicker">KI-Genauigkeit</div><h2>Wie gut die Vorhersage trifft</h2><p>Trefferquote der Wettermodelle, von der KI täglich nachgeprüft (MOS).</p></div><button class="ghost" onclick="openLernArchiv()" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Lern-Archiv</button></div>
   <div class="acc" id="acc"></div>
   <div class="ph" style="margin:18px 0 10px"><div><h2 style="font-size:17px">Selbstlernende Modelle</h2><p id="lern-info">--</p></div></div>
   <div class="chips" id="lern"></div>
@@ -517,6 +522,14 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Wissenschaftliche Dokumentation schließen</button>
 </div></div>
 <div id="arch-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:480px;width:100%;line-height:1.45;font-size:0.8rem;max-height:85vh;overflow-y:auto;"><h3>📜 Archiv: Alte KI- & Unwettermeldungen</h3><div id="arch-liste" style="margin-bottom:12px;">Keine alten Meldungen vorhanden.</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div>
+<div id="lern-m" role="dialog" aria-modal="true" aria-labelledby="lern-h" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:780px;width:100%;line-height:1.5;font-size:0.86rem;max-height:90vh;overflow-y:auto;">
+<div class="kicker">KI-Genauigkeit</div><h3 id="lern-h" style="margin:0 0 4px">Lern-Archiv: Was die KI gelernt und geändert hat</h3>
+<p class="sm" id="lern-sum-txt" style="margin:0">Lade Verlauf…</p><div class="la-sum" id="lern-sum"></div>
+<div class="seg" id="lern-seg" role="tablist"></div>
+<div class="cv" style="margin-top:12px"><canvas id="lernChart" aria-label="Verlauf der Lernwerte"></canvas></div>
+<p class="sm" id="lern-hint" style="margin:6px 0 0">Eine Linie in der Legende antippen, um sie aus- oder einzublenden.</p>
+<h4 style="margin:18px 0 0;font-size:16px">Was hat sich geändert?</h4><ul class="tl" id="lern-tl"></ul>
+<button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:14px;">Schließen</button></div></div>
 <div id="in-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:440px;line-height:1.5;font-size:0.85rem;"><h3>📲 App installieren</h3><p><b>iPhone (Safari):</b> Unten auf <b>Teilen (⬆️)</b> → <b>„Zum Home-Bildschirm“</b> → <b>„Hinzufügen“</b>.</p><p><b>Android (Chrome):</b> Oben rechts <b>(⋮)</b> → <b>„App installieren“</b>.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div><div id="data-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:920px;width:100%;line-height:1.5;font-size:0.82rem;max-height:90vh;overflow-y:auto;"><h3>📊 Alle Wetterdaten & KI-Werte</h3><div id="data-content">Lade Daten...</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Schließen</button></div></div>
 
 <div id="map-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center;padding:14px;">
@@ -925,6 +938,83 @@ setRadar(48.4235, 11.6885, "Sünzhausen");
 lade(); setInterval(lade, 60000); setInterval(zeitAnzeige, 15000);
 (async () => { const vp = $('visit-pill'), h = "abacus." + "jasoncameron" + ".dev", k = "sw_hit_v1", m = sessionStorage.getItem(k) ? "get" : "hit";
   try { const r = await fetch("https://" + h + "/" + m + "/suenzhausen-wetter/visits", {cache: "no-store"}); const d = await r.json(); const n = Number(d && d.value); if (Number.isFinite(n)) { sessionStorage.setItem(k, "1"); vp.textContent = n.toLocaleString("de-DE") + " Aufrufe"; } } catch (e) {} })();
+
+/* ===== Lern-Archiv (v2.7.4) ===== */
+const LA_FARBEN = ["#338ced", "#e76624", "#00a888"];
+const LA_MN = {icon_d2: "DWD ICON-D2", ecmwf_ifs025: "Europa ECMWF", gfs_seamless: "USA GFS"};
+const LA_J = {boden_schwelle_ki: ["Boden kritisch ab", "%", 1], boden_trocken_ki: ["Boden verkrustet unter", "%", 0], regen_hinweis_ki: ["Regen-Hinweis 3 Std.", "mm", 1], regen_1h_alarm_ki: ["Alarm Regen 1 Std.", "mm", 1], regen_alarm_ki: ["Alarm Regen 3 Std.", "mm", 1], sturm_hinweis_ki: ["Sturm-Hinweis ab", "km/h", 1], sturm_alarm_ki: ["Sturm-Alarm ab", "km/h", 1]};
+const LA_SICHT = [
+  {id: "guete", t: "Modellgüte", u: "%", min: 50, max: 100, s: [["Flut-Modell", e => e.auc?.flut != null ? Math.round(e.auc.flut * 100) : null], ["Sturm-Modell", e => e.auc?.sturm != null ? Math.round(e.auc.sturm * 100) : null], ["Hagel-Modell", e => e.auc?.hagel != null ? Math.round(e.auc.hagel * 100) : null]]},
+  {id: "mos", t: "Trefferquote", u: "%", s: Object.keys(LA_MN).map(k => [LA_MN[k], e => e.mos?.[k] ?? null])},
+  {id: "regen", t: "Regen-Schwellen", u: "mm", s: ["regen_hinweis_ki", "regen_1h_alarm_ki", "regen_alarm_ki"].map(k => [LA_J[k][0], e => e.j?.[k] ?? null])},
+  {id: "sturm", t: "Sturm-Schwellen", u: "km/h", s: ["sturm_hinweis_ki", "sturm_alarm_ki"].map(k => [LA_J[k][0], e => e.j?.[k] ?? null])},
+  {id: "boden", t: "Boden-Schwellen", u: "%", s: ["boden_schwelle_ki", "boden_trocken_ki"].map(k => [LA_J[k][0], e => e.j?.[k] ?? null])},
+  {id: "gewicht", t: "Gewichtung", u: "%", s: Object.keys(LA_MN).map(k => [LA_MN[k], e => e.w?.[k] ?? null])}
+];
+let cLern = null, laStart = null, laSicht = "guete";
+const laDatum = (iso, jahr) => { const [y, m, d] = iso.split("-"); return `${d}.${m}.${jahr ? y : ""}`; };
+const laZahl = v => (typeof v === "number" ? v.toLocaleString("de-DE", {maximumFractionDigits: 1}) : "–");
+
+async function laDaten() {
+  if (!laStart) { try { laStart = await (await fetch("lern_archiv_start.json?t=" + Date.now())).json(); } catch (e) { laStart = []; } }
+  const m = {};
+  [...(laStart || []), ...((window._lastData || {}).lern_archiv || [])].forEach(e => { if (e && e.d) m[e.d] = e; });
+  return Object.keys(m).sort().map(k => m[k]);
+}
+
+function laAenderungen(a, b) {
+  const z = [];
+  if (b.info && b.info !== a.info) z.push(["🧠", `Neu trainiert: ${esc(b.info)}`, "Die KI hat ihre Modelle mit allen bisherigen Wetterdaten neu berechnet."]);
+  for (const k of ["flut", "sturm", "hagel"]) {
+    const v0 = a.auc?.[k], v1 = b.auc?.[k], n = k[0].toUpperCase() + k.slice(1);
+    if (v0 != null && v1 != null && v0 !== v1) z.push(["📈", `${n}-Modell Güte <b>${Math.round(v0 * 100)} % → ${Math.round(v1 * 100)} %</b>`, v1 > v0 ? "Das Modell erkennt kritische Tage jetzt besser." : "Das Modell trennt kritische und normale Tage etwas schlechter. Die Schwellen bleiben trotzdem aktiv."]);
+    else if (v0 == null && v1 != null) z.push(["📈", `${n}-Modell neu bewertet: Güte <b>${Math.round(v1 * 100)} %</b>`, ""]);
+    else if (v0 != null && v1 == null) z.push(["⏸️", `${n}-Modell: im letzten Training nicht neu berechnet`, "Es gilt weiter der zuletzt gelernte Stand."]);
+  }
+  if (b.tage != null && a.tage != null && (b.tage !== a.tage || b.krit !== a.krit)) z.push(["📚", `Lerndaten: <b>${a.tage} → ${b.tage} Tage</b>, davon <b>${b.krit}</b> Flut-Tage`, b.krit > a.krit ? "Ein neuer kritischer Tag wurde gelernt." : "Neue normale Tage sind dazugekommen."]);
+  for (const k in LA_J) {
+    const v0 = a.j?.[k], v1 = b.j?.[k], [l, u, warn] = LA_J[k];
+    if (v0 == null || v1 == null || v0 === v1) continue;
+    const frueher = warn ? v1 < v0 : v1 > v0;
+    z.push(["🎛️", `${l}: <b>${laZahl(v0)} → ${laZahl(v1)} ${u}</b>`, frueher ? "Die KI warnt hier jetzt etwas früher." : "Die KI warnt hier jetzt etwas später, das spart Fehlalarme."]);
+  }
+  for (const k in LA_MN) {
+    const v0 = a.mos?.[k], v1 = b.mos?.[k];
+    if (v0 != null && v1 != null && Math.abs(v1 - v0) >= 0.5) z.push(["🎯", `Trefferquote ${LA_MN[k]}: <b>${laZahl(v0)} → ${laZahl(v1)} %</b>`, v1 > v0 ? "Dieses Wettermodell lag zuletzt öfter richtig." : "Dieses Wettermodell lag zuletzt öfter daneben."]);
+    const w0 = a.w?.[k], w1 = b.w?.[k];
+    if (w0 != null && w1 != null && w0 !== w1) z.push(["⚖️", `Gewichtung ${LA_MN[k]}: <b>${w0} → ${w1} %</b>`, w1 > w0 ? "Die KI vertraut diesem Modell jetzt mehr." : "Die KI vertraut diesem Modell jetzt weniger."]);
+  }
+  return z;
+}
+
+function laZeichnen(arch) {
+  const v = LA_SICHT.find(x => x.id === laSicht) || LA_SICHT[0];
+  $('lern-seg').innerHTML = LA_SICHT.map(x => `<button role="tab" aria-selected="${x.id === v.id}" class="${x.id === v.id ? "on" : ""}" onclick="laSicht='${x.id}';laNeu()">${x.t}</button>`).join("");
+  if (!window.Chart) return;
+  if (cLern) cLern.destroy();
+  const ds = v.s.map(([l, f], i) => ({label: `${l} (${v.u})`, data: arch.map(f), borderColor: LA_FARBEN[i], backgroundColor: LA_FARBEN[i], borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBorderColor: "#0c121e", pointBorderWidth: 2, tension: 0.25, spanGaps: true})).filter(d => d.data.some(x => x != null));
+  const o = opt(); o.scales.y.ticks = {callback: x => x + " " + v.u};
+  if (v.min != null) { o.scales.y.suggestedMin = v.min; o.scales.y.suggestedMax = v.max; }
+  o.plugins.tooltip = {callbacks: {label: c => ` ${c.dataset.label.replace(/ \(.*\)$/, "")}: ${laZahl(c.raw)} ${v.u}`}};
+  cLern = new Chart($('lernChart'), {type: "line", data: {labels: arch.map(e => laDatum(e.d)), datasets: ds}, options: o});
+  $('lern-hint').innerText = ds.length ? (arch.length < 3 ? "Noch wenige Tage aufgezeichnet, die Linien wachsen ab jetzt jeden Tag. Eine Linie in der Legende antippen, um sie aus- oder einzublenden." : "Eine Linie in der Legende antippen, um sie aus- oder einzublenden.") : "Für diese Ansicht liegen noch keine Werte vor.";
+}
+
+async function laNeu() { laZeichnen(window._laArch || await laDaten()); }
+
+async function openLernArchiv() {
+  $('lern-m').style.display = "flex";
+  const arch = await laDaten(); window._laArch = arch;
+  if (!arch.length) { $('lern-sum-txt').innerText = "Noch kein Verlauf aufgezeichnet."; $('lern-tl').innerHTML = ""; return; }
+  const neu = arch[arch.length - 1], eintr = [];
+  for (let i = arch.length - 1; i > 0; i--) { const z = laAenderungen(arch[i - 1], arch[i]); if (z.length) eintr.push([arch[i].d, z]); }
+  eintr.push([arch[0].d, [["🟢", "Beginn der Aufzeichnung", `Ab hier hält das Archiv jeden Tag fest, was die KI gelernt hat.${arch[0].auc?.flut != null ? ` Start-Güte Flut-Modell ${Math.round(arch[0].auc.flut * 100)} %.` : ""}`]]]);
+  const nAend = eintr.reduce((s, [, z]) => s + z.length, 0) - 1;
+  $('lern-sum-txt').innerText = `Aufgezeichnet seit ${laDatum(arch[0].d, true)} · ${arch.length} Tage · ${nAend} Änderungen`;
+  $('lern-sum').innerHTML = [neu.auc?.flut != null ? `Flut-Modell · Güte <b>${Math.round(neu.auc.flut * 100)} %</b>` : "", neu.krit != null ? `<b>${neu.krit}</b> Flut-Tage gelernt` : "", neu.tage != null ? `<b>${neu.tage}</b> Tage Lerndaten` : ""].filter(Boolean).map(t => `<span class="chip">${t}</span>`).join("");
+  $('lern-tl').innerHTML = eintr.map(([d, z]) => `<li style="--c:${z[0][0] === "🧠" ? "var(--vi)" : "var(--cy)"}"><time>${laDatum(d, true)}</time>${z.map(([ic, t, k]) => `<span class="la-ch">${ic} ${t}${k ? `<i>${k}</i>` : ""}</span>`).join("")}</li>`).join("");
+  laZeichnen(arch);
+}
 </script>
 </body>
 </html>
