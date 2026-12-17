@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 00:16 Uhr",
-  "timestamp_iso": "2026-12-18T00:16:31.844665",
+  "aktualisiert": "18.12.2026 00:26 Uhr",
+  "timestamp_iso": "2026-12-18T00:26:37.971392",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.7°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -9,7 +9,7 @@
   "agrar": {
     "temp": 0.1,
     "temp_min": -0.7,
-    "uv": 0.9,
+    "uv": 0.8,
     "wind_kmh": 6.2,
     "wind_dir": "O",
     "verdunstung": 0.3,
@@ -30,7 +30,7 @@
     },
     "uv": {
       "stufe": "GRUEN",
-      "text": "UV 0.9 · Niedrig (0-2)"
+      "text": "UV 0.8 · Niedrig (0-2)"
     },
     "waldbrand": {
       "stufe": "GRUEN",
@@ -59,7 +59,7 @@
       "wind_dir": "O",
       "sonne_std": 3.1,
       "druck_hpa": 1008.9,
-      "uv_max": 0.9,
+      "uv_max": 0.8,
       "verdunstung": 0.3,
       "boden_prozent": 67
     },
@@ -85,7 +85,7 @@
       "datum_iso": "2026-12-20",
       "t_min": 0.1,
       "t_max": 5.1,
-      "regen_ki": 1.1,
+      "regen_ki": 1.0,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 10.0,
@@ -102,15 +102,15 @@
       "datum_iso": "2026-12-21",
       "t_min": 2.2,
       "t_max": 5.4,
-      "regen_ki": 11.2,
+      "regen_ki": 10.9,
       "konfidenz": "Unsicher",
-      "treffsicherheit_balken": 2,
+      "treffsicherheit_balken": 1,
       "boeen": 21.0,
       "wind_max": 9.0,
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1007.4,
-      "uv_max": 0.3,
+      "uv_max": 0.8,
       "verdunstung": 0.2,
       "boden_prozent": 73
     },
@@ -127,7 +127,7 @@
       "wind_dir": "W",
       "sonne_std": 0.0,
       "druck_hpa": 1006.5,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.2,
       "boden_prozent": 68
     }
@@ -146,7 +146,7 @@
       "wind_dir": "O",
       "sonne_std": 3.1,
       "druck_hpa": 1008.9,
-      "uv_max": 0.9,
+      "uv_max": 0.8,
       "verdunstung": 0.3,
       "boden_prozent": 67,
       "hourly": [
@@ -752,7 +752,7 @@
       "datum_iso": "2026-12-20",
       "t_min": 0.1,
       "t_max": 5.1,
-      "regen_ki": 1.1,
+      "regen_ki": 1.0,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 10.0,
@@ -1059,15 +1059,15 @@
       "datum_iso": "2026-12-21",
       "t_min": 2.2,
       "t_max": 5.4,
-      "regen_ki": 11.2,
+      "regen_ki": 10.9,
       "konfidenz": "Unsicher",
-      "treffsicherheit_balken": 2,
+      "treffsicherheit_balken": 1,
       "boeen": 21.0,
       "wind_max": 9.0,
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1007.4,
-      "uv_max": 0.3,
+      "uv_max": 0.8,
       "verdunstung": 0.2,
       "boden_prozent": 73,
       "hourly": [
@@ -1374,7 +1374,7 @@
       "wind_dir": "W",
       "sonne_std": 0.0,
       "druck_hpa": 1006.5,
-      "uv_max": 1.2,
+      "uv_max": 1.1,
       "verdunstung": 0.2,
       "boden_prozent": 68,
       "hourly": [
@@ -1681,7 +1681,7 @@
       "wind_dir": "SW",
       "sonne_std": 4.0,
       "druck_hpa": 1020.2,
-      "uv_max": 0.5,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 66,
       "hourly": [
@@ -1988,7 +1988,7 @@
       "wind_dir": "NO",
       "sonne_std": 0.0,
       "druck_hpa": 1028.6,
-      "uv_max": 0.5,
+      "uv_max": 1.2,
       "verdunstung": 0.2,
       "boden_prozent": 67,
       "hourly": [
@@ -2818,7 +2818,7 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 18.2,
+      "regen_risiko_prozent": 18.4,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -2942,7 +2942,7 @@
       "ensemble_pct": null
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 18.6,
+      "regen_risiko_prozent": 18.8,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -4112,7 +4112,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 17 Min."
+        "text": "Messung vor 27 Min."
       },
       {
         "check": "Temperatur",
