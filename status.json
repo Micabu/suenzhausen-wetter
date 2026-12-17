@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 01:33 Uhr",
-  "timestamp_iso": "2026-12-17T01:33:55.189642",
+  "aktualisiert": "17.12.2026 01:44 Uhr",
+  "timestamp_iso": "2026-12-17T01:44:00.066017",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -3.6°C erwartet (jetzt -2.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -112,7 +112,7 @@
       "druck_hpa": 1001.7,
       "uv_max": 1.1,
       "verdunstung": 0.2,
-      "boden_prozent": 70
+      "boden_prozent": 72
     },
     {
       "tag": "Mon 21.12.",
@@ -129,7 +129,7 @@
       "druck_hpa": 1009.2,
       "uv_max": 0.1,
       "verdunstung": 0.4,
-      "boden_prozent": 71
+      "boden_prozent": 75
     }
   ],
   "forecast_7d": [
@@ -1069,7 +1069,7 @@
       "druck_hpa": 1001.7,
       "uv_max": 1.1,
       "verdunstung": 0.2,
-      "boden_prozent": 70,
+      "boden_prozent": 72,
       "hourly": [
         {
           "time": "01:00",
@@ -1376,7 +1376,7 @@
       "druck_hpa": 1009.2,
       "uv_max": 0.1,
       "verdunstung": 0.4,
-      "boden_prozent": 71,
+      "boden_prozent": 75,
       "hourly": [
         {
           "time": "01:00",
@@ -1683,7 +1683,7 @@
       "druck_hpa": 1009.2,
       "uv_max": 0.5,
       "verdunstung": 0.2,
-      "boden_prozent": 69,
+      "boden_prozent": 70,
       "hourly": [
         {
           "time": "01:00",
@@ -2263,6 +2263,10 @@
         70,
         70,
         70,
+        71,
+        71,
+        71,
+        71,
         70,
         70,
         70,
@@ -2274,10 +2278,6 @@
         70,
         70,
         70,
-        69,
-        69,
-        69,
-        69,
         69,
         69,
         69,
@@ -2289,6 +2289,8 @@
         72,
         72,
         71,
+        72,
+        72,
         71,
         71,
         71,
@@ -2298,9 +2300,7 @@
         71,
         71,
         71,
-        70,
-        70,
-        70,
+        71,
         70,
         70,
         70,
@@ -2315,6 +2315,13 @@
         72,
         72,
         72,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
         72,
         72,
         72,
@@ -2326,14 +2333,7 @@
         72,
         71,
         71,
-        71,
-        71,
-        71,
-        71,
-        71,
-        71,
-        71,
-        70
+        71
       ],
       "Sektor Süd (Gremertshausen)": [
         71,
@@ -2341,6 +2341,10 @@
         70,
         70,
         70,
+        71,
+        71,
+        71,
+        71,
         70,
         70,
         70,
@@ -2352,10 +2356,6 @@
         70,
         70,
         70,
-        69,
-        69,
-        69,
-        69,
         69,
         69,
         69,
@@ -2367,6 +2367,10 @@
         70,
         70,
         70,
+        71,
+        71,
+        71,
+        71,
         70,
         70,
         70,
@@ -2378,10 +2382,6 @@
         70,
         70,
         70,
-        69,
-        69,
-        69,
-        69,
         69,
         69,
         69,
@@ -2398,7 +2398,7 @@
         73,
         73,
         73,
-        73,
+        72,
         72,
         72,
         72,
@@ -2471,6 +2471,8 @@
         69,
         69,
         69,
+        70,
+        70,
         69,
         69,
         69,
@@ -2482,11 +2484,9 @@
         69,
         69,
         69,
-        68,
-        68,
-        68,
-        68,
-        68,
+        69,
+        69,
+        69,
         68,
         68,
         68
@@ -2511,7 +2511,7 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 14.7,
+      "regen_risiko_prozent": 15.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -2542,7 +2542,7 @@
       "ensemble_pct": 0
     },
     "Sektor Nord (Paunzhausen)": {
-      "regen_risiko_prozent": 15.5,
+      "regen_risiko_prozent": 15.7,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -2573,12 +2573,12 @@
       "ensemble_pct": null
     },
     "Sektor Ost (Weihenstephan)": {
-      "regen_risiko_prozent": 16.2,
+      "regen_risiko_prozent": 17.0,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 72,
+      "bodensaettigung_prozent": 73,
       "boeen_kmh": 4.3,
       "lat": 48.405,
       "lon": 11.745,
@@ -2604,7 +2604,7 @@
       "ensemble_pct": null
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 14.7,
+      "regen_risiko_prozent": 15.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -2635,7 +2635,7 @@
       "ensemble_pct": null
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 14.7,
+      "regen_risiko_prozent": 15.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -2759,7 +2759,7 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 14.0,
+      "regen_risiko_prozent": 14.5,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -3773,20 +3773,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-17T00:00:00+00:00",
-    "temp": -1.6,
-    "taupunkt": -1.8,
-    "feuchte": 98.0,
-    "druck": 1023.6,
-    "wind": 1.1,
-    "richtung": "O",
-    "boeen": 1.8,
+    "zeit": "2026-12-17T00:30:00+00:00",
+    "temp": -1.9,
+    "taupunkt": -2.0,
+    "feuchte": 99.0,
+    "druck": 1023.5,
+    "wind": 2.2,
+    "richtung": "WNW",
+    "boeen": 2.9,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 3.0,
-    "wetter": "dry"
+    "sicht_km": 0.2,
+    "wetter": "fog"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 34 Min."
+        "text": "Messung vor 14 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -2.4 °C, gemessen -1.6 °C (Abweichung 0.8 °C)"
+        "text": "Modell -2.4 °C, gemessen -1.9 °C (Abweichung 0.5 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1023.8 hPa, gemessen 1023.6 hPa"
+        "text": "Modell 1023.8 hPa, gemessen 1023.5 hPa"
       },
       {
         "check": "Regen",
