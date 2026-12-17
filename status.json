@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 16:24 Uhr",
-  "timestamp_iso": "2026-12-17T16:24:41.528543",
+  "aktualisiert": "17.12.2026 16:34 Uhr",
+  "timestamp_iso": "2026-12-17T16:34:56.628715",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.0°C erwartet (jetzt 4.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,9 +3760,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 4.2,
+    "temp": 3.9,
     "pressure": 1018.2,
-    "wind": 4.7,
+    "wind": 4.8,
     "gusts": 7.2,
     "press_drop": 0.7
   },
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 25 Min."
+        "text": "Messung vor 35 Min."
       },
       {
         "check": "Temperatur",
@@ -3824,7 +3824,7 @@
       }
     ]
   },
-  "besucher": null,
+  "besucher": 25,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
