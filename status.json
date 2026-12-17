@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 05:06 Uhr",
-  "timestamp_iso": "2026-12-17T05:06:10.885975",
+  "aktualisiert": "17.12.2026 05:16 Uhr",
+  "timestamp_iso": "2026-12-17T05:16:18.013246",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -3.8°C erwartet (jetzt -3.8°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -74,7 +74,7 @@
       "boeen": 23.0,
       "wind_max": 14.0,
       "wind_dir": "O",
-      "sonne_std": 3.6,
+      "sonne_std": 3.0,
       "druck_hpa": 1007.5,
       "uv_max": 1.1,
       "verdunstung": 0.2,
@@ -451,7 +451,7 @@
       "boeen": 23.0,
       "wind_max": 14.0,
       "wind_dir": "O",
-      "sonne_std": 3.6,
+      "sonne_std": 3.0,
       "druck_hpa": 1007.5,
       "uv_max": 1.1,
       "verdunstung": 0.2,
@@ -3763,7 +3763,7 @@
     "temp": -3.8,
     "pressure": 1022.7,
     "wind": 1.8,
-    "gusts": 3.6,
+    "gusts": 2.9,
     "press_drop": 0.5
   },
   "station": {
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 6 Min."
+        "text": "Messung vor 16 Min."
       },
       {
         "check": "Temperatur",
@@ -3898,11 +3898,11 @@
       "diff_cm": -1.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 43.0,
+      "cm": 44.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "stabil",
-      "diff_cm": 1.0
+      "trend": "steigend",
+      "diff_cm": 3.0
     },
     "Amper (Inkofen)": {
       "cm": 79.0,
