@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 04:05 Uhr",
-  "timestamp_iso": "2026-12-17T04:05:33.405245",
+  "aktualisiert": "17.12.2026 04:15 Uhr",
+  "timestamp_iso": "2026-12-17T04:15:39.638643",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -3.8°C erwartet (jetzt -3.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,10 +3760,10 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -3.0,
+    "temp": -3.1,
     "pressure": 1022.2,
-    "wind": 0.5,
-    "gusts": 3.2,
+    "wind": 0.8,
+    "gusts": 2.9,
     "press_drop": 1.2
   },
   "station": {
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 6 Min."
+        "text": "Messung vor 16 Min."
       },
       {
         "check": "Temperatur",
@@ -3898,11 +3898,11 @@
       "diff_cm": -1.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 41.0,
+      "cm": 43.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 1.0
     },
     "Amper (Inkofen)": {
       "cm": 79.0,
@@ -3924,14 +3924,14 @@
     "Dachau: GLÄTTE",
     "Dachau: NEBEL",
     "Pfaffenhofen: FROST",
-    "Pfaffenhofen: NEBEL",
     "Pfaffenhofen: GLÄTTE",
+    "Pfaffenhofen: NEBEL",
     "Erding: FROST",
     "Erding: GLÄTTE",
     "Erding: NEBEL",
     "Landshut: FROST",
-    "Landshut: NEBEL",
     "Landshut: GLÄTTE",
+    "Landshut: NEBEL",
     "München-Nord: FROST",
     "München-Nord: GLÄTTE"
   ],
