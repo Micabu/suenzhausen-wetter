@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 17:36 Uhr",
-  "timestamp_iso": "2026-12-17T17:36:22.797557",
+  "aktualisiert": "17.12.2026 17:46 Uhr",
+  "timestamp_iso": "2026-12-17T17:46:37.384618",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 3.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,11 +3760,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.8,
-    "pressure": 1018.2,
+    "temp": 2.7,
+    "pressure": 1018.0,
     "wind": 4.6,
     "gusts": 7.9,
-    "press_drop": 0.3
+    "press_drop": 0.5
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3773,19 +3773,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-17T16:00:00+00:00",
-    "temp": 1.7,
-    "taupunkt": 1.0,
+    "zeit": "2026-12-17T16:30:00+00:00",
+    "temp": 2.2,
+    "taupunkt": 1.5,
     "feuchte": 95.0,
-    "druck": 1018.6,
-    "wind": 1.8,
-    "richtung": "OSO",
-    "boeen": 3.6,
+    "druck": 1018.4,
+    "wind": 4.7,
+    "richtung": "O",
+    "boeen": 6.5,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 22.7,
+    "sicht_km": 19.4,
     "wetter": "dry"
   },
   "plausi": {
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 36 Min."
+        "text": "Messung vor 17 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.1 °C, gemessen 1.7 °C (Abweichung 1.4 °C)"
+        "text": "Modell 3.1 °C, gemessen 2.2 °C (Abweichung 0.9 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1018.4 hPa, gemessen 1018.6 hPa"
+        "text": "Modell 1018.4 hPa, gemessen 1018.4 hPa"
       },
       {
         "check": "Regen",
@@ -3824,7 +3824,7 @@
       }
     ]
   },
-  "besucher": null,
+  "besucher": 25,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
