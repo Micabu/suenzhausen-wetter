@@ -808,8 +808,9 @@ async function lade() {
   $('mos-badge').innerText = Object.keys(q).length ? `Trefferquote der Modelle: ${Object.keys(q).map(k => `${(MN[k] || k).split(" ")[1] || k} ${q[k]} %`).join(" · ")}. Tag antippen für den Stundenverlauf.` : "Tag antippen für den Stundenverlauf.";
   const ll = d.lern_log || {}, raw = ll.raw_output || "";
   $('lern-info').innerText = ll.info || "Noch kein Training protokolliert.";
-  const auc = [...raw.matchAll(/(Flut|Sturm|Hagel): AUC ([0-9.]+)/g)];
-  $('lern').innerHTML = auc.length ? auc.map(([_, n, v]) => `<span class="chip">${n}-Modell · Güte <b>${Math.round(v * 100)} %</b></span>`).join("") : '<span class="chip">Keine Trainingsdaten</span>';
+  let auc = [...raw.matchAll(/(Flut|Sturm|Hagel): AUC ([0-9.]+)/g)].map(([_, n, v]) => [n, v, null]);
+  if (!auc.length) { const m = raw.match(/(\d+) kritisch, AUC ([0-9.]+)/); if (m) auc = [["Flut", m[2], m[1]]]; }
+  $('lern').innerHTML = auc.length ? auc.map(([n, v, k]) => `<span class="chip">${n}-Modell · Güte <b>${Math.round(v * 100)} %</b>${k ? ` · ${k} Flut-Tage gelernt` : ""}</span>`).join("") : `<span class="chip">${ll.info ? "Güte noch nicht berechnet" : "Noch kein Training"}</span>`;
   const j = d.ki_justage || {};
   const JN = [["boden_schwelle_ki", "Boden kritisch ab", "%"], ["regen_1h_alarm_ki", "Alarm Regen 1 Std.", "mm"], ["regen_alarm_ki", "Alarm Regen 3 Std.", "mm"], ["sturm_hinweis_ki", "Sturm-Hinweis ab", "km/h"], ["sturm_alarm_ki", "Sturm-Alarm ab", "km/h"]];
   $('justage').innerHTML = JN.filter(([k]) => j[k] != null).map(([k, l, u]) => `<span class="chip">${l} <b>${j[k]} ${u}</b></span>`).join("");
