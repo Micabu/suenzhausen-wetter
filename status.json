@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 15:13 Uhr",
-  "timestamp_iso": "2026-12-17T15:13:10.028312",
+  "aktualisiert": "17.12.2026 15:23 Uhr",
+  "timestamp_iso": "2026-12-17T15:23:18.144163",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 71% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 11.2km/h.",
@@ -3760,7 +3760,7 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 5.9,
+    "temp": 5.6,
     "pressure": 1018.1,
     "wind": 5.1,
     "gusts": 7.9,
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 13 Min."
+        "text": "Messung vor 23 Min."
       },
       {
         "check": "Temperatur",
@@ -3898,11 +3898,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 40.0,
+      "cm": 47.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "fallend",
-      "diff_cm": -5.0
+      "trend": "stabil",
+      "diff_cm": 2.0
     },
     "Amper (Inkofen)": {
       "cm": 77.0,
@@ -3912,11 +3912,11 @@
       "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 25.0,
+      "cm": 24.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": -1.0
     }
   },
   "nachbar_warnungen": [
