@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 03:04 Uhr",
-  "timestamp_iso": "2026-12-17T03:04:55.114365",
+  "aktualisiert": "17.12.2026 03:15 Uhr",
+  "timestamp_iso": "2026-12-17T03:15:01.748093",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -3.7°C erwartet (jetzt -3.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 5 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
@@ -3891,11 +3891,11 @@
   "test_hinweis": "",
   "pegel_region": {
     "Moosach (Freising)": {
-      "cm": 58.0,
+      "cm": 57.0,
       "min_cm": 40,
       "max_cm": 130,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": -1.0
     },
     "Glonn (Hohenkammer)": {
       "cm": 41.0,
@@ -3909,7 +3909,7 @@
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 0.0
     },
     "Isar (Freising)": {
       "cm": 25.0,
