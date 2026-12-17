@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 01:23 Uhr",
-  "timestamp_iso": "2026-12-17T01:23:49.092912",
+  "aktualisiert": "17.12.2026 01:33 Uhr",
+  "timestamp_iso": "2026-12-17T01:33:55.189642",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -3.6°C erwartet (jetzt -2.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3761,10 +3761,10 @@
   "live": {
     "rain": 0.0,
     "temp": -2.5,
-    "pressure": 1023.8,
-    "wind": 1.6,
+    "pressure": 1023.7,
+    "wind": 1.3,
     "gusts": 2.5,
-    "press_drop": 0.3
+    "press_drop": 0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 24 Min."
+        "text": "Messung vor 34 Min."
       },
       {
         "check": "Temperatur",
