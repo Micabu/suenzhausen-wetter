@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 09:29 Uhr",
-  "timestamp_iso": "2026-12-17T09:29:09.310445",
+  "aktualisiert": "17.12.2026 09:39 Uhr",
+  "timestamp_iso": "2026-12-17T09:39:16.551239",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.6°C erwartet (jetzt -1.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,11 +3760,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -1.5,
-    "pressure": 1021.8,
+    "temp": -1.4,
+    "pressure": 1022.0,
     "wind": 2.2,
     "gusts": 4.0,
-    "press_drop": 0.6
+    "press_drop": 0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3773,17 +3773,17 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-17T08:00:00+00:00",
-    "temp": -2.3,
-    "taupunkt": -2.6,
-    "feuchte": 98.0,
+    "zeit": "2026-12-17T08:30:00+00:00",
+    "temp": -2.1,
+    "taupunkt": -2.5,
+    "feuchte": 97.0,
     "druck": 1022.6,
-    "wind": 1.1,
-    "richtung": "SW",
-    "boeen": 2.9,
+    "wind": 1.8,
+    "richtung": "ONO",
+    "boeen": 3.6,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
-    "sonne_60min": 0.0,
+    "sonne_60min": 12.0,
     "wolken": 100.0,
     "sicht_km": 17.2,
     "wetter": "dry"
@@ -3805,12 +3805,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 29 Min."
+        "text": "Messung vor 9 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -1.6 °C, gemessen -2.3 °C (Abweichung 0.7 °C)"
+        "text": "Modell -1.6 °C, gemessen -2.1 °C (Abweichung 0.5 °C)"
       },
       {
         "check": "Luftdruck",
@@ -3927,10 +3927,8 @@
     "Pfaffenhofen: NEBEL",
     "Erding: FROST",
     "Erding: GLÄTTE",
-    "Erding: NEBEL",
     "Landshut: FROST",
     "Landshut: GLÄTTE",
-    "Landshut: NEBEL",
     "München-Nord: FROST",
     "München-Nord: GLÄTTE"
   ],
