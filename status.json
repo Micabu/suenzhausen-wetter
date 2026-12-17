@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 14:12 Uhr",
-  "timestamp_iso": "2026-12-17T14:12:30.030841",
+  "aktualisiert": "17.12.2026 14:22 Uhr",
+  "timestamp_iso": "2026-12-17T14:22:36.180203",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 71% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 11.9km/h.",
@@ -3761,10 +3761,10 @@
   "live": {
     "rain": 0.0,
     "temp": 6.3,
-    "pressure": 1018.8,
-    "wind": 3.2,
-    "gusts": 5.8,
-    "press_drop": 2.6
+    "pressure": 1018.7,
+    "wind": 3.3,
+    "gusts": 7.2,
+    "press_drop": 2.7
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 13 Min."
+        "text": "Messung vor 23 Min."
       },
       {
         "check": "Temperatur",
