@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 12:01 Uhr",
-  "timestamp_iso": "2026-12-17T12:01:10.961411",
+  "aktualisiert": "17.12.2026 12:11 Uhr",
+  "timestamp_iso": "2026-12-17T12:11:16.289852",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 9.7km/h.",
@@ -3773,19 +3773,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-17T10:30:00+00:00",
-    "temp": 2.0,
-    "taupunkt": 0.6,
-    "feuchte": 91.0,
-    "druck": 1021.3,
-    "wind": 4.7,
+    "zeit": "2026-12-17T11:00:00+00:00",
+    "temp": 3.1,
+    "taupunkt": 1.3,
+    "feuchte": 88.0,
+    "druck": 1020.7,
+    "wind": 2.5,
     "richtung": "OSO",
-    "boeen": 6.8,
+    "boeen": 4.3,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 60.0,
     "wolken": 100.0,
-    "sicht_km": 23.6,
+    "sicht_km": 36.7,
     "wetter": "dry"
   },
   "plausi": {
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 4.0 °C, gemessen 2.0 °C (Abweichung 2.0 °C)"
+        "text": "Modell 4.0 °C, gemessen 3.1 °C (Abweichung 0.9 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1020.2 hPa, gemessen 1021.3 hPa"
+        "text": "Modell 1020.2 hPa, gemessen 1020.7 hPa"
       },
       {
         "check": "Regen",
