@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 09:49 Uhr",
-  "timestamp_iso": "2026-12-17T09:49:21.615337",
+  "aktualisiert": "17.12.2026 09:59 Uhr",
+  "timestamp_iso": "2026-12-17T09:59:28.509725",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.6°C erwartet (jetzt -1.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 19 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
@@ -3919,19 +3919,7 @@
       "diff_cm": 0.0
     }
   },
-  "nachbar_warnungen": [
-    "Dachau: FROST",
-    "Dachau: GLÄTTE",
-    "Pfaffenhofen: FROST",
-    "Pfaffenhofen: GLÄTTE",
-    "Pfaffenhofen: NEBEL",
-    "Erding: FROST",
-    "Erding: GLÄTTE",
-    "Landshut: FROST",
-    "Landshut: GLÄTTE",
-    "München-Nord: FROST",
-    "München-Nord: GLÄTTE"
-  ],
+  "nachbar_warnungen": [],
   "lern_log": {
     "info": "Erfolgreich trainiert am 17.12.2026 um 03:00 Uhr.",
     "raw_output": "2177 Tage, 12 kritisch, AUC 0.76 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   10 von 12         2        1625\n    20 %    9 von 12         3        1119\n    30 %    8 von 12         4         711\n    40 %    7 von 12         5         461\n    50 %    6 von 12         6         306\n    60 %    6 von 12         6         191\n    70 %    6 von 12         6         102\n    80 %    6 von 12         6          45\n    90 %    5 von 12         7          12\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\n\n🎛️ KI-Schwellenwerte aktualisiert: Boden 78.8%, Dauerregen 27.6mm, Sturm 60.0/85.0km/h.",
