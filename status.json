@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "17.12.2026 13:11 Uhr",
-  "timestamp_iso": "2026-12-17T13:11:57.039974",
+  "aktualisiert": "17.12.2026 13:22 Uhr",
+  "timestamp_iso": "2026-12-17T13:22:03.254712",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 11.5km/h.",
@@ -3760,11 +3760,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 6.2,
-    "pressure": 1019.0,
-    "wind": 5.0,
-    "gusts": 8.6,
-    "press_drop": 3.5
+    "temp": 6.5,
+    "pressure": 1018.8,
+    "wind": 4.6,
+    "gusts": 7.9,
+    "press_drop": 3.7
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 22 Min."
       },
       {
         "check": "Temperatur",
@@ -3898,18 +3898,18 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 45.0,
+      "cm": 40.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "stabil",
-      "diff_cm": 0.0
+      "trend": "fallend",
+      "diff_cm": -5.0
     },
     "Amper (Inkofen)": {
       "cm": 77.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 0.0
     },
     "Isar (Freising)": {
       "cm": 25.0,
