@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 04:29 Uhr",
-  "timestamp_iso": "2026-12-18T04:29:47.689076",
+  "aktualisiert": "18.12.2026 04:39 Uhr",
+  "timestamp_iso": "2026-12-18T04:39:53.154943",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.6°C erwartet (jetzt -0.3°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3761,10 +3761,10 @@
   "live": {
     "rain": 0.0,
     "temp": -0.3,
-    "pressure": 1012.9,
+    "pressure": 1012.6,
     "wind": 12.8,
     "gusts": 21.6,
-    "press_drop": 2.7
+    "press_drop": 3.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -3773,14 +3773,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-18T03:00:00+00:00",
-    "temp": -0.1,
-    "taupunkt": -0.6,
-    "feuchte": 97.0,
-    "druck": 1012.8,
-    "wind": 9.4,
+    "zeit": "2026-12-18T03:30:00+00:00",
+    "temp": 0.5,
+    "taupunkt": -0.4,
+    "feuchte": 94.0,
+    "druck": 1012.1,
+    "wind": 13.0,
     "richtung": "O",
-    "boeen": 13.0,
+    "boeen": 18.7,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 30 Min."
+        "text": "Messung vor 10 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.3 °C, gemessen -0.1 °C (Abweichung 0.2 °C)"
+        "text": "Modell -0.3 °C, gemessen 0.5 °C (Abweichung 0.8 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1013.2 hPa, gemessen 1012.8 hPa"
+        "text": "Modell 1013.2 hPa, gemessen 1012.1 hPa"
       },
       {
         "check": "Regen",
