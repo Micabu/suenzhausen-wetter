@@ -351,7 +351,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 <section class="g2">
  <div class="panel">
   <div class="ph"><div><div class="kicker">Boden</div><h2>Bodensättigung</h2><p>Ab etwa 80 % versickert Regen schlecht.</p></div></div>
-  <div class="seg" id="tabs-boden"><button class="on" onclick="setBodenMode('aktuell',this)">24 Std.</button><button onclick="setBodenMode('tag',this)">Tag</button><button onclick="setBodenMode('woche',this)">Woche</button><button onclick="setBodenMode('monat',this)">Monat</button></div>
+  <div class="seg" id="tabs-boden"><button class="on" onclick="setBodenMode('aktuell',this)">24 Std.</button><button onclick="setBodenMode('tag',this)">Tag</button><button onclick="setBodenMode('woche',this)">Woche</button><button onclick="setBodenMode('monat',this)">Monat</button><button onclick="setBodenMode('jahr',this)">Jahr</button></div>
   <div class="cv sm" style="margin-top:12px"><canvas id="bodenChart"></canvas></div>
  </div>
  <div class="panel">
@@ -426,6 +426,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 • <b>OpenStreetMap-Kachelserver</b> (OpenStreetMap Foundation, Großbritannien; Kartenhintergrund). Für Großbritannien besteht ein Angemessenheitsbeschluss der EU.<br>
 • <b>RainViewer</b> (eingebettete Regenradar-Karte; Anbieter außerhalb der EU, eigene Datenschutzbestimmungen).<br>
 • <b>Open-Meteo</b> (Schweiz; Bodenfeuchte- und Regenverlauf, Ortssuche im Radar). Für die Schweiz besteht ein Angemessenheitsbeschluss.<br>
+• <b>Zippopotam.us</b> (Drittanbieter, USA; nur wenn im Radar eine Postleitzahl gesucht wird, wird diese Postleitzahl übermittelt, um den Ort zu finden).<br>
 • <b>Aufrufzähler</b> über abacus.jasoncameron.dev (Drittanbieter, USA): Es wird nur ein Gesamtzähler erhöht; die Seite merkt sich für die Dauer der Browsersitzung im Sitzungsspeicher (sessionStorage) des Browsers, dass bereits gezählt wurde, damit ein Neuladen nicht doppelt zählt. Diese Angabe wird beim Schließen des Browsers gelöscht und nicht an den Betreiber übertragen.<br>
 • Der Service-Worker der installierbaren App lädt Inhalte nur aus dem Netz und speichert keine personenbezogenen Daten.</p>
 <p><b>Telegram-Warnkanal:</b> freiwillig. Bei Beitritt gelten die Datenschutzbestimmungen von Telegram (Telegram Messenger Inc., außerhalb der EU). Mitglieder einer Telegram-Gruppe sehen sich gegenseitig; wer das nicht möchte, sollte in Telegram einen Kanal statt einer Gruppe abonnieren oder die Sichtbarkeit der Telefonnummer einschränken. Drückt ein Mitglied unter einer Warnung „Treffer“ oder „Fehlalarm“, wertet der Home-Assistant-Rechner des Betreibers nur die Antwort und den Zeitpunkt aus (zum Nachlernen der KI); Name oder Telefonnummer werden dabei nicht gespeichert. Wer bei Alarm namentlich erwähnt werden möchte (@Erwähnung), dessen Telegram-Benutzername wird mit Einwilligung in den Einstellungen des Betreibers hinterlegt und auf Wunsch jederzeit gelöscht (Art. 6 Abs. 1 lit. a DSGVO).</p>
@@ -889,34 +890,51 @@ function renderFc7d() {
 }
 function drawBodenAktuell(d) { if (!window.Chart) return; if (cBoden) cBoden.destroy(); cBoden = new Chart($('bodenChart'), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt() }); }
 function drawRegenAktuell(d) { if (!window.Chart) return; if (cRegen) cRegen.destroy(); cRegen = new Chart($('regenChart'), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt() }); const s = (d.chart_24h.regen["Sünzhausen"] || Object.values(d.chart_24h.regen)[0] || []).reduce((a, b) => a + b, 0); $('regen-summe').innerText = "Summe letzte 24 Std.: " + s.toFixed(1) + " mm"; }
+const OM_BASE = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&timezone=Europe/Berlin";
+const OM_HIST = "https://" + "historical-forecast-api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&timezone=Europe/Berlin";
+const isoTag = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const bodenPct = v => v == null ? null : Math.min(100, Math.max(0, Math.round(((v - 0.15) / 0.30) * 100)));
+const lineSet = (label, data, col) => ({ label, data, borderColor: col, backgroundColor: col + "22", fill: true, tension: 0.3, cubicInterpolationMode: "monotone", pointRadius: 0, borderWidth: 2, spanGaps: true });
 async function setBodenMode(m, btn) {
   window._bMode = m; styleTabs("tabs-boden", btn);
   if (m === "aktuell" && window._lastData) return drawBodenAktuell(window._lastData);
-  const past = m === "tag" ? 1 : (m === "woche" ? 7 : 30);
-  const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
   try {
-    const j = await (await fetch(u)).json(), h = j.hourly || {};
-    const vals = (h.soil_moisture_0_to_7cm || []).map(v => Math.min(100, Math.max(0, Math.round(((v || 0) / 0.42) * 100))));
-    const lbls = (h.time || []).map(t => m === "tag" ? t.slice(11, 16) : t.slice(8, 10) + "." + t.slice(5, 7) + ".");
+    let lbls, vals;
+    if (m === "jahr") {
+      const von = new Date(); von.setFullYear(von.getFullYear() - 1);
+      const j = await (await fetch(OM_HIST + "&daily=soil_moisture_0_to_7cm_mean&start_date=" + isoTag(von) + "&end_date=" + isoTag(new Date()))).json(), dd = j.daily || {};
+      lbls = (dd.time || []).map(t => t.slice(8, 10) + "." + t.slice(5, 7) + "." + t.slice(2, 4)); vals = (dd.soil_moisture_0_to_7cm_mean || []).map(bodenPct);
+    } else {
+      const past = m === "tag" ? 1 : (m === "woche" ? 7 : 30);
+      const j = await (await fetch(OM_BASE + "&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1")).json(), h = j.hourly || {};
+      vals = (h.soil_moisture_0_to_7cm || []).map(bodenPct);
+      lbls = (h.time || []).map(t => m === "tag" ? t.slice(11, 16) : t.slice(8, 10) + "." + t.slice(5, 7) + ". " + t.slice(11, 13) + " Uhr");
+    }
     if (cBoden) cBoden.destroy();
-    cBoden = new Chart($('bodenChart'), { type: "line", data: { labels: lbls, datasets: [{ label: "Bodensättigung Sünzhausen (%)", data: vals, borderColor: "#22d3ee", backgroundColor: "#22d3ee22", fill: true, tension: 0.3, pointRadius: 0 }] }, options: opt() });
+    cBoden = new Chart($('bodenChart'), { type: "line", data: { labels: lbls, datasets: [lineSet("Bodensättigung Sünzhausen (%)", vals, "#22d3ee")] }, options: opt() });
   } catch (e) {}
 }
 async function setRegenMode(m, btn) {
   window._rMode = m; styleTabs("tabs-regen", btn);
   if (m === "aktuell" && window._lastData) return drawRegenAktuell(window._lastData);
-  const past = m === "tag" ? 1 : (m === "woche" ? 7 : (m === "monat" ? 30 : 365));
-  const u = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1&timezone=Europe/Berlin";
   try {
-    const j = await (await fetch(u)).json();
-    let lbls = [], vals = [];
-    if (m === "tag") { lbls = (j.hourly.time || []).slice(-24).map(t => t.slice(11, 16)); vals = (j.hourly.precipitation || []).slice(-24); }
-    else if (m === "jahr") { const byM = {}; (j.daily.time || []).forEach((t, i) => { const k = t.slice(5, 7) + "." + t.slice(0, 4); byM[k] = (byM[k] || 0) + (j.daily.precipitation_sum[i] || 0); }); lbls = Object.keys(byM); vals = Object.values(byM).map(v => Math.round(v * 10) / 10); }
-    else { lbls = (j.daily.time || []).map(t => t.slice(8, 10) + "." + t.slice(5, 7) + "."); vals = j.daily.precipitation_sum || []; }
-    const sum = vals.reduce((a, b) => a + (b || 0), 0), NAME = {tag: "Tag", woche: "Woche", monat: "Monat", jahr: "Jahr"};
+    let lbls = [], vals = [], label = "Niederschlag pro Tag (mm)";
+    if (m === "jahr") {
+      const heute = new Date(), von = new Date(heute.getFullYear(), heute.getMonth() - 11, 1);
+      const j = await (await fetch(OM_HIST + "&daily=precipitation_sum&start_date=" + isoTag(von) + "&end_date=" + isoTag(heute))).json(), dd = j.daily || {}, byM = {};
+      (dd.time || []).forEach((t, i) => { const k = t.slice(0, 7); byM[k] = (byM[k] || 0) + (dd.precipitation_sum[i] || 0); });
+      const MON = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+      lbls = Object.keys(byM).map(k => MON[+k.slice(5, 7) - 1] + " " + k.slice(2, 4)); vals = Object.values(byM).map(v => Math.round(v * 10) / 10); label = "Niederschlag pro Monat (mm)";
+    } else {
+      const past = m === "tag" ? 0 : (m === "woche" ? 6 : 29);
+      const j = await (await fetch(OM_BASE + "&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1")).json();
+      if (m === "tag") { lbls = (j.hourly.time || []).map(t => t.slice(11, 16)); vals = j.hourly.precipitation || []; label = "Niederschlag pro Stunde (mm)"; }
+      else { lbls = (j.daily.time || []).map(t => t.slice(8, 10) + "." + t.slice(5, 7) + "."); vals = j.daily.precipitation_sum || []; }
+    }
+    const sum = vals.reduce((a, b) => a + (b || 0), 0), NAME = {tag: "heute", woche: "7 Tage", monat: "30 Tage", jahr: "12 Monate"};
     $('regen-summe').innerText = "Gesamt (" + NAME[m] + "): " + sum.toFixed(1) + " mm";
     if (cRegen) cRegen.destroy();
-    cRegen = new Chart($('regenChart'), { type: "bar", data: { labels: lbls, datasets: [{ label: "Niederschlag (mm)", data: vals, backgroundColor: "rgba(34,211,238,.75)", borderRadius: 4 }] }, options: opt() });
+    cRegen = new Chart($('regenChart'), { type: "line", data: { labels: lbls, datasets: [lineSet(label, vals, "#22d3ee")] }, options: opt() });
   } catch (e) {}
 }
 function playAlarm(manual) {
@@ -932,8 +950,25 @@ function playAlarm(manual) {
     if (manual) alert("Warnton aktiv! Bei Sturzflut-/Unwetter-Alarm (ROT) löst dieser Ton automatisch aus.");
   } catch (e) {}
 }
-function setRadar(la, lo, nm) { $('radar-ort').innerText = nm; $('radar-frame').src = "https://" + "www.rainviewer" + ".com/map.html?loc=" + la + "," + lo + ",9&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"; }
-async function sucheRadar() { const q = $('radar-in').value.trim(); if (!q) return; try { const r = await fetch("https://" + "geocoding-api.open-meteo" + ".com/v1/search?name=" + encodeURIComponent(q) + "&count=1&language=de"); const d = await r.json(); if (d.results && d.results[0]) setRadar(d.results[0].latitude, d.results[0].longitude, d.results[0].name); } catch (e) {} }
+function setRadar(la, lo, nm, zoom) { $('radar-ort').innerText = nm; $('radar-frame').src = "https://" + "www.rainviewer" + ".com/map.html?loc=" + la + "," + lo + "," + (zoom || 9) + "&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"; }
+async function sucheRadar() {
+  const q = $('radar-in').value.trim(); if (!q) return;
+  const ort = $('radar-ort'), HOME = [48.4235, 11.6885], dist = (a, b) => Math.hypot(a - HOME[0], (b - HOME[1]) * 0.66);
+  ort.innerText = "Suche …";
+  try {
+    let treffer = null;
+    if (/^\d{5}$/.test(q)) {
+      const r = await fetch("https://" + "api.zippopotam" + ".us/de/" + q);
+      if (r.ok) { const pl = ((await r.json()).places || [])[0]; if (pl) treffer = { lat: +pl.latitude, lon: +pl.longitude, name: q + " " + pl["place name"] }; }
+    } else {
+      const d = await (await fetch("https://" + "geocoding-api.open-meteo" + ".com/v1/search?name=" + encodeURIComponent(q) + "&count=10&language=de&countryCode=DE")).json();
+      const res = (d.results || []).sort((a, b) => dist(a.latitude, a.longitude) - dist(b.latitude, b.longitude))[0];
+      if (res) treffer = { lat: res.latitude, lon: res.longitude, name: res.name + (res.admin3 || res.admin2 ? " (" + (res.admin3 || res.admin2).replace(/^Landkreis /, "Lkr. ") + ")" : "") };
+    }
+    if (treffer) { setRadar(treffer.lat, treffer.lon, treffer.name, 11); $('radar-frame').scrollIntoView({ behavior: "smooth", block: "center" }); }
+    else ort.innerText = "„" + q + "“ nicht gefunden";
+  } catch (e) { ort.innerText = "Ortssuche gerade nicht erreichbar"; }
+}
 setRadar(48.4235, 11.6885, "Sünzhausen");
 lade(); setInterval(lade, 60000); setInterval(zeitAnzeige, 15000);
 (async () => { const vp = $('visit-pill'), h = "abacus." + "jasoncameron" + ".dev", k = "sw_hit_v1", m = sessionStorage.getItem(k) ? "get" : "hit";
