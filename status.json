@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 20:41 Uhr",
-  "timestamp_iso": "2026-12-18T20:41:57.537704",
+  "aktualisiert": "18.12.2026 20:42 Uhr",
+  "timestamp_iso": "2026-12-18T20:42:57.086650",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt -0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2295,10 +2295,13 @@
       "gfs_seamless": 92.7
     },
     "modell_gewichte": {
-      "icon_d2": 34,
-      "ecmwf_ifs025": 33,
-      "gfs_seamless": 33
-    }
+      "icon_d2": 70.0,
+      "ecmwf_ifs025": 20.0,
+      "gfs_seamless": 10.0
+    },
+    "gewichte_quelle": "vorgabe",
+    "gewichte_messanteil_pct": 0,
+    "gewichte_regenstunden": 0
   },
   "chart_24h": {
     "labels": [
@@ -4112,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
@@ -4170,7 +4173,7 @@
       11.472
     ]
   },
-  "version": "2.8.0",
+  "version": "2.8.1",
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
@@ -4315,10 +4318,11 @@
         "gfs_seamless": 0.846
       },
       "w": {
-        "icon_d2": 34,
-        "ecmwf_ifs025": 33,
-        "gfs_seamless": 33
-      }
+        "icon_d2": 70.0,
+        "ecmwf_ifs025": 20.0,
+        "gfs_seamless": 10.0
+      },
+      "wq": "vorgabe"
     }
   ],
   "radar_vorschau": {
