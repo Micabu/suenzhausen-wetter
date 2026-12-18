@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 11:15 Uhr",
-  "timestamp_iso": "2026-12-18T11:15:15.958488",
+  "aktualisiert": "18.12.2026 11:25 Uhr",
+  "timestamp_iso": "2026-12-18T11:25:22.059028",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt 0.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -72,12 +72,12 @@
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 12.0,
-      "wind_max": 7.0,
-      "wind_dir": "SSO",
+      "wind_max": 6.0,
+      "wind_dir": "S",
       "sonne_std": 0.7,
       "druck_hpa": 1001.0,
       "uv_max": 1.2,
-      "verdunstung": 0.3,
+      "verdunstung": 0.2,
       "boden_prozent": 67
     },
     {
@@ -449,12 +449,12 @@
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 12.0,
-      "wind_max": 7.0,
-      "wind_dir": "SSO",
+      "wind_max": 6.0,
+      "wind_dir": "S",
       "sonne_std": 0.7,
       "druck_hpa": 1001.0,
       "uv_max": 1.2,
-      "verdunstung": 0.3,
+      "verdunstung": 0.2,
       "boden_prozent": 67,
       "hourly": [
         {
@@ -620,7 +620,7 @@
           "humidity": 86,
           "precip": 0.0,
           "precip_prob": 8,
-          "wind": 3.8,
+          "wind": 3.6,
           "gusts": 5.0,
           "wind_dir": "NW",
           "pressure": 1000.8
@@ -632,7 +632,7 @@
           "humidity": 90,
           "precip": 0.0,
           "precip_prob": 15,
-          "wind": 5.2,
+          "wind": 3.2,
           "gusts": 6.5,
           "wind_dir": "WNW",
           "pressure": 1000.9
@@ -644,7 +644,7 @@
           "humidity": 92,
           "precip": 0.0,
           "precip_prob": 15,
-          "wind": 4.4,
+          "wind": 6.2,
           "gusts": 9.4,
           "wind_dir": "W",
           "pressure": 1001.4
@@ -656,9 +656,9 @@
           "humidity": 94,
           "precip": 0.0,
           "precip_prob": 25,
-          "wind": 7.1,
+          "wind": 3.9,
           "gusts": 9.0,
-          "wind_dir": "WSW",
+          "wind_dir": "SSW",
           "pressure": 1001.2
         },
         {
@@ -668,7 +668,7 @@
           "humidity": 90,
           "precip": 0.0,
           "precip_prob": 28,
-          "wind": 5.4,
+          "wind": 4.0,
           "gusts": 9.0,
           "wind_dir": "WNW",
           "pressure": 1000.7
@@ -680,9 +680,9 @@
           "humidity": 92,
           "precip": 0.0,
           "precip_prob": 30,
-          "wind": 1.9,
+          "wind": 3.9,
           "gusts": 9.7,
-          "wind_dir": "SSO",
+          "wind_dir": "WSW",
           "pressure": 1001.1
         },
         {
@@ -692,9 +692,9 @@
           "humidity": 97,
           "precip": 0.9,
           "precip_prob": 25,
-          "wind": 2.8,
+          "wind": 5.4,
           "gusts": 8.6,
-          "wind_dir": "SSO",
+          "wind_dir": "SO",
           "pressure": 1001.1
         },
         {
@@ -704,9 +704,9 @@
           "humidity": 96,
           "precip": 0.3,
           "precip_prob": 25,
-          "wind": 2.9,
+          "wind": 2.6,
           "gusts": 6.8,
-          "wind_dir": "SSW",
+          "wind_dir": "NW",
           "pressure": 1001.2
         },
         {
@@ -716,9 +716,9 @@
           "humidity": 98,
           "precip": 0.0,
           "precip_prob": 25,
-          "wind": 1.6,
+          "wind": 2.5,
           "gusts": 5.2,
-          "wind_dir": "ONO",
+          "wind_dir": "OSO",
           "pressure": 1001.6
         },
         {
@@ -740,7 +740,7 @@
           "humidity": 95,
           "precip": 0.0,
           "precip_prob": 25,
-          "wind": 3.3,
+          "wind": 4.5,
           "gusts": 11.9,
           "wind_dir": "OSO",
           "pressure": 1001.0
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 15 Min."
+        "text": "Messung vor 25 Min."
       },
       {
         "check": "Temperatur",
