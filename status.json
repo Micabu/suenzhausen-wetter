@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 05:30 Uhr",
-  "timestamp_iso": "2026-12-18T05:30:56.635907",
+  "aktualisiert": "18.12.2026 05:41 Uhr",
+  "timestamp_iso": "2026-12-18T05:41:10.440907",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.6°C erwartet (jetzt -0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3773,14 +3773,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-18T04:00:00+00:00",
-    "temp": 0.3,
-    "taupunkt": -0.6,
+    "zeit": "2026-12-18T04:30:00+00:00",
+    "temp": 0.2,
+    "taupunkt": -0.7,
     "feuchte": 94.0,
-    "druck": 1011.5,
-    "wind": 13.3,
+    "druck": 1011.0,
+    "wind": 13.0,
     "richtung": "O",
-    "boeen": 18.4,
+    "boeen": 19.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
@@ -3805,17 +3805,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.4 °C, gemessen 0.3 °C (Abweichung 0.7 °C)"
+        "text": "Modell -0.4 °C, gemessen 0.2 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1011.8 hPa, gemessen 1011.5 hPa"
+        "text": "Modell 1011.8 hPa, gemessen 1011.0 hPa"
       },
       {
         "check": "Regen",
@@ -3824,7 +3824,7 @@
       }
     ]
   },
-  "besucher": null,
+  "besucher": 25,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
