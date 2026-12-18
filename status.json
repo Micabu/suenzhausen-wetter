@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 17:39 Uhr",
-  "timestamp_iso": "2026-12-18T17:39:20.850450",
+  "aktualisiert": "18.12.2026 17:49 Uhr",
+  "timestamp_iso": "2026-12-18T17:49:31.676071",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.7°C erwartet (jetzt 0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -12,7 +12,7 @@
     "uv": 1.3,
     "wind_kmh": 2.4,
     "wind_dir": "OSO",
-    "verdunstung": 0.3,
+    "verdunstung": 0.2,
     "taupunkt": 0.2,
     "luftfeuchte": 99,
     "regen_prob_3h": 0,
@@ -2811,7 +2811,7 @@
   },
   "spitzenwerte_trichter": {
     "regen_3h_mm": 0.0,
-    "regen_24h_mm": 0.0,
+    "regen_24h_mm": 0.1,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 72,
     "max_boeen_kmh": 15.5
@@ -2942,9 +2942,9 @@
       "ensemble_pct": null
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 17.3,
+      "regen_risiko_prozent": 17.4,
       "regen_3h_mm": 0.0,
-      "regen_24h_mm": 0.0,
+      "regen_24h_mm": 0.1,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 67,
@@ -2990,7 +2990,7 @@
       "wind_kmh": 2.4,
       "wind_dir": "WSW",
       "boeen_jetzt_kmh": 9.7,
-      "cape": 0,
+      "cape": 10,
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
@@ -3066,9 +3066,9 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 15.3,
+      "regen_risiko_prozent": 15.5,
       "regen_3h_mm": 0.0,
-      "regen_24h_mm": 0.0,
+      "regen_24h_mm": 0.1,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 66,
@@ -4068,10 +4068,10 @@
   "live": {
     "rain": 0.0,
     "temp": 0.3,
-    "pressure": 1006.1,
-    "wind": 0.4,
+    "pressure": 1006.2,
+    "wind": 0.8,
     "gusts": 2.9,
-    "press_drop": 0.3
+    "press_drop": 0.2
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4092,7 +4092,7 @@
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 88.0,
-    "sicht_km": 14.1,
+    "sicht_km": 9.8,
     "wetter": "dry"
   },
   "plausi": {
@@ -4112,7 +4112,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 9 Min."
+        "text": "Messung vor 20 Min."
       },
       {
         "check": "Temperatur",
@@ -4326,35 +4326,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:35"
+      "stand": "17:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:35"
+      "stand": "17:45"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:35"
+      "stand": "17:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:35"
+      "stand": "17:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:35"
+      "stand": "17:45"
     }
   },
   "pruefbericht_kurz": {}
