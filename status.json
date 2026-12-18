@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 12:25 Uhr",
-  "timestamp_iso": "2026-12-18T12:25:59.826087",
+  "aktualisiert": "18.12.2026 12:36 Uhr",
+  "timestamp_iso": "2026-12-18T12:36:07.390380",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.0°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3760,9 +3760,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 1.3,
+    "temp": 1.5,
     "pressure": 1006.8,
-    "wind": 10.9,
+    "wind": 10.1,
     "gusts": 19.4,
     "press_drop": 1.8
   },
@@ -3805,7 +3805,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 26 Min."
+        "text": "Messung vor 36 Min."
       },
       {
         "check": "Temperatur",
@@ -3919,7 +3919,18 @@
       "diff_cm": -1.0
     }
   },
-  "nachbar_warnungen": [],
+  "nachbar_warnungen": [
+    "Dachau: FROST",
+    "Dachau: GLÄTTE",
+    "Pfaffenhofen: FROST",
+    "Pfaffenhofen: GLÄTTE",
+    "Erding: FROST",
+    "Erding: GLÄTTE",
+    "Landshut: FROST",
+    "Landshut: GLÄTTE",
+    "München-Nord: FROST",
+    "München-Nord: GLÄTTE"
+  ],
   "lern_log": {
     "info": "Erfolgreich trainiert am 18.12.2026 um 03:00 Uhr.",
     "raw_output": "2178 Tage, 12 kritisch, AUC 0.76 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   10 von 12         2        1625\n    20 %    9 von 12         3        1121\n    30 %    8 von 12         4         712\n    40 %    7 von 12         5         462\n    50 %    6 von 12         6         306\n    60 %    6 von 12         6         191\n    70 %    6 von 12         6         103\n    80 %    6 von 12         6          45\n    90 %    5 von 12         7          12\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\n\n🧠 Stärkste Gewichts-Änderung: 'pressure_drop_3h' (0.18 -> 0.17).\n\n🎛️ KI-Schwellenwerte aktualisiert: Boden 78.8%, Dauerregen 27.6mm, Sturm 60.0/85.0km/h.",
