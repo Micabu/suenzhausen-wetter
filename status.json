@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 10:04 Uhr",
-  "timestamp_iso": "2026-12-18T10:04:23.388068",
+  "aktualisiert": "18.12.2026 10:14 Uhr",
+  "timestamp_iso": "2026-12-18T10:14:31.130156",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.7°C erwartet (jetzt -0.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -3773,19 +3773,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-18T08:30:00+00:00",
-    "temp": -0.2,
-    "taupunkt": -0.8,
+    "zeit": "2026-12-18T09:00:00+00:00",
+    "temp": -0.1,
+    "taupunkt": -0.7,
     "feuchte": 96.0,
     "druck": 1008.8,
-    "wind": 13.3,
-    "richtung": "ONO",
-    "boeen": 19.1,
+    "wind": 13.0,
+    "richtung": "O",
+    "boeen": 18.7,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 16.4,
+    "sicht_km": 15.2,
     "wetter": "dry"
   },
   "plausi": {
@@ -3805,12 +3805,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 34 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.0 °C, gemessen -0.2 °C (Abweichung 0.2 °C)"
+        "text": "Modell -0.0 °C, gemessen -0.1 °C (Abweichung 0.1 °C)"
       },
       {
         "check": "Luftdruck",
@@ -3912,20 +3912,14 @@
       "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 25.0,
+      "cm": 24.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 0.0
     }
   },
-  "nachbar_warnungen": [
-    "Dachau: GLÄTTE",
-    "Pfaffenhofen: GLÄTTE",
-    "Erding: GLÄTTE",
-    "Landshut: GLÄTTE",
-    "Landshut: NEBEL"
-  ],
+  "nachbar_warnungen": [],
   "lern_log": {
     "info": "Erfolgreich trainiert am 18.12.2026 um 03:00 Uhr.",
     "raw_output": "2178 Tage, 12 kritisch, AUC 0.76 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   10 von 12         2        1625\n    20 %    9 von 12         3        1121\n    30 %    8 von 12         4         712\n    40 %    7 von 12         5         462\n    50 %    6 von 12         6         306\n    60 %    6 von 12         6         191\n    70 %    6 von 12         6         103\n    80 %    6 von 12         6          45\n    90 %    5 von 12         7          12\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\n\n🧠 Stärkste Gewichts-Änderung: 'pressure_drop_3h' (0.18 -> 0.17).\n\n🎛️ KI-Schwellenwerte aktualisiert: Boden 78.8%, Dauerregen 27.6mm, Sturm 60.0/85.0km/h.",
