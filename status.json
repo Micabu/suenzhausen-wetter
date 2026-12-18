@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 15:11 Uhr",
-  "timestamp_iso": "2026-12-18T15:11:47.682063",
+  "aktualisiert": "18.12.2026 15:21 Uhr",
+  "timestamp_iso": "2026-12-18T15:21:53.835473",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.9°C erwartet (jetzt 1.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4069,8 +4069,8 @@
     "rain": 0.0,
     "temp": 1.6,
     "pressure": 1006.0,
-    "wind": 4.5,
-    "gusts": 14.8,
+    "wind": 4.0,
+    "gusts": 7.6,
     "press_drop": 0.9
   },
   "station": {
@@ -4112,7 +4112,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 22 Min."
       },
       {
         "check": "Temperatur",
@@ -4205,25 +4205,25 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 43.0,
+      "cm": 42.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": -2.0
     },
     "Amper (Inkofen)": {
       "cm": 75.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 24.0,
+      "cm": 25.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     }
   },
   "nachbar_warnungen": [
