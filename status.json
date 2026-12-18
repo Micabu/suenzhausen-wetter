@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 23:34 Uhr",
-  "timestamp_iso": "2026-12-18T23:34:38.430182",
+  "aktualisiert": "18.12.2026 23:44 Uhr",
+  "timestamp_iso": "2026-12-18T23:44:44.196406",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt -0.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -1678,9 +1678,9 @@
       "treffsicherheit_balken": 2,
       "boeen": 13.0,
       "wind_max": 6.0,
-      "wind_dir": "SO",
+      "wind_dir": "OSO",
       "sonne_std": 0.0,
-      "druck_hpa": 1022.2,
+      "druck_hpa": 1022.0,
       "uv_max": 1.2,
       "verdunstung": 0.3,
       "boden_prozent": 68,
@@ -1891,39 +1891,39 @@
         },
         {
           "time": "17:00",
-          "temp": 2.8,
-          "dew": 1.5,
+          "temp": 2.6,
+          "dew": 1.2,
           "humidity": 91,
           "precip": 0.0,
           "precip_prob": 13,
-          "wind": 3.8,
-          "gusts": 6.7,
-          "wind_dir": "OSO",
-          "pressure": 1024.9
+          "wind": 4.8,
+          "gusts": 8.2,
+          "wind_dir": "ONO",
+          "pressure": 1023.9
         },
         {
           "time": "18:00",
-          "temp": 2.7,
-          "dew": 1.5,
-          "humidity": 92,
+          "temp": 2.1,
+          "dew": 0.8,
+          "humidity": 91,
           "precip": 0.0,
           "precip_prob": 10,
-          "wind": 2.5,
-          "gusts": 5.2,
-          "wind_dir": "SSO",
-          "pressure": 1026.5
+          "wind": 4.9,
+          "gusts": 8.1,
+          "wind_dir": "ONO",
+          "pressure": 1024.5
         },
         {
           "time": "19:00",
-          "temp": 2.9,
-          "dew": 1.7,
+          "temp": 1.8,
+          "dew": 0.6,
           "humidity": 92,
           "precip": 0.0,
           "precip_prob": 8,
-          "wind": 1.5,
-          "gusts": 3.7,
-          "wind_dir": "S",
-          "pressure": 1028.0
+          "wind": 4.7,
+          "gusts": 8.0,
+          "wind_dir": "ONO",
+          "pressure": 1024.9
         },
         {
           "time": "20:00",
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-18T22:00:00+00:00",
-    "temp": -1.4,
-    "taupunkt": -1.6,
+    "zeit": "2026-12-18T22:30:00+00:00",
+    "temp": -1.6,
+    "taupunkt": -1.8,
     "feuchte": 99.0,
-    "druck": 1006.7,
-    "wind": 3.2,
-    "richtung": "N",
-    "boeen": 4.7,
+    "druck": 1006.9,
+    "wind": 2.9,
+    "richtung": "NO",
+    "boeen": 5.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 0.7,
+    "sicht_km": 0.3,
     "wetter": "fog"
   },
   "plausi": {
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 35 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.6 °C, gemessen -1.4 °C (Abweichung 0.8 °C)"
+        "text": "Modell -0.6 °C, gemessen -1.6 °C (Abweichung 1.0 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1006.5 hPa, gemessen 1006.7 hPa"
+        "text": "Modell 1006.5 hPa, gemessen 1006.9 hPa"
       },
       {
         "check": "Regen",
@@ -4332,35 +4332,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     }
   },
   "pruefbericht_kurz": {}
