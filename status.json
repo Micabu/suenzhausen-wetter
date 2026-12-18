@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "18.12.2026 19:21 Uhr",
-  "timestamp_iso": "2026-12-18T19:21:05.802884",
+  "aktualisiert": "18.12.2026 19:31 Uhr",
+  "timestamp_iso": "2026-12-18T19:31:11.609737",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.7°C erwartet (jetzt -0.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4067,11 +4067,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.1,
-    "pressure": 1006.0,
-    "wind": 1.6,
+    "temp": -0.2,
+    "pressure": 1006.2,
+    "wind": 1.5,
     "gusts": 5.0,
-    "press_drop": -0.3
+    "press_drop": -0.5
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4112,7 +4112,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 21 Min."
+        "text": "Messung vor 31 Min."
       },
       {
         "check": "Temperatur",
@@ -4326,35 +4326,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:20"
+      "stand": "19:30"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:20"
+      "stand": "19:30"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:20"
+      "stand": "19:30"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:20"
+      "stand": "19:30"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:20"
+      "stand": "19:30"
     }
   },
   "pruefbericht_kurz": {}
