@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "19.12.2026 08:10 Uhr",
-  "timestamp_iso": "2026-12-19T08:10:27.402735",
+  "aktualisiert": "19.12.2026 08:11 Uhr",
+  "timestamp_iso": "2026-12-19T08:11:18.688013",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.9°C erwartet (jetzt -1.9°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2810,7 +2810,7 @@
     "sturm_prozent": 9,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
-    "waldbrand_prozent": 0
+    "waldbrand_prozent": 20
   },
   "spitzenwerte_trichter": {
     "regen_3h_mm": 0.0,
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 10 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
@@ -4173,7 +4173,7 @@
       11.472
     ]
   },
-  "version": "2.8.1",
+  "version": "2.9.0",
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
@@ -4396,6 +4396,15 @@
       "naechste_120min_mm": 0.0,
       "stand": "08:10"
     }
+  },
+  "sparten_lernen": {
+    "text": null,
+    "stand": null,
+    "korrektur": {},
+    "waldbrand_dwd": null,
+    "waldbrand_ausgleich": 0,
+    "pegel": {},
+    "vorschlaege_offen": 0
   },
   "pruefbericht_kurz": {
     "datum": "2026-12-18",
