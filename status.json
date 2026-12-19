@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "19.12.2026 21:20 Uhr",
-  "timestamp_iso": "2026-12-19T21:20:06.813832",
+  "aktualisiert": "19.12.2026 21:30 Uhr",
+  "timestamp_iso": "2026-12-19T21:30:13.547207",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.0°C erwartet (jetzt 0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.2,
-    "pressure": 1000.3,
-    "wind": 6.2,
+    "temp": 0.3,
+    "pressure": 1000.1,
+    "wind": 6.5,
     "gusts": 10.8,
-    "press_drop": 0.5
+    "press_drop": 0.7
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 20 Min."
+        "text": "Messung vor 30 Min."
       },
       {
         "check": "Temperatur",
@@ -4366,35 +4366,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:15"
+      "stand": "21:30"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:15"
+      "stand": "21:30"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:15"
+      "stand": "21:30"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:15"
+      "stand": "21:30"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:15"
+      "stand": "21:30"
     }
   },
   "sparten_lernen": {
