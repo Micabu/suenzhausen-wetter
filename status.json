@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "19.12.2026 22:25 Uhr",
-  "timestamp_iso": "2026-12-19T22:25:34.266151",
+  "aktualisiert": "19.12.2026 22:35 Uhr",
+  "timestamp_iso": "2026-12-19T22:35:40.811735",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.3°C erwartet (jetzt -0.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.1,
-    "pressure": 999.9,
-    "wind": 6.5,
+    "temp": -0.2,
+    "pressure": 1000.1,
+    "wind": 5.8,
     "gusts": 10.4,
-    "press_drop": 0.6
+    "press_drop": 0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 26 Min."
+        "text": "Messung vor 36 Min."
       },
       {
         "check": "Temperatur",
@@ -4367,35 +4367,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:25"
+      "stand": "22:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:25"
+      "stand": "22:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:25"
+      "stand": "22:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:25"
+      "stand": "22:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:25"
+      "stand": "22:35"
     }
   },
   "sparten_lernen": {
