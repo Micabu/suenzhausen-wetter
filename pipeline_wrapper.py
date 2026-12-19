@@ -65,7 +65,6 @@ try:
         try:
             teile.append(trainiere(name, csv, modell)[0])
         except Exception as e:
-            if name == "Flut": raise
             teile.append(f"{name}: nicht trainiert ({e})\n")
     table_output = "\n".join(teile)
     new_model = json.load(open(MODEL_PATH)) if os.path.exists(MODEL_PATH) else {}

@@ -630,7 +630,7 @@ function punktZeilen(o) {
 function renderInfo(d) {
   const ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {}, st = d.station || {}, tv = d.trichter_vergleich || {}, lv = d.live || {};
   const mos = d.ki_mos || {}, kj = d.ki_justage || {}, sp = d.spitzenwerte_trichter || {}, pg = d.pegel_region || {};
-  const alter = window._ts ? Math.round((Date.now() - window._ts) / 60000) : null;
+  const alter = window._ts > 0 ? Math.round((Date.now() - window._ts) / 60000) : null;
   let h = `<p class="ihint">Alle Werte, die der Wächter bei der letzten Prüfung (${esc(d.aktualisiert || "–")}${alter != null ? `, vor ${alter} Min.` : ""}) von den einzelnen Stationen und Quellen erhalten hat.</p>`;
   h += sec("📡 DWD-Messstation " + esc(st.name || "Weihenstephan"), st.temp != null ? kv([["Temperatur", fmt(st.temp, "°C")], ["Taupunkt", fmt(st.taupunkt, "°C")], ["Luftfeuchte", fmt(st.feuchte, "%")], ["Luftdruck", fmt(st.druck, "hPa")],
     ["Wind", `${fmt(st.wind, "km/h")} ${esc(st.richtung || "")}`], ["Böen", fmt(st.boeen, "km/h")], ["Niederschlag 10 Min.", fmt(st.regen_10min, "mm")], ["Niederschlag 60 Min.", fmt(st.regen_60min, "mm")],
@@ -723,7 +723,8 @@ window.openLiveMap = function () {
 let cBoden, cRegen, cFcDay = null;
 async function lade() {
   const d = saeubern(await (await fetch('status.json?t=' + Date.now())).json());
-  window._ts = d.timestamp_iso ? new Date(d.timestamp_iso).getTime() : Date.now();
+  // v2.9.2 (Testplan M4): ohne gültigen Zeitstempel nie als frisch anzeigen (vorher leere Datei = "Stufe Grün")
+  { const t = d.timestamp_iso ? new Date(d.timestamp_iso).getTime() : NaN; window._ts = isFinite(t) && t > 0 ? t : -1; }
   window._amp = d.ampel;
   $('update-zeit').innerText = d.aktualisiert || "--";
   if (d.ampel === 'ROT' && !d.testmodus && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
@@ -855,8 +856,8 @@ async function lade() {
 function zeitAnzeige() {
   const n = new Date(); $('uhr').innerText = n.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
   if (!window._ts) return;
-  const diff = Math.max(0, Math.round((Date.now() - window._ts) / 60000)), alt = diff > 30, amp = window._amp || "GRUEN";
-  $('alter').innerText = diff < 1 ? "gerade eben" : `vor ${diff} Min.`;
+  const unbek = window._ts < 0, diff = unbek ? 0 : Math.max(0, Math.round((Date.now() - window._ts) / 60000)), alt = unbek || diff > 30, amp = window._amp || "GRUEN";
+  $('alter').innerText = unbek ? "unbekannt" : diff < 1 ? "gerade eben" : `vor ${diff} Min.`;
   const nx = Math.max(0, 10 - (diff % 10));
   $('naechste').innerText = alt ? "überfällig" : `in ca. ${nx} Min.`;
   $('cycle').style.width = alt ? "100%" : `${Math.min(100, (diff % 10) * 10)}%`;

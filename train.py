@@ -3,13 +3,33 @@
 import csv, json, sys
 import numpy as np
  
+# v2.9.2 (Testplan M5/M6): Zeilen mit Lücken, NaN oder unmöglichen Werten überspringen statt abzubrechen
+GRENZEN = {"rain": (0, 300), "soil": (0, 1), "wind": (0, 250), "pressure": (-60, 60), "runoff": (0, 1000), "convective": (0, 10000)}
+
+def _ok(k, v):
+    if not np.isfinite(v):
+        return False
+    for teil, (lo, hi) in GRENZEN.items():
+        if k.startswith(teil):
+            return lo <= v <= hi
+    return abs(v) < 1e6
+
 def load(path):
     with open(path, newline="") as f:
         rows = list(csv.DictReader(f))
     names = [k for k in rows[0] if k not in ("datum", "time", "label")]
-    X = np.array([[float(r[k]) for k in names] for r in rows])
-    y = np.array([float(r["label"]) for r in rows])
-    return names, X, y
+    X, y, weg = [], [], 0
+    for r in rows:
+        try:
+            x, lab = [float(r[k]) for k in names], float(r["label"])
+        except (TypeError, ValueError, KeyError):
+            weg += 1; continue
+        if lab not in (0.0, 1.0) or not all(_ok(k, v) for k, v in zip(names, x)):
+            weg += 1; continue
+        X.append(x); y.append(lab)
+    if weg:
+        print(f"Hinweis: {weg} fehlerhafte Zeile(n) übersprungen", file=sys.stderr)
+    return names, np.array(X, dtype=float).reshape(-1, len(names)), np.array(y, dtype=float)
  
 def fit(X, y, C=0.1, iters=100):
     n, pos = len(y), y.sum()
