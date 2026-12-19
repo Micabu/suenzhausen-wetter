@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gütetest: python evaluate.py daten.csv [Blocklänge in Zeilen, Standard 7]"""
+"""Gütetest: python evaluate.py daten.csv [Blocklänge, Standard 7] [Name, z. B. Sturm]"""
 import sys
 import numpy as np
 from train import load, fit
@@ -21,11 +21,14 @@ def auc(p, y):
     diff = p[y == 1][:, None] - p[y == 0][None, :]
     return (diff > 0).mean() + 0.5 * (diff == 0).mean()
 
-def main(path, block=7):
+def main(path, block=7, name=""):
     _, X, y = load(path)
     pos = int(y.sum())
     p = cross_predict(X, y, int(block))
-    print(f"{len(y)} Tage, {pos} kritisch, AUC {auc(p, y):.2f} (0.5 = Zufall, 1.0 = perfekt)\n")
+    a = auc(p, y)
+    if name:  # Kopfzeile "Sturm: AUC 0.83" für Lern-Log/Lern-Archiv
+        print(f"{name}: AUC {a:.2f} ({pos} kritische Tage)")
+    print(f"{len(y)} Tage, {pos} kritisch, AUC {a:.2f} (0.5 = Zufall, 1.0 = perfekt)\n")
     print("Schwelle  erkannt     verpasst  Fehlalarme")
     for t in range(10, 100, 10):
         alarm = p >= t / 100
@@ -34,6 +37,7 @@ def main(path, block=7):
         print(f"{t:>6} %  {hit:>3} von {pos:<3} {pos - hit:>8}  {false:>10}")
     if pos < 20:
         print(f"\nAchtung: Nur {pos} kritische Tage, die Zahlen sind sehr unsicher.")
+    return a, pos
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
