@@ -726,11 +726,11 @@ async function lade() {
   window._ts = d.timestamp_iso ? new Date(d.timestamp_iso).getTime() : Date.now();
   window._amp = d.ampel;
   $('update-zeit').innerText = d.aktualisiert || "--";
-  if (d.ampel === 'ROT' && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
+  if (d.ampel === 'ROT' && !d.testmodus && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
   if (d.ampel !== 'ROT') window._alarmPlayed = false;
   const sp = d.spitzenwerte_trichter || {}, ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {};
   $('status-titel').dataset.t = d.titel || "";
-  $('amp-satz').innerText = (TUN[d.ampel] || '') + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
+  $('amp-satz').innerText = (d.testmodus ? 'TESTBETRIEB, keine echte Warnung. ' : '') + (TUN[d.ampel] || '') + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
   $('readouts').innerHTML = [["Regen 3 Std.", sp.regen_3h_mm ?? "--", "mm"], ["Boden", sp.bodensaettigung_prozent ?? "--", "%"], ["Böen", sp.max_boeen_kmh ?? "--", "km/h"], ["Temperatur", ag.temp ?? "--", "°C"]]
     .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
   const lv = d.live || {};
@@ -746,7 +746,9 @@ async function lade() {
 
   /* Hinweise */
   const thBox = $('test-hinweis-box');
-  thBox.style.display = d.test_hinweis ? 'flex' : 'none'; thBox.innerText = d.test_hinweis || '';
+  /* v2.9.1 Testmodus: deutlicher Hinweis, kein Alarmton */
+  const thTxt = [d.testmodus ? '🧪 TESTBETRIEB: Der Wächter wird gerade geprüft. Angezeigte Warnungen sind ein Funktionstest, keine echte Gefahr.' : '', d.test_hinweis || ''].filter(Boolean).join(' ');
+  thBox.style.display = thTxt ? 'flex' : 'none'; thBox.innerText = thTxt;
   const cls = d.ampel === 'ROT' ? 'al-r' : (d.ampel === 'ORANGE' ? 'al-o' : 'al-y');
   let al = (d.spezial_warnung && d.spezial_warnung !== d.ki_begruendung) ? `<div class="alert ${cls}">${ICO.warn}<div>${esc(d.spezial_warnung)}</div></div>` : '';
   if (ag.frost) al += `<div class="alert al-b">${ICO.frost}<div><b>Frostwarnung:</b> Tiefstwert bis ${esc(ag.temp_min)} °C erwartet.</div></div>`;
