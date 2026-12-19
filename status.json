@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "19.12.2026 04:38 Uhr",
-  "timestamp_iso": "2026-12-19T04:38:02.263710",
+  "aktualisiert": "19.12.2026 04:48 Uhr",
+  "timestamp_iso": "2026-12-19T04:48:08.220500",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt -1.8°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -1.8,
-    "pressure": 1005.3,
-    "wind": 4.3,
+    "temp": -1.9,
+    "pressure": 1005.0,
+    "wind": 4.7,
     "gusts": 7.6,
-    "press_drop": 1.3
+    "press_drop": 1.6
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4095,7 +4095,7 @@
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 4.7,
+    "sicht_km": 0.2,
     "wetter": "fog"
   },
   "plausi": {
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 8 Min."
+        "text": "Messung vor 18 Min."
       },
       {
         "check": "Temperatur",
@@ -4366,35 +4366,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:35"
+      "stand": "04:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:35"
+      "stand": "04:45"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:35"
+      "stand": "04:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:35"
+      "stand": "04:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:35"
+      "stand": "04:45"
     }
   },
   "pruefbericht_kurz": {}
