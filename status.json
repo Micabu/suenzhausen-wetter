@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "19.12.2026 18:37 Uhr",
-  "timestamp_iso": "2026-12-19T18:37:54.087265",
+  "aktualisiert": "19.12.2026 18:47 Uhr",
+  "timestamp_iso": "2026-12-19T18:47:59.666533",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis 0.1°C erwartet (jetzt 1.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.8,
-    "pressure": 1000.8,
-    "wind": 4.3,
+    "temp": 0.6,
+    "pressure": 1000.6,
+    "wind": 4.8,
     "gusts": 10.4,
-    "press_drop": -0.6
+    "press_drop": -0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-19T17:00:00+00:00",
-    "temp": 1.9,
-    "taupunkt": 1.1,
+    "zeit": "2026-12-19T17:30:00+00:00",
+    "temp": 1.4,
+    "taupunkt": 0.6,
     "feuchte": 95.0,
-    "druck": 1000.9,
-    "wind": 5.4,
-    "richtung": "SO",
-    "boeen": 6.8,
+    "druck": 1001.1,
+    "wind": 5.0,
+    "richtung": "O",
+    "boeen": 5.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 14.0,
+    "sicht_km": 11.4,
     "wetter": "dry"
   },
   "plausi": {
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 38 Min."
+        "text": "Messung vor 18 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 1.1 °C, gemessen 1.9 °C (Abweichung 0.8 °C)"
+        "text": "Modell 1.1 °C, gemessen 1.4 °C (Abweichung 0.3 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1001.0 hPa, gemessen 1000.9 hPa"
+        "text": "Modell 1001.0 hPa, gemessen 1001.1 hPa"
       },
       {
         "check": "Regen",
@@ -4134,7 +4134,7 @@
       }
     ]
   },
-  "besucher": 28,
+  "besucher": null,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
@@ -4366,35 +4366,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:35"
+      "stand": "18:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:35"
+      "stand": "18:45"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:35"
+      "stand": "18:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:35"
+      "stand": "18:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:35"
+      "stand": "18:45"
     }
   },
   "sparten_lernen": {
