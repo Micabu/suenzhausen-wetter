@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "19.12.2026 23:22 Uhr",
-  "timestamp_iso": "2026-12-19T23:22:30.358035",
+  "aktualisiert": "19.12.2026 23:32 Uhr",
+  "timestamp_iso": "2026-12-19T23:32:35.292137",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt -0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -1891,39 +1891,39 @@
         },
         {
           "time": "17:00",
-          "temp": 6.8,
-          "dew": 1.0,
-          "humidity": 67,
+          "temp": 7.4,
+          "dew": 1.2,
+          "humidity": 65,
           "precip": 0.0,
           "precip_prob": 18,
-          "wind": 9.2,
-          "gusts": 23.5,
+          "wind": 11.7,
+          "gusts": 28.0,
           "wind_dir": "WSW",
-          "pressure": 1032.6
+          "pressure": 1032.4
         },
         {
           "time": "18:00",
-          "temp": 4.9,
-          "dew": 0.2,
-          "humidity": 72,
+          "temp": 6.4,
+          "dew": 1.0,
+          "humidity": 68,
           "precip": 0.0,
           "precip_prob": 17,
-          "wind": 8.0,
-          "gusts": 18.2,
-          "wind_dir": "SW",
-          "pressure": 1033.0
+          "wind": 12.8,
+          "gusts": 27.2,
+          "wind_dir": "WSW",
+          "pressure": 1032.4
         },
         {
           "time": "19:00",
-          "temp": 3.1,
-          "dew": -0.9,
-          "humidity": 75,
+          "temp": 5.8,
+          "dew": 0.7,
+          "humidity": 70,
           "precip": 0.0,
           "precip_prob": 15,
-          "wind": 6.8,
-          "gusts": 12.9,
-          "wind_dir": "SSW",
-          "pressure": 1033.6
+          "wind": 13.5,
+          "gusts": 26.4,
+          "wind_dir": "WSW",
+          "pressure": 1032.4
         },
         {
           "time": "20:00",
@@ -4071,10 +4071,10 @@
   "live": {
     "rain": 0.0,
     "temp": -0.1,
-    "pressure": 1000.2,
-    "wind": 5.5,
+    "pressure": 1000.0,
+    "wind": 6.2,
     "gusts": 10.8,
-    "press_drop": -0.2
+    "press_drop": 0.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 23 Min."
+        "text": "Messung vor 33 Min."
       },
       {
         "check": "Temperatur",
@@ -4367,35 +4367,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:20"
+      "stand": "23:30"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:20"
+      "stand": "23:30"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:20"
+      "stand": "23:30"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:20"
+      "stand": "23:30"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:20"
+      "stand": "23:30"
     }
   },
   "sparten_lernen": {
