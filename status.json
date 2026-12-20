@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "20.12.2026 15:12 Uhr",
-  "timestamp_iso": "2026-12-20T15:12:36.649028",
+  "aktualisiert": "20.12.2026 15:18 Uhr",
+  "timestamp_iso": "2026-12-20T15:18:51.131379",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt 3.7°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.1,
-    "temp": 3.7,
-    "pressure": 1000.0,
-    "wind": 3.1,
-    "gusts": 9.4,
-    "press_drop": -0.5
+    "temp": 3.8,
+    "pressure": 1000.1,
+    "wind": 2.3,
+    "gusts": 8.3,
+    "press_drop": -0.6
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 13 Min."
+        "text": "Messung vor 19 Min."
       },
       {
         "check": "Temperatur",
@@ -4134,7 +4134,7 @@
       }
     ]
   },
-  "besucher": 29,
+  "besucher": null,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
@@ -4401,35 +4401,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:10"
+      "stand": "15:15"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:10"
+      "stand": "15:15"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:10"
+      "stand": "15:15"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:10"
+      "stand": "15:15"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:10"
+      "stand": "15:15"
     }
   },
   "sparten_lernen": {
