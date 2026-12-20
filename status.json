@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "20.12.2026 07:39 Uhr",
-  "timestamp_iso": "2026-12-20T07:39:17.769201",
+  "aktualisiert": "20.12.2026 07:46 Uhr",
+  "timestamp_iso": "2026-12-20T07:46:13.467608",
   "ampel": "GELB",
-  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "titel": "TESTBETRIEB – KI-VORALARM / AUFMERKSAMKEIT",
+  "ki_begruendung": "TEST, keine echte Warnung: Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "spezial_warnung": "TEST, keine echte Warnung: Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
     "temp": 0.1,
     "temp_min": -0.3,
@@ -3104,6 +3104,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797749172.3808055,
+        "zeit": "20.12.2026 07:46 Uhr",
+        "ampel": "GELB",
+        "titel": "TESTBETRIEB – KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "TEST, keine echte Warnung: Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "TEST, keine echte Warnung: Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 70% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.1 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (24.8 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 70,
+          "regen_1h": 0.0,
+          "regen_3h": 0.1,
+          "boeen": 24.8,
+          "temp": 0.1,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797746910.5905983,
         "zeit": "20.12.2026 07:08 Uhr",
         "ampel": "GELB",
@@ -3118,9 +3136,7 @@
           "temp": 0.1,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797746298.6700487,
         "zeit": "20.12.2026 06:58 Uhr",
@@ -4048,33 +4064,17 @@
           "temp": -0.0,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797616233.5801814,
-        "zeit": "18.12.2026 18:50 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Tiefstwert bis -1.7°C erwartet (jetzt 0.3°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Tiefstwert bis -1.7°C erwartet (jetzt 0.3°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 71% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.6 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 71,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.6,
-          "temp": 0.3,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "",
   "live": {
     "rain": 0.0,
-    "temp": 0.7,
-    "pressure": 998.8,
-    "wind": 13.0,
+    "temp": 1.0,
+    "pressure": 998.7,
+    "wind": 11.5,
     "gusts": 24.8,
-    "press_drop": -2.2
+    "press_drop": -2.1
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-20T06:00:00+00:00",
-    "temp": 0.2,
-    "taupunkt": -0.2,
-    "feuchte": 97.0,
-    "druck": 997.4,
-    "wind": 9.7,
+    "zeit": "2026-12-20T06:30:00+00:00",
+    "temp": -0.1,
+    "taupunkt": -0.3,
+    "feuchte": 98.0,
+    "druck": 998.1,
+    "wind": 5.8,
     "richtung": "SW",
-    "boeen": 12.6,
+    "boeen": 9.0,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 88.0,
-    "sicht_km": 8.6,
+    "wolken": 100.0,
+    "sicht_km": 4.2,
     "wetter": "dry"
   },
   "plausi": {
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 39 Min."
+        "text": "Messung vor 16 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 0.1 °C, gemessen 0.2 °C (Abweichung 0.1 °C)"
+        "text": "Modell 0.1 °C, gemessen -0.1 °C (Abweichung 0.2 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 998.7 hPa, gemessen 997.4 hPa"
+        "text": "Modell 998.7 hPa, gemessen 998.1 hPa"
       },
       {
         "check": "Regen",
@@ -4174,7 +4174,7 @@
     ]
   },
   "version": "2.9.2",
-  "testmodus": false,
+  "testmodus": true,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
@@ -4403,35 +4403,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:35"
+      "stand": "07:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:35"
+      "stand": "07:45"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:35"
+      "stand": "07:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:35"
+      "stand": "07:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:35"
+      "stand": "07:45"
     }
   },
   "sparten_lernen": {
