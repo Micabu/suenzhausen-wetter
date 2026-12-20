@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "20.12.2026 15:02 Uhr",
-  "timestamp_iso": "2026-12-20T15:02:27.313166",
+  "aktualisiert": "20.12.2026 15:12 Uhr",
+  "timestamp_iso": "2026-12-20T15:12:36.649028",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt 3.7°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-20T13:30:00+00:00",
-    "temp": 3.4,
+    "zeit": "2026-12-20T14:00:00+00:00",
+    "temp": 3.8,
     "taupunkt": 3.4,
-    "feuchte": 100.0,
-    "druck": 999.7,
+    "feuchte": 98.0,
+    "druck": 999.8,
     "wind": 5.0,
-    "richtung": "SSO",
-    "boeen": 10.1,
+    "richtung": "WSW",
+    "boeen": 8.3,
     "regen_10min": 0.0,
-    "regen_60min": 0.6,
+    "regen_60min": 0.1,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 14.5,
+    "sicht_km": 14.3,
     "wetter": "rain"
   },
   "plausi": {
@@ -4115,22 +4115,22 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.7 °C, gemessen 3.4 °C (Abweichung 0.3 °C)"
+        "text": "Modell 3.7 °C, gemessen 3.8 °C (Abweichung 0.1 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1000.0 hPa, gemessen 999.7 hPa"
+        "text": "Modell 1000.0 hPa, gemessen 999.8 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.6 mm/h passt zu Modell/Radar (0.9 mm/h)"
+        "text": "Messung 0.1 mm/h passt zu Modell/Radar (0.9 mm/h)"
       }
     ]
   },
@@ -4209,7 +4209,7 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 42.0,
+      "cm": 41.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
@@ -4227,7 +4227,7 @@
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     }
   },
   "nachbar_warnungen": [
@@ -4401,35 +4401,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     }
   },
   "sparten_lernen": {
