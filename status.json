@@ -1,11 +1,11 @@
 {
   "aktualisiert": "20.12.2026 08:05 Uhr",
-  "timestamp_iso": "2026-12-20T08:05:06.403307",
+  "timestamp_iso": "2026-12-20T08:05:46.895554",
   "ampel": "GELB",
-  "titel": "TESTBETRIEB – KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "TEST, keine echte Warnung: Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+  "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "TEST, keine echte Warnung: Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "spezial_warnung": "Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
     "temp": 1.2,
     "temp_min": -0.8,
@@ -3104,6 +3104,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797750346.7796338,
+        "zeit": "20.12.2026 08:05 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Tiefstwert bis -0.9°C erwartet (jetzt 1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 70% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.1 mm, Front 6h: 0.6 mm) und bleibt unkritisch. Spürbarer Wind (23.4 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 70,
+          "regen_1h": 0.0,
+          "regen_3h": 0.1,
+          "boeen": 23.4,
+          "temp": 1.2,
+          "front_6h": 0.6
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797750193.3236778,
         "zeit": "20.12.2026 08:03 Uhr",
         "ampel": "GELB",
@@ -3118,9 +3136,7 @@
           "temp": 1.2,
           "front_6h": 0.6
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797749896.0454838,
         "zeit": "20.12.2026 07:58 Uhr",
@@ -4048,22 +4064,6 @@
           "temp": -0.5,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797620490.4217467,
-        "zeit": "18.12.2026 20:01 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt -0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt -0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 73% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (7.2 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 73,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 7.2,
-          "temp": -0.4,
-          "front_6h": 0.0
-        }
       }
     ]
   },
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 5 Min."
+        "text": "Messung vor 6 Min."
       },
       {
         "check": "Temperatur",
@@ -4174,7 +4174,7 @@
     ]
   },
   "version": "2.9.2",
-  "testmodus": true,
+  "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
