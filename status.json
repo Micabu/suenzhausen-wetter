@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "20.12.2026 18:44 Uhr",
-  "timestamp_iso": "2026-12-20T18:44:54.263659",
+  "aktualisiert": "20.12.2026 18:55 Uhr",
+  "timestamp_iso": "2026-12-20T18:55:01.468537",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.8°C erwartet (jetzt 4.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4069,12 +4069,12 @@
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.0,
-    "temp": 4.4,
-    "pressure": 1001.6,
-    "wind": 7.3,
+    "rain": 0.1,
+    "temp": 4.3,
+    "pressure": 1001.7,
+    "wind": 6.5,
     "gusts": 16.2,
-    "press_drop": -2.0
+    "press_drop": -2.1
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 15 Min."
+        "text": "Messung vor 25 Min."
       },
       {
         "check": "Temperatur",
@@ -4401,35 +4401,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:40"
+      "stand": "18:50"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:40"
+      "stand": "18:50"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:40"
+      "stand": "18:50"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:40"
+      "stand": "18:50"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:40"
+      "stand": "18:50"
     }
   },
   "sparten_lernen": {
