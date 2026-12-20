@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "20.12.2026 04:15 Uhr",
-  "timestamp_iso": "2026-12-20T04:15:19.745534",
+  "aktualisiert": "20.12.2026 04:25 Uhr",
+  "timestamp_iso": "2026-12-20T04:25:27.333003",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -2.2°C erwartet (jetzt -1.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 15 Min."
+        "text": "Messung vor 25 Min."
       },
       {
         "check": "Temperatur",
@@ -4238,7 +4238,6 @@
     "Erding: GLÄTTE",
     "Landshut: FROST",
     "Landshut: GLÄTTE",
-    "Landshut: NEBEL",
     "München-Nord: FROST",
     "München-Nord: GLÄTTE"
   ],
@@ -4403,35 +4402,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:15"
+      "stand": "04:25"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:15"
+      "stand": "04:25"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:15"
+      "stand": "04:25"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:15"
+      "stand": "04:25"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:15"
+      "stand": "04:25"
     }
   },
   "sparten_lernen": {
