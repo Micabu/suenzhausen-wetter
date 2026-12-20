@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "20.12.2026 13:00 Uhr",
-  "timestamp_iso": "2026-12-20T13:00:34.946424",
+  "aktualisiert": "20.12.2026 13:10 Uhr",
+  "timestamp_iso": "2026-12-20T13:10:47.735414",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 3.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -129,7 +129,7 @@
       "druck_hpa": 1029.4,
       "uv_max": 1.2,
       "verdunstung": 1.0,
-      "boden_prozent": 76
+      "boden_prozent": 74
     }
   ],
   "forecast_7d": [
@@ -1376,7 +1376,7 @@
       "druck_hpa": 1029.4,
       "uv_max": 1.2,
       "verdunstung": 1.0,
-      "boden_prozent": 76,
+      "boden_prozent": 74,
       "hourly": [
         {
           "time": "00:00",
@@ -1683,7 +1683,7 @@
       "druck_hpa": 1030.0,
       "uv_max": 0.5,
       "verdunstung": 0.5,
-      "boden_prozent": 80,
+      "boden_prozent": 83,
       "hourly": [
         {
           "time": "00:00",
@@ -4083,20 +4083,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-20T11:30:00+00:00",
-    "temp": 2.4,
-    "taupunkt": 1.8,
-    "feuchte": 96.0,
-    "druck": 999.7,
-    "wind": 2.5,
-    "richtung": "SSO",
-    "boeen": 4.3,
+    "zeit": "2026-12-20T12:00:00+00:00",
+    "temp": 2.5,
+    "taupunkt": 2.0,
+    "feuchte": 97.0,
+    "druck": 999.6,
+    "wind": 2.2,
+    "richtung": "SO",
+    "boeen": 4.7,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 100.0,
-    "sicht_km": 8.1,
-    "wetter": "dry"
+    "wolken": 88.0,
+    "sicht_km": 7.2,
+    "wetter": "rain"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.0 °C, gemessen 2.4 °C (Abweichung 0.6 °C)"
+        "text": "Modell 3.0 °C, gemessen 2.5 °C (Abweichung 0.5 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 999.8 hPa, gemessen 999.7 hPa"
+        "text": "Modell 999.8 hPa, gemessen 999.6 hPa"
       },
       {
         "check": "Regen",
@@ -4209,25 +4209,25 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 40.0,
+      "cm": 42.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 0.0
     },
     "Amper (Inkofen)": {
-      "cm": 71.0,
+      "cm": 68.0,
       "min_cm": 50,
       "max_cm": 220,
-      "trend": "stabil",
-      "diff_cm": 0.0
+      "trend": "fallend",
+      "diff_cm": -3.0
     },
     "Isar (Freising)": {
       "cm": 23.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": -1.0
     }
   },
   "nachbar_warnungen": [
@@ -4401,35 +4401,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     }
   },
   "sparten_lernen": {
