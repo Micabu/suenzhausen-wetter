@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "20.12.2026 07:08 Uhr",
-  "timestamp_iso": "2026-12-20T07:08:31.705864",
+  "aktualisiert": "20.12.2026 07:18 Uhr",
+  "timestamp_iso": "2026-12-20T07:18:37.697305",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 0.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "",
   "live": {
     "rain": 0.0,
-    "temp": 0.1,
-    "pressure": 998.7,
-    "wind": 14.6,
-    "gusts": 23.0,
-    "press_drop": -2.1
+    "temp": 0.4,
+    "pressure": 998.8,
+    "wind": 14.5,
+    "gusts": 24.8,
+    "press_drop": -2.2
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 9 Min."
+        "text": "Messung vor 19 Min."
       },
       {
         "check": "Temperatur",
@@ -4403,35 +4403,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:05"
+      "stand": "07:15"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:05"
+      "stand": "07:15"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:05"
+      "stand": "07:15"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:05"
+      "stand": "07:15"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:05"
+      "stand": "07:15"
     }
   },
   "sparten_lernen": {
