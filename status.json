@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "21.12.2026 06:25 Uhr",
-  "timestamp_iso": "2026-12-21T06:25:02.839151",
+  "aktualisiert": "21.12.2026 06:35 Uhr",
+  "timestamp_iso": "2026-12-21T06:35:08.487520",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -9,7 +9,7 @@
   "agrar": {
     "temp": -0.5,
     "temp_min": -1.5,
-    "uv": 0.8,
+    "uv": 0.9,
     "wind_kmh": 0.4,
     "wind_dir": "O",
     "verdunstung": 0.3,
@@ -30,7 +30,7 @@
     },
     "uv": {
       "stufe": "GRUEN",
-      "text": "UV 0.8 · Niedrig (0-2)"
+      "text": "UV 0.9 · Niedrig (0-2)"
     },
     "waldbrand": {
       "stufe": "GRUEN",
@@ -59,7 +59,7 @@
       "wind_dir": "SSW",
       "sonne_std": 1.6,
       "druck_hpa": 1008.6,
-      "uv_max": 0.8,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 78
     },
@@ -85,7 +85,7 @@
       "datum_iso": "2026-12-23",
       "t_min": -0.0,
       "t_max": 4.4,
-      "regen_ki": 0.6,
+      "regen_ki": 0.5,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 35.0,
@@ -119,15 +119,15 @@
       "datum_iso": "2026-12-25",
       "t_min": 1.9,
       "t_max": 4.9,
-      "regen_ki": 6.7,
-      "konfidenz": "Mittel",
-      "treffsicherheit_balken": 3,
+      "regen_ki": 6.0,
+      "konfidenz": "Unsicher",
+      "treffsicherheit_balken": 2,
       "boeen": 33.0,
       "wind_max": 16.0,
       "wind_dir": "WNW",
       "sonne_std": 0.0,
       "druck_hpa": 1028.8,
-      "uv_max": 0.2,
+      "uv_max": 1.2,
       "verdunstung": 0.2,
       "boden_prozent": 88
     }
@@ -146,7 +146,7 @@
       "wind_dir": "SSW",
       "sonne_std": 1.6,
       "druck_hpa": 1008.6,
-      "uv_max": 0.8,
+      "uv_max": 0.9,
       "verdunstung": 0.3,
       "boden_prozent": 78,
       "hourly": [
@@ -752,7 +752,7 @@
       "datum_iso": "2026-12-23",
       "t_min": -0.0,
       "t_max": 4.4,
-      "regen_ki": 0.6,
+      "regen_ki": 0.5,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 35.0,
@@ -1366,15 +1366,15 @@
       "datum_iso": "2026-12-25",
       "t_min": 1.9,
       "t_max": 4.9,
-      "regen_ki": 6.7,
-      "konfidenz": "Mittel",
-      "treffsicherheit_balken": 3,
+      "regen_ki": 6.0,
+      "konfidenz": "Unsicher",
+      "treffsicherheit_balken": 2,
       "boeen": 33.0,
       "wind_max": 16.0,
       "wind_dir": "WNW",
       "sonne_std": 0.0,
       "druck_hpa": 1028.8,
-      "uv_max": 0.2,
+      "uv_max": 1.2,
       "verdunstung": 0.2,
       "boden_prozent": 88,
       "hourly": [
@@ -1980,7 +1980,7 @@
       "datum_iso": "2026-12-27",
       "t_min": 1.9,
       "t_max": 7.9,
-      "regen_ki": 3.6,
+      "regen_ki": 3.5,
       "konfidenz": "Mittel",
       "treffsicherheit_balken": 2,
       "boeen": 30.0,
@@ -1988,7 +1988,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1026.2,
-      "uv_max": 0.2,
+      "uv_max": 0.7,
       "verdunstung": 0.3,
       "boden_prozent": 82,
       "hourly": [
@@ -4070,9 +4070,9 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.5,
+    "temp": -0.4,
     "pressure": 1008.7,
-    "wind": 0.5,
+    "wind": 1.6,
     "gusts": 5.0,
     "press_drop": -1.2
   },
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 25 Min."
+        "text": "Messung vor 35 Min."
       },
       {
         "check": "Temperatur",
@@ -4446,35 +4446,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:20"
+      "stand": "06:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:20"
+      "stand": "06:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:20"
+      "stand": "06:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:20"
+      "stand": "06:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:20"
+      "stand": "06:35"
     }
   },
   "sparten_lernen": {
