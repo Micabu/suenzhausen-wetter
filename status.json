@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "21.12.2026 13:49 Uhr",
-  "timestamp_iso": "2026-12-21T13:49:53.761609",
+  "aktualisiert": "21.12.2026 14:00 Uhr",
+  "timestamp_iso": "2026-12-21T14:00:05.901627",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 77% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 19.1km/h.",
@@ -2548,8 +2548,8 @@
         0.0,
         0.0,
         0.0,
-        0.0,
         0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2750,7 +2750,6 @@
         72
       ],
       "Fern SO (Moosburg)": [
-        78,
         77,
         77,
         77,
@@ -2768,6 +2767,7 @@
         73,
         73,
         73,
+        72,
         72,
         72,
         72,
@@ -2777,7 +2777,6 @@
       ],
       "Fern SW (Petershausen)": [
         77,
-        77,
         76,
         76,
         76,
@@ -2797,6 +2796,7 @@
         72,
         72,
         72,
+        71,
         71,
         71,
         71
@@ -2809,7 +2809,7 @@
     "regen_prozent": 25.7,
     "sturm_prozent": 20,
     "hagel_prozent": 0,
-    "blitz_gewitter_prozent": 0,
+    "blitz_gewitter_prozent": 1,
     "waldbrand_prozent": 20
   },
   "spitzenwerte_trichter": {
@@ -3038,9 +3038,9 @@
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 22.3,
+      "regen_risiko_prozent": 22.0,
       "regen_3h_mm": 0.0,
-      "regen_24h_mm": 4.4,
+      "regen_24h_mm": 3.4,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 74,
@@ -3048,15 +3048,15 @@
       "lat": 48.468,
       "lon": 11.935,
       "quelle": "Open-Meteo",
-      "temp_c": 4.0,
-      "taupunkt_c": 3.3,
-      "luftfeuchte_pct": 95.0,
+      "temp_c": 4.9,
+      "taupunkt_c": 4.0,
+      "luftfeuchte_pct": 94.0,
       "druck_hpa": 1008.7,
-      "wind_kmh": 4.2,
-      "wind_dir": "SSO",
-      "boeen_jetzt_kmh": 7.9,
+      "wind_kmh": 2.9,
+      "wind_dir": "S",
+      "boeen_jetzt_kmh": 8.3,
       "cape": 0,
-      "regen_prob_pct": 3,
+      "regen_prob_pct": 5,
       "uv": 0.7,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 69,
@@ -3069,26 +3069,26 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 21.3,
+      "regen_risiko_prozent": 20.6,
       "regen_3h_mm": 0.0,
-      "regen_24h_mm": 2.3,
+      "regen_24h_mm": 1.8,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 73,
       "boeen_kmh": 19.1,
       "lat": 48.41,
       "lon": 11.472,
       "quelle": "Open-Meteo",
-      "temp_c": 5.9,
-      "taupunkt_c": 4.6,
-      "luftfeuchte_pct": 91.0,
-      "druck_hpa": 1007.9,
-      "wind_kmh": 6.6,
-      "wind_dir": "SSW",
-      "boeen_jetzt_kmh": 13.0,
-      "cape": 0,
+      "temp_c": 6.4,
+      "taupunkt_c": 4.3,
+      "luftfeuchte_pct": 86.0,
+      "druck_hpa": 1008.1,
+      "wind_kmh": 10.5,
+      "wind_dir": "WSW",
+      "boeen_jetzt_kmh": 19.1,
+      "cape": 10,
       "regen_prob_pct": 0,
-      "uv": 1.0,
+      "uv": 0.8,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 67,
       "radar_mm_h": null,
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 20 Min."
+        "text": "Messung vor 30 Min."
       },
       {
         "check": "Temperatur",
@@ -4442,35 +4442,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     }
   },
   "sparten_lernen": {
