@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "21.12.2026 01:00 Uhr",
-  "timestamp_iso": "2026-12-21T01:00:30.530239",
+  "aktualisiert": "21.12.2026 01:10 Uhr",
+  "timestamp_iso": "2026-12-21T01:10:37.857306",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.3°C erwartet (jetzt 1.3°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2842,7 +2842,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 72,
+      "boden_tief_pct": 71,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -2904,7 +2904,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 71,
+      "boden_tief_pct": 70,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -2935,7 +2935,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 72,
+      "boden_tief_pct": 71,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -2966,7 +2966,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 72,
+      "boden_tief_pct": 71,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-20T23:30:00+00:00",
-    "temp": 0.5,
-    "taupunkt": 0.5,
-    "feuchte": 100.0,
-    "druck": 1005.7,
-    "wind": 3.2,
+    "zeit": "2026-12-21T00:00:00+00:00",
+    "temp": 0.3,
+    "taupunkt": 0.1,
+    "feuchte": 98.0,
+    "druck": 1005.8,
+    "wind": 4.7,
     "richtung": "W",
-    "boeen": 5.0,
+    "boeen": 7.9,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 75.0,
-    "sicht_km": 2.8,
+    "wolken": 63.0,
+    "sicht_km": 1.6,
     "wetter": "dry"
   },
   "plausi": {
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 1.3 °C, gemessen 0.5 °C (Abweichung 0.8 °C)"
+        "text": "Modell 1.3 °C, gemessen 0.3 °C (Abweichung 1.0 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1005.0 hPa, gemessen 1005.7 hPa"
+        "text": "Modell 1005.0 hPa, gemessen 1005.8 hPa"
       },
       {
         "check": "Regen",
@@ -4439,35 +4439,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     }
   },
   "sparten_lernen": {
