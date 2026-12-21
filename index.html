@@ -40,8 +40,10 @@ h2,h3{font-family:var(--head);margin:0;letter-spacing:-.01em}
 .pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 Inter,sans-serif;padding:7px 11px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#cfe0f5;white-space:nowrap}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:blink 2s infinite}
-.pill.off .dot{background:var(--r);box-shadow:0 0 10px var(--r)}
-.pill.off{color:#fca5a5;border-color:rgba(239,68,68,.45)}
+/* Offline: Punkt + Text + Rahmen blinken gemeinsam rot */
+.pill.off{color:#ff8a8a;font-weight:700;border-color:var(--r);background:rgba(239,68,68,.22);box-shadow:0 0 18px -2px rgba(239,68,68,.75);animation:offline 1.2s ease-in-out infinite}
+.pill.off .dot{background:var(--r);box-shadow:0 0 10px var(--r);animation:none}
+@keyframes offline{0%,45%,100%{opacity:1}65%,80%{opacity:.12}}
 #uhr{font-family:var(--mono)}
 @keyframes blink{50%{opacity:.35}}
 /* Panels */
@@ -89,6 +91,10 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .lamp{display:inline-flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
 .lamp i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
 .GRUEN .lamp .lg{background:var(--g);box-shadow:0 0 8px var(--g)}.GELB .lamp .ly{background:var(--y);box-shadow:0 0 8px var(--y)}.ROT .lamp .lr{background:var(--r);box-shadow:0 0 8px var(--r)}
+/* Veraltete Daten: auch die kleine Ampel grau, alte Handlungshinweise und Werte nicht mehr als aktuell zeigen */
+#ampel-card.STALE .lamp i{background:rgba(255,255,255,.14);box-shadow:none}
+#ampel-card.STALE #amp-satz{display:none}#ampel-card.STALE :is(.readouts,#alerts-box){opacity:.45;filter:grayscale(1)}
+#ampel-card.STALE .cycle i{background:#7c8796;box-shadow:none}
 #status-titel{font:700 clamp(28px,4.6vw,46px)/1.04 var(--head);margin:8px 0 10px;letter-spacing:-.02em}
 #amp-satz{font-size:clamp(16px,1.8vw,18px);line-height:1.5;margin:0;color:#dbe6f5;max-width:44em}
 .stand{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
@@ -103,7 +109,11 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .ro b small{font-size:13px;color:var(--mute);font-weight:500;margin-left:2px}
 @media(max-width:560px){.readouts{grid-template-columns:repeat(2,minmax(0,1fr))}.ampel-in{grid-template-columns:minmax(0,1fr)}.orb{margin-inline:auto}}
 .konsens{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(34,211,238,.06);border:1px solid rgba(34,211,238,.2);font-size:14px;color:#cdeff7}
-.mdots{display:flex;gap:6px}.mdots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--cy);background:transparent}.mdots i.on{background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.konsens #modell-badge{flex:1;min-width:min(220px,100%)}
+/* Ein Punkt je Wettermodell: grün = einig, gelb (!) = weicht ab, rot (×) = Ausfall/weicht stark ab, grau = keine aktuellen Daten */
+.mdots{display:flex;gap:6px}.mdots i{--c:#7c8796;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);display:grid;place-items:center;font:800 12px/1 Inter,sans-serif;color:#111827}
+.mdots i.GRUEN{--c:var(--g)}.mdots i.GELB{--c:var(--y)}.mdots i.ROT{--c:var(--r);color:#fff}.mdots i.GELB::after{content:"!"}.mdots i.ROT::after{content:"×"}
+.mdots.alt i{--c:#7c8796;box-shadow:none}.mdots.alt i::after{content:""}
 /* Zulauf-Radar */
 .radarbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#060c18}
 .sweep{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
@@ -409,7 +419,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 </section>
 
 <section class="panel">
- <div class="ph"><div><div class="kicker">Live-Regenradar</div><h2 id="radar-ort-h">Regenradar <span id="radar-ort">Sünzhausen</span></h2></div><button class="btn-g" onclick="setRadar(48.4235,11.6885,'Sünzhausen')">Zurück zu Sünzhausen</button></div>
+ <div class="ph"><div><div class="kicker">Live-Regenradar</div><h2 id="radar-ort-h">Regenradar <span id="radar-ort">Sünzhausen</span></h2></div><button class="btn-g" onclick="setRadar(HOME[0],HOME[1],'Sünzhausen')">Zurück zu Sünzhausen</button></div>
  <div class="search"><input id="radar-in" placeholder="Ort oder PLZ, z. B. Freising" onkeydown="if(event.key==='Enter')sucheRadar()"><button class="btn-p" onclick="sucheRadar()">Suchen</button></div>
  <iframe id="radar-frame" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" loading="lazy" title="Live-Regenradar"></iframe>
 </section>
@@ -459,7 +469,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 
 <h4>5. Datenquellen, Lizenzen &amp; Urheberrecht</h4>
 <p>• Wettermodelle, Bodenfeuchte, Ensemble: <b>Open-Meteo.com</b> (Lizenz CC BY 4.0), auf Basis von Daten des DWD, ECMWF und NOAA.<br>
-• Amtliche Warnungen, Radar (RADOLAN) und Stationsmessungen: <b>Quelle: Deutscher Wetterdienst</b> (Geodaten nach GeoNutzV), abgerufen über opendata.dwd.de und Bright Sky (brightsky.dev).<br>
+• Amtliche Warnungen, Radar (5-Minuten-Radar RV und RADOLAN), Stationsmessungen und Waldbrandgefahrenindex: <b>Quelle: Deutscher Wetterdienst</b> (Geodaten nach GeoNutzV), abgerufen über opendata.dwd.de und Bright Sky (brightsky.dev).<br>
 • Pegelstände: <b>Bayerisches Landesamt für Umwelt</b>, Hochwassernachrichtendienst Bayern (hnd.bayern.de). Daten ungeprüft, ohne Gewähr.<br>
 • Kartenkacheln: <b>© OpenStreetMap-Mitwirkende</b> (Daten unter ODbL).<br>
 • Regenradar-Karte: RainViewer (rainviewer.com).<br>
@@ -489,12 +499,12 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
-<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v2.9.0) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand: 19.12.2026 · Komponente <code>unwetter_ki</code> v2.9.0 · Web-App v4</p>
-<p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden alle drei Großlagen erkannt; lokale Gewitterzellen sind nur über das Radar erfassbar. Seit v2.8.0 prüft eine zweite, unabhängige „Wächter-KI“ jede Entscheidung und jeden Tag gegen die Messungen der DWD-Station Weihenstephan.</p>
+<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v<span class="ver">2.9.3</span>) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand der Texte: 21.12.2026 (v2.9.3) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">2.9.3</span> · Web-App v4</p>
+<p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Seit v2.8.0 prüft eine zweite, unabhängige „Wächter-KI“ jede Entscheidung und jeden Tag gegen die Messungen der DWD-Station Weihenstephan.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
-<p>Sünzhausen liegt in einer Hanglage des Tertiärhügellands nördlich von Freising. Bei konvektivem Starkregen auf gesättigte, gefrorene oder verkrustete Böden entsteht rasch Oberflächenabfluss, der sich in Mulden und Gräben sammelt; zwei solche Sturzfluten haben das Dorf bereits getroffen. Sturzfluten in kleinen Einzugsgebieten (&lt; 10 km²) haben Reaktionszeiten von unter einer Stunde und werden von Flusspegeln nicht erfasst (Doswell et al., 1996). Allgemeine Wetter-Apps und Landkreis-Warnungen berücksichtigen weder den lokalen Bodenzustand noch die Zugbahn über das konkrete Einzugsgebiet. Ziel ist eine standortgenaue, nachvollziehbare und ausfallsichere Gefahreneinschätzung, die amtliche Warnungen ergänzt, aber nicht ersetzt.</p>
+<p>Sünzhausen liegt in einer Hanglage des Tertiärhügellands westlich von Freising. Bei konvektivem Starkregen auf gesättigte, gefrorene oder verkrustete Böden entsteht rasch Oberflächenabfluss, der sich in Mulden und Gräben sammelt; zwei solche Sturzfluten haben das Dorf bereits getroffen. Sturzfluten in kleinen Einzugsgebieten (&lt; 10 km²) haben Reaktionszeiten von unter einer Stunde und werden von Flusspegeln nicht erfasst (Doswell et al., 1996). Allgemeine Wetter-Apps und Landkreis-Warnungen berücksichtigen weder den lokalen Bodenzustand noch die Zugbahn über das konkrete Einzugsgebiet. Ziel ist eine standortgenaue, nachvollziehbare und ausfallsichere Gefahreneinschätzung, die amtliche Warnungen ergänzt, aber nicht ersetzt.</p>
 
 <h4>2. Untersuchungsgebiet und räumliches Design</h4>
 <p>Ausgewertet werden neun Punkte in zwei Ringen: das Zentrum Sünzhausen, ein <b>Nahring</b> (ca. 5 km) mit den Sektoren Nord (Paunzhausen), Ost (Weihenstephan), Süd (Gremertshausen) und West (Viehhausen) sowie ein <b>Fernring</b> (ca. 15–19 km) mit Pfaffenhofen (NW), Au i. d. Hallertau (NO), Moosburg (SO) und Petershausen (SW). Bei typischen Zuggeschwindigkeiten konvektiver Zellen von 30–50 km/h entspricht der Fernring einer Vorlaufzeit von etwa 15–30 Minuten, der Nahring von 5–10 Minuten. Ein Zulauf gilt als erkannt, wenn ein Ringpunkt mindestens 1,5 mm mehr 3-h-Niederschlag als das Zentrum oder ≥ 2 mm/h aufweist. Ergänzend werden die DWD-Warnungen für fünf Nachbarkreise (Dachau, Pfaffenhofen, Erding, Landshut, München-Nord) und vier Pegel (Moosach/Freising, Glonn/Hohenkammer, Amper/Inkofen, Isar/Freising) abgefragt; die Pegel sind rein informativ, da Sturzfluten im Dorf unabhängig von den Flusspegeln auftreten.</p>
@@ -513,17 +523,17 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <tr><td>HND Bayern (LfU)</td><td>Wasserstände</td><td>4 Pegel, 15-min-Cache</td><td>Information</td></tr></table></div>
 
 <h4>4. Vorverarbeitung</h4>
-<p>Alle Zeitreihen werden über den Zeitstempel auf eine gemeinsame Stundenachse gelegt; Lücken eines Einzelmodells (z. B. jenseits des 48-h-Horizonts von ICON-D2) werden mit der Best-Match-Reihe gefüllt. Die volumetrische Bodenfeuchte θ (m³/m³) der Schicht 0–7 cm wird linear auf einen Sättigungsindex S = (θ − 0,15)/(0,45 − 0,15)·100 % abgebildet; 0,15 entspricht etwa dem Welkepunkt, 0,45 der Sättigung lehmiger Böden. Diese Kalibrierung ersetzt den früheren Teiler θ/0,42, der an 71 % aller Tage „≥ 80 % voll“ ergab (jetzt 31 %). Abgeleitet werden Regendauer (zusammenhängende Stunden ≥ 0,2 mm), 1-h-, 3-h- und gleitende 24-h-Summen (−23 h bis +24 h), der 3-h-Luftdruckabfall und ein Abflussindex R<sub>3h</sub>·θ. Meldet das Radar an einem Nahpunkt Niederschlag, wird der größere Wert aus Radar und Modell verwendet; Seit v2.8.0 liefert das 5-Minuten-Radar zusätzlich eine Vorschau der nächsten zwei Stunden: Liegt bereits eine Zelle ≥ 5 mm/h vor, zählt die Vorschau der nächsten Stunde wie eine Messung; erreicht die Vorschau 60 % einer Alarmschwelle, gibt es GELB („Radar-Vorschau“). 5-Minuten-Bilder älter als 30 Minuten, Stundenbilder älter als 120 Minuten gelten als Ausfall. <b>Obergrenzen:</b> Physikalisch unmögliche Werte (Regen über 150 mm/h, Temperatur außerhalb −40 bis 45 °C, Luftdruck außerhalb 900–1.080 hPa, Böen über 250 km/h) werden aussortiert und im Kontrolllicht gemeldet. Die 7-Tage-Prognose rechnet nach Kalendertagen (0–24 Uhr).</p>
+<p>Alle Zeitreihen werden über den Zeitstempel auf eine gemeinsame Stundenachse gelegt; Lücken eines Einzelmodells (z. B. jenseits des 48-h-Horizonts von ICON-D2) werden mit der Best-Match-Reihe gefüllt. Die volumetrische Bodenfeuchte θ (m³/m³) der Schicht 0–7 cm wird linear auf einen Sättigungsindex S = (θ − 0,15)/(0,45 − 0,15)·100 % abgebildet; 0,15 entspricht etwa dem Welkepunkt, 0,45 der Sättigung lehmiger Böden. Diese Kalibrierung ersetzt den früheren Teiler θ/0,42, der an 71 % aller Tage „≥ 80 % voll“ ergab (jetzt 31 %). Abgeleitet werden Regendauer (zusammenhängende Stunden ≥ 0,2 mm), 1-h-, 3-h- und gleitende 24-h-Summen (−23 h bis +24 h), der 3-h-Luftdruckabfall und ein Abflussindex R<sub>3h</sub>·θ. Meldet das Radar an einem Nahpunkt Niederschlag, wird der größere Wert aus Radar und Modell verwendet. Seit v2.8.0 liefert das 5-Minuten-Radar zusätzlich eine Vorschau der nächsten zwei Stunden: Liegt bereits eine Zelle ≥ 5 mm/h vor, zählt die Vorschau der nächsten Stunde wie eine Messung; erreicht die Vorschau 60 % einer Alarmschwelle, gibt es GELB („Radar-Vorschau“). 5-Minuten-Bilder älter als 30 Minuten, Stundenbilder älter als 120 Minuten gelten als Ausfall. <b>Obergrenzen:</b> Physikalisch unmögliche Werte (Regen über 150 mm/h, Temperatur außerhalb −40 bis 45 °C, Luftdruck außerhalb 900–1.080 hPa, Böen über 250 km/h) werden aussortiert und im Kontrolllicht gemeldet. Die 7-Tage-Prognose rechnet nach Kalendertagen (0–24 Uhr).</p>
 
 <h4>5. Modelle und Entscheidungslogik</h4>
 <p><b>5.1 Multi-Modell-Fusion.</b> Der 3-h-Niederschlag wird je nach Strategie als gewichtetes Mittel, als Median („konservativ“) oder als Maximum („vorsichtig“) der drei Modelle gebildet. Für die 7-Tage-Prognose werden die Tagessummen zusätzlich mit einem Bias-Faktor je Modell (begrenzt auf 0,6–1,5) korrigiert, der täglich aus dem Verhältnis vergangener Vorhersagen zur nachträglichen Analyse geschätzt wird – ein vereinfachtes Model-Output-Statistics-Verfahren (Glahn &amp; Lowry, 1972). Die Spannweite der drei Modelle bestimmt die angezeigte Treffsicherheit. <b>Gewichte aus Messungen (seit v2.8.0):</b> Ausgangspunkt sind die eingestellten Gewichte (Standard ICON-D2 70 %, ECMWF 20 %, GFS 10 %). Täglich um 06:05 Uhr prüft die Wächter-KI, wie gut jedes Modell in den letzten 30 Tagen Regen an der DWD-Station Weihenstephan getroffen hat (Critical Success Index, Regen ≥ 0,5 mm/h, Vorlauf 1–6 h). Je mehr Regenstunden gemessen wurden, desto stärker zählt diese Messung: unter 5 Regenstunden gar nicht, ab 40 Regenstunden zu höchstens 80 %. Die Karte „KI-Genauigkeit“ zeigt die aktuell genutzte Gewichtung und ihre Herkunft.</p>
 <p><b>5.2 Ensemble-Wahrscheinlichkeit.</b> P(R<sub>3h</sub> ≥ 0,5 mm) wird als Anteil der ICON-D2-EPS-Läufe geschätzt, die diesen Wert überschreiten (Leutbecher &amp; Palmer, 2008).</p>
-<p><b>5.3 Logistische Regression.</b> Für jede Gefahr gilt p = 1 / (1 + e<sup>−z</sup>) mit z = β₀ + Σ βᵢ·(xᵢ − μᵢ)/σᵢ. Merkmale (Stand der ausgelieferten Modelle): Flut – R<sub>1h</sub>, R<sub>3h</sub>, R<sub>24h</sub>, Bodenfeuchte 0–7 cm, Abflussindex; Sturm – Spitzenböe, 3-h-Druckabfall, R<sub>3h</sub>; Hagel – konvektive Niederschlagsspitze (nur April–September), 3-h-Druckabfall, Bodenfeuchte. CAPE geht nicht ins Hagelmodell, sondern über die Regeln (5.4) ein. Das Hagelmodell wird nur ausgewertet, wenn CAPE ≥ 600 J/kg oder im Sommerhalbjahr ≥ 5 mm/h fallen; das Sturmmodell ab Böen ≥ 45 km/h. Die Parameter werden mit gewichteter, L2-regularisierter Maximum-Likelihood (Newton-Raphson mit Schrittweitensteuerung, Klassengewichte „balanced“, C = 0,1) ausschließlich mit numpy geschätzt (Hosmer et al., 2013). Grundlage sind 2.175 Tage (2021–2026) stündlicher Archivdaten, aggregiert auf Tageswerte; positive Labels stammen aus dokumentierten Ereignissen und Rückmeldungen über Telegram („Treffer“/„Fehlalarm“). Neutraining erfolgt täglich um 03:00 Uhr, wenn der Schalter „KI-Auto-Lernmodus“ eingeschaltet ist; nachts wird das Flut-Modell neu gelernt. Was sich dabei ändert, hält das Lern-Archiv (Karte „KI-Genauigkeit“) Tag für Tag fest. Aus den Koeffizienten werden die Schwellenwerte innerhalb fester Grenzen nachjustiert („KI-Justage“); jeder Wert lässt sich in Home Assistant sperren.</p>
-<p><b>5.4 Deterministische Regeln (Guardrails).</b> ROT bei R<sub>1h</sub> ≥ 20 mm oder R<sub>3h</sub> ≥ 28 mm (Standard, KI-justiert). Bei extremem Bodenzustand – S ≥ 80 %, gefroren (T ≤ 0 °C) oder verkrustet (S ≤ 22 % und ≥ 5 Trockentage) – sinken die Schwellen auf 12 mm/h bzw. 18 mm/3 h. Dauerregen: bei vollem Boden GELB ab 30 mm, ROT ab 45 mm in 24 h (Nahbereich). Sturm: GELB ab 60, ROT ab 85 km/h Böen. Hagel/Gewitter: ROT bei CAPE ≥ 1.500 J/kg und einsetzendem Niederschlag (vgl. Craven &amp; Brooks, 2004). DWD-Warnungen zu Starkregen, Unwetter, Hagel oder Orkan fließen direkt ein. Ein „KI-Voralarm“ (GELB) entsteht, wenn Werte bei mindestens 80 % einer Schwelle liegen und eine Front nachzieht. Nebengefahren werden regelbasiert bewertet. Akute Gefahren (Flut, Sturm, Hagel, Glatteis) können ROT auslösen. Für Wald- und Feldbrand sowie Hitze gibt es seit v2.5.0 die Zwischenstufe <b>ORANGE (Vorwarnung)</b>: Waldbrand Stufe 1–2 GRÜN, Stufe 3 GELB, Stufe 4–5 ORANGE; Hitze ab 30 °C GELB, ab 35 °C ORANGE; UV-Index ab 8 ORANGE (nur Anzeige). Diese Gefahren lösen nie ROT und keinen Weckalarm aus, weil der Waldbrandindex nur grob aus Trockentagen, Bodenfeuchte, Temperatur und Wind geschätzt wird und bei Hitze keine plötzliche Gefahr für Haus und Keller besteht. Spätfrost (April–Oktober) ergibt GELB. Schneefall und Glätte nach DWD ergeben GELB; ROT nur bei Glatteis/Eisregen oder Regen bei −1,5 bis 0,5 °C. Die Ampel ist das Maximum aller Teilgefahren in der Reihenfolge GRÜN &lt; GELB &lt; ORANGE &lt; ROT.</p>
+<p><b>5.3 Logistische Regression.</b> Für jede Gefahr gilt p = 1 / (1 + e<sup>−z</sup>) mit z = β₀ + Σ βᵢ·(xᵢ − μᵢ)/σᵢ. Merkmale (Stand der ausgelieferten Modelle): Flut – R<sub>1h</sub>, R<sub>3h</sub>, R<sub>24h</sub>, Bodenfeuchte 0–7 cm, Abflussindex; Sturm – Spitzenböe, 3-h-Druckabfall, R<sub>3h</sub>; Hagel – konvektive Niederschlagsspitze (nur April–September), 3-h-Druckabfall, Bodenfeuchte. CAPE geht nicht ins Hagelmodell, sondern über die Regeln (5.4) ein. Das Hagelmodell wird nur ausgewertet, wenn CAPE ≥ 600 J/kg oder im Sommerhalbjahr ≥ 5 mm/h fallen; das Sturmmodell ab Böen ≥ 45 km/h. Die Parameter werden mit gewichteter, L2-regularisierter Maximum-Likelihood (Newton-Raphson mit Schrittweitensteuerung, Klassengewichte „balanced“, C = 0,1) ausschließlich mit numpy geschätzt (Hosmer et al., 2013). Grundlage sind rund 2.180 Tage (seit 2021, täglich wachsend) stündlicher Archivdaten, aggregiert auf Tageswerte; positive Labels stammen aus dokumentierten Ereignissen und Rückmeldungen über Telegram („Treffer“/„Fehlalarm“), beim Sturm zusätzlich aus gemessenen Böen (5.5). Neutraining erfolgt täglich um 03:00 Uhr, wenn der Schalter „KI-Auto-Lernmodus“ eingeschaltet ist; dabei werden alle drei Modelle neu gelernt (Einzelheiten in 5.5). Was sich dabei ändert, hält das Lern-Archiv (Karte „KI-Genauigkeit“) Tag für Tag fest. Aus den Koeffizienten werden die Schwellenwerte innerhalb fester Grenzen nachjustiert („KI-Justage“); jeder Wert lässt sich in Home Assistant sperren.</p>
+<p><b>5.4 Deterministische Regeln (Guardrails).</b> ROT bei R<sub>1h</sub> ≥ 20 mm oder R<sub>3h</sub> ≥ 28 mm (Standard, KI-justiert). Bei extremem Bodenzustand – S ≥ 80 %, gefroren (T ≤ 0 °C) oder verkrustet (S ≤ 22 % und ≥ 5 Trockentage) – sinken die Schwellen auf 12 mm/h bzw. 18 mm/3 h. Dauerregen: bei vollem Boden GELB ab 30 mm, ROT ab 45 mm in 24 h (Nahbereich). Sturm: GELB ab 60, ROT ab 85 km/h Böen (Grundeinstellung; die aktuell gelernten Schwellen aller Gefahren stehen in der Karte „KI-Genauigkeit“). Unabhängig davon ROT, wenn das Flut-Modell mindestens 80 % Risiko meldet und zugleich ≥ 8 mm/3 h oder ≥ 5 mm/h Regen erwartet werden. Hagel/Gewitter: ROT bei CAPE ≥ 1.500 J/kg und Niederschlag (≥ 3 mm/3 h oder ≥ 2 mm/h; vgl. Craven &amp; Brooks, 2004). DWD-Warnungen zu Starkregen, Unwetter, Hagel oder Orkan fließen direkt ein. Ein „KI-Voralarm“ (GELB) entsteht, wenn Werte bei mindestens 80 % einer Schwelle liegen und eine Front nachzieht. Nebengefahren werden regelbasiert bewertet. Akute Gefahren (Flut, Sturm, Hagel, Glatteis) können ROT auslösen. Für Wald- und Feldbrand sowie Hitze gibt es seit v2.5.0 die Zwischenstufe <b>ORANGE (Vorwarnung)</b>: Waldbrand Stufe 1–2 GRÜN, Stufe 3 GELB, Stufe 4–5 ORANGE; Hitze ab 30 °C GELB, ab 35 °C ORANGE; UV-Index ab 8 ORANGE (nur Anzeige). Diese Gefahren lösen nie ROT und keinen Weckalarm aus, weil der Waldbrandindex nur grob aus Trockentagen, Bodenfeuchte, Temperatur und Wind geschätzt wird und bei Hitze keine plötzliche Gefahr für Haus und Keller besteht. Spätfrost (April–Oktober) ergibt GELB. Schneefall und Glätte nach DWD ergeben GELB; ROT nur bei Glatteis/Eisregen oder Regen bei −1,5 bis 0,5 °C. Die Ampel ist das Maximum aller Teilgefahren in der Reihenfolge GRÜN &lt; GELB &lt; ORANGE &lt; ROT.</p>
 <p><b>5.5 Lernen in allen Sparten (seit v2.9.0).</b> Jede Nacht um 03:00 werden alle drei Modelle neu gelernt (Flut, Sturm, Hagel); ein neues Modell wird nur übernommen, wenn es in der Kreuzvalidierung AUC ≥ 0,60 bei mindestens 5 Ereignistagen erreicht, sonst bleibt der alte Stand. Sturmtage kommen zusätzlich automatisch aus den gemessenen Böen ≥ 75 km/h der DWD-Station Weihenstephan-Dürnast. Die Sturm-Schwellen werden aus dem Sturm-Modell nachjustiert, Boden- und Regen-Schwellen aus dem Flut-Modell (kleine, begrenzte Verschiebungen um die Grundeinstellung). Täglich um 06:05 lernt die Wächter-KI außerdem: (a) eine Temperatur- und Böen-Korrektur aus dem Vergleich Vorhersage gegen Station (30 Tage, höchstens ±3 °C bzw. +30 %), die für Glätte, Spätfrost, Hitze und Sturm nur in die vorsichtigere Richtung angewendet wird; (b) den Zusammenhang zwischen Regen und Anstieg der Pegel (Moosach, Glonn, Amper, Isar); ein Anstieg ≥ 40 cm in 24 h an Moosach oder Glonn wird als möglicher Flut-Tag vorgeschlagen und erst nach Bestätigung gelernt, Pegel lösen weiterhin keinen Alarm aus; (c) den Abgleich der eigenen Glätte-Einstufung mit den DWD-Glättewarnungen und (d) der eigenen Waldbrandstufe mit dem DWD-Waldbrandgefahrenindex (Ausgleich höchstens ±1 Stufe, die amtliche Stufe gilt als Untergrenze). Hitze-, UV- und Frostgrenzen bleiben fest.</p>
 
 <div style="background:rgba(15,23,42,0.85);border:1px solid #334155;border-radius:12px;padding:12px;margin:14px 0;font-size:0.78rem;text-align:center;">
-<div style="font-weight:bold;color:#94a3b8;margin-bottom:8px;">DATENFLUSS (v2.9.0)</div>
+<div style="font-weight:bold;color:#94a3b8;margin-bottom:8px;">DATENFLUSS (v2.9.x)</div>
 <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;">
 <div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">ICON-D2 · ECMWF · GFS<br>+ 20× ICON-D2-EPS</div><div>➔</div>
 <div style="background:#1e293b;padding:7px;border-radius:8px;flex:1;">DWD-Radar 5 min<br>+ 2 h Vorschau (5 Nahpunkte)</div><div>➔</div>
@@ -538,25 +548,25 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 </div>
 
 <h4>6. Validierung</h4>
-<p><b>6.1 Kreuzvalidierung.</b> Wegen der zeitlichen Autokorrelation wird blockweise kreuzvalidiert (zusammenhängende Zeitblöcke statt zufälliger Tage; Roberts et al., 2017). Die Trennschärfe betrug bei der Entwicklung AUC = 0,82 (Flut), 0,83 (Sturm) und 0,86 (Hagel); die nächtliche Prüfung des neu gelernten Flut-Modells ergab am 17.12.2026 0,76; die aktuellen Werte aller drei Modelle stehen in der Karte „KI-Genauigkeit“; 0,5 entspricht Zufall, 1,0 perfekter Trennung (Fawcett, 2006). Bei nur 12 kritischen Flut-Tagen (Basisrate 0,55 %) ist die AUC allein wenig aussagekräftig: Bei einer Schwelle von 10 % werden 12 von 12 Ereignissen erkannt, aber an rund 1.600 Tagen erhöhte Werte ausgegeben. Deshalb entscheidet nicht das ML-Modell allein, sondern die Kombination mit den physikalischen Regeln (Saito &amp; Rehmsmeier, 2015).</p>
-<p><b>6.2 Rückwärtstest (Hindcast).</b> Für sechs dokumentierte Ereignisse wurde das Modell jeweils ohne das betreffende Ereignis (±3 Tage) trainiert und die Ampel mit denselben Regeln nachgerechnet:</p>
+<p><b>6.1 Kreuzvalidierung.</b> Wegen der zeitlichen Autokorrelation wird blockweise kreuzvalidiert (zusammenhängende Zeitblöcke statt zufälliger Tage; Roberts et al., 2017). Die Trennschärfe betrug bei der Entwicklung AUC = 0,82 (Flut), 0,83 (Sturm) und 0,86 (Hagel); die nächtliche Prüfung der neu gelernten Modelle ergab am 21.12.2026 0,76 (Flut), 0,93 (Sturm, 49 Sturmtage) und 0,86 (Hagel, 13 Hageltage); die aktuellen Werte aller drei Modelle stehen in der Karte „KI-Genauigkeit“; 0,5 entspricht Zufall, 1,0 perfekter Trennung (Fawcett, 2006). Bei nur 12 kritischen Flut-Tagen (Basisrate 0,55 %) ist die AUC allein wenig aussagekräftig: Bei einer Schwelle von 10 % werden 10 von 12 Ereignissen erkannt, aber an rund 1.600 Tagen erhöhte Werte ausgegeben. Deshalb entscheidet nicht das ML-Modell allein, sondern die Kombination mit den physikalischen Regeln (Saito &amp; Rehmsmeier, 2015).</p>
+<p><b>6.2 Rückwärtstest (Hindcast).</b> Für sechs dokumentierte Ereignisse wurde das Modell jeweils ohne das betreffende Ereignis (±3 Tage) trainiert und die Ampel mit den Regeln der Version 2.9 (Grundeinstellung) aus Tageswerten der Wettermodelle nachgerechnet, also ohne Radar. ROT ergab sich bei 3 von 6 Ereignissen:</p>
 <div class="tbl-wrap"><table class="live-table doc-t"><tr><th>Ereignis</th><th>Ergebnis</th><th>Vortag</th></tr>
-<tr><td>Unwetter 26.–27.08.2023</td><td>ROT (36 mm/h)</td><td>ROT</td></tr>
-<tr><td>Hochwasser 31.05.–04.06.2024</td><td>ROT (nach Kalibrierung 3 Tage)</td><td>GELB</td></tr>
+<tr><td>Unwetter 26.–27.08.2023</td><td>ROT (36 mm/h, 60 mm/3 h)</td><td>ROT</td></tr>
+<tr><td>Hochwasser 31.05.–04.06.2024</td><td>ROT (3 Tage, Dauerregen-Regel)</td><td>GELB</td></tr>
 <tr><td>Starkregen 23.–24.09.2024</td><td>ROT (33 mm/h)</td><td>GRÜN</td></tr>
-<tr><td>Starkregen 01.–02.09.2024 (13,5 mm/h lokal)</td><td>in Modellen verpasst; mit Radar an den Nahpunkten ROT</td><td>GRÜN</td></tr>
-<tr><td>Dauerregen 21.–23.12.2023</td><td>verpasst; mit Dauerregen-Regel GELB</td><td>GRÜN</td></tr>
-<tr><td>Starkregen 04.–06.08.2023</td><td>verpasst (Modelle max. 3 mm/3 h)</td><td>GRÜN</td></tr></table></div>
-<p>An Tagen ohne eingetragenes Ereignis ergaben sich nach der Kalibrierung etwa 9,8 ROT- und 18 GELB-Tage pro Jahr; ein Teil davon sind reale, nicht dokumentierte Unwetter. Einschränkung: Der Rückwärtstest nutzt Tageswerte ohne Radar und ohne DWD-Warnungen und ist daher keine echte stündliche Vorhersageprüfung.</p>
+<tr><td>Starkregen 01.–02.09.2024 (13,5 mm/h lokal)</td><td>in den Modellen verpasst (GRÜN); im Betrieb nur über das Radar an den Nahpunkten erkennbar</td><td>GRÜN</td></tr>
+<tr><td>Dauerregen 21.–23.12.2023</td><td>GELB durch die Dauerregen-Regel (kein ROT)</td><td>GRÜN</td></tr>
+<tr><td>Starkregen 04.–06.08.2023</td><td>verpasst (GRÜN, Modelle max. 3 mm/3 h)</td><td>GRÜN</td></tr></table></div>
+<p>An Tagen ohne eingetragenes Ereignis ergaben sich beim Regen etwa 9,4 ROT- und 17,5 GELB-Tage pro Jahr, beim Sturm 0,7 ROT- und 19 GELB-Tage; ein Teil davon sind reale, nicht dokumentierte Unwetter. Einschränkung: Der Rückwärtstest nutzt Tageswerte ohne Radar und ohne DWD-Warnungen und ist daher keine echte stündliche Vorhersageprüfung.</p>
 
 <h4>7. Alarmierung und Betriebssicherheit</h4>
-<p>Bei ORANGE kommt einmalig eine leise Telegram-Nachricht ohne Weckton. Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Die Web-App zeigt Daten, die älter als 30 Minuten sind, grau als „veraltet“ an. Ein externer Überwachungs-Ping (Heartbeat) kann konfiguriert werden, um einen Ausfall des Rechners oder der Internetverbindung zu melden. Ein jährlicher Test-Alarm prüft die Alarmkette. Seit v2.6.0 prüft ein <b>Kontrolllicht</b> (Plausibilitäts-Check) bei jedem Lauf, ob die Eingangsdaten zueinander passen: Anzahl ausgewerteter Punkte, Verfügbarkeit des Radars, Alter der Stationsmessung, Abweichung von Modell und gemessener Temperatur (GELB ab 5 °C, ROT ab 8 °C) und Luftdruck (ab 5 hPa), gemessener Regen ohne Signal in Modell und Radar sowie stark unterschätzte Böen. Das Kontrolllicht verändert die Ampel nicht, sondern zeigt, wie verlässlich die aktuelle Bewertung ist.</p>
+<p>Bei ORANGE kommt einmalig eine leise Telegram-Nachricht ohne Weckton. Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App; eine Wiederholung erfolgt frühestens nach einer Stunde oder bei Eskalation, die Entwarnung automatisch. Ausfallsicherheit: Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet; fällt beides aus, wird nur dieser Punkt übersprungen. Liefert kein einziger Punkt Daten, erscheint GELB mit der Meldung „KEINE WETTERDATEN“ statt einer erfundenen Bewertung (seit v2.9.2). Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Sind die Daten älter als 30 Minuten, wird die Ampel in der Web-App grau („Daten veraltet“) und die Anzeige „Offline“ oben auf der Seite blinkt rot. Drei Punkte zeigen den Vergleich der Wettermodelle: grün = einig, gelb = weicht ab, rot = Ausfall oder starke Abweichung. Ein externer Überwachungs-Ping (Heartbeat) meldet dem Betreiber einen Ausfall des Rechners oder der Internetverbindung nach rund 30 Minuten. Ein jährlicher Test-Alarm prüft die Alarmkette. Für Funktionsprüfungen gibt es seit v2.9.1 einen <b>Testmodus</b>: Alarme gehen dann nur in einen privaten Test-Chat, die Web-App zeigt deutlich „TESTBETRIEB“ und gibt keinen Alarmton aus; künstliche Testlagen werden weder archiviert noch gelernt. Seit v2.6.0 prüft ein <b>Kontrolllicht</b> (Plausibilitäts-Check) bei jedem Lauf, ob die Eingangsdaten zueinander passen: Anzahl ausgewerteter Punkte, Verfügbarkeit des Radars, Alter der Stationsmessung, Abweichung von Modell und gemessener Temperatur (GELB ab 5 °C, ROT ab 8 °C) und Luftdruck (ab 5 hPa), gemessener Regen ohne Signal in Modell und Radar, stark unterschätzte Böen sowie aussortierte unmögliche Werte. Das Kontrolllicht verändert die Ampel nicht, sondern zeigt, wie verlässlich die aktuelle Bewertung ist.</p>
 <p><b>Wächter-KI (seit v2.8.0).</b> Eine zweite, von der Ampel unabhängige Prüfinstanz in Home Assistant. Sie speichert bei jedem Lauf die Vorhersagen der nächsten 48 Stunden je Modell sowie jede Ampel-Entscheidung in einem <b>Prognose-Archiv</b> (400 Tage) und vergleicht sie später mit den Messungen der DWD-Station Weihenstephan. Daraus entstehen die Modellgewichte (5.1), ein Vertrauenswert für die aktuelle Ampel und ein Abgleich mit ähnlichen Wetterlagen der letzten fünf Jahre. Jeden Morgen um 06:05 Uhr erstellt sie einen Prüfbericht für den Vortag (Note 0–100); dieser geht nur an den Betreiber, nicht an die Warn-Gruppe. Die Wächter-KI senkt die Ampel nie; sie darf sie höchstens von GRÜN auf GELB anheben, und nur, wenn der Betreiber das ausdrücklich einschaltet (Standard: aus).</p>
 
 <h4>8. Grenzen und Unsicherheiten</h4>
 <p>• <b>Kleine Stichprobe:</b> 12 positive Flut-Tage reichen für robuste Wahrscheinlichkeiten nicht aus; Koeffizienten und AUC haben große Unsicherheit.<br>
 • <b>Keine lokale Messung im Dorf:</b> Niederschlag stammt aus Modellen und Radar, die Bodenfeuchte ist modelliert, die Station Weihenstephan liegt ca. 3 km entfernt.<br>
-• <b>Radar:</b> RADOLAN-RW ist eine Stundensumme und erscheint mit Verzögerung; sehr kurze, kleinräumige Zellen können unterschätzt werden.<br>
+• <b>Radar:</b> Das 5-Minuten-Radar misst Echos in der Höhe, nicht den Regen am Boden; das Ersatzbild RADOLAN-RW ist eine Stundensumme und erscheint verzögert. Sehr kurze, kleinräumige Zellen können unterschätzt werden.<br>
 • <b>Bias-Korrektur:</b> Referenz ist die nachträgliche Modell-Analyse, keine Regenmessung vor Ort.<br>
 • <b>Vorhersagbarkeit:</b> Ort und Zeitpunkt einzelner Gewitterzellen sind physikalisch nur Minuten bis wenige Stunden im Voraus bestimmbar.<br>
 • <b>Technik:</b> Strom, Internet, Home Assistant, GitHub und Telegram sind Einzelstellen, deren Ausfall Warnungen verhindert.</p>
@@ -624,7 +634,7 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
         <button onclick="document.getElementById('map-m').style.display='none'" class="btn" style="border:none;width:100%;margin-top:15px;">Schließen</button>
     </div>
 </div>
-<div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.6;font-size:0.86rem;max-height:86vh;overflow-y:auto;"><h3>💬 Schritt-für-Schritt: Telegram-Alarm einrichten</h3><p>Damit Ihr Handy Sie auch nachts oder in der Tasche zuverlässig weckt, nutzt der Unwetter-Wächter die kostenlose App <b>Telegram</b>:</p><p><b>Schritt 1 – App herunterladen:</b><br>Öffnen Sie auf Ihrem Handy den <b>App Store</b> (iPhone) oder <b>Google Play Store</b> (Android). Suchen Sie nach <b>Telegram</b> (blaues Symbol mit weißem Papierflieger) und tippen Sie auf <i>Installieren</i>.</p><p><b>Schritt 2 – Kurz anmelden:</b><br>Öffnen Sie Telegram, geben Sie Ihre Handynummer ein und bestätigen Sie den kurzen Code, der per SMS kommt. Tragen Sie Ihren Vornamen ein – fertig.</p><div style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #10b981;margin:8px 0;"><b>Schritt 3 – Der Warn-Gruppe beitreten (so geht es):</b><br>1. Tippen Sie hier unten auf den grünen Button <b>„📲 Jetzt der Warn-Gruppe beitreten“</b> (oder öffnen Sie den Einladungs-Link, den Sie von uns erhalten haben).<br>2. Ihr Handy fragt eventuell <i>„In Telegram öffnen?“</i> – tippen Sie auf <b>Öffnen</b>.<br>3. Unten auf dem Bildschirm erscheint nun ein blauer Balken <b>„BEITRETEN“</b> (oder <i>„Kanal abonnieren“</i>). Tippen Sie einmal darauf.<br>4. <b>Fertig!</b> Ab diesem Moment erhalten Sie alle Unwetter- und Flutwarnungen automatisch auf Ihr Handy.<div id="tg-join-box" style="margin-top:8px;"></div></div><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #38bdf8;"><b>🔊 Schritt 4 – Lauten Wecker-Ton einstellen (wichtig!):</b><br>1. Öffnen Sie in Telegram unseren Warn-Chat und tippen Sie ganz oben auf den <b>Namen der Gruppe</b>.<br>2. Tippen Sie auf <b>Mitteilungen</b> → <b>Anpassen</b> (oder <i>Ton</i>).<br>3. Wählen Sie einen <b>langen, lauten Klingelton</b> aus und aktivieren Sie – falls vorhanden – <b>„Nicht stören ignorieren“</b>.<br><i>Hinweis: Bei akutem Alarm sendet die KI dreimal hintereinander im Abstand von wenigen Sekunden eine Nachricht, damit Ihr Handy wie ein Wecker klingelt.</i></p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
+<div id="tg-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:500px;width:100%;line-height:1.6;font-size:0.86rem;max-height:86vh;overflow-y:auto;"><h3>💬 Schritt-für-Schritt: Telegram-Alarm einrichten</h3><p>Damit Ihr Handy Sie auch nachts oder in der Tasche zuverlässig weckt, nutzt der Unwetter-Wächter die kostenlose App <b>Telegram</b>:</p><p><b>Schritt 1 – App herunterladen:</b><br>Öffnen Sie auf Ihrem Handy den <b>App Store</b> (iPhone) oder <b>Google Play Store</b> (Android). Suchen Sie nach <b>Telegram</b> (blaues Symbol mit weißem Papierflieger) und tippen Sie auf <i>Installieren</i>.</p><p><b>Schritt 2 – Kurz anmelden:</b><br>Öffnen Sie Telegram, geben Sie Ihre Handynummer ein und bestätigen Sie den kurzen Code, der per SMS kommt. Tragen Sie Ihren Vornamen ein – fertig.</p><div style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #10b981;margin:8px 0;"><b>Schritt 3 – Der Warn-Gruppe beitreten (so geht es):</b><br>1. Tippen Sie hier unten auf den grünen Button <b>„📲 Jetzt der Warn-Gruppe beitreten“</b> (oder öffnen Sie den Einladungs-Link, den Sie von uns erhalten haben).<br>2. Ihr Handy fragt eventuell <i>„In Telegram öffnen?“</i> – tippen Sie auf <b>Öffnen</b>.<br>3. Unten auf dem Bildschirm erscheint nun ein blauer Balken <b>„BEITRETEN“</b> (oder <i>„Kanal abonnieren“</i>). Tippen Sie einmal darauf.<br>4. <b>Fertig!</b> Ab diesem Moment kommen die Warnungen automatisch auf Ihr Handy.<div id="tg-join-box" style="margin-top:8px;"></div></div><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #f97316;"><b>Wann kommt eine Nachricht?</b><br>🔴 <b>Rot:</b> Alarm mit mehreren lauten Nachrichten (Sturzflut, Sturm, Hagel, Glatteis). Ist die Gefahr vorbei, folgt eine <b>Entwarnung</b>.<br>🟠 <b>Orange:</b> eine einzelne, leise Vorwarnung (Waldbrand oder Hitze).<br>🟡 <b>Gelb</b> und 🟢 <b>Grün:</b> keine Nachricht, nur auf dieser Seite sichtbar.<br>🧪 Einmal im Jahr kommt ein angekündigter <b>Test-Alarm</b>.</p><p style="background:#0f172a;padding:10px;border-radius:10px;border:1px solid #38bdf8;"><b>🔊 Schritt 4 – Lauten Wecker-Ton einstellen (wichtig!):</b><br>1. Öffnen Sie in Telegram unseren Warn-Chat und tippen Sie ganz oben auf den <b>Namen der Gruppe</b>.<br>2. Tippen Sie auf <b>Mitteilungen</b> → <b>Anpassen</b> (oder <i>Ton</i>).<br>3. Wählen Sie einen <b>langen, lauten Klingelton</b> aus und aktivieren Sie – falls vorhanden – <b>„Nicht stören ignorieren“</b>.<br><i>Hinweis: Bei akutem Alarm sendet die KI innerhalb weniger Sekunden zwei bis drei Nachrichten hintereinander, damit Ihr Handy mehrmals klingelt.</i></p><p><b>Knöpfe unter dem Alarm:</b> Mit <b>„Treffer“</b> oder <b>„Fehlalarm“</b> lernt die KI dazu. Bitte nur drücken, wenn Sie die Lage im Dorf selbst gesehen haben.</p><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 
 <script src="vendor/chart.umd.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -632,7 +642,8 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-$('btn-blitz').href = 'https://' + 'map.blitzortung.org/#11/48.4235/11.6885';
+const HOME = [48.388, 11.6593];  // Sünzhausen (Stadt Freising), gleicher Punkt wie in Home Assistant
+$('btn-blitz').href = 'https://' + `map.blitzortung.org/#11/${HOME[0]}/${HOME[1]}`;
 let dp; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; });
 async function installApp() { if (dp) { dp.prompt(); dp = null; } else { $('in-m').style.display = 'flex'; } }
 const C = {g:"#10b981", y:"#f5b50a", o:"#f97316", r:"#ef4444", cy:"#22d3ee", bl:"#3b82f6"};
@@ -710,12 +721,32 @@ function saeubern(o) {
   if (o && typeof o === "object") return Object.fromEntries(Object.entries(o).map(([k, v]) => [harmlos(k), saeubern(v)]));
   return o;
 }
-function modellText(t) {
-  const m = /^(\d)\/(\d) Modelle/.exec(t || ""); if (!m) return [t || "", 0, 3];
-  const n = +m[1], g = +m[2];
-  if (n === 0) return [`Alle ${g} Wettermodelle sind sich einig: in den nächsten Stunden kein Regen.`, n, g];
-  if (n === g) return [`Alle ${g} Wettermodelle erwarten Regen. Die Vorhersage ist sehr sicher.`, n, g];
-  return [`${n} von ${g} Wettermodellen erwarten Regen. Die Modelle sind sich noch uneinig.`, n, g];
+const M_NAME = {icon_d2: "ICON-D2 (Deutschland)", ecmwf_ifs025: "ECMWF (Europa)", gfs_seamless: "GFS (USA)"};
+const mm = v => v.toLocaleString("de-DE", {maximumFractionDigits: 1}) + " mm";
+/* Vergleich der drei Wettermodelle: Regen der nächsten 3 Stunden in Sünzhausen, gemessen am mittleren Wert (Median).
+   GELB ab 1 mm und halbem Median Abstand, ROT ab 5 mm und drei Viertel des Medians oder bei Ausfall. */
+function modellLage(d) {
+  const tv = d.trichter_vergleich || {}, heim = tv[Object.keys(tv).find(k => !/^(Sektor|Fern) /.test(k))];
+  const ersatz = !heim || !heim.modelle_3h_mm || /Ersatz/.test(heim.quelle || "");
+  const st = d.modell_status || {};  // ab Komponente v2.9.4: "ok" | "ausfall" | "unplausibel" je Modell
+  const ml = Object.keys(M_NAME).map(k => {
+    const v = heim?.modelle_3h_mm?.[k], weg = ersatz || typeof v !== "number" || (st[k] && st[k] !== "ok");
+    return {name: M_NAME[k], v: weg ? null : v, stufe: weg ? "ROT" : "GRUEN", text: weg ? (st[k] === "unplausibel" ? "liefert unmögliche Werte" : "liefert keine Daten") : mm(v)};
+  });
+  const da = ml.filter(m => m.v !== null), w = da.map(m => m.v).sort((a, b) => a - b), n = w.length;
+  const med = n ? (w[(n - 1) >> 1] + w[n >> 1]) / 2 : 0;
+  if (n === 3) da.forEach(m => {
+    const ab = Math.abs(m.v - med);
+    if (ab >= 5 && ab >= 0.75 * med) m.stufe = "ROT"; else if (ab >= 1 && ab >= 0.5 * med) m.stufe = "GELB";
+  });
+  else if (n === 1 || (n === 2 && w[1] - w[0] >= 1 && w[1] - w[0] >= 0.5 * med)) da.forEach(m => m.stufe = "GELB");  // zu zweit ist nicht erkennbar, wer falsch liegt
+  const regen = med < 0.5 ? "kein nennenswerter Regen" : `etwa ${mm(med)} Regen`, weg = ml.filter(m => m.v === null), ab = da.filter(m => m.stufe !== "GRUEN");
+  let text;
+  if (!n) text = "Zurzeit liefert keines der 3 Wettermodelle Daten. Ein Modellvergleich ist nicht möglich.";
+  else if (n < 3) text = `${weg.map(m => `${m.name} ${m.text}`).join(", ")}. ` + (n === 1 ? `Nur ${da[0].name} ist verfügbar: ${regen} in den nächsten 3 Stunden.` : ab.length ? `Die anderen beiden sind uneinig: ${da.map(m => `${m.name} ${m.text}`).join(", ")} Regen in 3 Stunden.` : `Die anderen beiden sind sich einig: ${regen} in den nächsten 3 Stunden.`);
+  else if (!ab.length) text = `Alle 3 Wettermodelle sind sich einig: in den nächsten 3 Stunden ${regen}.`;
+  else text = `Die Wettermodelle sind sich nicht einig. Regen in den nächsten 3 Stunden: ${ml.map(m => `${m.name} ${m.text}`).join(", ")}.`;
+  return {ml, text};
 }
 const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ORANGE:"Stufe Orange · Vorwarnung (Waldbrand/Hitze)", ROT:"Stufe Rot · Jetzt handeln"};
 const ORB = {GRUEN:"GRÜN", GELB:"GELB", ORANGE:"ORANGE", ROT:"ROT"};
@@ -742,9 +773,11 @@ function gauge(label, v, sub) {
 }
 
 /* ===== Stationen, Karte & Infostation ===== */
-const PKT = {"Sünzhausen":[48.4235,11.6885],"Sektor Nord (Paunzhausen)":[48.4680,11.6780],"Sektor Ost (Weihenstephan)":[48.4050,11.7450],"Sektor Süd (Gremertshausen)":[48.3820,11.6750],"Sektor West (Viehhausen)":[48.4250,11.6250],"Fern NW (Pfaffenhofen)":[48.5280,11.5150],"Fern NO (Au Hallertau)":[48.5560,11.7420],"Fern SO (Moosburg)":[48.4680,11.9350],"Fern SW (Petershausen)":[48.4100,11.4720]};
+const PKT = {"Sünzhausen":HOME,"Sektor Nord (Paunzhausen)":[48.4680,11.6780],"Sektor Ost (Weihenstephan)":[48.4050,11.7450],"Sektor Süd (Gremertshausen)":[48.3820,11.6750],"Sektor West (Viehhausen)":[48.4250,11.6250],"Fern NW (Pfaffenhofen)":[48.5280,11.5150],"Fern NO (Au Hallertau)":[48.5560,11.7420],"Fern SO (Moosburg)":[48.4680,11.9350],"Fern SW (Petershausen)":[48.4100,11.4720]};
 const PEGEL_LL = {"Moosach (Freising)":[48.4010,11.7390],"Glonn (Hohenkammer)":[48.4235,11.5240],"Amper (Inkofen)":[48.4560,11.8350],"Isar (Freising)":[48.3990,11.7560]};
 const STATION_LL = [48.4024, 11.6945];
+const stName = n => String(n || "Weihenstephan").replace(/Duerna\w*$/, "Dürnast");  // DWD kürzt den Namen ab
+const kmZw = (a, b) => Math.hypot((a[0] - b[0]) * 111.2, (a[1] - b[1]) * 73.8);
 const fmt = (v, u = "", n) => (v === null || v === undefined || v === "" || Number.isNaN(v)) ? "–" : esc(typeof v === "number" && n !== undefined ? v.toFixed(n) : v) + (u ? " " + u : "");
 const kurz = k => k.replace(/^Sektor |^Fern /, "").replace(/ \(([^)]+)\)/, " · $1");
 const ptCol = o => (o.regen_1h_mm || 0) >= 10 ? C.r : ((o.regen_3h_mm || 0) >= 3 || (o.regen_risiko_prozent || 0) >= 60 ? C.y : C.g);
@@ -768,11 +801,11 @@ function renderInfo(d) {
   const mos = d.ki_mos || {}, kj = d.ki_justage || {}, sp = d.spitzenwerte_trichter || {}, pg = d.pegel_region || {};
   const alter = window._ts > 0 ? Math.round((Date.now() - window._ts) / 60000) : null;
   let h = `<p class="ihint">Alle Werte, die der Wächter bei der letzten Prüfung (${esc(d.aktualisiert || "–")}${alter != null ? `, vor ${alter} Min.` : ""}) von den einzelnen Stationen und Quellen erhalten hat.</p>`;
-  h += sec("📡 DWD-Messstation " + esc(st.name || "Weihenstephan"), st.temp != null ? kv([["Temperatur", fmt(st.temp, "°C")], ["Taupunkt", fmt(st.taupunkt, "°C")], ["Luftfeuchte", fmt(st.feuchte, "%")], ["Luftdruck", fmt(st.druck, "hPa")],
+  h += sec("📡 DWD-Messstation " + esc(stName(st.name)), st.temp != null ? kv([["Temperatur", fmt(st.temp, "°C")], ["Taupunkt", fmt(st.taupunkt, "°C")], ["Luftfeuchte", fmt(st.feuchte, "%")], ["Luftdruck", fmt(st.druck, "hPa")],
     ["Wind", `${fmt(st.wind, "km/h")} ${esc(st.richtung || "")}`], ["Böen", fmt(st.boeen, "km/h")], ["Niederschlag 10 Min.", fmt(st.regen_10min, "mm")], ["Niederschlag 60 Min.", fmt(st.regen_60min, "mm")],
     ["Sonne letzte Std.", fmt(st.sonne_60min, "Min.")], ["Bewölkung", fmt(st.wolken, "%")], ["Sichtweite", fmt(st.sicht_km, "km")], ["Wetter", fmt(({dry: "trocken", fog: "Nebel", rain: "Regen", sleet: "Schneeregen", snow: "Schnee", hail: "Hagel", thunderstorm: "Gewitter"})[st.wetter] || st.wetter)],
-    ["Messzeit", st.zeit ? esc(new Date(st.zeit).toLocaleString("de-DE", {dateStyle: "short", timeStyle: "short"})) : "–"], ["Abstand / Höhe", `${fmt(st.abstand_km, "km")} / ${fmt(st.hoehe_m, "m")}`]])
-    : '<p class="ihint">Noch keine Stationsdaten (kommen mit Version 2.5.0 der Home-Assistant-Integration).</p>', "echte Messung");
+    ["Messzeit", st.zeit ? esc(new Date(st.zeit).toLocaleString("de-DE", {dateStyle: "short", timeStyle: "short"})) : "–"], ["Abstand / Höhe", `${fmt(kmZw(d.koordinaten?.["Sünzhausen"] || HOME, [st.lat ?? STATION_LL[0], st.lon ?? STATION_LL[1]]), "km", 1)} / ${fmt(st.hoehe_m, "m")}`]])
+    : '<p class="ihint">Zurzeit keine Stationsdaten (die DWD-Station antwortet gerade nicht).</p>', "echte Messung");
   h += sec("📍 Sünzhausen · aktuelle Stunde", kv([["Temperatur", fmt(ag.temp, "°C")], ["Tiefstwert 24 Std.", fmt(ag.temp_min, "°C")], ["Taupunkt", fmt(ag.taupunkt, "°C")], ["Luftfeuchte", fmt(ag.luftfeuchte, "%")],
     ["Luftdruck", fmt(lv.pressure, "hPa")], ["Drucktrend 3 Std.", lv.press_drop == null ? "–" : `${lv.press_drop > 0 ? "−" : "+"}${Math.abs(lv.press_drop)} hPa`], ["Wind", `${fmt(ag.wind_kmh, "km/h")} ${esc(ag.wind_dir || "")}`], ["Böen (live)", fmt(lv.gusts, "km/h")],
     ["Regen jetzt", fmt(lv.rain, "mm")], ["Regenwahrsch. 3 Std.", fmt(ag.regen_prob_3h, "%")], ["Front-Regen (3–6 Std.)", fmt(ag.front_regen_6h, "mm")], ["UV-Index (max.)", fmt(ag.uv)],
@@ -790,11 +823,11 @@ function renderInfo(d) {
   h += sec("⚠️ Amtliche Warnungen (DWD)", kv([["Landkreis Freising", dw], ["Nachbarkreise", (d.nachbar_warnungen || []).map(esc).join(", ") || "keine"]]));
   const pl = d.plausi;
   h += sec("🚦 Kontrolllicht (Plausibilitäts-Check)", pl ? `<div class="plz" style="--c:${stC(pl.stufe)}"><i></i><b>${esc(pl.text)}</b></div>` + kv((pl.pruefungen || []).map(x => [`<span style="color:${stC(x.stufe)}">●</span> ${esc(x.check)}`, esc(x.text)]))
-    : '<p class="ihint">Kommt mit Version 2.6.0 der Home-Assistant-Integration.</p>', "Modell gegen echte Messung");
+    : '<p class="ihint">Zurzeit keine Plausibilitätsprüfung vorhanden.</p>', "Modell gegen echte Messung");
   const ss = d.station_status || {};
   const ok = (b, t1, t2) => `<span style="color:${b ? C.g : C.r}">● ${b ? t1 : t2}</span>`;
   h += sec("🔌 Systemstatus", kv([["DWD-Radar", ok(ss.radar, "erreichbar", "Ausfall")], ["DWD-Station", ok(ss.weihstephan, "erreichbar", "keine Daten")], ["Wettermodelle", ok(ss.models, "erreichbar", "Ausfall")],
-    ["Ausgewertete Punkte", `${(ss.sektoren || []).length} von 9`], ["Version", fmt(d.version || "2.4")], ["Datenalter", alter == null ? "–" : `${alter} Min.`]]));
+    ["Ausgewertete Punkte", `${(ss.sektoren || []).length} von 9`], ["Version", fmt(d.version)], ["Datenalter", alter == null ? "–" : `${alter} Min.`]]));
   $('data-content').innerHTML = h;
 }
 
@@ -816,7 +849,7 @@ function zeichneKarte(d) {
   const sll = (st.lat && st.lon) ? [st.lat, st.lon] : STATION_LL; pts.push(sll);
   L.circleMarker(sll, {radius: 8, color: "#fff", weight: 2, fillColor: "#8b5cf6", fillOpacity: 1}).addTo(lay)
     .bindTooltip("DWD-Station", {permanent: gross, direction: "right", offset: [10, 0], className: "lbl"})
-    .bindPopup(`<b>DWD-Station ${esc(st.name || "Weihenstephan")}</b><br>${st.temp != null ? `${fmt(st.temp, "°C")} · ${fmt(st.druck, "hPa")} · Wind ${fmt(st.wind, "km/h")} · Böen ${fmt(st.boeen, "km/h")} · Regen 1 Std. ${fmt(st.regen_60min, "mm")}` : "Messwerte ab Integration v2.5.0"}`);
+    .bindPopup(`<b>DWD-Station ${esc(stName(st.name))}</b><br>${st.temp != null ? `${fmt(st.temp, "°C")} · ${fmt(st.druck, "hPa")} · Wind ${fmt(st.wind, "km/h")} · Böen ${fmt(st.boeen, "km/h")} · Regen 1 Std. ${fmt(st.regen_60min, "mm")}` : "Zurzeit keine Messwerte"}`);
   Object.keys(PEGEL_LL).forEach(k => {
     const p = PEGEL_LL[k], v = pg[k]; pts.push(p);
     L.circleMarker(p, {radius: 7, color: "#fff", weight: 2, fillColor: "#38bdf8", fillOpacity: 1}).addTo(lay)
@@ -845,13 +878,13 @@ window.openLiveMap = function () {
   const pl = d.plausi;
   let h = pl ? `<div class="plz" style="--c:${stC(pl.stufe)};margin-bottom:10px"><i></i><b>Kontrolllicht: ${esc(pl.text)}</b></div>` : '';
   h += '<div class="ststat">';
-  h += `<div><span>DWD-Radar (RADOLAN, 5 Nahpunkte)</span>${on(st.radar)}</div><div><span>DWD-Station ${esc(sw.name || "Weihenstephan")}</span>${on(st.weihstephan)}</div><div><span>ICON-D2 / ECMWF / GFS</span>${on(st.models)}</div>`;
+  h += `<div><span>DWD-Radar (5 Nahpunkte)</span>${on(st.radar)}</div><div><span>DWD-Station ${esc(stName(sw.name))}</span>${on(st.weihstephan)}</div><div><span>ICON-D2 / ECMWF / GFS</span>${on(st.models)}</div>`;
   (st.sektoren || []).forEach(s => h += `<div><span>${esc(s)}</span>${on(true)}</div>`);
   h += '</div><div class="tbl-wrap"><table class="live-table"><tr><th>Messkanal</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
   h += `<tr><td>Radar / Regen</td><td>${fmt(ld.rain, "mm")}</td><td>Radar übersteuert trockene Modelle</td></tr><tr><td>Temperatur</td><td>${fmt(ld.temp, "°C")}</td><td>Glätte bei &lt; 1 °C + Niederschlag</td></tr>`;
-  h += `<tr><td>Wind / Böen</td><td>${fmt(ld.wind)} / ${fmt(ld.gusts, "km/h")}</td><td>Sturm-Alarm ab 85 km/h</td></tr><tr><td>Luftdruck</td><td>${fmt(ld.pressure, "hPa")}</td><td>Druckfall &gt; 2,5 hPa/3 h = Sturmsignal</td></tr>`;
+  h += `<tr><td>Wind / Böen</td><td>${fmt(ld.wind)} / ${fmt(ld.gusts, "km/h")}</td><td>Sturm-Alarm ab ${fmt(d.ki_justage?.sturm_alarm_ki ?? 85, "km/h")}</td></tr><tr><td>Luftdruck</td><td>${fmt(ld.pressure, "hPa")}</td><td>Druckfall &gt; 2,5 hPa/3 h = Sturmsignal</td></tr>`;
   h += `<tr><td>Drucktrend (3 Std.)</td><td>${ld.press_drop > 0 ? '−' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? 'Sturm naht!' : 'Stabil'}</td></tr>`;
-  if (sw.temp != null) h += `<tr><td>Station (gemessen)</td><td>${fmt(sw.temp, "°C")} · ${fmt(sw.boeen, "km/h")} Böen</td><td>Plausibilisierung</td></tr>`;
+  if (sw.temp != null) h += `<tr><td>Station (gemessen)</td><td>${fmt(sw.temp, "°C")} · ${fmt(sw.boeen, "km/h")} Böen</td><td>Kontrolllicht, Modellgewichte, Lernen</td></tr>`;
   h += '</table></div><p class="ihint">Punkte anklicken für alle Werte. Alle Messdaten vollständig unter „Wetterdaten“.</p>';
   $('live-data-table').innerHTML = h;
 };
@@ -862,6 +895,7 @@ async function lade() {
   // v2.9.2 (Testplan M4): ohne gültigen Zeitstempel nie als frisch anzeigen (vorher leere Datei = "Stufe Grün")
   { const t = d.timestamp_iso ? new Date(d.timestamp_iso).getTime() : NaN; window._ts = isFinite(t) && t > 0 ? t : -1; }
   window._amp = d.ampel;
+  if (d.version) document.querySelectorAll('.ver').forEach(e => e.innerText = d.version);
   $('update-zeit').innerText = d.aktualisiert || "--";
   if (d.ampel === 'ROT' && !d.testmodus && !window._alarmPlayed) { window._alarmPlayed = true; playAlarm(false); }
   if (d.ampel !== 'ROT') window._alarmPlayed = false;
@@ -873,9 +907,9 @@ async function lade() {
   const lv = d.live || {};
   $('readouts2').innerHTML = [["Luftdruck", lv.pressure ?? "--", "hPa"], ["Wind", ag.wind_kmh ?? "--", `km/h ${ag.wind_dir || ""}`], ["Luftfeuchte", ag.luftfeuchte ?? "--", "%"], ["Taupunkt", ag.taupunkt ?? "--", "°C"]]
     .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
-  const [mt, mn, mg] = modellText(d.modell_check);
-  $('modell-badge').innerText = mt;
-  $('mdots').innerHTML = Array.from({length: mg}, (_, i) => `<i class="${i < mn ? "on" : ""}"></i>`).join("");
+  const lage = modellLage(d), MST = {GRUEN: "einig", GELB: "weicht ab", ROT: "Ausfall oder starke Abweichung"};
+  $('modell-badge').dataset.t = lage.text;
+  $('mdots').innerHTML = lage.ml.map(m => `<i class="${m.stufe}" role="img" title="${esc(`${m.name}: ${m.text}`)}" aria-label="${esc(`${m.name}: ${MST[m.stufe]}, ${m.text}`)}"></i>`).join("");
 
   /* Infostation (Modal) + Live-Kontrollzentrum: siehe renderInfo()/openLiveMap() */
   window._lastD = d; renderInfo(d);
@@ -975,7 +1009,7 @@ async function lade() {
   const j = d.ki_justage || {};
   const JN = [["boden_schwelle_ki", "Boden kritisch ab", "%"], ["regen_1h_alarm_ki", "Alarm Regen 1 Std.", "mm"], ["regen_alarm_ki", "Alarm Regen 3 Std.", "mm"], ["sturm_hinweis_ki", "Sturm-Hinweis ab", "km/h"], ["sturm_alarm_ki", "Sturm-Alarm ab", "km/h"]];
   const spl = d.sparten_lernen || {};
-  $('sparten').innerHTML = spl.text ? spl.text.split("; ").map(t => `<span class="chip">${esc(t)}</span>`).join("") + (spl.waldbrand_dwd ? `<span class="chip">DWD-Waldbrandindex heute <b>Stufe ${spl.waldbrand_dwd}</b></span>` : "") : `<span class="chip">Erster Lernlauf morgen um 06:05 Uhr</span>`;
+  $('sparten').innerHTML = spl.text ? spl.text.split("; ").map(t => `<span class="chip">${esc(t)}</span>`).join("") + (spl.waldbrand_dwd ? `<span class="chip">DWD-Waldbrandindex heute <b>Stufe ${spl.waldbrand_dwd}</b></span>` : "") : `<span class="chip">Noch keine Lernwerte (Lernlauf täglich um 06:05 Uhr)</span>`;
   $('justage').innerHTML = JN.filter(([k]) => j[k] != null).map(([k, l, u]) => `<span class="chip">${l} <b>${j[k]} ${u}</b></span>`).join("");
 
   /* 7 Tage */
@@ -1006,8 +1040,10 @@ function zeitAnzeige() {
   const osv = $('orb-svg'); if (osv.pauseAnimations) { alt ? osv.pauseAnimations() : osv.unpauseAnimations(); }
   $('amp-stufe').innerText = alt ? "Keine aktuelle Bewertung" : (STUFE[amp] || amp);
   $('status-titel').innerText = alt ? "Daten veraltet" : ($('status-titel').dataset.t || "");
+  $('mdots').classList.toggle('alt', alt);
+  $('modell-badge').innerText = alt ? "Kein aktueller Modellvergleich, die Daten sind veraltet." : ($('modell-badge').dataset.t || "");
   const ab = $('amp-alt'); ab.style.display = alt ? 'block' : 'none';
-  ab.innerText = `Seit ${diff} Minuten keine neuen Daten. Die Lage kann sich geändert haben. Bitte amtliche Warnungen prüfen (DWD WarnWetter, NINA). Zuletzt: ${STUFE[amp] || amp}.`;
+  ab.innerText = unbek ? "Es sind gerade keine Daten abrufbar. Bitte amtliche Warnungen prüfen (DWD WarnWetter, NINA)." : `Seit ${diff} Minuten keine neuen Daten. Die Lage kann sich geändert haben. Bitte amtliche Warnungen prüfen (DWD WarnWetter, NINA). Zuletzt: ${STUFE[amp] || amp}.`;
   const onl = navigator.onLine && !alt, ls = $('live-status');
   ls.className = 'pill' + (onl ? '' : ' off'); ls.innerHTML = `<span class="dot"></span>${onl ? 'Live' : 'Offline'}`;
 }
@@ -1167,8 +1203,8 @@ function renderFc7d() {
 }
 function drawBodenAktuell(d) { if (!window.Chart) return; if (cBoden) cBoden.destroy(); cBoden = new Chart($('bodenChart'), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.boden) }, options: opt() }); }
 function drawRegenAktuell(d) { if (!window.Chart) return; if (cRegen) cRegen.destroy(); cRegen = new Chart($('regenChart'), { type: "line", data: { labels: d.chart_24h.labels, datasets: mkSet(d.chart_24h.regen) }, options: opt() }); const s = (d.chart_24h.regen["Sünzhausen"] || Object.values(d.chart_24h.regen)[0] || []).reduce((a, b) => a + b, 0); $('regen-summe').innerText = "Summe letzte 24 Std.: " + s.toFixed(1) + " mm"; }
-const OM_BASE = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&timezone=Europe/Berlin";
-const OM_HIST = "https://" + "historical-forecast-api." + "open-meteo" + ".com/v1/forecast?latitude=48.4235&longitude=11.6885&timezone=Europe/Berlin";
+const OM_BASE = "https://" + "api." + "open-meteo" + ".com/v1/forecast?latitude=" + HOME[0] + "&longitude=" + HOME[1] + "&timezone=Europe/Berlin";
+const OM_HIST = "https://" + "historical-forecast-api." + "open-meteo" + ".com/v1/forecast?latitude=" + HOME[0] + "&longitude=" + HOME[1] + "&timezone=Europe/Berlin";
 const isoTag = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const bodenPct = v => v == null ? null : Math.min(100, Math.max(0, Math.round(((v - 0.15) / 0.30) * 100)));
 const lineSet = (label, data, col) => ({ label, data, borderColor: col, backgroundColor: col + "22", fill: true, tension: 0.3, cubicInterpolationMode: "monotone", pointRadius: 0, borderWidth: 2, spanGaps: true });
@@ -1230,7 +1266,7 @@ function playAlarm(manual) {
 function setRadar(la, lo, nm, zoom) { $('radar-ort').innerText = nm; $('radar-frame').src = "https://" + "www.rainviewer" + ".com/map.html?loc=" + la + "," + lo + "," + (zoom || 9) + "&oFa=0&oC=0&oU=0&oCS=1&oF=0&oAP=1&c=3&o=83&lm=1&layer=radar&sm=1&sn=1"; }
 async function sucheRadar() {
   const q = $('radar-in').value.trim(); if (!q) return;
-  const ort = $('radar-ort'), HOME = [48.4235, 11.6885], dist = (a, b) => Math.hypot(a - HOME[0], (b - HOME[1]) * 0.66);
+  const ort = $('radar-ort'), dist = (a, b) => Math.hypot(a - HOME[0], (b - HOME[1]) * 0.66);
   ort.innerText = "Suche …";
   try {
     let treffer = null;
@@ -1246,8 +1282,9 @@ async function sucheRadar() {
     else ort.innerText = "„" + q + "“ nicht gefunden";
   } catch (e) { ort.innerText = "Ortssuche gerade nicht erreichbar"; }
 }
-setRadar(48.4235, 11.6885, "Sünzhausen");
-lade(); setInterval(lade, 60000); setInterval(zeitAnzeige, 15000);
+setRadar(HOME[0], HOME[1], "Sünzhausen");
+const abruf = () => lade().catch(e => { console.error("Datenabruf:", e); if (!window._ts) window._ts = -1; zeitAnzeige(); });
+abruf(); setInterval(abruf, 60000); ['online', 'offline'].forEach(e => window.addEventListener(e, zeitAnzeige)); setInterval(zeitAnzeige, 15000);
 (async () => { const vp = $('visit-pill'), h = "abacus." + "jasoncameron" + ".dev", k = "sw_hit_v1", m = sessionStorage.getItem(k) ? "get" : "hit";
   try { const r = await fetch("https://" + h + "/" + m + "/suenzhausen-wetter/visits", {cache: "no-store"}); const d = await r.json(); const n = Number(d && d.value); if (Number.isFinite(n)) { sessionStorage.setItem(k, "1"); vp.textContent = n.toLocaleString("de-DE") + " Aufrufe"; } } catch (e) {} })();
 

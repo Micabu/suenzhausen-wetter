@@ -1,15 +1,18 @@
-# 🌊 Unwetter-Wächter Sünzhausen – Live-Web-App & PWA (v2.6.0)
+# 🌊 Unwetter-Wächter Sünzhausen – Live-Web-App & PWA (v2.9.x)
 
 Öffentliches Nachbarschafts-Dashboard für Sünzhausen / Freising. Die Daten kommen alle 10 Minuten von der Home-Assistant-Integration [ha-unwetter-ki](https://github.com/Micabu/ha-unwetter-ki).
 
 > Privates Projekt ohne Gewähr. Ersetzt keine amtlichen Warnungen. Bei Gefahr: 112.
 
 ## ✨ Funktionen
-- **Gefahrenampel Grün / Gelb / Orange / Rot** mit KI-Begründung und Handlungshinweis; bei veralteten Daten (> 30 min) grau.
+- **Gefahrenampel Grün / Gelb / Orange / Rot** mit KI-Begründung und Handlungshinweis; bei veralteten Daten (> 30 min) grau, dazu blinkt „Offline“ oben rot.
+- **Modellvergleich:** ein Punkt je Wettermodell (ICON-D2, ECMWF, GFS): grün = einig, gelb = weicht ab, rot = Ausfall oder starke Abweichung.
+- **Testbetrieb:** deutlicher Hinweis und kein Alarmton, wenn in Home Assistant der Testmodus läuft.
 - **Kontrolllicht:** zeigt, ob Modell und echte Messung zusammenpassen.
 - **Zulauf-Radar:** 9 Punkte in 5- und 15-km-Ring, Zulauf-Erkennung.
 - **Live-Kontrollzentrum:** Karte mit allen Messpunkten, DWD-Station Weihenstephan und Pegeln, automatisch auf alle Punkte gezoomt.
 - **Infostation „Wetterdaten“:** alle Messwerte je Station und Quelle (Station, 9 Punkte, Modelle, Ensemble, Pegel, Warnungen, Systemstatus).
+- **KI-Genauigkeit & Lern-Archiv:** Trefferquoten, Modellgüte, gelernte Schwellen und Gewichte im Zeitverlauf.
 - **KI-Gefahrenindex, 7-Tage-Vorhersage** mit Treffsicherheit, Tagesdiagramm 1 h / 3 h, Boden- und Regenverlauf.
 - **Pegel** Moosach, Glonn, Amper, Isar (HND Bayern) mit Wellen-Animation, **Nachbarkreis-Warnungen**.
 - **Wissenschaftliche Dokumentation** (Methodik, Datenquellen, Validierung, Grenzen, Literatur) und **Rechtliches** (Impressum, Haftung, Datenschutz).
