@@ -1,25 +1,25 @@
 {
-  "aktualisiert": "21.12.2026 06:55 Uhr",
-  "timestamp_iso": "2026-12-21T06:55:20.482277",
+  "aktualisiert": "21.12.2026 07:05 Uhr",
+  "timestamp_iso": "2026-12-21T07:05:26.463119",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "ki_begruendung": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt 0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "spezial_warnung": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt 0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
-    "temp": -0.4,
-    "temp_min": -1.5,
+    "temp": 0.2,
+    "temp_min": -2.0,
     "uv": 0.9,
-    "wind_kmh": 1.1,
-    "wind_dir": "W",
+    "wind_kmh": 2.7,
+    "wind_dir": "WNW",
     "verdunstung": 0.2,
-    "taupunkt": -0.4,
-    "luftfeuchte": 100,
-    "regen_prob_3h": 10,
+    "taupunkt": 0.1,
+    "luftfeuchte": 99,
+    "regen_prob_3h": 28,
     "frost": true,
     "spritzwetter": "Ungünstig (Wind/Regen/Frost)",
     "front_regen_6h": 0.1,
-    "boden_aufnahme": "Eingeschränkt (Frost)",
+    "boden_aufnahme": "Mäßig (teilgesättigt)",
     "erosions_risiko": "Gering",
     "trocken_tage": 0
   },
@@ -38,11 +38,11 @@
     },
     "hitze": {
       "stufe": "GRUEN",
-      "text": "-0.4°C · Normal"
+      "text": "0.2°C · Normal"
     },
     "spaetfrost": {
       "stufe": "GRUEN",
-      "text": "Min -1.5°C · Kein Frost"
+      "text": "Min -2.0°C · Kein Frost"
     }
   },
   "forecast_5d": [
@@ -2305,7 +2305,6 @@
   },
   "chart_24h": {
     "labels": [
-      "19:00",
       "20:00",
       "21:00",
       "22:00",
@@ -2328,11 +2327,11 @@
       "15:00",
       "16:00",
       "17:00",
-      "18:00"
+      "18:00",
+      "19:00"
     ],
     "regen": {
       "Sünzhausen": [
-        0.2,
         0.0,
         0.0,
         0.0,
@@ -2355,10 +2354,11 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ],
       "Sektor Nord (Paunzhausen)": [
-        0.3,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2384,7 +2384,7 @@
         0.0
       ],
       "Sektor Ost (Weihenstephan)": [
-        0.2,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2410,7 +2410,6 @@
         0.0
       ],
       "Sektor Süd (Gremertshausen)": [
-        0.2,
         0.0,
         0.0,
         0.0,
@@ -2433,10 +2432,11 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ],
       "Sektor West (Viehhausen)": [
-        0.3,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2463,9 +2463,9 @@
       ],
       "Fern NW (Pfaffenhofen)": [
         0.3,
-        0.3,
         0.0,
         0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2488,9 +2488,9 @@
         0.0
       ],
       "Fern NO (Au Hallertau)": [
-        0.5,
         0.3,
         0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2514,7 +2514,6 @@
         0.0
       ],
       "Fern SO (Moosburg)": [
-        0.1,
         0.0,
         0.3,
         0.1,
@@ -2537,10 +2536,11 @@
         0.0,
         0.0,
         0.0,
+        0.0,
         0.0
       ],
       "Fern SW (Petershausen)": [
-        0.2,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2568,7 +2568,6 @@
     },
     "boden": {
       "Sünzhausen": [
-        86,
         85,
         84,
         83,
@@ -2591,11 +2590,11 @@
         77,
         77,
         77,
+        76,
         76
       ],
       "Sektor Nord (Paunzhausen)": [
         86,
-        86,
         85,
         84,
         83,
@@ -2615,6 +2614,7 @@
         77,
         77,
         77,
+        76,
         76,
         76,
         76
@@ -2622,7 +2622,6 @@
       "Sektor Ost (Weihenstephan)": [
         83,
         83,
-        83,
         82,
         81,
         80,
@@ -2643,10 +2642,10 @@
         75,
         75,
         75,
-        75
+        75,
+        74
       ],
       "Sektor Süd (Gremertshausen)": [
-        86,
         85,
         84,
         83,
@@ -2669,10 +2668,10 @@
         77,
         77,
         77,
+        76,
         76
       ],
       "Sektor West (Viehhausen)": [
-        86,
         85,
         84,
         83,
@@ -2695,11 +2694,11 @@
         77,
         77,
         77,
+        76,
         76
       ],
       "Fern NW (Pfaffenhofen)": [
         85,
-        85,
         84,
         83,
         82,
@@ -2718,6 +2717,7 @@
         76,
         76,
         76,
+        75,
         75,
         75,
         75,
@@ -2725,7 +2725,6 @@
       ],
       "Fern NO (Au Hallertau)": [
         86,
-        86,
         85,
         84,
         83,
@@ -2745,6 +2744,7 @@
         77,
         77,
         77,
+        76,
         76,
         76,
         76
@@ -2752,7 +2752,6 @@
       "Fern SO (Moosburg)": [
         80,
         80,
-        80,
         79,
         79,
         78,
@@ -2770,13 +2769,13 @@
         74,
         74,
         74,
+        73,
         73,
         73,
         73,
         73
       ],
       "Fern SW (Petershausen)": [
-        86,
         85,
         84,
         83,
@@ -2799,14 +2798,15 @@
         76,
         76,
         76,
+        75,
         75
       ]
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 10,
-    "ensemble_regen_prozent": 10,
-    "regen_prozent": 28.6,
+    "regen_wahrscheinlichkeit_prozent": 30,
+    "ensemble_regen_prozent": 30,
+    "regen_prozent": 28.2,
     "sturm_prozent": 9,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
@@ -2817,29 +2817,29 @@
     "regen_24h_mm": 4.2,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 79,
-    "max_boeen_kmh": 9.0
+    "max_boeen_kmh": 8.3
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 27.5,
+      "regen_risiko_prozent": 27.1,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 4.2,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 78,
-      "boeen_kmh": 6.1,
+      "boeen_kmh": 4.7,
       "lat": 48.388,
       "lon": 11.6593,
       "quelle": "Open-Meteo",
-      "temp_c": -0.4,
-      "taupunkt_c": -0.4,
-      "luftfeuchte_pct": 100.0,
-      "druck_hpa": 1008.9,
-      "wind_kmh": 1.1,
-      "wind_dir": "W",
-      "boeen_jetzt_kmh": 6.1,
+      "temp_c": 0.2,
+      "taupunkt_c": 0.1,
+      "luftfeuchte_pct": 99.0,
+      "druck_hpa": 1008.3,
+      "wind_kmh": 2.7,
+      "wind_dir": "WNW",
+      "boeen_jetzt_kmh": 4.7,
       "cape": 0,
-      "regen_prob_pct": 10,
+      "regen_prob_pct": 28,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
@@ -2849,28 +2849,28 @@
         "ecmwf_ifs025": 0.0,
         "gfs_seamless": 0.0
       },
-      "ensemble_pct": 10
+      "ensemble_pct": 30
     },
     "Sektor Nord (Paunzhausen)": {
-      "regen_risiko_prozent": 28.6,
+      "regen_risiko_prozent": 28.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.7,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 79,
-      "boeen_kmh": 6.8,
+      "bodensaettigung_prozent": 78,
+      "boeen_kmh": 4.3,
       "lat": 48.468,
       "lon": 11.678,
       "quelle": "Open-Meteo",
-      "temp_c": -0.3,
-      "taupunkt_c": -0.3,
+      "temp_c": -0.0,
+      "taupunkt_c": -0.0,
       "luftfeuchte_pct": 100.0,
-      "druck_hpa": 1009.0,
-      "wind_kmh": 1.3,
-      "wind_dir": "SO",
-      "boeen_jetzt_kmh": 6.8,
+      "druck_hpa": 1008.5,
+      "wind_kmh": 1.8,
+      "wind_dir": "N",
+      "boeen_jetzt_kmh": 4.0,
       "cape": 0,
-      "regen_prob_pct": 3,
+      "regen_prob_pct": 13,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
@@ -2883,25 +2883,25 @@
       "ensemble_pct": null
     },
     "Sektor Ost (Weihenstephan)": {
-      "regen_risiko_prozent": 27.3,
+      "regen_risiko_prozent": 26.9,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.9,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 77,
-      "boeen_kmh": 5.8,
+      "boeen_kmh": 5.4,
       "lat": 48.405,
       "lon": 11.745,
       "quelle": "Open-Meteo",
-      "temp_c": -0.3,
-      "taupunkt_c": -0.3,
+      "temp_c": 0.1,
+      "taupunkt_c": 0.1,
       "luftfeuchte_pct": 100.0,
-      "druck_hpa": 1008.9,
-      "wind_kmh": 2.9,
-      "wind_dir": "W",
-      "boeen_jetzt_kmh": 5.8,
+      "druck_hpa": 1008.4,
+      "wind_kmh": 2.3,
+      "wind_dir": "NW",
+      "boeen_jetzt_kmh": 5.4,
       "cape": 0,
-      "regen_prob_pct": 8,
+      "regen_prob_pct": 20,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 70,
@@ -2914,25 +2914,25 @@
       "ensemble_pct": null
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 27.5,
+      "regen_risiko_prozent": 27.1,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 4.2,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 78,
-      "boeen_kmh": 6.1,
+      "boeen_kmh": 4.7,
       "lat": 48.382,
       "lon": 11.675,
       "quelle": "Open-Meteo",
-      "temp_c": -0.5,
-      "taupunkt_c": -0.5,
-      "luftfeuchte_pct": 100.0,
-      "druck_hpa": 1008.9,
-      "wind_kmh": 1.1,
-      "wind_dir": "W",
-      "boeen_jetzt_kmh": 6.1,
+      "temp_c": 0.1,
+      "taupunkt_c": -0.0,
+      "luftfeuchte_pct": 99.0,
+      "druck_hpa": 1008.3,
+      "wind_kmh": 2.7,
+      "wind_dir": "WNW",
+      "boeen_jetzt_kmh": 4.7,
       "cape": 0,
-      "regen_prob_pct": 10,
+      "regen_prob_pct": 28,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
@@ -2945,25 +2945,25 @@
       "ensemble_pct": null
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 25.4,
+      "regen_risiko_prozent": 25.0,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.6,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 78,
-      "boeen_kmh": 7.9,
+      "boeen_kmh": 6.5,
       "lat": 48.425,
       "lon": 11.625,
       "quelle": "Open-Meteo",
-      "temp_c": -0.3,
-      "taupunkt_c": -0.3,
-      "luftfeuchte_pct": 100.0,
-      "druck_hpa": 1008.8,
-      "wind_kmh": 3.2,
-      "wind_dir": "SSO",
-      "boeen_jetzt_kmh": 7.9,
+      "temp_c": -0.2,
+      "taupunkt_c": -0.5,
+      "luftfeuchte_pct": 98.0,
+      "druck_hpa": 1008.4,
+      "wind_kmh": 0.7,
+      "wind_dir": "O",
+      "boeen_jetzt_kmh": 5.8,
       "cape": 0,
-      "regen_prob_pct": 5,
+      "regen_prob_pct": 18,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
@@ -2976,25 +2976,25 @@
       "ensemble_pct": null
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 25.1,
+      "regen_risiko_prozent": 24.8,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.9,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 78,
-      "boeen_kmh": 9.0,
+      "boeen_kmh": 8.3,
       "lat": 48.528,
       "lon": 11.515,
       "quelle": "Open-Meteo",
-      "temp_c": 0.9,
-      "taupunkt_c": 0.6,
+      "temp_c": 0.6,
+      "taupunkt_c": 0.3,
       "luftfeuchte_pct": 98.0,
-      "druck_hpa": 1008.5,
-      "wind_kmh": 5.3,
+      "druck_hpa": 1008.3,
+      "wind_kmh": 3.5,
       "wind_dir": "SSO",
-      "boeen_jetzt_kmh": 9.0,
+      "boeen_jetzt_kmh": 8.3,
       "cape": 0,
-      "regen_prob_pct": 0,
+      "regen_prob_pct": 8,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 71,
@@ -3007,25 +3007,25 @@
       "ensemble_pct": null
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 28.1,
+      "regen_risiko_prozent": 27.3,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.8,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 79,
-      "boeen_kmh": 8.6,
+      "boeen_kmh": 8.3,
       "lat": 48.556,
       "lon": 11.742,
       "quelle": "Open-Meteo",
-      "temp_c": 0.1,
-      "taupunkt_c": 0.1,
+      "temp_c": 0.0,
+      "taupunkt_c": 0.0,
       "luftfeuchte_pct": 100.0,
-      "druck_hpa": 1008.8,
-      "wind_kmh": 4.1,
-      "wind_dir": "SSO",
-      "boeen_jetzt_kmh": 8.6,
+      "druck_hpa": 1008.4,
+      "wind_kmh": 1.8,
+      "wind_dir": "SW",
+      "boeen_jetzt_kmh": 6.8,
       "cape": 0,
-      "regen_prob_pct": 3,
+      "regen_prob_pct": 13,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 73,
@@ -3038,25 +3038,25 @@
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 25.7,
+      "regen_risiko_prozent": 25.3,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 4.6,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 76,
+      "bodensaettigung_prozent": 75,
       "boeen_kmh": 6.8,
       "lat": 48.468,
       "lon": 11.935,
       "quelle": "Open-Meteo",
-      "temp_c": -0.6,
-      "taupunkt_c": -0.7,
+      "temp_c": -0.3,
+      "taupunkt_c": -0.4,
       "luftfeuchte_pct": 99.0,
-      "druck_hpa": 1009.0,
-      "wind_kmh": 2.7,
-      "wind_dir": "SSW",
-      "boeen_jetzt_kmh": 5.0,
+      "druck_hpa": 1008.5,
+      "wind_kmh": 1.1,
+      "wind_dir": "NNW",
+      "boeen_jetzt_kmh": 4.0,
       "cape": 0,
-      "regen_prob_pct": 5,
+      "regen_prob_pct": 10,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 69,
@@ -3069,25 +3069,25 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 25.1,
+      "regen_risiko_prozent": 24.7,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.7,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 78,
-      "boeen_kmh": 7.2,
+      "bodensaettigung_prozent": 77,
+      "boeen_kmh": 6.1,
       "lat": 48.41,
       "lon": 11.472,
       "quelle": "Open-Meteo",
-      "temp_c": 0.9,
-      "taupunkt_c": 0.5,
-      "luftfeuchte_pct": 97.0,
-      "druck_hpa": 1008.5,
-      "wind_kmh": 2.6,
-      "wind_dir": "SSO",
-      "boeen_jetzt_kmh": 7.2,
+      "temp_c": 0.8,
+      "taupunkt_c": 0.6,
+      "luftfeuchte_pct": 99.0,
+      "druck_hpa": 1008.3,
+      "wind_kmh": 1.4,
+      "wind_dir": "S",
+      "boeen_jetzt_kmh": 4.0,
       "cape": 0,
-      "regen_prob_pct": 5,
+      "regen_prob_pct": 20,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 70,
@@ -3104,6 +3104,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797833125.3546722,
+        "zeit": "21.12.2026 07:05 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt 0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Tiefstwert bis -2.0°C erwartet (jetzt 0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 79% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.1 mm) und bleibt unkritisch. Ruhiger Wind (8.3 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 79,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 8.3,
+          "temp": 0.2,
+          "front_6h": 0.1
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797832520.389558,
         "zeit": "21.12.2026 06:55 Uhr",
         "ampel": "GELB",
@@ -3118,9 +3136,7 @@
           "temp": -0.4,
           "front_6h": 0.1
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797830096.4360363,
         "zeit": "21.12.2026 06:14 Uhr",
@@ -4048,33 +4064,17 @@
           "temp": -0.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797720768.1873012,
-        "zeit": "19.12.2026 23:52 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Tiefstwert bis -1.8°C erwartet (jetzt -0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Tiefstwert bis -1.8°C erwartet (jetzt -0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 73% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (17.3 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 73,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 17.3,
-          "temp": -0.2,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.1,
-    "pressure": 1008.4,
+    "temp": 0.2,
+    "pressure": 1008.3,
     "wind": 2.7,
     "gusts": 4.7,
-    "press_drop": -0.9
+    "press_drop": -1.2
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 25 Min."
+        "text": "Messung vor 35 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.4 °C, gemessen 0.2 °C (Abweichung 0.6 °C)"
+        "text": "Modell 0.2 °C, gemessen 0.2 °C (Abweichung 0.0 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1008.9 hPa, gemessen 1008.5 hPa"
+        "text": "Modell 1008.3 hPa, gemessen 1008.5 hPa"
       },
       {
         "check": "Regen",
@@ -4214,7 +4214,7 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 42.0,
+      "cm": 41.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
@@ -4228,11 +4228,11 @@
       "diff_cm": -1.0
     },
     "Isar (Freising)": {
-      "cm": 25.0,
+      "cm": 24.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 0.0
     }
   },
   "nachbar_warnungen": [
@@ -4446,35 +4446,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:55"
+      "stand": "07:05"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:55"
+      "stand": "07:05"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:55"
+      "stand": "07:05"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:55"
+      "stand": "07:05"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:55"
+      "stand": "07:05"
     }
   },
   "sparten_lernen": {
