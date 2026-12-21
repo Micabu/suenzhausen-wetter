@@ -354,7 +354,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
  </div>
 
  <div class="panel">
-  <div class="ph"><div><div class="kicker">360°-Radar &amp; Gewitter-Kreis</div><h2>Einzugsgebiet &amp; Zulauf</h2><p>9 Messpunkte in 5 und 14 km Umkreis. Punkt antippen für Einzelwerte.</p></div><span id="tr-status" class="tag" style="--c:var(--g)">Prüfe Zulauf…</span></div>
+  <div class="ph"><div><div class="kicker">360°-Radar &amp; Gewitter-Kreis</div><h2>Einzugsgebiet &amp; Zulauf</h2><p>9 Messpunkte in 5 und 15 km Umkreis. Punkt antippen für Einzelwerte.</p></div><span id="tr-status" class="tag" style="--c:var(--g)">Prüfe Zulauf…</span></div>
   <div class="radarbox"><div class="sweep"></div><div id="trichter-svg"></div></div>
   <div id="trichter-detail">Tippe auf einen Sektor für Einzelwerte…</div>
   <div class="legend"><span><i style="background:var(--g)"></i>ruhig</span><span><i style="background:var(--y)"></i>Regen ≥ 3 mm/3 Std.</span><span><i style="background:var(--r)"></i>Starkregen ≥ 10 mm/Std.</span></div>
@@ -499,15 +499,15 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
-<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v<span class="ver">2.9.3</span>) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand der Texte: 21.12.2026 (v2.9.3) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">2.9.3</span> · Web-App v4</p>
+<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v<span class="ver">2.9.4</span>) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand der Texte: 21.12.2026 (v2.9.4) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">2.9.4</span> · Web-App v4</p>
 <p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Seit v2.8.0 prüft eine zweite, unabhängige „Wächter-KI“ jede Entscheidung und jeden Tag gegen die Messungen der DWD-Station Weihenstephan.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
 <p>Sünzhausen liegt in einer Hanglage des Tertiärhügellands westlich von Freising. Bei konvektivem Starkregen auf gesättigte, gefrorene oder verkrustete Böden entsteht rasch Oberflächenabfluss, der sich in Mulden und Gräben sammelt; zwei solche Sturzfluten haben das Dorf bereits getroffen. Sturzfluten in kleinen Einzugsgebieten (&lt; 10 km²) haben Reaktionszeiten von unter einer Stunde und werden von Flusspegeln nicht erfasst (Doswell et al., 1996). Allgemeine Wetter-Apps und Landkreis-Warnungen berücksichtigen weder den lokalen Bodenzustand noch die Zugbahn über das konkrete Einzugsgebiet. Ziel ist eine standortgenaue, nachvollziehbare und ausfallsichere Gefahreneinschätzung, die amtliche Warnungen ergänzt, aber nicht ersetzt.</p>
 
 <h4>2. Untersuchungsgebiet und räumliches Design</h4>
-<p>Ausgewertet werden neun Punkte in zwei Ringen: das Zentrum Sünzhausen, ein <b>Nahring</b> (ca. 5 km) mit den Sektoren Nord (Paunzhausen), Ost (Weihenstephan), Süd (Gremertshausen) und West (Viehhausen) sowie ein <b>Fernring</b> (ca. 15–19 km) mit Pfaffenhofen (NW), Au i. d. Hallertau (NO), Moosburg (SO) und Petershausen (SW). Bei typischen Zuggeschwindigkeiten konvektiver Zellen von 30–50 km/h entspricht der Fernring einer Vorlaufzeit von etwa 15–30 Minuten, der Nahring von 5–10 Minuten. Ein Zulauf gilt als erkannt, wenn ein Ringpunkt mindestens 1,5 mm mehr 3-h-Niederschlag als das Zentrum oder ≥ 2 mm/h aufweist. Ergänzend werden die DWD-Warnungen für fünf Nachbarkreise (Dachau, Pfaffenhofen, Erding, Landshut, München-Nord) und vier Pegel (Moosach/Freising, Glonn/Hohenkammer, Amper/Inkofen, Isar/Freising) abgefragt; die Pegel sind rein informativ, da Sturzfluten im Dorf unabhängig von den Flusspegeln auftreten.</p>
+<p>Ausgewertet werden neun Punkte in zwei Ringen: das Zentrum Sünzhausen, ein <b>Nahring</b> (5 km) nach Norden (Richtung Kirchdorf), Osten (Freising), Süden (Neufahrn) und Westen (Kranzberg) sowie ein <b>Fernring</b> (15 km) nach Nordwesten (Ilmmünster), Nordosten (Attenkirchen), Südosten (Eichenried) und Südwesten (Haimhausen). Der Ortsname nennt jeweils den nächsten größeren Ort. Seit v2.9.4 liegen die Punkte gleichmäßig um das Dorf. Bei typischen Zuggeschwindigkeiten konvektiver Zellen von 30–50 km/h entspricht der Fernring einer Vorlaufzeit von etwa 20–30 Minuten, der Nahring von 6–10 Minuten. Ein Zulauf gilt als erkannt, wenn ein Ringpunkt mindestens 1,5 mm mehr 3-h-Niederschlag als das Zentrum oder ≥ 2 mm/h aufweist. Ergänzend werden die DWD-Warnungen für fünf Nachbarkreise (Dachau, Pfaffenhofen, Erding, Landshut, München-Nord) und vier Pegel (Moosach/Freising, Glonn/Hohenkammer, Amper/Inkofen, Isar/Freising) abgefragt; die Pegel sind rein informativ, da Sturzfluten im Dorf unabhängig von den Flusspegeln auftreten.</p>
 
 <h4>3. Datenquellen</h4>
 <div class="tbl-wrap"><table class="live-table doc-t"><tr><th>Quelle</th><th>Größen</th><th>Auflösung / Takt</th><th>Rolle</th></tr>
@@ -750,7 +750,20 @@ function modellLage(d) {
 }
 const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ORANGE:"Stufe Orange · Vorwarnung (Waldbrand/Hitze)", ROT:"Stufe Rot · Jetzt handeln"};
 const ORB = {GRUEN:"GRÜN", GELB:"GELB", ORANGE:"ORANGE", ROT:"ROT"};
-const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten und den Hinweis beachten.", ORANGE:"Für Sie heißt das: Kein Unwetter, aber erhöhte Waldbrand- oder Hitzegefahr. Kein offenes Feuer, nicht im trockenen Gras parken, viel trinken, Mittagshitze meiden.", ROT:"Für Sie heißt das: Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten, bei Gefahr 112 rufen."};
+const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten und den Hinweis beachten.", ORANGE:"Für Sie heißt das: Kein Unwetter, aber erhöhte Waldbrand- oder Hitzegefahr. Kein offenes Feuer, nicht im trockenen Gras parken, viel trinken, Mittagshitze meiden."};
+/* Handlungssatz bei ROT je Gefahr (status.gefahren_rot ab Komponente v2.9.4, sonst aus der Begründung) */
+const TUN_ROT = {
+  FLUT: "Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten.",
+  STURM: "Im Haus bleiben, Fenster und Türen schließen, Wald, Bäume und Baugerüste meiden.",
+  HAGEL: "Ins Haus gehen, Fenster schließen, freie Flächen und Bäume meiden.",
+  GLATTEIS: "Fahrten und Wege möglichst verschieben, sonst sehr langsam und mit festem Schuhwerk."
+};
+function tunText(d) {
+  if (d.ampel !== "ROT") return TUN[d.ampel] || "";
+  const b = d.ki_begruendung || "";
+  const g = Array.isArray(d.gefahren_rot) && d.gefahren_rot.length ? d.gefahren_rot : [/Glatteis-Alarm/.test(b) ? "GLATTEIS" : /Hagel- & Schwergewitter/.test(b) ? "HAGEL" : /Sturm-Alarm/.test(b) ? "STURM" : "FLUT"];
+  return "Für Sie heißt das: " + g.map(x => TUN_ROT[x]).filter(Boolean).join(" ") + " Bei Gefahr 112 rufen.";
+}
 const ICO = {
   warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4m0 3h.01"/></svg>',
   frost: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>'
@@ -773,7 +786,7 @@ function gauge(label, v, sub) {
 }
 
 /* ===== Stationen, Karte & Infostation ===== */
-const PKT = {"Sünzhausen":HOME,"Sektor Nord (Paunzhausen)":[48.4680,11.6780],"Sektor Ost (Weihenstephan)":[48.4050,11.7450],"Sektor Süd (Gremertshausen)":[48.3820,11.6750],"Sektor West (Viehhausen)":[48.4250,11.6250],"Fern NW (Pfaffenhofen)":[48.5280,11.5150],"Fern NO (Au Hallertau)":[48.5560,11.7420],"Fern SO (Moosburg)":[48.4680,11.9350],"Fern SW (Petershausen)":[48.4100,11.4720]};
+const PKT = {"Sünzhausen":HOME,"Sektor Nord (Kirchdorf)":[48.4330,11.6593],"Sektor Ost (Freising)":[48.3880,11.7270],"Sektor Süd (Neufahrn)":[48.3430,11.6593],"Sektor West (Kranzberg)":[48.3880,11.5916],"Fern NW (Ilmmünster)":[48.4834,11.5157],"Fern NO (Attenkirchen)":[48.4834,11.8029],"Fern SO (Eichenried)":[48.2926,11.8029],"Fern SW (Haimhausen)":[48.2926,11.5157]};
 const PEGEL_LL = {"Moosach (Freising)":[48.4010,11.7390],"Glonn (Hohenkammer)":[48.4235,11.5240],"Amper (Inkofen)":[48.4560,11.8350],"Isar (Freising)":[48.3990,11.7560]};
 const STATION_LL = [48.4024, 11.6945];
 const stName = n => String(n || "Weihenstephan").replace(/Duerna\w*$/, "Dürnast");  // DWD kürzt den Namen ab
@@ -837,8 +850,8 @@ function zeichneKarte(d) {
   const gross = map.getContainer().clientWidth >= 600;  // Handy: nur Hauptnamen dauerhaft, Rest per Antippen
   const ll = k => ko[k] || PKT[k] || (tv[k]?.lat ? [tv[k].lat, tv[k].lon] : null);
   const mitte = ll("Sünzhausen") || PKT["Sünzhausen"], pts = [mitte];
-  [[5000, "Nahring ca. 5 km"], [17000, "Fernring ca. 17 km"]].forEach(([r, t]) => L.circle(mitte, {radius: r, color: "#22d3ee", weight: 1, opacity: .5, dashArray: "4 6", fill: false, interactive: false}).addTo(lay));
-  const namen = [...new Set([...Object.keys(PKT), ...Object.keys(tv)])];
+  [[5000, "Nahring 5 km"], [15000, "Fernring 15 km"]].forEach(([r, t]) => L.circle(mitte, {radius: r, color: "#22d3ee", weight: 1, opacity: .5, dashArray: "4 6", fill: false, interactive: false}).addTo(lay));
+  const namen = Object.keys(tv).length ? Object.keys(tv) : Object.keys(PKT);
   namen.forEach(k => {
     const p = ll(k); if (!p) return; pts.push(p);
     const o = tv[k] || {}, z = k === "Sünzhausen", c = tv[k] ? ptCol(o) : "#64748b";
@@ -901,7 +914,7 @@ async function lade() {
   if (d.ampel !== 'ROT') window._alarmPlayed = false;
   const sp = d.spitzenwerte_trichter || {}, ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {};
   $('status-titel').dataset.t = d.titel || "";
-  $('amp-satz').innerText = (d.testmodus ? 'TESTBETRIEB, keine echte Warnung. ' : '') + (TUN[d.ampel] || '') + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
+  $('amp-satz').innerText = (d.testmodus ? 'TESTBETRIEB, keine echte Warnung. ' : '') + tunText(d) + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
   $('readouts').innerHTML = [["Regen 3 Std.", sp.regen_3h_mm ?? "--", "mm"], ["Boden", sp.bodensaettigung_prozent ?? "--", "%"], ["Böen", sp.max_boeen_kmh ?? "--", "km/h"], ["Temperatur", ag.temp ?? "--", "°C"]]
     .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
   const lv = d.live || {};
@@ -940,13 +953,19 @@ async function lade() {
   window.selTrichter = k => {
     const tv = window._trData, v = tv[k] || {}, m = tv["Sünzhausen"] || {};
     const col = o => (o.regen_1h_mm || 0) >= 10 ? C.r : ((o.regen_3h_mm || 0) >= 3 || (o.regen_risiko_prozent || 0) >= 60 ? C.y : C.g);
-    const inner = [["N","Sektor Nord (Paunzhausen)","Paunzhausen",170,96],["O","Sektor Ost (Weihenstephan)","Weihenstephan",228,156],["S","Sektor Süd (Gremertshausen)","Gremertshausen",170,214],["W","Sektor West (Viehhausen)","Viehhausen",112,156]];
-    const outer = [["NW","Fern NW (Pfaffenhofen)","Pfaffenhofen",76,66],["NO","Fern NO (Au Hallertau)","Au Hallertau",254,58],["SO","Fern SO (Moosburg)","Moosburg",284,186],["SW","Fern SW (Petershausen)","Petershausen",62,192]];
+    /* Punkte über die Himmelsrichtung finden, der Ortsname kommt aus den Daten */
+    const pt = ([dir, start, x, y]) => { const key = [...Object.keys(tv), ...Object.keys(PKT)].find(n => n.startsWith(start)); return [dir, key, key.replace(/^.*\(|\)$/g, ""), x, y]; };
+    const inner = [["N", "Sektor Nord", 170, 98], ["O", "Sektor Ost", 228, 156], ["S", "Sektor Süd", 170, 214], ["W", "Sektor West", 112, 156]].map(pt);
+    const outer = [["NW", "Fern NW", 87, 73], ["NO", "Fern NO", 253, 73], ["SO", "Fern SO", 253, 239], ["SW", "Fern SW", 87, 239]].map(pt);
     const all = [...inner, ...outer];
     const act = all.filter(([_, key]) => { const o = tv[key] || {}; return (o.regen_3h_mm || 0) > (m.regen_3h_mm || 0) + 1.5 || (o.regen_1h_mm || 0) >= 2.0; }).map(([dir]) => dir);
-    const ts = $('tr-status'); ts.style.setProperty('--c', act.length ? C.y : C.g); ts.innerText = act.length ? `Zulauf aus ${act.join(" · ")}` : "5 km & 14 km ruhig";
+    const ts = $('tr-status'); ts.style.setProperty('--c', act.length ? C.y : C.g); ts.innerText = act.length ? `Zulauf aus ${act.join(" · ")}` : "5 km & 15 km ruhig";
     const host = ["tile", "openstreetmap", "org"].join(".");
-    const tiles = [544,545,546].flatMap(tx => [353,354].map((ty, yi) => `<img alt="" src="https://${host}/10/${tx}/${ty}.png" style="position:absolute;left:${((tx-544)*33.33).toFixed(2)}%;top:${(yi*50).toFixed(1)}%;width:33.34%;height:50.1%;filter:invert(92%) hue-rotate(185deg) brightness(78%) contrast(115%) saturate(60%);opacity:.75;pointer-events:none;">`)).join("");
+    /* Kartenhintergrund (OSM Zoom 10) so verschoben und skaliert, dass Sünzhausen in der Mitte liegt und der 15-km-Ring maßstäblich ist (Nahring vergrößert) */
+    const Z = 1024, tx0 = (HOME[1] + 180) / 360 * Z, ty0 = (1 - Math.asinh(Math.tan(HOME[0] * Math.PI / 180)) / Math.PI) / 2 * Z;
+    const TS = 118 / 15 * 40075 * Math.cos(HOME[0] * Math.PI / 180) / Z, tiles = [];
+    for (let tx = Math.floor(tx0 - 170 / TS); tx <= Math.floor(tx0 + 170 / TS); tx++) for (let ty = Math.floor(ty0 - 156 / TS); ty <= Math.floor(ty0 + 148 / TS); ty++)
+      tiles.push(`<img alt="" src="https://${host}/10/${tx}/${ty}.png" style="position:absolute;left:${((170 + (tx - tx0) * TS) / 3.4).toFixed(2)}%;top:${((156 + (ty - ty0) * TS) / 3.04).toFixed(2)}%;width:${(TS / 3.4 + .1).toFixed(2)}%;height:${(TS / 3.04 + .1).toFixed(2)}%;filter:invert(92%) hue-rotate(185deg) brightness(78%) contrast(115%) saturate(60%);opacity:.75;pointer-events:none;">`);
     const node = ([dir, key, lbl, cx, cy], out) => {
       const o = tv[key] || {}, a = act.includes(dir), sc = col(o), sel = k === key, rad = out ? 14 : 15;
       const ty = (dir === "N" || dir === "NW" || dir === "NO") ? cy - rad - 5 : cy + rad + 10;
@@ -954,7 +973,7 @@ async function lade() {
     };
     const nodes = [...outer.map(p => node(p, true)), ...inner.map(p => node(p, false))].join("");
     const cm = col(m);
-    $('trichter-svg').innerHTML = `<div style="position:relative;width:100%;">${tiles}<svg viewBox="0 0 340 304" style="position:relative;z-index:2;width:100%;height:auto;display:block;"><defs><radialGradient id="vg"><stop offset="55%" stop-color="#060c18" stop-opacity="0"/><stop offset="100%" stop-color="#060c18" stop-opacity=".85"/></radialGradient></defs><rect width="340" height="304" fill="url(#vg)"/><circle cx="170" cy="156" r="118" fill="none" stroke="rgba(34,211,238,.4)" stroke-dasharray="4 4"/><circle cx="170" cy="156" r="58" fill="none" stroke="rgba(34,211,238,.5)" stroke-dasharray="2 3"/><text x="170" y="34" text-anchor="middle" fill="rgba(34,211,238,.7)" font-size="7" font-family="JetBrains Mono,monospace">14 km</text>${nodes}<g class="tr-node" onclick="window._selTr='Sünzhausen';selTrichter('Sünzhausen')"><circle cx="170" cy="156" r="26" fill="${cm}" opacity=".2"/><circle cx="170" cy="156" r="19" fill="rgba(4,9,18,.95)" stroke="${cm}" stroke-width="${k === "Sünzhausen" ? 3.4 : 2.2}"/><text x="170" y="154" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700">${m.regen_1h_mm ?? 0}mm</text><text x="170" y="163" text-anchor="middle" fill="${cm}" font-size="7.3" font-weight="700">${m.regen_risiko_prozent ?? 0}%</text><rect x="132" y="179" width="76" height="12" rx="6" fill="rgba(4,9,18,.92)" stroke="${cm}" stroke-width=".8"/><text x="170" y="187.6" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="700">Sünzhausen</text></g></svg></div>`;
+    $('trichter-svg').innerHTML = `<div style="position:relative;width:100%;">${tiles.join("")}<svg viewBox="0 0 340 304" style="position:relative;z-index:2;width:100%;height:auto;display:block;"><defs><radialGradient id="vg"><stop offset="55%" stop-color="#060c18" stop-opacity="0"/><stop offset="100%" stop-color="#060c18" stop-opacity=".85"/></radialGradient></defs><rect width="340" height="304" fill="url(#vg)"/><circle cx="170" cy="156" r="118" fill="none" stroke="rgba(34,211,238,.4)" stroke-dasharray="4 4"/><circle cx="170" cy="156" r="58" fill="none" stroke="rgba(34,211,238,.5)" stroke-dasharray="2 3"/><text x="170" y="34" text-anchor="middle" fill="rgba(34,211,238,.7)" font-size="7" font-family="JetBrains Mono,monospace">15 km</text>${nodes}<g class="tr-node" onclick="window._selTr='Sünzhausen';selTrichter('Sünzhausen')"><circle cx="170" cy="156" r="26" fill="${cm}" opacity=".2"/><circle cx="170" cy="156" r="19" fill="rgba(4,9,18,.95)" stroke="${cm}" stroke-width="${k === "Sünzhausen" ? 3.4 : 2.2}"/><text x="170" y="154" text-anchor="middle" fill="#fff" font-family="JetBrains Mono,monospace" font-size="8" font-weight="700">${m.regen_1h_mm ?? 0}mm</text><text x="170" y="163" text-anchor="middle" fill="${cm}" font-size="7.3" font-weight="700">${m.regen_risiko_prozent ?? 0}%</text><rect x="132" y="179" width="76" height="12" rx="6" fill="rgba(4,9,18,.92)" stroke="${cm}" stroke-width=".8"/><text x="170" y="187.6" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="700">Sünzhausen</text></g></svg></div>`;
     $('trichter-detail').innerHTML = `<span style="color:${col(v)};font-weight:700">${esc(k)}</span><span>1 Std.: <b>${v.regen_1h_mm ?? 0} mm</b></span><span>3 Std.: <b>${v.regen_3h_mm ?? 0} mm</b></span><span>Boden: <b>${v.bodensaettigung_prozent ?? "--"} %</b></span><span>Böen: <b>${v.boeen_kmh ?? 0} km/h</b></span>`;
   };
   selTrichter(window._selTr || "Sünzhausen");

@@ -9,7 +9,7 @@
 - **Modellvergleich:** ein Punkt je Wettermodell (ICON-D2, ECMWF, GFS): grün = einig, gelb = weicht ab, rot = Ausfall oder starke Abweichung.
 - **Testbetrieb:** deutlicher Hinweis und kein Alarmton, wenn in Home Assistant der Testmodus läuft.
 - **Kontrolllicht:** zeigt, ob Modell und echte Messung zusammenpassen.
-- **Zulauf-Radar:** 9 Punkte in 5- und 15-km-Ring, Zulauf-Erkennung.
+- **Zulauf-Radar:** 9 Punkte im 5- und 15-km-Ring, gleichmäßig um das Dorf, Zulauf-Erkennung.
 - **Live-Kontrollzentrum:** Karte mit allen Messpunkten, DWD-Station Weihenstephan und Pegeln, automatisch auf alle Punkte gezoomt.
 - **Infostation „Wetterdaten“:** alle Messwerte je Station und Quelle (Station, 9 Punkte, Modelle, Ensemble, Pegel, Warnungen, Systemstatus).
 - **KI-Genauigkeit & Lern-Archiv:** Trefferquoten, Modellgüte, gelernte Schwellen und Gewichte im Zeitverlauf.
