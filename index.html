@@ -88,6 +88,14 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 @keyframes ripY{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.25);opacity:0}}
 @keyframes ripR{0%{transform:scale(1);opacity:.95;border-width:3px}100%{transform:scale(1.3);opacity:0;border-width:1px}}
 .stufe{display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:color-mix(in srgb,var(--amp) 70%,#fff)}
+/* Piktogramm der Gefahr */
+.ampel-in:has(#pikto figure){grid-template-columns:auto minmax(0,1fr) auto}
+#pikto{align-self:start;display:flex;flex-direction:column;gap:10px}#pikto:empty,#ampel-card.STALE #pikto{display:none}
+#pikto figure{margin:0;width:104px;padding:10px 6px 9px;text-align:center;color:var(--amp);border-radius:18px;background:color-mix(in srgb,var(--amp) 12%,transparent);border:1px solid color-mix(in srgb,var(--amp) 50%,transparent)}
+#pikto svg{width:66px;height:66px;display:block;margin:0 auto;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--amp) 60%,transparent))}
+#pikto figcaption{margin-top:6px;font:600 13px/1.2 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere;hyphens:auto}
+#pikto figure+figure{padding-block:7px}#pikto:has(figure+figure) svg{width:48px;height:48px}
+@media(max-width:560px){#pikto{flex-direction:row;justify-content:center;grid-row:2}#ampel-card .ampel-in:has(#pikto figure){grid-template-columns:minmax(0,1fr)}#pikto figure{display:flex;align-items:center;gap:10px;width:auto;padding:7px 14px 7px 10px}#pikto svg,#pikto:has(figure+figure) svg{width:42px;height:42px;margin:0}#pikto figcaption{margin:0;font-size:15px}}
 .lamp{display:inline-flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
 .lamp i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
 .GRUEN .lamp .lg{background:var(--g);box-shadow:0 0 8px var(--g)}.GELB .lamp .ly{background:var(--y);box-shadow:0 0 8px var(--y)}.ROT .lamp .lr{background:var(--r);box-shadow:0 0 8px var(--r)}
@@ -343,6 +351,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
     <h1 id="status-titel">Prüfe Lage…</h1>
     <p id="amp-satz"></p>
    </div>
+   <div id="pikto"></div>
   </div>
   <div id="amp-alt"></div>
   <div class="readouts" id="readouts"></div>
@@ -760,9 +769,40 @@ const TUN_ROT = {
 };
 function tunText(d) {
   if (d.ampel !== "ROT") return TUN[d.ampel] || "";
+  return "Für Sie heißt das: " + rotListe(d).map(x => TUN_ROT[x]).filter(Boolean).join(" ") + " Bei Gefahr 112 rufen.";
+}
+function rotListe(d) {
   const b = d.ki_begruendung || "";
-  const g = Array.isArray(d.gefahren_rot) && d.gefahren_rot.length ? d.gefahren_rot : [/Glatteis-Alarm/.test(b) ? "GLATTEIS" : /Hagel- & Schwergewitter/.test(b) ? "HAGEL" : /Sturm-Alarm/.test(b) ? "STURM" : "FLUT"];
-  return "Für Sie heißt das: " + g.map(x => TUN_ROT[x]).filter(Boolean).join(" ") + " Bei Gefahr 112 rufen.";
+  return Array.isArray(d.gefahren_rot) && d.gefahren_rot.length ? d.gefahren_rot : [/Glatteis-Alarm/.test(b) ? "GLATTEIS" : /Hagel- & Schwergewitter/.test(b) ? "HAGEL" : /Sturm-Alarm/.test(b) ? "STURM" : "FLUT"];
+}
+/* Piktogramm der Gefahr neben der Ampel: [Beschriftung, SVG-Inhalt 64x64] */
+const PIK = {
+  FLUT: ["Sturzflut", '<path d="M4 47C10 47 13 43 16 35 20 22 30 12 43 13c9 1 15 8 14 16-1 6-7 9-12 7-4-2-4-7 0-8"/><path d="M22 47c0-9 4-16 11-20"/><path d="M4 55c5-4 9-4 14 0s9 4 14 0 9-4 14 0 9 4 14 0"/><path d="M32 47c5 3 9 3 14 0s9-3 14 0"/><g fill="currentColor" stroke="none"><circle cx="24" cy="10" r="2.4"/><circle cx="33" cy="6" r="1.8"/><circle cx="51" cy="8" r="2.2"/><circle cx="59" cy="15" r="1.8"/><circle cx="15" cy="19" r="1.8"/></g>'],
+  STURM: ["Sturm", '<path d="M5 24h33c6 0 9-4 9-8s-3-7-7-7-7 3-7 6"/><path d="M5 34h47c5 0 8 4 8 8s-3 7-7 7-6-3-6-6"/><path d="M11 44h21c5 0 7 3 7 6s-3 6-6 6-5-2-5-5"/>'],
+  HAGEL: ["Hagel & Gewitter", '<path d="M18 36a11 11 0 0 1-1-22 16 16 0 0 1 30-1 11.5 11.5 0 0 1 0 23"/><path d="M35 25l-8 13h9l-5 12"/><g fill="currentColor" stroke="none"><circle cx="14" cy="45" r="3.4"/><circle cx="22" cy="55" r="3.4"/><circle cx="43" cy="55" r="3.4"/><circle cx="50" cy="45" r="3.4"/></g>'],
+  GLATTEIS: ["Glätte", '<path d="M32 5v38M15.5 14.5l33 19M48.5 14.5l-33 19"/><path d="M26 8l6 5 6-5M26 40l6-5 6 5M15 22l7-2-1-8M49 26l-7 2 1 8M15 26l7 2-1 8M49 22l-7-2 1-8"/><path d="M7 52h50M15 59h34"/>'],
+  REGEN: ["Regen", '<path d="M18 38a11 11 0 0 1-1-22 16 16 0 0 1 30-1 11.5 11.5 0 0 1 0 23z"/><path d="M21 45l-4 11M33 45l-4 11M45 45l-4 11"/>'],
+  WALDBRAND: ["Waldbrandgefahr", '<path d="M33 5c2 11 17 17 17 34a18 18 0 0 1-36 0c0-8 4-12 7-17 1 5 3 7 6 8 0-10 1-18 6-25z"/><path d="M32 57c-5 0-8-4-8-8 0-5 5-7 7-13 5 4 9 8 9 13 0 4-3 8-8 8z"/>'],
+  HITZE: ["Hitze", '<path d="M18 37V12a7 7 0 0 1 14 0v25a13 13 0 1 1-14 0z"/><path d="M25 18v28"/><circle cx="25" cy="48" r="5" fill="currentColor"/><path d="M42 14h7M42 24h12M42 34h7"/>'],
+  FROST: ["Frost", '<path d="M32 6v52M9.5 19l45 26M54.5 19l-45 26"/><path d="M25 10l7 7 7-7M25 54l7-7 7 7M10 28l9-3-2-9M54 36l-9 3 2 9M10 36l9 3-2 9M54 28l-9-3 2-9"/>'],
+  WARN: ["Hinweis", '<path d="M32 8 5 55h54L32 8z"/><path d="M32 25v14M32 47v.5"/>']
+};
+/* Gefahren hinter der aktuellen Stufe, wichtigste zuerst (höchstens zwei Symbole) */
+function pikListe(d) {
+  if (!["GELB", "ORANGE", "ROT"].includes(d.ampel)) return [];
+  if (d.ampel === "ROT") return rotListe(d).filter(x => PIK[x]).slice(0, 2);
+  const g = d.gefahren_check || {}, sp = d.spitzenwerte_trichter || {}, j = d.ki_justage || {}, b = d.ki_begruendung || "", an = k => ["GELB", "ORANGE", "ROT"].includes(g[k]?.stufe);
+  const l = [];
+  if (d.titel === "KEINE WETTERDATEN") return ["WARN"];
+  if (g.waldbrand?.stufe === "ORANGE") l.push("WALDBRAND");
+  if (g.hitze?.stufe === "ORANGE") l.push("HITZE");
+  if ((sp.regen_3h_mm || 0) >= (j.regen_hinweis_ki ?? 10) || /Dauerregen-Hinweis|Radar-Vorschau|KI-Voralarm|STARKREGEN/i.test(b)) l.push("REGEN");
+  if ((sp.max_boeen_kmh || 0) >= (j.sturm_hinweis_ki ?? 60) || /DWD-Warnung aktiv:.*(STURM|ORKAN|BÖEN)/i.test(b)) l.push("STURM");
+  if (/DWD-Warnung aktiv:.*(GEWITTER|HAGEL)/i.test(b)) l.push("HAGEL");
+  if (an("glatteis")) l.push("GLATTEIS"); else if (an("spaetfrost")) l.push("FROST");
+  if (an("waldbrand")) l.push("WALDBRAND");
+  if (an("hitze")) l.push("HITZE");
+  return l.length ? [...new Set(l)].slice(0, 2) : ["WARN"];
 }
 const ICO = {
   warn: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4m0 3h.01"/></svg>',
@@ -914,6 +954,7 @@ async function lade() {
   if (d.ampel !== 'ROT') window._alarmPlayed = false;
   const sp = d.spitzenwerte_trichter || {}, ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {};
   $('status-titel').dataset.t = d.titel || "";
+  $('pikto').innerHTML = pikListe(d).map(k => `<figure><svg viewBox="0 0 64 64" aria-hidden="true">${PIK[k][1]}</svg><figcaption>${esc(PIK[k][0])}</figcaption></figure>`).join("");
   $('amp-satz').innerText = (d.testmodus ? 'TESTBETRIEB, keine echte Warnung. ' : '') + tunText(d) + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
   $('readouts').innerHTML = [["Regen 3 Std.", sp.regen_3h_mm ?? "--", "mm"], ["Boden", sp.bodensaettigung_prozent ?? "--", "%"], ["Böen", sp.max_boeen_kmh ?? "--", "km/h"], ["Temperatur", ag.temp ?? "--", "°C"]]
     .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
