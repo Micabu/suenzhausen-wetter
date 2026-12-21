@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "21.12.2026 15:00 Uhr",
-  "timestamp_iso": "2026-12-21T15:00:41.702158",
+  "aktualisiert": "21.12.2026 15:10 Uhr",
+  "timestamp_iso": "2026-12-21T15:10:48.347494",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 16.6km/h.",
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-21T13:30:00+00:00",
+    "zeit": "2026-12-21T14:00:00+00:00",
     "temp": 6.2,
     "taupunkt": 4.0,
     "feuchte": 86.0,
-    "druck": 1008.1,
-    "wind": 6.5,
+    "druck": 1008.2,
+    "wind": 4.7,
     "richtung": "WSW",
-    "boeen": 11.5,
+    "boeen": 8.3,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 74.0,
+    "sicht_km": 73.0,
     "wetter": "dry"
   },
   "plausi": {
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
@@ -4125,7 +4125,7 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1008.0 hPa, gemessen 1008.1 hPa"
+        "text": "Modell 1008.0 hPa, gemessen 1008.2 hPa"
       },
       {
         "check": "Regen",
@@ -4221,11 +4221,11 @@
       "diff_cm": 0.0
     },
     "Amper (Inkofen)": {
-      "cm": 70.0,
+      "cm": 69.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": -2.0
     },
     "Isar (Freising)": {
       "cm": 25.0,
@@ -4442,35 +4442,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     }
   },
   "sparten_lernen": {
