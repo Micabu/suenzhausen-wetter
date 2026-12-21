@@ -72,7 +72,7 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .orb b{position:absolute;left:0;right:0;bottom:17%;text-align:center;font:700 clamp(12px,2.2vw,14px)/1 var(--head);color:#fff;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .GELB .orb b{color:#1a1405;text-shadow:none}
 .ORANGE .orb{animation:pY 1.4s ease-in-out infinite}.ORANGE .orb::before,.ORANGE .orb::after{animation:ripY 1.4s ease-out infinite}.ORANGE .orb::after{animation-delay:.7s}
-.ORANGE .lamp .ly{background:#f97316;box-shadow:0 0 8px #f97316}
+.ORANGE .lamp .lo{background:#f97316;box-shadow:0 0 8px #f97316}
 .al-o{background:rgba(249,115,22,.12);border-color:rgba(249,115,22,.5);color:#fed7aa}
 .orb::before,.orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--amp);opacity:0;pointer-events:none}
 /* Puls je Stufe: Gruen ruhig, Gelb kraeftig, Rot nervoes, Grau Stillstand */
@@ -97,6 +97,8 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 #pikto figure+figure{padding-block:7px}#pikto:has(figure+figure) svg{width:48px;height:48px}
 @media(max-width:560px){#pikto{flex-direction:row;justify-content:center;grid-row:2}#ampel-card .ampel-in:has(#pikto figure){grid-template-columns:minmax(0,1fr)}#pikto figure{display:flex;align-items:center;gap:10px;width:auto;padding:7px 14px 7px 10px}#pikto svg,#pikto:has(figure+figure) svg{width:42px;height:42px;margin:0}#pikto figcaption{margin:0;font-size:15px}}
 .lamp{display:inline-flex;gap:5px;padding:5px 8px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+/* viertes Licht (Orange) nur bei Waldbrand und Hitze, nur dort gibt es diese Stufe */
+.lamp:not(.vier) .lo{display:none}
 .lamp i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
 .GRUEN .lamp .lg{background:var(--g);box-shadow:0 0 8px var(--g)}.GELB .lamp .ly{background:var(--y);box-shadow:0 0 8px var(--y)}.ROT .lamp .lr{background:var(--r);box-shadow:0 0 8px var(--r)}
 /* Veraltete Daten: auch die kleine Ampel grau, alte Handlungshinweise und Werte nicht mehr als aktuell zeigen */
@@ -347,7 +349,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 <g clip-path="url(#kiClip)"><g id="ki-fill" transform="translate(0,40)"><path d="M-100 30 Q-87.5 26 -75 30 T-50 30 T-25 30 T0 30 T25 30 T50 30 T75 30 T100 30 T125 30 T150 30 T175 30 T200 30 L200 120 L-100 120 Z" fill="rgba(255,255,255,.42)"><animateTransform attributeName="transform" type="translate" values="0 0;50 0" dur="3s" repeatCount="indefinite"/></path></g></g>
 </svg><b id="orb-txt">…</b></div>
    <div>
-    <div class="stufe"><span class="lamp"><i class="lg"></i><i class="ly"></i><i class="lr"></i></span><span id="amp-stufe">Lage wird geprüft</span></div>
+    <div class="stufe"><span class="lamp" id="lampe"><i class="lg"></i><i class="ly"></i><i class="lo"></i><i class="lr"></i></span><span id="amp-stufe">Lage wird geprüft</span></div>
     <h1 id="status-titel">Prüfe Lage…</h1>
     <p id="amp-satz"></p>
    </div>
@@ -954,7 +956,9 @@ async function lade() {
   if (d.ampel !== 'ROT') window._alarmPlayed = false;
   const sp = d.spitzenwerte_trichter || {}, ag = d.agrar || {}, fx = d.gefahren_index || {}, gc = d.gefahren_check || {};
   $('status-titel').dataset.t = d.titel || "";
-  $('pikto').innerHTML = pikListe(d).map(k => `<figure><svg viewBox="0 0 64 64" aria-hidden="true">${PIK[k][1]}</svg><figcaption>${esc(PIK[k][0])}</figcaption></figure>`).join("");
+  const pik = pikListe(d);
+  $('lampe').classList.toggle('vier', d.ampel === 'ORANGE' || (d.ampel === 'GELB' && ['WALDBRAND', 'HITZE'].includes(pik[0])));
+  $('pikto').innerHTML = pik.map(k => `<figure><svg viewBox="0 0 64 64" aria-hidden="true">${PIK[k][1]}</svg><figcaption>${esc(PIK[k][0])}</figcaption></figure>`).join("");
   $('amp-satz').innerText = (d.testmodus ? 'TESTBETRIEB, keine echte Warnung. ' : '') + tunText(d) + (d.ki_begruendung ? ' ' + d.ki_begruendung : '');
   $('readouts').innerHTML = [["Regen 3 Std.", sp.regen_3h_mm ?? "--", "mm"], ["Boden", sp.bodensaettigung_prozent ?? "--", "%"], ["Böen", sp.max_boeen_kmh ?? "--", "km/h"], ["Temperatur", ag.temp ?? "--", "°C"]]
     .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
