@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "21.12.2026 11:48 Uhr",
-  "timestamp_iso": "2026-12-21T11:48:39.927355",
+  "aktualisiert": "21.12.2026 11:58 Uhr",
+  "timestamp_iso": "2026-12-21T11:58:47.680129",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.8°C erwartet (jetzt 2.3°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2804,8 +2804,8 @@
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 25,
-    "ensemble_regen_prozent": 25,
+    "regen_wahrscheinlichkeit_prozent": 10,
+    "ensemble_regen_prozent": 0,
     "regen_prozent": 25.2,
     "sturm_prozent": 17,
     "hagel_prozent": 0,
@@ -2849,7 +2849,7 @@
         "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
-      "ensemble_pct": 25
+      "ensemble_pct": 0
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 24.0,
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 19 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
@@ -4433,35 +4433,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     }
   },
   "sparten_lernen": {
