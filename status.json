@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "21.12.2026 06:04 Uhr",
-  "timestamp_iso": "2026-12-21T06:04:50.577746",
+  "aktualisiert": "21.12.2026 06:14 Uhr",
+  "timestamp_iso": "2026-12-21T06:14:56.559827",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-  "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.6°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
-  "spezial_warnung": "Glättegefahr: Tiefstwert bis -1.6°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+  "spezial_warnung": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
     "temp": -0.5,
     "temp_min": -1.5,
@@ -42,7 +42,7 @@
     },
     "spaetfrost": {
       "stufe": "GRUEN",
-      "text": "Min -1.6°C · Kein Frost"
+      "text": "Min -1.5°C · Kein Frost"
     }
   },
   "forecast_5d": [
@@ -2301,7 +2301,7 @@
     },
     "gewichte_quelle": "vorgabe",
     "gewichte_messanteil_pct": 0,
-    "gewichte_regenstunden": 0
+    "gewichte_regenstunden": 1
   },
   "chart_24h": {
     "labels": [
@@ -3104,6 +3104,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1797830096.4360363,
+        "zeit": "21.12.2026 06:14 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Glättegefahr: Tiefstwert bis -1.5°C erwartet (jetzt -0.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 79% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (9.0 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 79,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 9.0,
+          "temp": -0.5,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1797829489.4665344,
         "zeit": "21.12.2026 06:04 Uhr",
         "ampel": "GELB",
@@ -3118,9 +3136,7 @@
           "temp": -0.5,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1797828884.5145838,
         "zeit": "21.12.2026 05:54 Uhr",
@@ -4048,22 +4064,6 @@
           "temp": -0.1,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1797717132.1549015,
-        "zeit": "19.12.2026 22:52 Uhr",
-        "ampel": "GELB",
-        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
-        "begr": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt -0.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-        "klartext": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt -0.0°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 73% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (17.3 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 73,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 17.3,
-          "temp": -0.0,
-          "front_6h": 0.0
-        }
       }
     ]
   },
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 5 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
@@ -4446,75 +4446,75 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     }
   },
   "sparten_lernen": {
-    "text": "Temperatur-Korrektur nachts -0,1 °C, tagsüber +0,7 °C; Glätte: 0 Tage gleich wie DWD, 0 nur DWD, 2 nur KI",
-    "stand": "20.12.2026 06:05",
+    "text": "Temperatur-Korrektur nachts +0,1 °C, tagsüber +0,3 °C; Glätte: 0 Tage gleich wie DWD, 0 nur DWD, 3 nur KI",
+    "stand": "21.12.2026 06:05",
     "korrektur": {
-      "temp_nacht": -0.1,
-      "temp_tag": 0.7,
+      "temp_nacht": 0.1,
+      "temp_tag": 0.3,
       "boeen_faktor": 1.0,
-      "n_temp": 195,
+      "n_temp": 345,
       "n_boeen": 0
     },
     "waldbrand_dwd": null,
     "waldbrand_ausgleich": 0,
     "pegel": {
       "Amper (Inkofen)": {
-        "tage": 2,
-        "max_anstieg_cm": 3.0
+        "tage": 3,
+        "max_anstieg_cm": 6.0
       },
       "Glonn (Hohenkammer)": {
-        "tage": 2,
+        "tage": 3,
         "max_anstieg_cm": 25.0
       },
       "Isar (Freising)": {
-        "tage": 2,
-        "max_anstieg_cm": 1.0
+        "tage": 3,
+        "max_anstieg_cm": 2.0
       },
       "Moosach (Freising)": {
-        "tage": 2,
+        "tage": 3,
         "max_anstieg_cm": 0.0
       }
     },
     "vorschlaege_offen": 0
   },
   "pruefbericht_kurz": {
-    "datum": "2026-12-19",
-    "note": 100,
+    "datum": "2026-12-20",
+    "note": 96,
     "stufe": "GRUEN",
     "punkte": [
-      "Keine Auffälligkeiten"
+      "1 Regenstunde(n) nicht vorhergesagt"
     ]
   }
 }
