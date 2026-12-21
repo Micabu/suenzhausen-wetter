@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "21.12.2026 10:48 Uhr",
-  "timestamp_iso": "2026-12-21T10:48:05.688081",
+  "aktualisiert": "21.12.2026 10:58 Uhr",
+  "timestamp_iso": "2026-12-21T10:58:10.398172",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -2.1°C erwartet (jetzt 0.9°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
-  "modell_check": "0/3 Modelle Regen (ICON:0.1mm, ECMWF:0.1mm, GFS:0.0mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.1mm, GFS:0.0mm)",
   "spezial_warnung": "Glättegefahr: Tiefstwert bis -2.1°C erwartet (jetzt 0.9°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
     "temp": 0.9,
@@ -51,7 +51,7 @@
       "datum_iso": "2026-12-21",
       "t_min": -1.0,
       "t_max": 5.7,
-      "regen_ki": 0.2,
+      "regen_ki": 0.1,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 19.0,
@@ -138,7 +138,7 @@
       "datum_iso": "2026-12-21",
       "t_min": -1.0,
       "t_max": 5.7,
-      "regen_ki": 0.2,
+      "regen_ki": 0.1,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 19.0,
@@ -287,7 +287,7 @@
           "temp": 2.2,
           "dew": 1.6,
           "humidity": 96,
-          "precip": 0.1,
+          "precip": 0.0,
           "precip_prob": 25,
           "wind": 1.8,
           "gusts": 4.0,
@@ -2344,7 +2344,7 @@
         0.0,
         0.0,
         0.0,
-        0.1,
+        0.0,
         0.0,
         0.0,
         0.0,
@@ -2814,17 +2814,17 @@
   },
   "spitzenwerte_trichter": {
     "regen_3h_mm": 0.2,
-    "regen_24h_mm": 4.2,
+    "regen_24h_mm": 4.1,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 77,
     "max_boeen_kmh": 9.7
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 22.7,
-      "regen_3h_mm": 0.1,
-      "regen_24h_mm": 4.2,
-      "regen_1h_mm": 0.1,
+      "regen_risiko_prozent": 22.6,
+      "regen_3h_mm": 0.0,
+      "regen_24h_mm": 4.1,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 75,
       "boeen_kmh": 6.5,
@@ -2845,7 +2845,7 @@
       "boden_tief_pct": 69,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
-        "icon_d2": 0.1,
+        "icon_d2": 0.0,
         "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 18 Min."
+        "text": "Messung vor 28 Min."
       },
       {
         "check": "Temperatur",
@@ -4130,7 +4130,7 @@
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.1 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.0 mm/h)"
       },
       {
         "check": "Ausreißer",
@@ -4433,35 +4433,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:45"
+      "stand": "10:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:45"
+      "stand": "10:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:45"
+      "stand": "10:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:45"
+      "stand": "10:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:45"
+      "stand": "10:55"
     }
   },
   "sparten_lernen": {
