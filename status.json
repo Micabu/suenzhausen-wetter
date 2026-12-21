@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "21.12.2026 17:12 Uhr",
-  "timestamp_iso": "2026-12-21T17:12:01.820856",
+  "aktualisiert": "21.12.2026 17:22 Uhr",
+  "timestamp_iso": "2026-12-21T17:22:09.460222",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt 4.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -85,7 +85,7 @@
       "datum_iso": "2026-12-23",
       "t_min": 0.6,
       "t_max": 4.8,
-      "regen_ki": 2.9,
+      "regen_ki": 3.1,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 38.0,
@@ -752,7 +752,7 @@
       "datum_iso": "2026-12-23",
       "t_min": 0.6,
       "t_max": 4.8,
-      "regen_ki": 2.9,
+      "regen_ki": 3.1,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 4,
       "boeen": 38.0,
@@ -853,7 +853,7 @@
           "temp": 1.5,
           "dew": 0.8,
           "humidity": 95,
-          "precip": 0.2,
+          "precip": 0.0,
           "precip_prob": 20,
           "wind": 6.9,
           "gusts": 11.2,
@@ -865,7 +865,7 @@
           "temp": 1.8,
           "dew": 1.2,
           "humidity": 96,
-          "precip": 0.4,
+          "precip": 0.3,
           "precip_prob": 38,
           "wind": 7.3,
           "gusts": 12.2,
@@ -877,7 +877,7 @@
           "temp": 2.2,
           "dew": 1.5,
           "humidity": 95,
-          "precip": 0.1,
+          "precip": 0.4,
           "precip_prob": 45,
           "wind": 9.6,
           "gusts": 15.5,
@@ -889,7 +889,7 @@
           "temp": 3.1,
           "dew": 2.2,
           "humidity": 94,
-          "precip": 0.1,
+          "precip": 0.3,
           "precip_prob": 45,
           "wind": 12.0,
           "gusts": 19.8,
@@ -901,7 +901,7 @@
           "temp": 3.7,
           "dew": 2.7,
           "humidity": 93,
-          "precip": 0.2,
+          "precip": 0.1,
           "precip_prob": 40,
           "wind": 12.1,
           "gusts": 21.4,
@@ -913,7 +913,7 @@
           "temp": 4.2,
           "dew": 3.1,
           "humidity": 93,
-          "precip": 0.1,
+          "precip": 0.3,
           "precip_prob": 53,
           "wind": 12.7,
           "gusts": 22.7,
@@ -925,7 +925,7 @@
           "temp": 4.7,
           "dew": 3.5,
           "humidity": 92,
-          "precip": 0.1,
+          "precip": 0.2,
           "precip_prob": 55,
           "wind": 13.5,
           "gusts": 26.5,
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 4.6,
-    "pressure": 1008.9,
-    "wind": 3.4,
-    "gusts": 6.1,
-    "press_drop": -0.9
+    "temp": 4.4,
+    "pressure": 1009.0,
+    "wind": 3.3,
+    "gusts": 5.8,
+    "press_drop": -1.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 22 Min."
       },
       {
         "check": "Temperatur",
@@ -4442,35 +4442,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:10"
+      "stand": "17:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:10"
+      "stand": "17:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:10"
+      "stand": "17:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:10"
+      "stand": "17:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:10"
+      "stand": "17:20"
     }
   },
   "sparten_lernen": {
