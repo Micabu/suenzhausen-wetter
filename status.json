@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 09:27 Uhr",
-  "timestamp_iso": "2026-12-22T09:27:52.501255",
+  "aktualisiert": "22.12.2026 09:37 Uhr",
+  "timestamp_iso": "2026-12-22T09:37:57.482090",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.8°C erwartet (jetzt -0.8°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.6,
-    "pressure": 1007.8,
-    "wind": 6.6,
+    "temp": -0.4,
+    "pressure": 1008.0,
+    "wind": 5.9,
     "gusts": 12.6,
-    "press_drop": -0.7
+    "press_drop": -0.9
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4083,14 +4083,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-22T08:00:00+00:00",
-    "temp": -0.3,
-    "taupunkt": -0.3,
+    "zeit": "2026-12-22T08:30:00+00:00",
+    "temp": -0.2,
+    "taupunkt": -0.2,
     "feuchte": 100.0,
-    "druck": 1007.4,
-    "wind": 11.2,
+    "druck": 1007.7,
+    "wind": 7.2,
     "richtung": "O",
-    "boeen": 16.9,
+    "boeen": 10.1,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 28 Min."
+        "text": "Messung vor 8 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.8 °C, gemessen -0.3 °C (Abweichung 0.5 °C)"
+        "text": "Modell -0.8 °C, gemessen -0.2 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1007.7 hPa, gemessen 1007.4 hPa"
+        "text": "Modell 1007.7 hPa, gemessen 1007.7 hPa"
       },
       {
         "check": "Regen",
@@ -4478,35 +4478,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:25"
+      "stand": "09:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:25"
+      "stand": "09:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:25"
+      "stand": "09:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:25"
+      "stand": "09:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:25"
+      "stand": "09:35"
     }
   },
   "sparten_lernen": {
