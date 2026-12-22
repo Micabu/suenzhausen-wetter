@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 01:29 Uhr",
-  "timestamp_iso": "2026-12-22T01:29:51.490775",
+  "aktualisiert": "22.12.2026 01:39 Uhr",
+  "timestamp_iso": "2026-12-22T01:39:57.628026",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.8°C erwartet (jetzt 2.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.3,
-    "pressure": 1008.6,
-    "wind": 1.6,
+    "temp": 2.0,
+    "pressure": 1008.5,
+    "wind": 1.5,
     "gusts": 1.8,
-    "press_drop": 0.4
+    "press_drop": 0.5
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4083,18 +4083,18 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-22T00:00:00+00:00",
-    "temp": 2.1,
+    "zeit": "2026-12-22T00:30:00+00:00",
+    "temp": 1.6,
     "taupunkt": 1.6,
-    "feuchte": 97.0,
-    "druck": 1008.6,
-    "wind": 1.1,
-    "richtung": "WSW",
+    "feuchte": 100.0,
+    "druck": 1008.4,
+    "wind": 0.0,
+    "richtung": "N",
     "boeen": 2.5,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 88.0,
+    "wolken": 0.0,
     "sicht_km": 6.9,
     "wetter": "dry"
   },
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 30 Min."
+        "text": "Messung vor 10 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 2.5 °C, gemessen 2.1 °C (Abweichung 0.4 °C)"
+        "text": "Modell 2.5 °C, gemessen 1.6 °C (Abweichung 0.9 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1008.7 hPa, gemessen 1008.6 hPa"
+        "text": "Modell 1008.7 hPa, gemessen 1008.4 hPa"
       },
       {
         "check": "Regen",
@@ -4240,10 +4240,13 @@
     "Dachau: GLÄTTE",
     "Pfaffenhofen: FROST",
     "Pfaffenhofen: GLÄTTE",
+    "Pfaffenhofen: NEBEL",
     "Erding: FROST",
     "Erding: GLÄTTE",
+    "Erding: NEBEL",
     "Landshut: FROST",
     "Landshut: GLÄTTE",
+    "Landshut: NEBEL",
     "München-Nord: FROST",
     "München-Nord: GLÄTTE"
   ],
@@ -4480,35 +4483,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:25"
+      "stand": "01:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:25"
+      "stand": "01:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:25"
+      "stand": "01:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:25"
+      "stand": "01:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:25"
+      "stand": "01:35"
     }
   },
   "sparten_lernen": {
