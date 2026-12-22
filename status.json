@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 14:33 Uhr",
-  "timestamp_iso": "2026-12-22T14:33:21.555077",
+  "aktualisiert": "22.12.2026 14:43 Uhr",
+  "timestamp_iso": "2026-12-22T14:43:26.693475",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.6°C erwartet (jetzt 2.3°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4076,10 +4076,31 @@
     "gusts": 10.1,
     "press_drop": -0.3
   },
-  "station": {},
+  "station": {
+    "name": "Weihenstephan-Duerna",
+    "dwd_id": "05404",
+    "lat": 48.4024,
+    "lon": 11.6946,
+    "hoehe_m": 477.1,
+    "abstand_km": 0.0,
+    "zeit": "2026-12-22T13:30:00+00:00",
+    "temp": 2.5,
+    "taupunkt": 2.2,
+    "feuchte": 98.0,
+    "druck": 1009.1,
+    "wind": 3.6,
+    "richtung": "O",
+    "boeen": 6.8,
+    "regen_10min": 0.0,
+    "regen_60min": 0.0,
+    "sonne_60min": 0.0,
+    "wolken": 100.0,
+    "sicht_km": 6.9,
+    "wetter": "dry"
+  },
   "plausi": {
-    "stufe": "GELB",
-    "text": "Keine Messwerte der DWD-Station, Modell kann nicht gegengeprüft werden",
+    "stufe": "GRUEN",
+    "text": "Alle Daten plausibel",
     "pruefungen": [
       {
         "check": "Messpunkte",
@@ -4092,9 +4113,24 @@
         "text": "DWD-Radar aktuell"
       },
       {
-        "check": "Station",
-        "stufe": "GELB",
-        "text": "Keine Messwerte der DWD-Station, Modell kann nicht gegengeprüft werden"
+        "check": "Stationsalter",
+        "stufe": "GRUEN",
+        "text": "Messung vor 13 Min."
+      },
+      {
+        "check": "Temperatur",
+        "stufe": "GRUEN",
+        "text": "Modell 2.3 °C, gemessen 2.5 °C (Abweichung 0.2 °C)"
+      },
+      {
+        "check": "Luftdruck",
+        "stufe": "GRUEN",
+        "text": "Modell 1008.9 hPa, gemessen 1009.1 hPa"
+      },
+      {
+        "check": "Regen",
+        "stufe": "GRUEN",
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.0 mm/h)"
       }
     ]
   },
@@ -4148,7 +4184,7 @@
   },
   "station_status": {
     "radar": true,
-    "weihstephan": false,
+    "weihstephan": true,
     "quelle_live": "Open-Meteo (Modell, aktuelle Stunde)",
     "models": true,
     "sektoren": [
@@ -4422,7 +4458,43 @@
       "wq": "vorgabe"
     }
   ],
-  "radar_vorschau": {},
+  "radar_vorschau": {
+    "Sünzhausen": {
+      "jetzt_mm_h": 0.0,
+      "letzte_60min_mm": 0.0,
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.0,
+      "stand": "14:40"
+    },
+    "Sektor Nord (Paunzhausen)": {
+      "jetzt_mm_h": 0.0,
+      "letzte_60min_mm": 0.0,
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.0,
+      "stand": "14:40"
+    },
+    "Sektor Ost (Weihenstephan)": {
+      "jetzt_mm_h": 0.0,
+      "letzte_60min_mm": 0.0,
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.0,
+      "stand": "14:40"
+    },
+    "Sektor Süd (Gremertshausen)": {
+      "jetzt_mm_h": 0.0,
+      "letzte_60min_mm": 0.0,
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.0,
+      "stand": "14:40"
+    },
+    "Sektor West (Viehhausen)": {
+      "jetzt_mm_h": 0.0,
+      "letzte_60min_mm": 0.0,
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.0,
+      "stand": "14:40"
+    }
+  },
   "sparten_lernen": {
     "text": "Temperatur-Korrektur nachts +0,1 °C, tagsüber +0,3 °C; Glätte: 0 Tage gleich wie DWD, 0 nur DWD, 4 nur KI",
     "stand": "22.12.2026 06:05",
