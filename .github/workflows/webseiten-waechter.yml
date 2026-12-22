@@ -1,0 +1,22 @@
+# E10 (Testplan): prueft alle 15 Min., ob die Webseite laedt und frische Daten zeigt.
+# Bei Fehler schickt GitHub automatisch eine Mail (Einstellung: Benachrichtigungen fuer Actions).
+name: Webseiten-Waechter
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Webseite und status.json pruefen
+        run: python3 tools/webseiten_waechter.py
