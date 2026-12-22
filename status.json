@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 11:18 Uhr",
-  "timestamp_iso": "2026-12-22T11:18:56.694677",
+  "aktualisiert": "22.12.2026 11:29 Uhr",
+  "timestamp_iso": "2026-12-22T11:29:03.804950",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.1°C erwartet (jetzt 0.7°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -1673,16 +1673,16 @@
       "datum_iso": "2026-12-27",
       "t_min": 0.7,
       "t_max": 4.8,
-      "regen_ki": 1.6,
+      "regen_ki": 0.8,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
-      "boeen": 42.0,
+      "boeen": 38.0,
       "wind_max": 25.0,
       "wind_dir": "WSW",
       "sonne_std": 6.1,
-      "druck_hpa": 1028.8,
+      "druck_hpa": 1028.3,
       "uv_max": 0.9,
-      "verdunstung": 0.6,
+      "verdunstung": 0.5,
       "boden_prozent": 79,
       "hourly": [
         {
@@ -1747,39 +1747,39 @@
         },
         {
           "time": "05:00",
-          "temp": 3.0,
-          "dew": 2.6,
-          "humidity": 98,
-          "precip": 0.1,
+          "temp": 2.0,
+          "dew": 2.0,
+          "humidity": 100,
+          "precip": 0.0,
           "precip_prob": 23,
-          "wind": 2.2,
-          "gusts": 16.6,
+          "wind": 2.4,
+          "gusts": 4.0,
           "wind_dir": "SSW",
-          "pressure": 1020.9
+          "pressure": 1019.1
         },
         {
           "time": "06:00",
-          "temp": 3.5,
-          "dew": 2.5,
-          "humidity": 93,
-          "precip": 0.2,
+          "temp": 1.7,
+          "dew": 1.7,
+          "humidity": 100,
+          "precip": 0.0,
           "precip_prob": 25,
-          "wind": 4.2,
-          "gusts": 29.2,
-          "wind_dir": "W",
-          "pressure": 1023.1
+          "wind": 2.4,
+          "gusts": 4.0,
+          "wind_dir": "S",
+          "pressure": 1019.1
         },
         {
           "time": "07:00",
-          "temp": 4.0,
-          "dew": 2.0,
-          "humidity": 87,
-          "precip": 0.4,
+          "temp": 1.4,
+          "dew": 1.4,
+          "humidity": 100,
+          "precip": 0.0,
           "precip_prob": 24,
-          "wind": 8.8,
-          "gusts": 41.8,
-          "wind_dir": "NW",
-          "pressure": 1026.0
+          "wind": 2.1,
+          "gusts": 4.0,
+          "wind_dir": "S",
+          "pressure": 1019.1
         },
         {
           "time": "08:00",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 19 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
@@ -4467,35 +4467,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:15"
+      "stand": "11:25"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:15"
+      "stand": "11:25"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:15"
+      "stand": "11:25"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:15"
+      "stand": "11:25"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:15"
+      "stand": "11:25"
     }
   },
   "sparten_lernen": {
