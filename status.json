@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 01:09 Uhr",
-  "timestamp_iso": "2026-12-22T01:09:40.346471",
+  "aktualisiert": "22.12.2026 01:19 Uhr",
+  "timestamp_iso": "2026-12-22T01:19:46.389098",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.8°C erwartet (jetzt 2.5°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.5,
-    "pressure": 1008.7,
+    "temp": 2.3,
+    "pressure": 1008.6,
     "wind": 1.6,
-    "gusts": 2.9,
-    "press_drop": 0.3
+    "gusts": 1.8,
+    "press_drop": 0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 10 Min."
+        "text": "Messung vor 20 Min."
       },
       {
         "check": "Temperatur",
@@ -4228,17 +4228,18 @@
       "diff_cm": 1.0
     },
     "Isar (Freising)": {
-      "cm": 24.0,
+      "cm": 25.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     }
   },
   "nachbar_warnungen": [
     "Dachau: FROST",
     "Dachau: GLÄTTE",
     "Pfaffenhofen: FROST",
+    "Pfaffenhofen: GLÄTTE",
     "Erding: FROST",
     "Erding: GLÄTTE",
     "Landshut: FROST",
@@ -4479,35 +4480,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:05"
+      "stand": "01:15"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:05"
+      "stand": "01:15"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:05"
+      "stand": "01:15"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:05"
+      "stand": "01:15"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:05"
+      "stand": "01:15"
     }
   },
   "sparten_lernen": {
