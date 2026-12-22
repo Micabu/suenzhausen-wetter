@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 06:02 Uhr",
-  "timestamp_iso": "2026-12-22T06:02:33.510977",
+  "aktualisiert": "22.12.2026 06:12 Uhr",
+  "timestamp_iso": "2026-12-22T06:12:38.546671",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.7°C erwartet (jetzt -0.6°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-22T04:30:00+00:00",
-    "temp": -0.4,
-    "taupunkt": -0.4,
-    "feuchte": 100.0,
+    "zeit": "2026-12-22T05:00:00+00:00",
+    "temp": -1.3,
+    "taupunkt": -1.5,
+    "feuchte": 99.0,
     "druck": 1006.8,
-    "wind": 0.0,
-    "richtung": "N",
-    "boeen": 2.2,
+    "wind": 1.1,
+    "richtung": "SO",
+    "boeen": 2.9,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 25.0,
-    "sicht_km": 0.3,
+    "wolken": 0.0,
+    "sicht_km": 0.2,
     "wetter": "fog"
   },
   "plausi": {
@@ -4115,12 +4115,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 33 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell -0.6 °C, gemessen -0.4 °C (Abweichung 0.2 °C)"
+        "text": "Modell -0.6 °C, gemessen -1.3 °C (Abweichung 0.7 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4483,75 +4483,77 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:00"
+      "stand": "06:10"
     }
   },
   "sparten_lernen": {
-    "text": "Temperatur-Korrektur nachts +0,1 °C, tagsüber +0,3 °C; Glätte: 0 Tage gleich wie DWD, 0 nur DWD, 3 nur KI",
-    "stand": "21.12.2026 06:05",
+    "text": "Temperatur-Korrektur nachts +0,1 °C, tagsüber +0,3 °C; Glätte: 0 Tage gleich wie DWD, 0 nur DWD, 4 nur KI",
+    "stand": "22.12.2026 06:05",
     "korrektur": {
       "temp_nacht": 0.1,
       "temp_tag": 0.3,
       "boeen_faktor": 1.0,
-      "n_temp": 345,
+      "n_temp": 483,
       "n_boeen": 0
     },
     "waldbrand_dwd": null,
     "waldbrand_ausgleich": 0,
     "pegel": {
       "Amper (Inkofen)": {
-        "tage": 3,
+        "tage": 4,
         "max_anstieg_cm": 6.0
       },
       "Glonn (Hohenkammer)": {
-        "tage": 3,
+        "tage": 4,
         "max_anstieg_cm": 25.0
       },
       "Isar (Freising)": {
-        "tage": 3,
+        "tage": 4,
         "max_anstieg_cm": 2.0
       },
       "Moosach (Freising)": {
-        "tage": 3,
+        "tage": 4,
         "max_anstieg_cm": 0.0
       }
     },
     "vorschlaege_offen": 0
   },
   "pruefbericht_kurz": {
-    "datum": "2026-12-20",
-    "note": 96,
-    "stufe": "GRUEN",
+    "datum": "2026-12-21",
+    "note": 75,
+    "stufe": "GELB",
     "punkte": [
-      "1 Regenstunde(n) nicht vorhergesagt"
+      "1 Ampel-Entscheidung(en) fraglich",
+      "389 unmögliche Werte aussortiert",
+      "Kontrolllicht 124x GELB"
     ]
   }
 }
