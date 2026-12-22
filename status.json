@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 18:25 Uhr",
-  "timestamp_iso": "2026-12-22T18:25:39.370228",
+  "aktualisiert": "22.12.2026 18:35 Uhr",
+  "timestamp_iso": "2026-12-22T18:35:46.448093",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.4°C erwartet (jetzt 2.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -9,7 +9,7 @@
   "agrar": {
     "temp": 2.4,
     "temp_min": -0.4,
-    "uv": 0.6,
+    "uv": 0.2,
     "wind_kmh": 3.4,
     "wind_dir": "WSW",
     "verdunstung": 0.2,
@@ -30,7 +30,7 @@
     },
     "uv": {
       "stufe": "GRUEN",
-      "text": "UV 0.6 · Niedrig (0-2)"
+      "text": "UV 0.2 · Niedrig (0-2)"
     },
     "waldbrand": {
       "stufe": "GRUEN",
@@ -76,7 +76,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1024.0,
-      "uv_max": 0.6,
+      "uv_max": 0.2,
       "verdunstung": 0.3,
       "boden_prozent": 68
     },
@@ -85,7 +85,7 @@
       "datum_iso": "2026-12-24",
       "t_min": 3.9,
       "t_max": 7.0,
-      "regen_ki": 17.2,
+      "regen_ki": 17.3,
       "konfidenz": "Unsicher",
       "treffsicherheit_balken": 1,
       "boeen": 62.0,
@@ -93,7 +93,7 @@
       "wind_dir": "W",
       "sonne_std": 0.0,
       "druck_hpa": 1023.6,
-      "uv_max": 0.9,
+      "uv_max": 0.7,
       "verdunstung": 0.6,
       "boden_prozent": 74
     },
@@ -102,7 +102,7 @@
       "datum_iso": "2026-12-25",
       "t_min": 4.8,
       "t_max": 6.6,
-      "regen_ki": 20.6,
+      "regen_ki": 20.4,
       "konfidenz": "Unsicher",
       "treffsicherheit_balken": 2,
       "boeen": 31.0,
@@ -453,7 +453,7 @@
       "wind_dir": "WSW",
       "sonne_std": 0.0,
       "druck_hpa": 1024.0,
-      "uv_max": 0.6,
+      "uv_max": 0.2,
       "verdunstung": 0.3,
       "boden_prozent": 68,
       "hourly": [
@@ -752,7 +752,7 @@
       "datum_iso": "2026-12-24",
       "t_min": 3.9,
       "t_max": 7.0,
-      "regen_ki": 17.2,
+      "regen_ki": 17.3,
       "konfidenz": "Unsicher",
       "treffsicherheit_balken": 1,
       "boeen": 62.0,
@@ -760,7 +760,7 @@
       "wind_dir": "W",
       "sonne_std": 0.0,
       "druck_hpa": 1023.6,
-      "uv_max": 0.9,
+      "uv_max": 0.7,
       "verdunstung": 0.6,
       "boden_prozent": 74,
       "hourly": [
@@ -1059,7 +1059,7 @@
       "datum_iso": "2026-12-25",
       "t_min": 4.8,
       "t_max": 6.6,
-      "regen_ki": 20.6,
+      "regen_ki": 20.4,
       "konfidenz": "Unsicher",
       "treffsicherheit_balken": 2,
       "boeen": 31.0,
@@ -1673,7 +1673,7 @@
       "datum_iso": "2026-12-27",
       "t_min": 3.1,
       "t_max": 7.1,
-      "regen_ki": 2.7,
+      "regen_ki": 2.8,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 27.0,
@@ -1980,7 +1980,7 @@
       "datum_iso": "2026-12-28",
       "t_min": 0.1,
       "t_max": 5.7,
-      "regen_ki": 0.0,
+      "regen_ki": 0.1,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 32.0,
@@ -1988,7 +1988,7 @@
       "wind_dir": "WSW",
       "sonne_std": 6.6,
       "druck_hpa": 1029.8,
-      "uv_max": 1.2,
+      "uv_max": 0.9,
       "verdunstung": 0.5,
       "boden_prozent": 75,
       "hourly": [
@@ -2806,7 +2806,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 0,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 13.3,
+    "regen_prozent": 13.5,
     "sturm_prozent": 10,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
@@ -2976,7 +2976,7 @@
       "ensemble_pct": null
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 12.9,
+      "regen_risiko_prozent": 12.7,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -3007,7 +3007,7 @@
       "ensemble_pct": null
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 13.2,
+      "regen_risiko_prozent": 13.0,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -3038,7 +3038,7 @@
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 13.3,
+      "regen_risiko_prozent": 13.5,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.1,
       "regen_1h_mm": 0.0,
@@ -3069,7 +3069,7 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 12.8,
+      "regen_risiko_prozent": 12.5,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
@@ -4071,10 +4071,10 @@
   "live": {
     "rain": 0.0,
     "temp": 2.3,
-    "pressure": 1013.0,
-    "wind": 3.7,
+    "pressure": 1013.2,
+    "wind": 4.3,
     "gusts": 8.3,
-    "press_drop": -3.6
+    "press_drop": -3.8
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 26 Min."
+        "text": "Messung vor 36 Min."
       },
       {
         "check": "Temperatur",
@@ -4464,35 +4464,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:25"
+      "stand": "18:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:25"
+      "stand": "18:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:25"
+      "stand": "18:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:25"
+      "stand": "18:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:25"
+      "stand": "18:35"
     }
   },
   "sparten_lernen": {
