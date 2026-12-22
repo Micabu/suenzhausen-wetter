@@ -311,13 +311,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 .ihint{color:var(--mute);font-size:.76rem;margin:4px 0 10px}
 .tbl-wrap{overflow-x:auto}
 .ststat{margin-bottom:15px;background:rgba(0,0,0,.25);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);font-size:14px;line-height:2}
-.ststat div{display:flex;justify-content:space-between;gap:10px}
+.ststat div{display:flex;justify-content:space-between;gap:10px}.ststat div>span:last-child{white-space:nowrap}
 .map-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.74rem;color:var(--mute);margin-bottom:8px;align-items:center}
-.map-leg i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block;border:1.5px solid #fff;margin-right:-6px}
+.map-leg i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block;border:1px solid #fff;margin-right:-6px}
+/* Stationsliste unter der Karte: gleicher Punkt, gleiche Farbe, Antippen verbindet beide */
+.stl{margin-bottom:14px}.stl h5{margin:12px 0 6px;font:600 .82rem var(--head);color:var(--ink)}
+.stl>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px}
+.stl button{display:flex;align-items:center;gap:10px;min-height:44px;width:100%;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);font:500 .84rem Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.stl button i{width:9px;height:9px;border-radius:50%;flex:none;background:var(--c);border:1px solid #fff}
+.stl button span{flex:1;min-width:0}.stl button b{font:600 .78rem var(--mono);text-align:right}
+.stl button:hover{border-color:var(--c)}
+.stl button[aria-pressed=true]{border-color:#22d3ee;background:rgba(34,211,238,.12)}
 .leaflet-tooltip.lbl{background:rgba(5,8,15,.82);color:#eaf2ff;border:1px solid rgba(120,170,230,.35);font:600 11px Inter,system-ui,sans-serif;padding:1px 6px;box-shadow:none;border-radius:6px}
 .leaflet-tooltip.lbl:before{display:none}
 .leaflet-tooltip.lbl-p{color:#7dd3fc}
-.leaflet-popup-content .kv{grid-template-columns:1fr 1fr;gap:0 10px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0f1728;color:#eaf2ff;border:1px solid rgba(120,170,230,.35)}
+.leaflet-popup-content{margin:10px 14px;font:500 12.5px/1.4 Inter,system-ui,sans-serif}
+.leaflet-container a.leaflet-popup-close-button{color:#a9bad2}
+.leaflet-popup-content .kv{grid-template-columns:1fr 1fr;gap:0 14px;margin-top:4px}
 .legal h4,.doku h4{font:600 .95rem var(--head);color:#38bdf8;margin:16px 0 6px}
 .doku p{text-align:justify}
 .doku .abstract{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.3);border-radius:12px;padding:10px 12px;text-align:left}
@@ -639,8 +650,10 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <div id="map-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;align-items:center;justify-content:center;padding:14px;">
     <div class="box" style="max-width:920px;width:100%;max-height:92vh;overflow-y:auto;">
         <h3 style="margin-bottom:10px;">🛰️ Live-Kontrollzentrum (Rohdaten)</h3>
-        <div class="map-leg"><i style="--c:#10b981"></i>Messpunkt ruhig <i style="--c:#f5b50a"></i>Regen <i style="--c:#ef4444"></i>Starkregen <i style="--c:#8b5cf6"></i>DWD-Station <i style="--c:#38bdf8"></i>Pegel</div>
-        <div id="map" style="width:100%;height:min(62vh,540px);border-radius:16px;border:1px solid rgba(255,255,255,0.1);margin-bottom:15px;"></div>
+        <div class="map-leg"><i style="--c:#10b981"></i>Messpunkt ruhig <i style="--c:#f5b50a"></i>Regen <i style="--c:#ef4444"></i>Starkregen <i style="--c:#8b5cf6"></i>DWD-Station <i style="--c:#38bdf8"></i>Pegel <i style="--c:#64748b"></i>keine aktuellen Daten</div>
+        <div id="map" style="width:100%;height:min(62vh,540px);border-radius:16px;border:1px solid rgba(255,255,255,0.1);margin-bottom:10px;"></div>
+        <p class="ihint">Station antippen, dann zeigt die Karte sie an. Ein Punkt auf der Karte markiert seine Station in der Liste.</p>
+        <div id="st-liste" class="stl"></div>
         <div id="live-data-table"></div>
         <button onclick="document.getElementById('map-m').style.display='none'" class="btn" style="border:none;width:100%;margin-top:15px;">Schließen</button>
     </div>
@@ -886,37 +899,68 @@ function renderInfo(d) {
   $('data-content').innerHTML = h;
 }
 
+/* Eine Liste für Karte UND Stationsliste, damit Punkt und Zeile immer dieselbe Farbe haben */
+function stationen(d) {
+  const tv = d.trichter_vergleich || {}, pg = d.pegel_region || {}, st = d.station || {}, grau = "#64748b";
+  const alt = !(window._ts > 0) || Date.now() - window._ts > 30 * 60000, farbe = (da, c) => da && !alt ? c : grau;
+  const punkte = (Object.keys(tv).length ? Object.keys(tv) : Object.keys(PKT)).map(k => {
+    const o = tv[k], z = k === "Sünzhausen", fern = k.startsWith("Fern"), n = kurz(k).split(" · ");
+    return {k, art: "punkt", gruppe: fern ? "Fernring, 15 km" : "Dorf und Nahring, 5 km", name: z ? k : `${n[1] || n[0]}${n[1] ? ` (${n[0]})` : ""}`, kurz: n[1] || n[0], haupt: z || fern,
+      c: farbe(o, o && ptCol(o)), r: z ? 8 : (fern ? 5 : 6), wert: o ? `${fmt(o.regen_3h_mm, "mm")} in 3 Std.` : "keine Daten", tip: {direction: "top", offset: [0, -7], className: "lbl"},
+      popup: `<b>${esc(k)}</b>${o ? kv([["Regen 1 Std.", fmt(o.regen_1h_mm, "mm")], ["Regen 3 Std.", fmt(o.regen_3h_mm, "mm")], ["Regen 24 Std.", fmt(o.regen_24h_mm, "mm")],
+        ["Radar jetzt", o.radar_mm_h == null ? "–" : fmt(o.radar_mm_h, "mm/h")], ["Boden voll", fmt(o.bodensaettigung_prozent, "%")], ["Böen 3 Std.", fmt(o.boeen_kmh, "km/h")]]) : "<br>keine Daten"}`};
+  });
+  const da = st.temp != null;
+  const dwd = {k: "DWD", art: "dwd", gruppe: "Messstation und Pegel", name: "DWD-Station " + stName(st.name), kurz: "DWD-Station", p: (st.lat && st.lon) ? [st.lat, st.lon] : STATION_LL, c: farbe(da, "#8b5cf6"), r: 6,
+    wert: da ? `${fmt(st.temp, "°C")} · ${fmt(st.boeen, "km/h")}` : "keine Daten", tip: {direction: "top", offset: [0, -7], className: "lbl"},
+    popup: `<b>DWD-Station ${esc(stName(st.name))}</b><br>${da ? `${fmt(st.temp, "°C")} · ${fmt(st.druck, "hPa")} · Wind ${fmt(st.wind, "km/h")} · Böen ${fmt(st.boeen, "km/h")} · Regen 1 Std. ${fmt(st.regen_60min, "mm")}` : "Zurzeit keine Messwerte"}`};
+  const pegel = Object.keys(PEGEL_LL).map(k => { const v = pg[k]; return {k, art: "pegel", gruppe: dwd.gruppe, name: "Pegel " + k, kurz: "Pegel " + k.split(" (")[0], p: PEGEL_LL[k], c: farbe(v, "#38bdf8"), r: 5,
+    wert: v ? `${fmt(v.cm, "cm")} · ${esc(v.trend || "")}` : "keine Daten", tip: {direction: "bottom", offset: [0, 7], className: "lbl lbl-p"},
+    popup: `<b>Pegel ${esc(k)}</b><br>${v ? `${fmt(v.cm, "cm")} · ${esc(v.trend)}` : "keine Daten"}<br><small>Lage ungefähr</small>`}; });
+  return [...punkte, dwd, ...pegel];
+}
+
+function waehle(k) {
+  window._stSel = k;
+  document.querySelectorAll('#st-liste button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  Object.entries(window.mapPkt || {}).forEach(([n, m]) => m.setStyle(n === k ? {color: "#22d3ee", weight: 4} : {color: "#fff", weight: 1.5}));
+}
+
+function stationsListe(d) {
+  const g = {}; stationen(d).forEach(o => (g[o.gruppe] ??= []).push(o));
+  $('st-liste').innerHTML = Object.entries(g).map(([t, l]) => `<h5>${t}</h5><div>` + l.map(o =>
+    `<button type="button" data-k="${esc(o.k)}" aria-pressed="false" style="--c:${o.c}"><i></i><span>${esc(o.name)}</span><b>${o.wert}</b></button>`).join("") + '</div>').join("");
+  $('st-liste').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const m = window.mapPkt?.[b.dataset.k]; if (!m) return;
+    $('map').scrollIntoView({block: 'nearest', behavior: 'smooth'}); m.openPopup();
+  }));
+}
+
 function zeichneKarte(d) {
-  const map = window.mapObj, lay = window.mapLayer, tv = d.trichter_vergleich || {}, ko = d.koordinaten || {}, pg = d.pegel_region || {}, st = d.station || {};
-  lay.clearLayers();
+  const map = window.mapObj, lay = window.mapLayer, tv = d.trichter_vergleich || {}, ko = d.koordinaten || {};
+  lay.clearLayers(); window.mapPkt = {};
   const gross = map.getContainer().clientWidth >= 600;  // Handy: nur Hauptnamen dauerhaft, Rest per Antippen
   const ll = k => ko[k] || PKT[k] || (tv[k]?.lat ? [tv[k].lat, tv[k].lon] : null);
   const mitte = ll("Sünzhausen") || PKT["Sünzhausen"], pts = [mitte];
   [[5000, "Nahring 5 km"], [15000, "Fernring 15 km"]].forEach(([r, t]) => L.circle(mitte, {radius: r, color: "#22d3ee", weight: 1, opacity: .5, dashArray: "4 6", fill: false, interactive: false}).addTo(lay));
-  const namen = Object.keys(tv).length ? Object.keys(tv) : Object.keys(PKT);
-  namen.forEach(k => {
-    const p = ll(k); if (!p) return; pts.push(p);
-    const o = tv[k] || {}, z = k === "Sünzhausen", c = tv[k] ? ptCol(o) : "#64748b";
-    const m = L.circleMarker(p, {radius: z ? 12 : (k.startsWith("Fern") ? 8 : 10), color: "#fff", weight: 2, fillColor: c, fillOpacity: .95}).addTo(lay);
-    m.bindTooltip(esc(z ? "Sünzhausen" : kurz(k).split(" · ")[1] || kurz(k)), {permanent: gross || z || k.startsWith("Fern"), direction: "top", offset: [0, -10], className: "lbl"});
-    m.bindPopup(`<b>${esc(k)}</b>${tv[k] ? kv(punktZeilen(o).slice(0, 12)) : "<br>keine Daten"}`, {maxWidth: 300});
-  });
-  const sll = (st.lat && st.lon) ? [st.lat, st.lon] : STATION_LL; pts.push(sll);
-  L.circleMarker(sll, {radius: 8, color: "#fff", weight: 2, fillColor: "#8b5cf6", fillOpacity: 1}).addTo(lay)
-    .bindTooltip("DWD-Station", {permanent: gross, direction: "right", offset: [10, 0], className: "lbl"})
-    .bindPopup(`<b>DWD-Station ${esc(stName(st.name))}</b><br>${st.temp != null ? `${fmt(st.temp, "°C")} · ${fmt(st.druck, "hPa")} · Wind ${fmt(st.wind, "km/h")} · Böen ${fmt(st.boeen, "km/h")} · Regen 1 Std. ${fmt(st.regen_60min, "mm")}` : "Zurzeit keine Messwerte"}`);
-  Object.keys(PEGEL_LL).forEach(k => {
-    const p = PEGEL_LL[k], v = pg[k]; pts.push(p);
-    L.circleMarker(p, {radius: 7, color: "#fff", weight: 2, fillColor: "#38bdf8", fillOpacity: 1}).addTo(lay)
-      .bindTooltip("Pegel " + esc(k.split(" (")[0]), {direction: "bottom", offset: [0, 9], className: "lbl lbl-p"})
-      .bindPopup(`<b>Pegel ${esc(k)}</b><br>${v ? `${fmt(v.cm, "cm")} · ${esc(v.trend)}` : "keine Daten"}<br><small>Lage ungefähr</small>`);
+  stationen(d).forEach(o => {
+    const p = o.art === "punkt" ? ll(o.k) : o.p; if (!p) return; pts.push(p);
+    // unsichtbare Fläche unter dem kleinen Punkt, damit er am Handy leicht zu treffen bleibt
+    const tipp = L.circleMarker(p, {radius: 13, stroke: false, fillOpacity: 0}).addTo(lay);
+    const m = L.circleMarker(p, {radius: o.r, color: "#fff", weight: 1.5, fillColor: o.c, fillOpacity: 1}).addTo(lay);
+    m.bindTooltip(esc(o.kurz), {permanent: o.haupt || (gross && o.art !== "pegel"), ...o.tip});
+    m.bindPopup(o.popup, {minWidth: 210, maxWidth: 260, autoPanPadding: [20, 20]});
+    m.on("popupopen", () => waehle(o.k)).on("popupclose", () => { if (window._stSel === o.k) waehle(null); });
+    tipp.on("click", () => m.openPopup());
+    window.mapPkt[o.k] = m;
   });
   window._mapBounds = L.latLngBounds(pts);
 }
 
-window.openLiveMap = function () {
+window.openLiveMap = function (nurNeu) {  // nurNeu: Werte auffrischen, Ausschnitt und Auswahl behalten
   $('map-m').style.display = 'flex';
-  const d = window._lastD || {};
+  const d = window._lastD || {}, sel = nurNeu ? window._stSel : null;
+  stationsListe(d);
   if (window.L) {
     try {
       if (!window.mapObj) {
@@ -925,7 +969,8 @@ window.openLiveMap = function () {
         window.mapLayer = L.layerGroup().addTo(window.mapObj);
       }
       zeichneKarte(d);
-      setTimeout(() => { window.mapObj.invalidateSize(); window.mapObj.fitBounds(window._mapBounds, {padding: [26, 26]}); }, 260);
+      if (sel) window.mapPkt[sel]?.openPopup();
+      if (!nurNeu) setTimeout(() => { window.mapObj.invalidateSize(); window.mapObj.fitBounds(window._mapBounds, {padding: [26, 26]}); }, 260);
     } catch (e) { console.error("Karten-Fehler:", e); }
   } else { $('map').innerHTML = '<p style="padding:20px">Karte konnte nicht geladen werden.</p>'; }
   const st = d.station_status || {}, ld = d.live || {}, sw = d.station || {};
@@ -934,13 +979,12 @@ window.openLiveMap = function () {
   let h = pl ? `<div class="plz" style="--c:${stC(pl.stufe)};margin-bottom:10px"><i></i><b>Kontrolllicht: ${esc(pl.text)}</b></div>` : '';
   h += '<div class="ststat">';
   h += `<div><span>DWD-Radar (5 Nahpunkte)</span>${on(st.radar)}</div><div><span>DWD-Station ${esc(stName(sw.name))}</span>${on(st.weihstephan)}</div><div><span>ICON-D2 / ECMWF / GFS</span>${on(st.models)}</div>`;
-  (st.sektoren || []).forEach(s => h += `<div><span>${esc(s)}</span>${on(true)}</div>`);
   h += '</div><div class="tbl-wrap"><table class="live-table"><tr><th>Messkanal</th><th>Wert</th><th>Einfluss auf KI</th></tr>';
   h += `<tr><td>Radar / Regen</td><td>${fmt(ld.rain, "mm")}</td><td>Radar übersteuert trockene Modelle</td></tr><tr><td>Temperatur</td><td>${fmt(ld.temp, "°C")}</td><td>Glätte bei &lt; 1 °C + Niederschlag</td></tr>`;
   h += `<tr><td>Wind / Böen</td><td>${fmt(ld.wind)} / ${fmt(ld.gusts, "km/h")}</td><td>Sturm-Alarm ab ${fmt(d.ki_justage?.sturm_alarm_ki ?? 85, "km/h")}</td></tr><tr><td>Luftdruck</td><td>${fmt(ld.pressure, "hPa")}</td><td>Druckfall &gt; 2,5 hPa/3 h = Sturmsignal</td></tr>`;
   h += `<tr><td>Drucktrend (3 Std.)</td><td>${ld.press_drop > 0 ? '−' : '+'}${Math.abs(ld.press_drop || 0)} hPa</td><td>${ld.press_drop > 2.5 ? 'Sturm naht!' : 'Stabil'}</td></tr>`;
   if (sw.temp != null) h += `<tr><td>Station (gemessen)</td><td>${fmt(sw.temp, "°C")} · ${fmt(sw.boeen, "km/h")} Böen</td><td>Kontrolllicht, Modellgewichte, Lernen</td></tr>`;
-  h += '</table></div><p class="ihint">Punkte anklicken für alle Werte. Alle Messdaten vollständig unter „Wetterdaten“.</p>';
+  h += '</table></div><p class="ihint">Alle Messdaten vollständig unter „Wetterdaten“.</p>';
   $('live-data-table').innerHTML = h;
 };
 
@@ -971,7 +1015,7 @@ async function lade() {
 
   /* Infostation (Modal) + Live-Kontrollzentrum: siehe renderInfo()/openLiveMap() */
   window._lastD = d; renderInfo(d);
-  if ($('map-m').style.display === 'flex') openLiveMap();
+  if ($('map-m').style.display === 'flex') openLiveMap(true);
 
   /* Hinweise */
   const thBox = $('test-hinweis-box');
