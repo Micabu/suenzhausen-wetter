@@ -510,15 +510,15 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:8px;">Schließen</button></div></div>
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
-<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v<span class="ver">2.9.4</span>) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand der Texte: 21.12.2026 (v2.9.4) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">2.9.4</span> · Web-App v4</p>
+<h3 style="text-align:left;margin-bottom:6px;color:#38bdf8;">🌊 Unwetter-Wächter Sünzhausen (v<span class="ver">2.9.5</span>) – Wissenschaftliche System- &amp; KI-Dokumentation</h3>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:0;">Stand der Texte: 21.12.2026 (v2.9.5) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">2.9.5</span> · Web-App v4</p>
 <p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Seit v2.8.0 prüft eine zweite, unabhängige „Wächter-KI“ jede Entscheidung und jeden Tag gegen die Messungen der DWD-Station Weihenstephan.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
 <p>Sünzhausen liegt in einer Hanglage des Tertiärhügellands westlich von Freising. Bei konvektivem Starkregen auf gesättigte, gefrorene oder verkrustete Böden entsteht rasch Oberflächenabfluss, der sich in Mulden und Gräben sammelt; zwei solche Sturzfluten haben das Dorf bereits getroffen. Sturzfluten in kleinen Einzugsgebieten (&lt; 10 km²) haben Reaktionszeiten von unter einer Stunde und werden von Flusspegeln nicht erfasst (Doswell et al., 1996). Allgemeine Wetter-Apps und Landkreis-Warnungen berücksichtigen weder den lokalen Bodenzustand noch die Zugbahn über das konkrete Einzugsgebiet. Ziel ist eine standortgenaue, nachvollziehbare und ausfallsichere Gefahreneinschätzung, die amtliche Warnungen ergänzt, aber nicht ersetzt.</p>
 
 <h4>2. Untersuchungsgebiet und räumliches Design</h4>
-<p>Ausgewertet werden neun Punkte in zwei Ringen: das Zentrum Sünzhausen, ein <b>Nahring</b> (5 km) nach Norden (Richtung Kirchdorf), Osten (Freising), Süden (Neufahrn) und Westen (Kranzberg) sowie ein <b>Fernring</b> (15 km) nach Nordwesten (Ilmmünster), Nordosten (Attenkirchen), Südosten (Eichenried) und Südwesten (Haimhausen). Der Ortsname nennt jeweils den nächsten größeren Ort. Seit v2.9.4 liegen die Punkte gleichmäßig um das Dorf. Bei typischen Zuggeschwindigkeiten konvektiver Zellen von 30–50 km/h entspricht der Fernring einer Vorlaufzeit von etwa 20–30 Minuten, der Nahring von 6–10 Minuten. Ein Zulauf gilt als erkannt, wenn ein Ringpunkt mindestens 1,5 mm mehr 3-h-Niederschlag als das Zentrum oder ≥ 2 mm/h aufweist. Ergänzend werden die DWD-Warnungen für fünf Nachbarkreise (Dachau, Pfaffenhofen, Erding, Landshut, München-Nord) und vier Pegel (Moosach/Freising, Glonn/Hohenkammer, Amper/Inkofen, Isar/Freising) abgefragt; die Pegel sind rein informativ, da Sturzfluten im Dorf unabhängig von den Flusspegeln auftreten.</p>
+<p>Ausgewertet werden neun Punkte in zwei Ringen: das Zentrum Sünzhausen, ein <b>Nahring</b> (5 km) nach Norden (Richtung Kirchdorf), Osten (Freising), Süden (Neufahrn) und Westen (Kranzberg) sowie ein <b>Fernring</b> (15 km) nach Nordwesten (Ilmmünster), Nordosten (Attenkirchen), Südosten (Eichenried) und Südwesten (Haimhausen). Der Ortsname nennt jeweils den nächsten größeren Ort. Seit v2.9.5 liegen die Punkte gleichmäßig um das Dorf. Bei typischen Zuggeschwindigkeiten konvektiver Zellen von 30–50 km/h entspricht der Fernring einer Vorlaufzeit von etwa 20–30 Minuten, der Nahring von 6–10 Minuten. Ein Zulauf gilt als erkannt, wenn ein Ringpunkt mindestens 1,5 mm mehr 3-h-Niederschlag als das Zentrum oder ≥ 2 mm/h aufweist. Ergänzend werden die DWD-Warnungen für fünf Nachbarkreise (Dachau, Pfaffenhofen, Erding, Landshut, München-Nord) und vier Pegel (Moosach/Freising, Glonn/Hohenkammer, Amper/Inkofen, Isar/Freising) abgefragt; die Pegel sind rein informativ, da Sturzfluten im Dorf unabhängig von den Flusspegeln auftreten.</p>
 
 <h4>3. Datenquellen</h4>
 <div class="tbl-wrap"><table class="live-table doc-t"><tr><th>Quelle</th><th>Größen</th><th>Auflösung / Takt</th><th>Rolle</th></tr>
@@ -739,7 +739,7 @@ const mm = v => v.toLocaleString("de-DE", {maximumFractionDigits: 1}) + " mm";
 function modellLage(d) {
   const tv = d.trichter_vergleich || {}, heim = tv[Object.keys(tv).find(k => !/^(Sektor|Fern) /.test(k))];
   const ersatz = !heim || !heim.modelle_3h_mm || /Ersatz/.test(heim.quelle || "");
-  const st = d.modell_status || {};  // ab Komponente v2.9.4: "ok" | "ausfall" | "unplausibel" je Modell
+  const st = d.modell_status || {};  // ab Komponente v2.9.5: "ok" | "ausfall" | "unplausibel" je Modell
   const ml = Object.keys(M_NAME).map(k => {
     const v = heim?.modelle_3h_mm?.[k], weg = ersatz || typeof v !== "number" || (st[k] && st[k] !== "ok");
     return {name: M_NAME[k], v: weg ? null : v, stufe: weg ? "ROT" : "GRUEN", text: weg ? (st[k] === "unplausibel" ? "liefert unmögliche Werte" : "liefert keine Daten") : mm(v)};
@@ -762,7 +762,7 @@ function modellLage(d) {
 const STUFE = {GRUEN:"Stufe Grün · Keine Gefahr", GELB:"Stufe Gelb · Aufmerksam sein", ORANGE:"Stufe Orange · Vorwarnung (Waldbrand/Hitze)", ROT:"Stufe Rot · Jetzt handeln"};
 const ORB = {GRUEN:"GRÜN", GELB:"GELB", ORANGE:"ORANGE", ROT:"ROT"};
 const TUN = {GRUEN:"Für Sie heißt das: Kein Handlungsbedarf.", GELB:"Für Sie heißt das: Lage beobachten und den Hinweis beachten.", ORANGE:"Für Sie heißt das: Kein Unwetter, aber erhöhte Waldbrand- oder Hitzegefahr. Kein offenes Feuer, nicht im trockenen Gras parken, viel trinken, Mittagshitze meiden."};
-/* Handlungssatz bei ROT je Gefahr (status.gefahren_rot ab Komponente v2.9.4, sonst aus der Begründung) */
+/* Handlungssatz bei ROT je Gefahr (status.gefahren_rot ab Komponente v2.9.5, sonst aus der Begründung) */
 const TUN_ROT = {
   FLUT: "Keller und Wertsachen sichern, Keller bei Wassereintritt nicht betreten.",
   STURM: "Im Haus bleiben, Fenster und Türen schließen, Wald, Bäume und Baugerüste meiden.",
