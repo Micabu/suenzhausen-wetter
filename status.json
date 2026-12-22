@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 08:47 Uhr",
-  "timestamp_iso": "2026-12-22T08:47:30.536378",
+  "aktualisiert": "22.12.2026 08:57 Uhr",
+  "timestamp_iso": "2026-12-22T08:57:35.514909",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.1°C erwartet (jetzt -1.1°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -85,7 +85,7 @@
       "datum_iso": "2026-12-24",
       "t_min": 2.1,
       "t_max": 6.2,
-      "regen_ki": 15.3,
+      "regen_ki": 13.3,
       "konfidenz": "Unsicher",
       "treffsicherheit_balken": 1,
       "boeen": 63.0,
@@ -102,9 +102,9 @@
       "datum_iso": "2026-12-25",
       "t_min": 5.3,
       "t_max": 6.4,
-      "regen_ki": 13.5,
+      "regen_ki": 16.2,
       "konfidenz": "Unsicher",
-      "treffsicherheit_balken": 2,
+      "treffsicherheit_balken": 1,
       "boeen": 30.0,
       "wind_max": 14.0,
       "wind_dir": "W",
@@ -119,7 +119,7 @@
       "datum_iso": "2026-12-26",
       "t_min": 5.1,
       "t_max": 9.5,
-      "regen_ki": 2.1,
+      "regen_ki": 2.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 35.0,
@@ -752,7 +752,7 @@
       "datum_iso": "2026-12-24",
       "t_min": 2.1,
       "t_max": 6.2,
-      "regen_ki": 15.3,
+      "regen_ki": 13.3,
       "konfidenz": "Unsicher",
       "treffsicherheit_balken": 1,
       "boeen": 63.0,
@@ -1059,9 +1059,9 @@
       "datum_iso": "2026-12-25",
       "t_min": 5.3,
       "t_max": 6.4,
-      "regen_ki": 13.5,
+      "regen_ki": 16.2,
       "konfidenz": "Unsicher",
-      "treffsicherheit_balken": 2,
+      "treffsicherheit_balken": 1,
       "boeen": 30.0,
       "wind_max": 14.0,
       "wind_dir": "W",
@@ -1366,7 +1366,7 @@
       "datum_iso": "2026-12-26",
       "t_min": 5.1,
       "t_max": 9.5,
-      "regen_ki": 2.1,
+      "regen_ki": 2.2,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 35.0,
@@ -1673,7 +1673,7 @@
       "datum_iso": "2026-12-27",
       "t_min": 0.7,
       "t_max": 6.3,
-      "regen_ki": 2.0,
+      "regen_ki": 2.3,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 54.0,
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 18 Min."
+        "text": "Messung vor 28 Min."
       },
       {
         "check": "Temperatur",
@@ -4478,35 +4478,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     }
   },
   "sparten_lernen": {
