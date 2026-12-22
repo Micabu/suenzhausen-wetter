@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "22.12.2026 07:26 Uhr",
-  "timestamp_iso": "2026-12-22T07:26:31.686925",
+  "aktualisiert": "22.12.2026 07:36 Uhr",
+  "timestamp_iso": "2026-12-22T07:36:36.493373",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -1.2°C erwartet (jetzt -1.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4072,7 +4072,7 @@
     "rain": 0.0,
     "temp": -1.2,
     "pressure": 1007.4,
-    "wind": 6.6,
+    "wind": 7.3,
     "gusts": 14.0,
     "press_drop": 0.5
   },
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 27 Min."
+        "text": "Messung vor 37 Min."
       },
       {
         "check": "Temperatur",
@@ -4478,35 +4478,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:25"
+      "stand": "07:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:25"
+      "stand": "07:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:25"
+      "stand": "07:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:25"
+      "stand": "07:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:25"
+      "stand": "07:35"
     }
   },
   "sparten_lernen": {
