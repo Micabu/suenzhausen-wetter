@@ -13,7 +13,7 @@ const KACHELN = {
     <rect x="62" y="22" width="116" height="136" rx="16" class="s-linie"/>
     ${[25, 50, 75].map(p => `<path d="M186 ${158 - 1.36 * p}h8" class="s-linie"/>` + txt(200, 162 - 1.36 * p, p, 'k', 'start')).join('')}
     <text x="120" y="102" text-anchor="middle" class="gross tankz">${mit(S.soc, 0, '%')}</text>`, 'Akku-Füllstand')
-    + zeile(['Energie im Akku', mit(r.wh, 0, 'Wh', 'ca. ')], ['Zustand', S.modus === 'fern' ? 'unbekannt' : akkuBetrieb() ? 'entlädt' : laedt() ? 'lädt' : 'voll'])],
+    + zeile(['Energie im Akku', mit(r.wh, 0, 'Wh', 'ca. ')], akkuBetrieb() && da(S.socUsv) && !SPIEL ? ['Schätzung der USV', de(S.socUsv) + ' %'] : ['Zustand', S.modus === 'fern' ? 'unbekannt' : akkuBetrieb() ? 'entlädt' : laedt() ? 'lädt' : 'voll'])],
   rest: ['Restlaufzeit', r => { const h = Math.min((r.rest || 0) / 60, 6), g = h / 6 * 360;
     return svg(240, 170, `<circle cx="120" cy="85" r="66" class="s-tief" stroke-width="14"/>
     <path d="${bogen(120, 85, 66, 0, Math.min(g, 359.9))}" style="stroke:${farbeAkku()}" stroke-width="14" fill="none" stroke-linecap="round"/>
@@ -27,13 +27,13 @@ const KACHELN = {
     ${txt(120, 137, watt(), 'gross')}${txt(46, 160, '0', 'k')}${txt(194, 160, '600 W', 'k')}`, 'Verbrauch')
     + zeile(['Auslastung', mit(r.last, 1, '%')], ['Noch frei', mit(r.reserve, 0, 'W')]); }],
   volt: ['Netzspannung', r => { const x = v => 14 + (Math.max(200, Math.min(260, v)) - 200) / 60 * 212;
-    return svg(240, 170, `${txt(120, 52, S.u ? de(S.u, 1) + ' V' : akkuBetrieb() ? 'kein Strom' : '–', 'gross')}
+    return svg(240, 170, `${txt(120, 52, S.u ? de(S.u, 1) + ' V' : netzAus() ? '0 V' : '–', 'gross')}
     <rect x="14" y="84" width="212" height="16" rx="8" class="f-tief"/><rect x="${x(207)}" y="84" width="${x(253) - x(207)}" height="16" style="fill:var(--gut);opacity:.35"/>
     ${da(r.vMin) ? `<rect x="${x(r.vMin)}" y="84" width="${Math.max(3, x(r.vMax) - x(r.vMin))}" height="16" style="fill:var(--gut)"/>` : ''}
     ${S.u ? `<path d="M${x(S.u)} 80l-8 -12h16z" class="f-ink"/>` : ''}
     ${[207, 230, 253].map(v => `<path d="M${x(v)} 104v7" class="s-linie"/>` + txt(x(v), 126, v, 'k')).join('')}
     ${txt(120, 152, 'erlaubt sind 207 bis 253 V', 'k')}`, 'Netzspannung')
-    + zeile(['Abweichung', da(r.abw) ? (r.abw > 0 ? '+' : '') + de(r.abw, 1) + ' %' : '–'], ['24 Stunden', `${de(r.vMin)} bis ${de(r.vMax)} V`]); }],
+    + zeile(['Abweichung', da(r.abw) ? (r.abw > 0 ? '+' : '') + de(r.abw, 1) + ' %' : netzAus() ? 'Netz aus' : '–'], ['24 Stunden', `${de(r.vMin)} bis ${de(r.vMax)} V`]); }],
   freq: ['Frequenz', () => svg(240, 170, `<rect x="10" y="20" width="220" height="92" rx="10" class="f-tief"/><g id="zungen">${Array.from({ length: 13 }, (_, i) => {
       const f = 49.4 + i * .1, n = da(S.f) ? Math.exp(-(((f - S.f) / .09) ** 2)) : 0, h = 6 + 62 * n;
       return `<rect x="${22 + i * 15.6}" y="${66 - h / 2}" width="9" height="${h}" rx="3" style="fill:${n > .3 ? 'var(--netz)' : 'var(--linie)'}"/>`; }).join('')}</g>
@@ -57,7 +57,7 @@ const KACHELN = {
   kosten: ['Stromkosten', r => `<div class="kosten">${[['Tag', r.kTag, 14], ['Monat', r.kMon, 46], ['Jahr', r.kJahr, 100]].map(([a, b, p]) => `<div><b>${mit(b, 2, '€')}</b><i style="width:${p}%"></i><span>pro ${a}</span></div>`).join('')}</div>`
     + zeile(['Gerechnet mit', mit(r.preis * 100, 0, 'Cent/kWh')], ['Verbrauch im Jahr', mit(da(r.tag) ? r.tag * 365 : null, 0, 'kWh')], ['Hochgerechnet aus', D ? mit(D.watt.stunden, 0, 'Stunden') : '–'])],
   wenn: ['Was wäre, wenn mehr dranhängt?', r => `<div class="wenn">${[S.w, 50, 100, 200, 300].map((w, i) => { const m = w && r.wh !== null ? r.wh / w * 60 : null; return `<div><span>${i ? de(w) + ' W' : 'jetzt'}</span><i><u style="width:${Math.min(100, (m || 0) / 2.4)}%"></u></i><b>${dauer(m)}</b></div>`; }).join('')}</div>
-    <p class="klein">Geschätzt mit 110 Wh nutzbarer Energie. Bei hoher Last hält der Akku eher kürzer.</p>`],
+    <p class="klein">Geschätzt mit ${FEST.akkuWh} Wh nutzbarer Energie. Bei hoher Last hält der Akku eher kürzer.</p>`],
   zaehler: ['Zähler', r => `<div class="rollen">${[['Betriebsstunden', S.std, 1, 7, 'h'], ['Auf Akku', S.akkuStd, 1, 5, 'h'], ['Stromausfälle', S.ausfaelle, 0, 3, ''], ['Energie gesamt', S.kwh, 2, 6, 'kWh']]
     .map(([a, z, n, l, e]) => `<div><span>${a}</span><b>${da(z) ? [...z.toFixed(n).padStart(l, '0')].map(c => c === '.' ? '<em>,</em>' : `<i>${c}</i>`).join('') : '–'}<small>${e}</small></b></div>`).join('')}</div>`
     + zeile(['Netz verfügbar', mit(r.verf, 2, '%')])],
