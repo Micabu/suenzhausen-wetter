@@ -1,5 +1,5 @@
 /* Datenmodell: echte Messwerte (S), Verlauf (H) und alle berechneten Werte */
-const FEST = { akkuWh: 110, maxW: 600, zellen: 12, uNenn: 230, altMin: 10 };   // akkuWh ist geschaetzt, nach dem Stecker-Test anpassen
+const FEST = { akkuWh: 115, maxW: 600, zellen: 12, uNenn: 230, altMin: 10 };   // akkuWh: 2 x 12 V / 7 Ah = 168 Wh, davon rund 115 Wh an den Geraeten
 const S = { modus: 'fern' }, H = { watt: [], volt: [], ende: 0 };
 let D = null, SPIEL = null;                                                    // D = letzte echte Daten, SPIEL = nachgespielte Lage
 const rausch = (n, s) => { const x = Math.sin(n * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -15,7 +15,8 @@ const akkuBetrieb = () => S.modus === 'ausfall', laedt = () => S.modus === 'lade
 const alterMin = () => D ? (Date.now() / 1000 - D.t) / 60 : Infinity;
 
 function uebernehme(d) {
-  D = d; H.watt = d.watt.punkte; H.volt = d.volt.punkte; H.aus = d.volt.aus; H.ende = d.t * 1000;
+  D = d; H.watt = d.watt.punkte; H.volt = d.volt.punkte; H.ende = d.t * 1000;
+  H.aus = d.volt.aus.map((a, i, l) => { const bis = d.t - (l.length - 1 - i) * 600; return a || d.ausfaelle.some(f => f.von < bis && (f.bis || d.t) > bis - 600) ? 1 : 0; });
   if (!SPIEL) echteWerte();
 }
 function echteWerte() {
@@ -23,7 +24,7 @@ function echteWerte() {
   Object.assign(S, w, { code: w.status, wCa: false, batLeer: w.batLeer ?? 20.8 });
   if (!da(S.w) && S.last > 0) { S.w = S.last / 100 * FEST.maxW; S.wCa = true; }          // Steckdose weg: grob aus der USV-Last
   S.modus = !w.status || alterMin() > FEST.altMin ? 'fern' : code.includes('OB') ? 'ausfall' : da(S.soc) && S.soc < 100 ? 'laden' : 'netz';
-  if (S.modus === 'ausfall') S.u = da(S.u) ? S.u : 0;
+  if (S.modus === 'ausfall') S.u = 0;   // die USV meldet im Ausfall manchmal noch die alte Netzspannung
 }
 function rechne() {
   const positiv = da(S.w) && S.w > 0, wh = da(S.soc) ? FEST.akkuWh * S.soc / 100 : null, rest = positiv && wh !== null ? wh / S.w * 60 : null;

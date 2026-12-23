@@ -57,7 +57,7 @@ const KACHELN = {
   kosten: ['Stromkosten', r => `<div class="kosten">${[['Tag', r.kTag, 14], ['Monat', r.kMon, 46], ['Jahr', r.kJahr, 100]].map(([a, b, p]) => `<div><b>${mit(b, 2, '€')}</b><i style="width:${p}%"></i><span>pro ${a}</span></div>`).join('')}</div>`
     + zeile(['Gerechnet mit', mit(r.preis * 100, 0, 'Cent/kWh')], ['Verbrauch im Jahr', mit(da(r.tag) ? r.tag * 365 : null, 0, 'kWh')], ['Hochgerechnet aus', D ? mit(D.watt.stunden, 0, 'Stunden') : '–'])],
   wenn: ['Was wäre, wenn mehr dranhängt?', r => `<div class="wenn">${[S.w, 50, 100, 200, 300].map((w, i) => { const m = w && r.wh !== null ? r.wh / w * 60 : null; return `<div><span>${i ? de(w) + ' W' : 'jetzt'}</span><i><u style="width:${Math.min(100, (m || 0) / 2.4)}%"></u></i><b>${dauer(m)}</b></div>`; }).join('')}</div>
-    <p class="klein">Geschätzt mit 110 Wh nutzbarer Energie. Bei hoher Last hält der Akku eher kürzer.</p>`],
+    <p class="klein">Geschätzt mit ${FEST.akkuWh} Wh nutzbarer Energie. Bei hoher Last hält der Akku eher kürzer.</p>`],
   zaehler: ['Zähler', r => `<div class="rollen">${[['Betriebsstunden', S.std, 1, 7, 'h'], ['Auf Akku', S.akkuStd, 1, 5, 'h'], ['Stromausfälle', S.ausfaelle, 0, 3, ''], ['Energie gesamt', S.kwh, 2, 6, 'kWh']]
     .map(([a, z, n, l, e]) => `<div><span>${a}</span><b>${da(z) ? [...z.toFixed(n).padStart(l, '0')].map(c => c === '.' ? '<em>,</em>' : `<i>${c}</i>`).join('') : '–'}<small>${e}</small></b></div>`).join('')}</div>`
     + zeile(['Netz verfügbar', mit(r.verf, 2, '%')])],
