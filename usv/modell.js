@@ -21,10 +21,17 @@ function uebernehme(d) {
 }
 function echteWerte() {
   const w = D.werte, code = (w.status || '').split(' ');
-  Object.assign(S, w, { code: w.status, wCa: false, batLeer: w.batLeer ?? 20.8 });
+  Object.assign(S, w, { code: w.status, socUsv: w.soc, wCa: false, batLeer: w.batLeer ?? 20.8 });
   if (!da(S.w) && S.last > 0) { S.w = S.last / 100 * FEST.maxW; S.wCa = true; }          // Steckdose weg: grob aus der USV-Last
   S.modus = !w.status || alterMin() > FEST.altMin ? 'fern' : code.includes('OB') ? 'ausfall' : da(S.soc) && S.soc < 100 ? 'laden' : 'netz';
-  if (S.modus === 'ausfall') S.u = 0;   // die USV meldet im Ausfall manchmal noch die alte Netzspannung
+  if (S.modus === 'ausfall') { S.u = 0; S.soc = akkuStand(w, code); }   // u: die USV meldet im Ausfall noch Restwerte
+}
+// Im Ausfall zaehlen die gemessenen Wattstunden: die USV schaetzt nur nach der Spannung und liegt unter Last zu tief.
+// Meldet sie "fast leer", gilt vorsichtshalber der kleinere Wert.
+function akkuStand(w, code) {
+  if (!da(w.ausWh)) return w.soc;
+  const ausWh = Math.max(0, Math.min(100, 100 - w.ausWh / FEST.akkuWh * 100));
+  return da(w.soc) && (code.includes('LB') || w.soc <= 20) ? Math.min(w.soc, ausWh) : ausWh;
 }
 function rechne() {
   const positiv = da(S.w) && S.w > 0, wh = da(S.soc) ? FEST.akkuWh * S.soc / 100 : null, rest = positiv && wh !== null ? wh / S.w * 60 : null;

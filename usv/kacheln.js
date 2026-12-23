@@ -13,7 +13,7 @@ const KACHELN = {
     <rect x="62" y="22" width="116" height="136" rx="16" class="s-linie"/>
     ${[25, 50, 75].map(p => `<path d="M186 ${158 - 1.36 * p}h8" class="s-linie"/>` + txt(200, 162 - 1.36 * p, p, 'k', 'start')).join('')}
     <text x="120" y="102" text-anchor="middle" class="gross tankz">${mit(S.soc, 0, '%')}</text>`, 'Akku-Füllstand')
-    + zeile(['Energie im Akku', mit(r.wh, 0, 'Wh', 'ca. ')], ['Zustand', S.modus === 'fern' ? 'unbekannt' : akkuBetrieb() ? 'entlädt' : laedt() ? 'lädt' : 'voll'])],
+    + zeile(['Energie im Akku', mit(r.wh, 0, 'Wh', 'ca. ')], akkuBetrieb() && da(S.socUsv) && !SPIEL ? ['Schätzung der USV', de(S.socUsv) + ' %'] : ['Zustand', S.modus === 'fern' ? 'unbekannt' : akkuBetrieb() ? 'entlädt' : laedt() ? 'lädt' : 'voll'])],
   rest: ['Restlaufzeit', r => { const h = Math.min((r.rest || 0) / 60, 6), g = h / 6 * 360;
     return svg(240, 170, `<circle cx="120" cy="85" r="66" class="s-tief" stroke-width="14"/>
     <path d="${bogen(120, 85, 66, 0, Math.min(g, 359.9))}" style="stroke:${farbeAkku()}" stroke-width="14" fill="none" stroke-linecap="round"/>
@@ -33,7 +33,7 @@ const KACHELN = {
     ${S.u ? `<path d="M${x(S.u)} 80l-8 -12h16z" class="f-ink"/>` : ''}
     ${[207, 230, 253].map(v => `<path d="M${x(v)} 104v7" class="s-linie"/>` + txt(x(v), 126, v, 'k')).join('')}
     ${txt(120, 152, 'erlaubt sind 207 bis 253 V', 'k')}`, 'Netzspannung')
-    + zeile(['Abweichung', da(r.abw) ? (r.abw > 0 ? '+' : '') + de(r.abw, 1) + ' %' : '–'], ['24 Stunden', `${de(r.vMin)} bis ${de(r.vMax)} V`]); }],
+    + zeile(['Abweichung', da(r.abw) ? (r.abw > 0 ? '+' : '') + de(r.abw, 1) + ' %' : akkuBetrieb() ? 'Netz aus' : '–'], ['24 Stunden', `${de(r.vMin)} bis ${de(r.vMax)} V`]); }],
   freq: ['Frequenz', () => svg(240, 170, `<rect x="10" y="20" width="220" height="92" rx="10" class="f-tief"/><g id="zungen">${Array.from({ length: 13 }, (_, i) => {
       const f = 49.4 + i * .1, n = da(S.f) ? Math.exp(-(((f - S.f) / .09) ** 2)) : 0, h = 6 + 62 * n;
       return `<rect x="${22 + i * 15.6}" y="${66 - h / 2}" width="9" height="${h}" rx="3" style="fill:${n > .3 ? 'var(--netz)' : 'var(--linie)'}"/>`; }).join('')}</g>
