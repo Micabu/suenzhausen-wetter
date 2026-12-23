@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>USV-Monitor</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#04070f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="USV">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head><body>
+<form id="tor" hidden><h1>USV-Monitor</h1><p>Die Werte sind verschlüsselt. Dein Passwort öffnet sie hier im Browser und wird nirgendwohin gesendet.</p>
+<input type="text" name="username" value="usv" autocomplete="username" hidden><label for="passwort">Passwort</label><input id="passwort" type="password" autocomplete="current-password" required>
+<label class="haken"><input id="merken" type="checkbox"> Auf diesem Gerät angemeldet bleiben</label><button id="los">Öffnen</button><p id="meldung" role="status"></p><a href="../">Unwetter-Wächter, Impressum und Datenschutz</a></form>
+<main id="seite" hidden>
+<div class="kopf"><div><h1 id="titel"></h1><p id="text"></p></div><p id="alter"></p><button id="echt" hidden>Zurück zu den echten Werten</button></div>
+<div class="cockpit"><div class="saeule"><article class="karte" data-k="volt"></article><article class="karte" data-k="freq"></article></div>
+<div class="fluss"><canvas id="kern"></canvas><div id="l-netz"></div><div id="l-akku"></div><div id="l-kern"></div><div id="l-g0"></div><div id="l-g1"></div><div id="l-g2"></div></div>
+<div class="saeule"><article class="karte" data-k="last"></article><article class="karte" data-k="rest"></article></div></div>
+<div class="raster"><article class="karte" data-k="akku"></article><article class="karte" data-k="aus"></article><article class="karte" data-k="zellen"></article><article class="karte" data-k="dreieck"></article>
+<article class="karte" data-k="kosten"></article><article class="karte" data-k="wenn"></article><article class="karte breit" data-v="vWatt"></article><article class="karte breit" data-v="vVolt"></article>
+<article class="karte" data-k="zaehler"></article><article class="karte" data-k="protokoll"></article><article class="karte" data-k="geraet"></article></div>
+<footer><button data-m="ausfall">Stromausfall nachspielen</button><button data-m="laden">Laden nachspielen</button><button id="abmelden">Abmelden</button><a href="../">Unwetter-Wächter</a></footer>
+</main><script src="tresor.js"></script><script src="modell.js"></script><script src="kacheln.js"></script><script src="fluss.js"></script><script src="app.js"></script></body></html>

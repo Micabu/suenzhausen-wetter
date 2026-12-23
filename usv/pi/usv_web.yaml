@@ -1,0 +1,28 @@
+# Home-Assistant-Paket: laedt die verschluesselten USV-Werte alle 2 Minuten und sofort bei Statuswechsel hoch
+shell_command:
+  # die aktuellen Werte gehen als Base64-JSON direkt mit, der Verlauf kommt aus der HA-Datenbank
+  usv_web_senden: >-
+    python3 /config/usv_web/usv_web.py --werte
+    {%- set ns = namespace(l=[]) -%}
+    {%- for s in states.sensor if s.entity_id.startswith('sensor.usv_') -%}
+    {%- set ns.l = ns.l + [[s.entity_id, s.state, s.attributes.get('unit_of_measurement')]] -%}
+    {%- endfor -%}
+    {%- for s in states.counter if s.entity_id == 'counter.usv_stromausfalle' -%}
+    {%- set ns.l = ns.l + [[s.entity_id, s.state, none]] -%}
+    {%- endfor %} {{ ns.l | to_json | base64_encode }}
+automation usv_web:
+  - id: usv_web_senden
+    alias: USV Webseite aktualisieren
+    mode: queued
+    max: 3
+    max_exceeded: silent
+    triggers:
+      - trigger: time_pattern
+        minutes: "/2"
+      - trigger: state
+        entity_id: sensor.usv_statusdaten
+        to:
+        # kurz warten, bis HA den neuen Zustand in die Datenbank geschrieben hat
+        for: "00:00:08"
+    actions:
+      - action: shell_command.usv_web_senden
