@@ -11,6 +11,7 @@ const uhr = d => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-dig
 const datum = d => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' });
 const sicher = t => String(t ?? '–').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const watt = () => mit(S.w, 0, 'W', S.wCa ? 'ca. ' : '');
+const netzAus = () => (S.code || '').split(' ').includes('OB');   // letzte Meldung, auch wenn die Verbindung danach abriss
 const akkuBetrieb = () => S.modus === 'ausfall', laedt = () => S.modus === 'laden';
 const alterMin = () => D ? (Date.now() / 1000 - D.t) / 60 : Infinity;
 
@@ -24,7 +25,7 @@ function echteWerte() {
   Object.assign(S, w, { code: w.status, socUsv: w.soc, wCa: false, batLeer: w.batLeer ?? 20.8 });
   if (!da(S.w) && S.last > 0) { S.w = S.last / 100 * FEST.maxW; S.wCa = true; }          // Steckdose weg: grob aus der USV-Last
   S.modus = !w.status || alterMin() > FEST.altMin ? 'fern' : code.includes('OB') ? 'ausfall' : da(S.soc) && S.soc < 100 ? 'laden' : 'netz';
-  if (S.modus === 'ausfall') { S.u = 0; S.soc = akkuStand(w, code); }   // u: die USV meldet im Ausfall noch Restwerte
+  if (netzAus()) { S.u = 0; S.soc = akkuStand(w, code); }   // u: die USV meldet im Ausfall noch Restwerte
 }
 // Im Ausfall zaehlen die gemessenen Wattstunden: die USV schaetzt nur nach der Spannung und liegt unter Last zu tief.
 // Meldet sie "fast leer", gilt vorsichtshalber der kleinere Wert.

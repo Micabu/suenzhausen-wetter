@@ -27,13 +27,13 @@ const KACHELN = {
     ${txt(120, 137, watt(), 'gross')}${txt(46, 160, '0', 'k')}${txt(194, 160, '600 W', 'k')}`, 'Verbrauch')
     + zeile(['Auslastung', mit(r.last, 1, '%')], ['Noch frei', mit(r.reserve, 0, 'W')]); }],
   volt: ['Netzspannung', r => { const x = v => 14 + (Math.max(200, Math.min(260, v)) - 200) / 60 * 212;
-    return svg(240, 170, `${txt(120, 52, S.u ? de(S.u, 1) + ' V' : akkuBetrieb() ? '0 V' : '–', 'gross')}
+    return svg(240, 170, `${txt(120, 52, S.u ? de(S.u, 1) + ' V' : netzAus() ? '0 V' : '–', 'gross')}
     <rect x="14" y="84" width="212" height="16" rx="8" class="f-tief"/><rect x="${x(207)}" y="84" width="${x(253) - x(207)}" height="16" style="fill:var(--gut);opacity:.35"/>
     ${da(r.vMin) ? `<rect x="${x(r.vMin)}" y="84" width="${Math.max(3, x(r.vMax) - x(r.vMin))}" height="16" style="fill:var(--gut)"/>` : ''}
     ${S.u ? `<path d="M${x(S.u)} 80l-8 -12h16z" class="f-ink"/>` : ''}
     ${[207, 230, 253].map(v => `<path d="M${x(v)} 104v7" class="s-linie"/>` + txt(x(v), 126, v, 'k')).join('')}
     ${txt(120, 152, 'erlaubt sind 207 bis 253 V', 'k')}`, 'Netzspannung')
-    + zeile(['Abweichung', da(r.abw) ? (r.abw > 0 ? '+' : '') + de(r.abw, 1) + ' %' : akkuBetrieb() ? 'Netz aus' : '–'], ['24 Stunden', `${de(r.vMin)} bis ${de(r.vMax)} V`]); }],
+    + zeile(['Abweichung', da(r.abw) ? (r.abw > 0 ? '+' : '') + de(r.abw, 1) + ' %' : netzAus() ? 'Netz aus' : '–'], ['24 Stunden', `${de(r.vMin)} bis ${de(r.vMax)} V`]); }],
   freq: ['Frequenz', () => svg(240, 170, `<rect x="10" y="20" width="220" height="92" rx="10" class="f-tief"/><g id="zungen">${Array.from({ length: 13 }, (_, i) => {
       const f = 49.4 + i * .1, n = da(S.f) ? Math.exp(-(((f - S.f) / .09) ** 2)) : 0, h = 6 + 62 * n;
       return `<rect x="${22 + i * 15.6}" y="${66 - h / 2}" width="9" height="${h}" rx="3" style="fill:${n > .3 ? 'var(--netz)' : 'var(--linie)'}"/>`; }).join('')}</g>
