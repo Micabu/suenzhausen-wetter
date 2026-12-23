@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "23.12.2026 06:13 Uhr",
-  "timestamp_iso": "2026-12-23T06:13:38.762182",
+  "aktualisiert": "23.12.2026 06:23 Uhr",
+  "timestamp_iso": "2026-12-23T06:23:44.653067",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.2°C erwartet (jetzt -0.2°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": -0.2,
-    "pressure": 1022.7,
+    "temp": -0.1,
+    "pressure": 1022.8,
     "wind": 5.3,
-    "gusts": 10.1,
-    "press_drop": -0.7
+    "gusts": 9.7,
+    "press_drop": -0.8
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 14 Min."
+        "text": "Messung vor 24 Min."
       },
       {
         "check": "Temperatur",
@@ -4506,35 +4506,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:10"
+      "stand": "06:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:10"
+      "stand": "06:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:10"
+      "stand": "06:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:10"
+      "stand": "06:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:10"
+      "stand": "06:20"
     }
   },
   "sparten_lernen": {
