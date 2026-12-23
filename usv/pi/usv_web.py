@@ -258,7 +258,8 @@ def main():
     daten, fehlt = sammle(time.time(), direkt)
     if "--pruefen" in sys.argv:
         for name, wert in daten["werte"].items():
-            print(f"{SENSOREN[name]:45} {'FEHLT IN HA' if SENSOREN[name] in fehlt else wert}")
+            sensor = SENSOREN.get(name, "Energie gesamt (selbst gezaehlt, kWh)")
+            print(f"{sensor:45} {'FEHLT IN HA' if sensor in fehlt else wert}")
         return print(f"Verlauf: Verbrauch {daten['watt']['stunden']} h, Netzspannung {daten['volt']['stunden']} h, Ausfaelle: {len(daten['ausfaelle'])}")
     lade_hoch(verschluessle(daten))
     print(f"USV-Daten hochgeladen, {len(fehlt)} Sensoren fehlen")
