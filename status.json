@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "23.12.2026 07:14 Uhr",
-  "timestamp_iso": "2026-12-23T07:14:50.606299",
+  "aktualisiert": "23.12.2026 07:24 Uhr",
+  "timestamp_iso": "2026-12-23T07:24:56.613508",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis 0.4°C erwartet (jetzt 0.4°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4070,11 +4070,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 0.4,
-    "pressure": 1023.1,
+    "temp": 0.5,
+    "pressure": 1023.2,
     "wind": 6.0,
-    "gusts": 9.7,
-    "press_drop": -0.9
+    "gusts": 10.1,
+    "press_drop": -1.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 15 Min."
+        "text": "Messung vor 25 Min."
       },
       {
         "check": "Temperatur",
@@ -4230,13 +4230,7 @@
       "diff_cm": 0.0
     }
   },
-  "nachbar_warnungen": [
-    "Dachau: GLÄTTE",
-    "Pfaffenhofen: GLÄTTE",
-    "Erding: GLÄTTE",
-    "Landshut: GLÄTTE",
-    "München-Nord: GLÄTTE"
-  ],
+  "nachbar_warnungen": [],
   "lern_log": {
     "info": "Erfolgreich trainiert am 23.12.2026 um 03:00 Uhr.",
     "raw_output": "Flut: AUC 0.76 (12 kritische Tage)\n2183 Tage, 12 kritisch, AUC 0.76 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   10 von 12         2        1629\n    20 %    9 von 12         3        1120\n    30 %    8 von 12         4         713\n    40 %    7 von 12         5         462\n    50 %    6 von 12         6         309\n    60 %    6 von 12         6         191\n    70 %    6 von 12         6         103\n    80 %    6 von 12         6          46\n    90 %    5 von 12         7          12\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\nSturm: AUC 0.93 (49 kritische Tage)\n2183 Tage, 49 kritisch, AUC 0.93 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   47 von 49         2        1067\n    20 %   45 von 49         4         644\n    30 %   45 von 49         4         460\n    40 %   45 von 49         4         348\n    50 %   40 von 49         9         272\n    60 %   39 von 49        10         192\n    70 %   37 von 49        12         128\n    80 %   34 von 49        15          82\n    90 %   28 von 49        21          44\n\nHagel: AUC 0.86 (13 kritische Tage)\n2183 Tage, 13 kritisch, AUC 0.86 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   13 von 13         0        2169\n    20 %   13 von 13         0        1389\n    30 %   11 von 13         2         652\n    40 %    9 von 13         4         355\n    50 %    8 von 13         5         225\n    60 %    7 von 13         6         149\n    70 %    7 von 13         6         103\n    80 %    5 von 13         8          71\n    90 %    5 von 13         8          54\n\nAchtung: Nur 13 kritische Tage, die Zahlen sind sehr unsicher.\n\n\n🧠 Stärkste Gewichts-Änderung: 'pressure_drop_3h' (0.17 -> 0.17).\n\n🎛️ KI-Schwellenwerte aktualisiert: Boden 78.8%, Dauerregen 27.6mm, Sturm 57.6/81.9km/h.",
@@ -4506,35 +4500,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:10"
+      "stand": "07:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:10"
+      "stand": "07:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:10"
+      "stand": "07:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:10"
+      "stand": "07:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "07:10"
+      "stand": "07:20"
     }
   },
   "sparten_lernen": {
