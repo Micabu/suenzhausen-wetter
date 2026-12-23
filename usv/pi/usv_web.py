@@ -22,7 +22,7 @@ SENSOREN = {
     "status": "sensor.usv_statusdaten", "soc": "sensor.usv_batterie_ladung", "last": "sensor.usv_last",
     "u": "sensor.usv_eingangsspannung", "uAus": "sensor.usv_ausgangsspannung", "f": "sensor.usv_ausgangsfrequenz",
     "batU": "sensor.usv_batteriespannung", "batLeer": "sensor.usv_niedrige_batteriespannung", "batVoll": "sensor.usv_hohe_batteriespannung",
-    "w": "sensor.usv_verbrauch_leistung", "a": "sensor.usv_verbrauch_stromstarke", "kwh": "sensor.usv_verbrauch_energie_gesamt",
+    "w": "sensor.usv_verbrauch_leistung", "a": "sensor.usv_verbrauch_stromstarke",
     "std": "sensor.usv_betriebsstunden", "akkuStd": "sensor.usv_stunden_auf_akku", "ausfaelle": "counter.usv_stromausfalle",
     "ausWh": "sensor.usv_ausfall_verbrauch", "entnahme": "sensor.usv_akku_entnahme",
     "alarme": "sensor.usv_alarme", "piepser": "sensor.usv_piepser_status", "typ": "sensor.usv_usv_typ",
@@ -162,8 +162,20 @@ def ausfall_archiv(db, jetzt):
         else:
             alt["bis"] = a["bis"]
     archiv["liste"].sort(key=lambda x: x["von"])
+    archiv["kwh"] = zaehle_energie(archiv, db, jetzt)
     json_schreiben(ARCHIV, archiv)
     return archiv
+
+
+def zaehle_energie(archiv, db, jetzt):
+    """Eigener Energiezaehler aus der gemessenen Leistung. Der Zaehler der Steckdose zeigt viel zu wenig (0,02 kWh nach 8 h mit 32 W)."""
+    e = archiv.setdefault("energie", {"wh": 0.0, "bis": 0})
+    for a, b, wert in abschnitte(db.verlauf(SENSOREN["w"], max(e["bis"], jetzt - 11 * 86400)), jetzt):
+        x, a, b = zahl(wert), max(a, e["bis"]), min(b, jetzt)
+        if x is not None and b > a:
+            e["wh"] += x * (b - a) / 3600
+    e.update(wh=round(e["wh"], 4), bis=jetzt)
+    return round(e["wh"] / 1000, 3)
 
 
 def sammle(jetzt, direkt=None):
@@ -174,11 +186,10 @@ def sammle(jetzt, direkt=None):
         werte[name] = roh if name in TEXTE else zahl(roh)
         if werte[name] is not None and name == "a" and einheit == "mA":
             werte[name] = werte[name] / 1000
-        if werte[name] is not None and name == "kwh" and einheit == "Wh":
-            werte[name] = werte[name] / 1000
         if isinstance(werte[name], float):
             werte[name] = round(werte[name], 3)
     seit, archiv = jetzt - SCHRITT * PUNKTE, ausfall_archiv(db, jetzt)
+    werte["kwh"] = archiv["kwh"]
     return {"v": 1, "t": round(jetzt), "werte": werte, "preis": STROMPREIS, "beginn": archiv["beginn"], "ausfaelle": archiv["liste"][-200:],
             "watt": tagesverlauf(db.verlauf(SENSOREN["w"], seit), jetzt), "volt": tagesverlauf(db.verlauf(SENSOREN["u"], seit), jetzt, 150)}, fehlt
 
