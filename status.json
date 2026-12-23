@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "23.12.2026 08:45 Uhr",
-  "timestamp_iso": "2026-12-23T08:45:47.655645",
+  "aktualisiert": "23.12.2026 08:56 Uhr",
+  "timestamp_iso": "2026-12-23T08:56:10.784273",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 70% (teilgesättigt), Regen 0.2mm/h (3h: 0.2mm), Böen 15.8km/h.",
@@ -2804,8 +2804,8 @@
     }
   },
   "gefahren_index": {
-    "regen_wahrscheinlichkeit_prozent": 65,
-    "ensemble_regen_prozent": 65,
+    "regen_wahrscheinlichkeit_prozent": 41,
+    "ensemble_regen_prozent": 35,
     "regen_prozent": 24.9,
     "sturm_prozent": 17,
     "hagel_prozent": 0,
@@ -2849,7 +2849,7 @@
         "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.3
       },
-      "ensemble_pct": 65
+      "ensemble_pct": 35
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 21.9,
@@ -4115,7 +4115,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 16 Min."
+        "text": "Messung vor 26 Min."
       },
       {
         "check": "Temperatur",
@@ -4500,35 +4500,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "08:45"
+      "stand": "08:55"
     }
   },
   "sparten_lernen": {
