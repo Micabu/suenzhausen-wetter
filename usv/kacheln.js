@@ -27,7 +27,7 @@ const KACHELN = {
     ${txt(120, 137, watt(), 'gross')}${txt(46, 160, '0', 'k')}${txt(194, 160, '600 W', 'k')}`, 'Verbrauch')
     + zeile(['Auslastung', mit(r.last, 1, '%')], ['Noch frei', mit(r.reserve, 0, 'W')]); }],
   volt: ['Netzspannung', r => { const x = v => 14 + (Math.max(200, Math.min(260, v)) - 200) / 60 * 212;
-    return svg(240, 170, `${txt(120, 52, S.u ? de(S.u, 1) + ' V' : akkuBetrieb() ? 'kein Strom' : '–', 'gross')}
+    return svg(240, 170, `${txt(120, 52, S.u ? de(S.u, 1) + ' V' : akkuBetrieb() ? '0 V' : '–', 'gross')}
     <rect x="14" y="84" width="212" height="16" rx="8" class="f-tief"/><rect x="${x(207)}" y="84" width="${x(253) - x(207)}" height="16" style="fill:var(--gut);opacity:.35"/>
     ${da(r.vMin) ? `<rect x="${x(r.vMin)}" y="84" width="${Math.max(3, x(r.vMax) - x(r.vMin))}" height="16" style="fill:var(--gut)"/>` : ''}
     ${S.u ? `<path d="M${x(S.u)} 80l-8 -12h16z" class="f-ink"/>` : ''}
