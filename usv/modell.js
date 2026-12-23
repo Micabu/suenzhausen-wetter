@@ -33,6 +33,12 @@ function akkuStand(w, code) {
   const ausWh = Math.max(0, Math.min(100, 100 - w.ausWh / FEST.akkuWh * 100));
   return da(w.soc) && (code.includes('LB') || w.soc <= 20) ? Math.min(w.soc, ausWh) : ausWh;
 }
+// Anteil der Zeit mit Netzstrom seit Beginn der Aufzeichnung; mitgeschickt werden hoechstens die letzten 200 Ausfaelle
+function verfuegbar() {
+  if (!D || !D.beginn) return null;
+  const l = D.ausfaelle, start = l.length >= 200 ? l[0].von : D.beginn, dauer = D.t - start;
+  return dauer > 0 ? Math.max(0, 100 - l.reduce((s, a) => s + (a.bis || D.t) - a.von, 0) / dauer * 100) : null;
+}
 function rechne() {
   const positiv = da(S.w) && S.w > 0, wh = da(S.soc) ? FEST.akkuWh * S.soc / 100 : null, rest = positiv && wh !== null ? wh / S.w * 60 : null;
   const roh = da(S.uAus) && da(S.a) ? S.uAus * S.a : null, va = roh !== null && positiv ? Math.max(roh, S.w) : null;
@@ -41,7 +47,7 @@ function rechne() {
     va, pf: va ? S.w / va : null, blind: va ? Math.sqrt(Math.max(va * va - S.w * S.w, 0)) : null, abw: S.u ? (S.u - FEST.uNenn) / FEST.uNenn * 100 : null,
     zelle: da(S.batU) ? S.batU / FEST.zellen : null, akkuA: positiv && S.batU ? S.w / S.batU : null, mittel, spitze: D && D.watt.max, grund: D && D.watt.min,
     kTag: mal(preis), kMon: mal(30.4 * preis), kJahr: mal(365 * preis), tag, preis, vMin: D && D.volt.min, vMax: D && D.volt.max,
-    verf: S.std > 0 && da(S.akkuStd) ? 100 - S.akkuStd / S.std * 100 : null };
+    verf: verfuegbar() };
 }
 function lage() {
   const r = rechne(), reicht = da(r.rest) ? `etwa ${dauer(r.rest)}` : 'unbekannt lange';
