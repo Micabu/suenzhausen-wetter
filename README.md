@@ -18,3 +18,7 @@
 
 ## Lizenz
 MIT-Lizenz, siehe [LICENSE](LICENSE).
+
+## USV-Monitor (`usv/`)
+
+Passwortgeschützte Seite für die USV. `usv/pi/usv_web.py` läuft in Home Assistant (Paket `usv/pi/usv_web.yaml`), liest die USV-Werte nur lesend, verschlüsselt sie (AES-256-GCM, Schlüssel per PBKDF2 aus dem Passwort) und lädt sie auf den Branch `usv-daten` (immer genau ein Commit). Entschlüsselt wird erst im Browser. Passwort und Schlüssel liegen nie im Repo.
