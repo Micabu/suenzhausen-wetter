@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "23.12.2026 01:00 Uhr",
-  "timestamp_iso": "2026-12-23T01:00:31.595182",
+  "aktualisiert": "23.12.2026 01:10 Uhr",
+  "timestamp_iso": "2026-12-23T01:10:36.931392",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Glättegefahr: Tiefstwert bis -0.3°C erwartet (jetzt 0.7°C), feuchte Witterung. Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -78,7 +78,7 @@
       "druck_hpa": 1024.1,
       "uv_max": 0.9,
       "verdunstung": 0.7,
-      "boden_prozent": 72
+      "boden_prozent": 74
     },
     {
       "tag": "Fri 25.12.",
@@ -129,7 +129,7 @@
       "druck_hpa": 1024.5,
       "uv_max": 0.3,
       "verdunstung": 0.3,
-      "boden_prozent": 79
+      "boden_prozent": 77
     }
   ],
   "forecast_7d": [
@@ -455,7 +455,7 @@
       "druck_hpa": 1024.1,
       "uv_max": 0.9,
       "verdunstung": 0.7,
-      "boden_prozent": 72,
+      "boden_prozent": 74,
       "hourly": [
         {
           "time": "00:00",
@@ -1376,7 +1376,7 @@
       "druck_hpa": 1024.5,
       "uv_max": 0.3,
       "verdunstung": 0.3,
-      "boden_prozent": 79,
+      "boden_prozent": 77,
       "hourly": [
         {
           "time": "00:00",
@@ -1683,7 +1683,7 @@
       "druck_hpa": 1029.8,
       "uv_max": 0.8,
       "verdunstung": 0.5,
-      "boden_prozent": 75,
+      "boden_prozent": 73,
       "hourly": [
         {
           "time": "00:00",
@@ -2583,15 +2583,15 @@
         67,
         67,
         67,
-        67,
-        66,
-        66,
-        66,
         66,
         66,
         66,
         67,
-        67
+        67,
+        67,
+        68,
+        68,
+        68
       ],
       "Sektor Nord (Paunzhausen)": [
         68,
@@ -2599,12 +2599,7 @@
         68,
         68,
         68,
-        68,
-        68,
-        68,
-        68,
-        68,
-        68,
+        67,
         68,
         68,
         67,
@@ -2613,8 +2608,13 @@
         67,
         67,
         67,
-        68,
         67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        68,
         68,
         68,
         68
@@ -2636,14 +2636,14 @@
         70,
         70,
         70,
-        70,
-        70,
-        70,
-        70,
+        69,
         69,
         69,
         70,
-        70
+        70,
+        70,
+        71,
+        71
       ],
       "Sektor Süd (Gremertshausen)": [
         67,
@@ -2661,15 +2661,15 @@
         67,
         67,
         67,
-        67,
-        66,
-        66,
-        66,
         66,
         66,
         66,
         67,
-        67
+        67,
+        67,
+        68,
+        68,
+        68
       ],
       "Sektor West (Viehhausen)": [
         67,
@@ -2687,15 +2687,15 @@
         67,
         67,
         67,
-        67,
-        66,
-        66,
-        66,
         66,
         66,
         66,
         67,
-        67
+        67,
+        67,
+        68,
+        68,
+        68
       ],
       "Fern NW (Pfaffenhofen)": [
         69,
@@ -2746,8 +2746,8 @@
         69,
         69,
         69,
-        70,
-        70
+        69,
+        69
       ],
       "Fern SO (Moosburg)": [
         69,
@@ -2765,15 +2765,15 @@
         69,
         69,
         69,
+        69,
+        68,
         68,
         68,
         68,
         68,
         69,
         69,
-        69,
-        69,
-        70
+        69
       ],
       "Fern SW (Petershausen)": [
         68,
@@ -2781,25 +2781,25 @@
         68,
         68,
         68,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
+        67,
         68,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67,
-        67
+        68,
+        68
       ]
     }
   },
@@ -2852,12 +2852,12 @@
       "ensemble_pct": 0
     },
     "Sektor Nord (Paunzhausen)": {
-      "regen_risiko_prozent": 11.4,
+      "regen_risiko_prozent": 11.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 0.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 68,
+      "bodensaettigung_prozent": 67,
       "boeen_kmh": 15.8,
       "lat": 48.468,
       "lon": 11.678,
@@ -4083,19 +4083,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-22T23:30:00+00:00",
-    "temp": 1.2,
-    "taupunkt": 0.8,
+    "zeit": "2026-12-23T00:00:00+00:00",
+    "temp": 1.0,
+    "taupunkt": 0.5,
     "feuchte": 97.0,
-    "druck": 1019.3,
-    "wind": 13.3,
-    "richtung": "WSW",
-    "boeen": 18.7,
+    "druck": 1020.0,
+    "wind": 11.5,
+    "richtung": "SW",
+    "boeen": 16.6,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 6.6,
+    "sicht_km": 7.9,
     "wetter": "dry"
   },
   "plausi": {
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 0.7 °C, gemessen 1.2 °C (Abweichung 0.5 °C)"
+        "text": "Modell 0.7 °C, gemessen 1.0 °C (Abweichung 0.3 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1019.7 hPa, gemessen 1019.3 hPa"
+        "text": "Modell 1019.7 hPa, gemessen 1020.0 hPa"
       },
       {
         "check": "Regen",
@@ -4502,35 +4502,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "01:00"
+      "stand": "01:10"
     }
   },
   "sparten_lernen": {
