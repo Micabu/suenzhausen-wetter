@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "24.12.2026 10:40 Uhr",
-  "timestamp_iso": "2026-12-24T10:40:05.606172",
+  "aktualisiert": "24.12.2026 10:50 Uhr",
+  "timestamp_iso": "2026-12-24T10:50:10.281718",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor WINDBÖEN",
@@ -2807,7 +2807,7 @@
     "regen_wahrscheinlichkeit_prozent": 90,
     "ensemble_regen_prozent": 90,
     "regen_prozent": 26.0,
-    "sturm_prozent": 69,
+    "sturm_prozent": 70,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
     "waldbrand_prozent": 20
@@ -4075,11 +4075,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 6.3,
-    "pressure": 1022.2,
-    "wind": 29.4,
+    "temp": 6.4,
+    "pressure": 1022.1,
+    "wind": 30.5,
     "gusts": 53.6,
-    "press_drop": 1.3
+    "press_drop": 1.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4100,7 +4100,7 @@
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 33.3,
+    "sicht_km": 62.7,
     "wetter": "rain"
   },
   "plausi": {
@@ -4120,7 +4120,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 10 Min."
+        "text": "Messung vor 20 Min."
       },
       {
         "check": "Temperatur",
@@ -4549,35 +4549,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:40"
+      "stand": "10:50"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:40"
+      "stand": "10:50"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:40"
+      "stand": "10:50"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:40"
+      "stand": "10:50"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:40"
+      "stand": "10:50"
     }
   },
   "sparten_lernen": {
