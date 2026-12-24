@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "24.12.2026 05:45 Uhr",
-  "timestamp_iso": "2026-12-24T05:45:47.746879",
+  "aktualisiert": "24.12.2026 05:55 Uhr",
+  "timestamp_iso": "2026-12-24T05:55:54.986468",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 69% (teilgesättigt), Regen 0.6mm/h (3h: 0.7mm), Böen 51.1km/h.",
@@ -2805,7 +2805,7 @@
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 96,
-    "ensemble_regen_prozent": 70,
+    "ensemble_regen_prozent": 85,
     "regen_prozent": 26.3,
     "sturm_prozent": 54,
     "hagel_prozent": 0,
@@ -2849,7 +2849,7 @@
         "ecmwf_ifs025": 0.2,
         "gfs_seamless": 0.6
       },
-      "ensemble_pct": 70
+      "ensemble_pct": 85
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 20.3,
@@ -4084,18 +4084,18 @@
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
     "zeit": "2026-12-24T04:30:00+00:00",
-    "temp": 5.3,
-    "taupunkt": 1.6,
-    "feuchte": 77.0,
-    "druck": 1023.4,
-    "wind": 28.8,
-    "richtung": "WSW",
-    "boeen": 39.2,
+    "temp": 5.2,
+    "taupunkt": 1.7,
+    "feuchte": 78.0,
+    "druck": 1023.3,
+    "wind": 27.7,
+    "richtung": "W",
+    "boeen": 40.3,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 70.7,
+    "sicht_km": 75.0,
     "wetter": "dry"
   },
   "plausi": {
@@ -4115,17 +4115,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 16 Min."
+        "text": "Messung vor 26 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 4.9 °C, gemessen 5.3 °C (Abweichung 0.4 °C)"
+        "text": "Modell 4.9 °C, gemessen 5.2 °C (Abweichung 0.3 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1023.4 hPa, gemessen 1023.4 hPa"
+        "text": "Modell 1023.4 hPa, gemessen 1023.3 hPa"
       },
       {
         "check": "Regen",
@@ -4544,35 +4544,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:45"
+      "stand": "05:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:45"
+      "stand": "05:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:45"
+      "stand": "05:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:45"
+      "stand": "05:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:45"
+      "stand": "05:55"
     }
   },
   "sparten_lernen": {
