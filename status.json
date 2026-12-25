@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "25.12.2026 23:32 Uhr",
-  "timestamp_iso": "2026-12-25T23:32:29.566542",
+  "aktualisiert": "25.12.2026 23:42 Uhr",
+  "timestamp_iso": "2026-12-25T23:42:35.556999",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 0.3mm/h (3h: 0.4mm), Böen 29.2km/h.",
@@ -1680,7 +1680,7 @@
       "wind_max": 13.0,
       "wind_dir": "SW",
       "sonne_std": 4.7,
-      "druck_hpa": 1015.5,
+      "druck_hpa": 1015.7,
       "uv_max": 1.1,
       "verdunstung": 0.5,
       "boden_prozent": 76,
@@ -1891,39 +1891,39 @@
         },
         {
           "time": "17:00",
-          "temp": 5.8,
-          "dew": 2.0,
-          "humidity": 77,
+          "temp": 5.7,
+          "dew": 2.1,
+          "humidity": 78,
           "precip": 0.0,
           "precip_prob": 26,
-          "wind": 7.6,
-          "gusts": 10.1,
+          "wind": 7.2,
+          "gusts": 9.4,
+          "wind_dir": "SSW",
+          "pressure": 1012.4
+        },
+        {
+          "time": "18:00",
+          "temp": 5.0,
+          "dew": 1.8,
+          "humidity": 80,
+          "precip": 0.0,
+          "precip_prob": 30,
+          "wind": 5.5,
+          "gusts": 9.0,
           "wind_dir": "SSW",
           "pressure": 1011.9
         },
         {
-          "time": "18:00",
-          "temp": 5.4,
-          "dew": 1.4,
-          "humidity": 76,
-          "precip": 0.0,
-          "precip_prob": 30,
-          "wind": 6.3,
-          "gusts": 10.4,
-          "wind_dir": "SSW",
-          "pressure": 1010.9
-        },
-        {
           "time": "19:00",
-          "temp": 5.2,
-          "dew": 0.9,
-          "humidity": 74,
+          "temp": 4.4,
+          "dew": 1.5,
+          "humidity": 82,
           "precip": 0.0,
           "precip_prob": 35,
-          "wind": 5.8,
-          "gusts": 10.8,
+          "wind": 4.6,
+          "gusts": 8.6,
           "wind_dir": "S",
-          "pressure": 1010.0
+          "pressure": 1011.5
         },
         {
           "time": "20:00",
@@ -4084,18 +4084,18 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-25T22:00:00+00:00",
+    "zeit": "2026-12-25T22:30:00+00:00",
     "temp": 7.6,
     "taupunkt": 7.2,
     "feuchte": 97.0,
     "druck": 1032.4,
-    "wind": 15.8,
+    "wind": 17.3,
     "richtung": "W",
-    "boeen": 24.1,
+    "boeen": 23.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 100.0,
+    "wolken": 88.0,
     "sicht_km": 4.2,
     "wetter": "dry"
   },
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
@@ -4576,35 +4576,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "23:30"
+      "stand": "23:40"
     }
   },
   "sparten_lernen": {
