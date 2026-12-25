@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "25.12.2026 13:45 Uhr",
-  "timestamp_iso": "2026-12-25T13:45:27.727717",
+  "aktualisiert": "25.12.2026 13:55 Uhr",
+  "timestamp_iso": "2026-12-25T13:55:33.858106",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 92% (randvoll), Regen 0.4mm/h (3h: 1.6mm), Böen 37.1km/h.",
@@ -10,7 +10,7 @@
     "temp": 6.9,
     "temp_min": 6.7,
     "uv": 1.1,
-    "wind_kmh": 19.4,
+    "wind_kmh": 19.8,
     "wind_dir": "W",
     "verdunstung": 0.3,
     "taupunkt": 5.7,
@@ -73,7 +73,7 @@
       "treffsicherheit_balken": 4,
       "boeen": 23.0,
       "wind_max": 14.0,
-      "wind_dir": "SSW",
+      "wind_dir": "WSW",
       "sonne_std": 1.6,
       "druck_hpa": 1030.8,
       "uv_max": 1.2,
@@ -313,7 +313,7 @@
           "humidity": 92,
           "precip": 0.1,
           "precip_prob": 63,
-          "wind": 19.4,
+          "wind": 19.8,
           "gusts": 33.8,
           "wind_dir": "W",
           "pressure": 1027.8
@@ -325,8 +325,8 @@
           "humidity": 91,
           "precip": 0.0,
           "precip_prob": 63,
-          "wind": 18.9,
-          "gusts": 33.1,
+          "wind": 20.6,
+          "gusts": 34.6,
           "wind_dir": "W",
           "pressure": 1027.8
         },
@@ -337,8 +337,8 @@
           "humidity": 92,
           "precip": 0.1,
           "precip_prob": 73,
-          "wind": 19.9,
-          "gusts": 33.1,
+          "wind": 20.6,
+          "gusts": 33.8,
           "wind_dir": "W",
           "pressure": 1028.1
         },
@@ -349,8 +349,8 @@
           "humidity": 92,
           "precip": 0.1,
           "precip_prob": 80,
-          "wind": 17.0,
-          "gusts": 31.7,
+          "wind": 18.3,
+          "gusts": 32.8,
           "wind_dir": "WNW",
           "pressure": 1029.2
         },
@@ -361,8 +361,8 @@
           "humidity": 94,
           "precip": 0.4,
           "precip_prob": 75,
-          "wind": 14.1,
-          "gusts": 26.6,
+          "wind": 16.4,
+          "gusts": 29.2,
           "wind_dir": "WNW",
           "pressure": 1029.6
         },
@@ -373,8 +373,8 @@
           "humidity": 94,
           "precip": 0.3,
           "precip_prob": 65,
-          "wind": 13.7,
-          "gusts": 23.4,
+          "wind": 16.0,
+          "gusts": 27.7,
           "wind_dir": "WNW",
           "pressure": 1030.0
         },
@@ -385,8 +385,8 @@
           "humidity": 96,
           "precip": 0.5,
           "precip_prob": 68,
-          "wind": 14.3,
-          "gusts": 23.8,
+          "wind": 15.0,
+          "gusts": 25.9,
           "wind_dir": "WNW",
           "pressure": 1030.7
         },
@@ -397,8 +397,8 @@
           "humidity": 97,
           "precip": 0.6,
           "precip_prob": 63,
-          "wind": 14.6,
-          "gusts": 24.5,
+          "wind": 15.4,
+          "gusts": 26.6,
           "wind_dir": "W",
           "pressure": 1031.0
         },
@@ -409,8 +409,8 @@
           "humidity": 97,
           "precip": 0.3,
           "precip_prob": 43,
-          "wind": 11.9,
-          "gusts": 23.4,
+          "wind": 12.3,
+          "gusts": 24.5,
           "wind_dir": "W",
           "pressure": 1031.7
         },
@@ -421,7 +421,7 @@
           "humidity": 97,
           "precip": 0.3,
           "precip_prob": 35,
-          "wind": 11.9,
+          "wind": 11.2,
           "gusts": 19.8,
           "wind_dir": "W",
           "pressure": 1032.3
@@ -433,8 +433,8 @@
           "humidity": 97,
           "precip": 0.4,
           "precip_prob": 25,
-          "wind": 12.6,
-          "gusts": 20.9,
+          "wind": 13.0,
+          "gusts": 20.5,
           "wind_dir": "W",
           "pressure": 1032.8
         }
@@ -450,7 +450,7 @@
       "treffsicherheit_balken": 4,
       "boeen": 23.0,
       "wind_max": 14.0,
-      "wind_dir": "SSW",
+      "wind_dir": "WSW",
       "sonne_std": 1.6,
       "druck_hpa": 1030.8,
       "uv_max": 1.2,
@@ -464,7 +464,7 @@
           "humidity": 97,
           "precip": 0.4,
           "precip_prob": 10,
-          "wind": 13.7,
+          "wind": 14.0,
           "gusts": 22.7,
           "wind_dir": "W",
           "pressure": 1032.9
@@ -476,8 +476,8 @@
           "humidity": 97,
           "precip": 0.2,
           "precip_prob": 13,
-          "wind": 12.6,
-          "gusts": 22.3,
+          "wind": 13.7,
+          "gusts": 23.0,
           "wind_dir": "W",
           "pressure": 1033.2
         },
@@ -488,8 +488,8 @@
           "humidity": 97,
           "precip": 0.1,
           "precip_prob": 15,
-          "wind": 12.6,
-          "gusts": 20.5,
+          "wind": 13.7,
+          "gusts": 22.3,
           "wind_dir": "W",
           "pressure": 1033.6
         },
@@ -501,7 +501,7 @@
           "precip": 0.0,
           "precip_prob": 13,
           "wind": 12.3,
-          "gusts": 20.2,
+          "gusts": 22.3,
           "wind_dir": "W",
           "pressure": 1033.9
         },
@@ -513,7 +513,7 @@
           "precip": 0.0,
           "precip_prob": 5,
           "wind": 12.3,
-          "gusts": 20.5,
+          "gusts": 20.2,
           "wind_dir": "W",
           "pressure": 1033.8
         },
@@ -524,8 +524,8 @@
           "humidity": 97,
           "precip": 0.0,
           "precip_prob": 15,
-          "wind": 11.0,
-          "gusts": 20.2,
+          "wind": 11.7,
+          "gusts": 19.8,
           "wind_dir": "W",
           "pressure": 1033.7
         },
@@ -536,9 +536,9 @@
           "humidity": 97,
           "precip": 0.0,
           "precip_prob": 18,
-          "wind": 9.9,
-          "gusts": 18.0,
-          "wind_dir": "W",
+          "wind": 10.4,
+          "gusts": 18.7,
+          "wind_dir": "WSW",
           "pressure": 1033.8
         },
         {
@@ -548,9 +548,9 @@
           "humidity": 97,
           "precip": 0.0,
           "precip_prob": 13,
-          "wind": 9.1,
-          "gusts": 16.2,
-          "wind_dir": "W",
+          "wind": 8.9,
+          "gusts": 16.9,
+          "wind_dir": "WSW",
           "pressure": 1033.9
         },
         {
@@ -560,8 +560,8 @@
           "humidity": 97,
           "precip": 0.0,
           "precip_prob": 15,
-          "wind": 7.0,
-          "gusts": 14.0,
+          "wind": 7.9,
+          "gusts": 14.4,
           "wind_dir": "WSW",
           "pressure": 1033.9
         },
@@ -572,8 +572,8 @@
           "humidity": 96,
           "precip": 0.0,
           "precip_prob": 5,
-          "wind": 4.8,
-          "gusts": 11.2,
+          "wind": 5.2,
+          "gusts": 11.9,
           "wind_dir": "WSW",
           "pressure": 1033.8
         },
@@ -584,8 +584,8 @@
           "humidity": 96,
           "precip": 0.0,
           "precip_prob": 8,
-          "wind": 3.0,
-          "gusts": 7.6,
+          "wind": 4.2,
+          "gusts": 8.3,
           "wind_dir": "WSW",
           "pressure": 1033.7
         },
@@ -596,9 +596,9 @@
           "humidity": 95,
           "precip": 0.0,
           "precip_prob": 3,
-          "wind": 2.0,
-          "gusts": 4.7,
-          "wind_dir": "SW",
+          "wind": 3.1,
+          "gusts": 7.2,
+          "wind_dir": "WSW",
           "pressure": 1033.5
         },
         {
@@ -608,9 +608,9 @@
           "humidity": 94,
           "precip": 0.0,
           "precip_prob": 0,
-          "wind": 2.9,
-          "gusts": 5.0,
-          "wind_dir": "S",
+          "wind": 2.8,
+          "gusts": 5.4,
+          "wind_dir": "SW",
           "pressure": 1032.8
         },
         {
@@ -620,8 +620,8 @@
           "humidity": 93,
           "precip": 0.0,
           "precip_prob": 0,
-          "wind": 3.6,
-          "gusts": 7.2,
+          "wind": 3.4,
+          "gusts": 6.1,
           "wind_dir": "SSO",
           "pressure": 1031.9
         },
@@ -632,9 +632,9 @@
           "humidity": 93,
           "precip": 0.0,
           "precip_prob": 0,
-          "wind": 5.1,
-          "gusts": 8.8,
-          "wind_dir": "OSO",
+          "wind": 4.7,
+          "gusts": 8.2,
+          "wind_dir": "SSO",
           "pressure": 1030.9
         },
         {
@@ -644,8 +644,8 @@
           "humidity": 93,
           "precip": 0.0,
           "precip_prob": 0,
-          "wind": 6.9,
-          "gusts": 11.2,
+          "wind": 6.3,
+          "gusts": 10.4,
           "wind_dir": "SO",
           "pressure": 1029.9
         },
@@ -657,7 +657,7 @@
           "precip": 0.0,
           "precip_prob": 0,
           "wind": 6.0,
-          "gusts": 12.2,
+          "gusts": 11.5,
           "wind_dir": "OSO",
           "pressure": 1029.1
         },
@@ -2822,13 +2822,13 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 41.3,
+      "regen_risiko_prozent": 41.0,
       "regen_3h_mm": 0.6,
       "regen_24h_mm": 16.4,
       "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 91,
-      "boeen_kmh": 33.8,
+      "boeen_kmh": 34.6,
       "lat": 48.388,
       "lon": 11.6593,
       "quelle": "Open-Meteo",
@@ -2836,7 +2836,7 @@
       "taupunkt_c": 5.7,
       "luftfeuchte_pct": 92.0,
       "druck_hpa": 1027.8,
-      "wind_kmh": 19.4,
+      "wind_kmh": 19.8,
       "wind_dir": "W",
       "boeen_jetzt_kmh": 33.8,
       "cape": 0,
@@ -2867,7 +2867,7 @@
       "taupunkt_c": 6.0,
       "luftfeuchte_pct": 93.0,
       "druck_hpa": 1027.9,
-      "wind_kmh": 15.9,
+      "wind_kmh": 15.5,
       "wind_dir": "W",
       "boeen_jetzt_kmh": 33.8,
       "cape": 0,
@@ -4073,8 +4073,8 @@
     "rain": 0.0,
     "temp": 7.0,
     "pressure": 1027.8,
-    "wind": 18.8,
-    "gusts": 33.1,
+    "wind": 20.2,
+    "gusts": 34.6,
     "press_drop": -1.2
   },
   "station": {
@@ -4086,17 +4086,17 @@
     "abstand_km": 0.0,
     "zeit": "2026-12-25T12:30:00+00:00",
     "temp": 7.1,
-    "taupunkt": 6.6,
+    "taupunkt": 6.5,
     "feuchte": 96.0,
-    "druck": 1027.0,
-    "wind": 24.1,
+    "druck": 1027.1,
+    "wind": 24.5,
     "richtung": "W",
-    "boeen": 32.0,
+    "boeen": 33.1,
     "regen_10min": 0.1,
     "regen_60min": 0.6,
     "sonne_60min": 0.0,
-    "wolken": 88.0,
-    "sicht_km": 3.1,
+    "wolken": 100.0,
+    "sicht_km": 2.9,
     "wetter": "rain"
   },
   "plausi": {
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 15 Min."
+        "text": "Messung vor 26 Min."
       },
       {
         "check": "Temperatur",
@@ -4126,7 +4126,7 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1027.8 hPa, gemessen 1027.0 hPa"
+        "text": "Modell 1027.8 hPa, gemessen 1027.1 hPa"
       },
       {
         "check": "Regen",
@@ -4576,35 +4576,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:45"
+      "stand": "13:55"
     }
   },
   "sparten_lernen": {
