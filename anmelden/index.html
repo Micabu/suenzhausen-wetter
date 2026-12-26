@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lauten Alarm einrichten</title>
+<meta name="description" content="Anmeldung für den lauten Unwetter-Alarm auf iPhone und Android, auch bei stummem Handy.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#05080f">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#05080f;--glass:rgba(16,24,38,.72);--line:rgba(120,170,230,.2);--line2:rgba(120,170,230,.42);--ink:#eaf2ff;--mute:#a3b4ca;--cy:#22d3ee;--g:#10b981;--y:#f5b50a;--r:#ef4444;
+--head:"Space Grotesk",Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;
+background:radial-gradient(900px 520px at 85% -8%,rgba(239,68,68,.2),transparent 62%),radial-gradient(800px 600px at 0 10%,rgba(34,211,238,.13),transparent 60%),var(--bg)}
+main,header,footer{max-width:760px;margin:0 auto;padding-inline:16px}
+a{color:var(--cy)}
+h1,h2{font-family:var(--head);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,7vw,50px);line-height:1.05}
+h2{font-size:23px;line-height:1.2}
+p{margin:10px 0 0}
+.zur{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--mute);text-decoration:none}
+.start{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding-block:14px 26px}
+.start p{color:#c9d8ec}
+.start svg{width:100%;height:auto}
+.welle{transform-origin:75px 100px;animation:w 1.8s ease-out infinite}.welle.b{animation-delay:.45s}
+@keyframes w{0%{opacity:0;transform:scale(.82)}35%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+@media(max-width:520px){.start{grid-template-columns:minmax(0,1fr) 92px;gap:14px}}
+@media(prefers-reduced-motion:reduce){.welle{animation:none}}
+section{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,26px);margin-top:16px}
+.wahl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.wahl label{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;border:2px solid var(--line2);border-radius:18px;cursor:pointer;font:700 19px/1.2 var(--head);text-align:center}
+.wahl label small{font:15px/1.35 Inter,system-ui,sans-serif;color:var(--mute)}
+.wahl input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.wahl label:has(:checked){border-color:var(--cy);background:rgba(34,211,238,.12)}
+.wahl label:has(:focus-visible),a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+ol{margin:14px 0 0;padding-left:1.35em}li{margin-top:9px}li::marker{color:var(--cy);font-weight:700}
+.apps{display:grid;gap:12px;margin-top:16px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.app b{font:700 18px/1.2 var(--head)}.app span{color:var(--mute);font-size:15.5px;grid-column:1}.app .btn{grid-column:2;grid-row:1/3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(120,170,230,.12);color:var(--ink);font:600 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn.haupt{width:100%;min-height:58px;margin-top:16px;border:0;background:var(--cy);color:#03202a;font-size:18px;font-weight:700}
+.btn[aria-disabled=true]{background:rgba(120,170,230,.14);color:var(--mute);cursor:not-allowed}
+.feld{display:flex;gap:10px;margin-top:8px}
+.feld input{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:#0a111d;color:var(--ink);font:16px var(--mono);padding:0 14px}
+.feld input[aria-invalid=true]{border-color:var(--r)}
+.fl{display:block;margin-top:16px;font-weight:600}
+.info{min-height:1.6em;margin-top:8px;font-size:15.5px;color:var(--mute)}.info.ok{color:#5fe0b3}.info.nein{color:#ff9b9b}
+#geraet:empty{display:none}
+.ok{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}.ok input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--cy)}
+.acht{border-left:4px solid var(--y);padding-left:14px;margin-top:16px}
+details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--cy)}
+code{font:15px var(--mono);overflow-wrap:anywhere}
+footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
+</style>
+</head>
+<body>
+<header>
+<a class="zur" href="../">‹ Zum Unwetter-Wächter</a>
+<div class="start">
+ <div><h1>Damit das Handy bei Unwetter wirklich klingelt</h1><p>Der Alarm soll auch dann laut sein, wenn das Handy stumm ist. Einrichten dauert etwa 5 Minuten und kostet nichts.</p></div>
+ <svg viewBox="0 0 150 200" aria-hidden="true" fill="none"><g stroke="#ef4444" stroke-width="5" stroke-linecap="round"><path class="welle" d="M27 70a52 52 0 0 0 0 60M123 70a52 52 0 0 1 0 60"/><path class="welle b" d="M11 56a78 78 0 0 0 0 88M139 56a78 78 0 0 1 0 88"/></g><rect x="40" y="30" width="70" height="140" rx="15" fill="#0d1626" stroke="#7fa6d6" stroke-width="3"/><rect x="62" y="38" width="26" height="6" rx="3" fill="#7fa6d6"/><rect x="47" y="62" width="56" height="50" rx="10" fill="#ef4444"/><path d="M75 71l16 28H59z" fill="#fff"/><path d="M75 81v8m0 5v.5" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="122" width="50" height="6" rx="3" fill="#33496a"/><rect x="50" y="134" width="34" height="6" rx="3" fill="#33496a"/></svg>
+</div>
+</header>
+<main>
+<section>
+ <h2>Welches Handy haben Sie?</h2>
+ <div class="wahl" id="wahl">
+  <label><input type="radio" name="art" value="i" id="art-i">iPhone<small>mit Telegram und Bark</small></label>
+  <label><input type="radio" name="art" value="a" id="art-a">Android<small>mit Telegram und ntfy</small></label>
+ </div>
+ <p class="info" id="geraet"></p>
+</section>
+
+<div id="weiter" hidden>
+<section>
+ <h2>1. Zwei kostenlose Apps laden</h2>
+ <div class="apps" id="apps"></div>
+ <p>Telegram einmal öffnen und mit der Handynummer anmelden. Danach hierher zurückkommen.</p>
+</section>
+
+<section data-art="i">
+ <h2>2. Bark-Schlüssel einfügen</h2>
+ <p>Der Schlüssel ist die Adresse Ihres iPhones für den Alarm. Er hat 22 Zeichen, abtippen ist nicht nötig.</p>
+ <ol>
+  <li>Bark öffnen und bei der Frage nach <b>Mitteilungen</b> und <b>kritischen Hinweisen</b> auf „Erlauben“ tippen.</li>
+  <li>In Bark bei der ersten Adresse (sie beginnt mit <code>https://api.day.app/</code>) auf das Kopieren-Symbol tippen.</li>
+  <li>Hierher zurückkommen und einfügen. Die ganze Adresse ist in Ordnung, der Schlüssel wird automatisch herausgesucht.</li>
+ </ol>
+ <label class="fl" for="bark">Bark-Schlüssel oder kopierte Adresse</label>
+ <div class="feld"><input id="bark" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="bark-info"><button class="btn" id="einf" type="button" hidden>Einfügen</button></div>
+ <p class="info" id="bark-info" aria-live="polite"></p>
+ <p class="acht">Bitte prüfen: iPhone-<b>Einstellungen › Mitteilungen › Bark › Kritische Hinweise</b> muss an sein. Sonst bleibt der Alarm bei stummem Handy leise.</p>
+</section>
+
+<section data-art="a">
+ <h2>2. Alarm-Kanal in ntfy einrichten</h2>
+ <p>Ihr Handy bekommt einen eigenen, geheimen Kanal. Sie müssen nichts eintippen und kein Konto anlegen.</p>
+ <a class="btn haupt" id="kanal" href="#">Meinen Kanal in ntfy öffnen</a>
+ <p class="info">Es passiert nichts? Dann ist ntfy noch nicht installiert (Schritt 1).</p>
+ <p><b>Danach in ntfy unter „Einstellungen“:</b></p>
+ <ol>
+  <li><b>„Bei höchster Priorität dauerhaft alarmieren“</b> einschalten. Der Ton läuft dann, bis Sie ihn bestätigen.</li>
+  <li><b>„Kanal-Einstellungen“</b> öffnen, die höchste Priorität wählen und <b>„Nicht stören“ übergehen</b> erlauben.</li>
+  <li>Zeigt ntfy einen Hinweis zur Batterieoptimierung, auf <b>„Jetzt beheben“</b> tippen.</li>
+ </ol>
+ <p class="acht">Ob der Alarm auch bei stummem Handy klingelt, hängt bei Android vom Hersteller ab. Der Probealarm zeigt es.</p>
+</section>
+
+<section>
+ <h2>3. Anmelden und Probealarm hören</h2>
+ <p>Der Knopf öffnet Telegram. Dort unten auf <b>„Start“</b> tippen, dann trägt der Wächter Ihr Handy selbst ein und schickt sofort einen lauten Probealarm.</p>
+ <label class="ok" for="ja"><input type="checkbox" id="ja"><span>Ich weiß, dass Fehlwarnungen und ausbleibende Warnungen möglich sind und dass der Dienst die amtlichen Warnungen nicht ersetzt. Ich bin einverstanden, dass meine Telegram-Kennung und der Schlüssel für den Alarm gespeichert werden, bis ich mich abmelde.</span></label>
+ <a class="btn haupt" id="los" aria-disabled="true" role="link">In Telegram anmelden</a>
+ <p class="info" id="los-info" aria-live="polite"></p>
+ <details><summary>In Telegram erscheint kein „Start“?</summary>
+  <p>Kopieren Sie diese Nachricht und schicken Sie sie unserem Bot in Telegram:</p>
+  <p><code id="befehl">Erst Schritt 2 abschließen.</code></p><p><button class="btn" type="button" id="kopie">Nachricht kopieren</button></p></details>
+ <details><summary>Warum brauche ich keine Telegram-Kennung einzugeben?</summary>
+  <p>Telegram übermittelt sie von selbst, sobald Sie auf „Start“ tippen. Ihre Telefonnummer sieht der Wächter dabei nicht.</p></details>
+ <details><summary>Probealarm wiederholen oder abmelden</summary>
+  <p>Schreiben Sie dem Bot in Telegram <b>Test</b> für einen neuen Probealarm oder <b>Stopp</b> zum Abmelden. Bei „Stopp“ werden Ihre Daten sofort gelöscht.</p></details>
+</section>
+</div>
+</main>
+<footer>Privates, kostenloses Angebot ohne Gewähr. Bei Gefahr gilt der Notruf 112. Beachten Sie immer auch die amtlichen Warnungen von DWD und NINA. <a href="../">Datenschutz und Impressum</a> stehen auf der Hauptseite unter „Rechtliches“.</footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+const APPS = {
+  i: [["Telegram", "Anmeldung und alle Infos", "https://apps.apple.com/app/id686449807"], ["Bark", "macht den lauten Alarmton", "https://apps.apple.com/app/id1403753865"]],
+  a: [["Telegram", "Anmeldung und alle Infos", "https://play.google.com/store/apps/details?id=org.telegram.messenger"], ["ntfy", "macht den lauten Alarmton", "https://play.google.com/store/apps/details?id=io.heckel.ntfy"]]
+};
+const ua = navigator.userAgent;
+const geraet = /android/i.test(ua) ? "a" : /iphone|ipad|ipod/i.test(ua) ? "i" : "";
+let art = "", bot = "", geladen = false;
+
+// Eigener zufälliger ntfy-Kanal, bleibt auf diesem Handy gemerkt
+const neuerKanal = () => {
+  const z = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789", b = new Uint8Array(200);
+  crypto.getRandomValues(b);
+  return "uw" + [...b].filter(x => x < 224).slice(0, 22).map(x => z[x % 56]).join("");
+};
+const kanal = (() => {
+  try {
+    let k = localStorage.getItem("uw_kanal");
+    if (!/^uw[A-Za-z0-9]{22}$/.test(k || "")) localStorage.setItem("uw_kanal", k = neuerKanal());
+    return k;
+  } catch { return neuerKanal(); }
+})();
+$("kanal").href = "ntfy://ntfy.sh/" + kanal + "?display=" + encodeURIComponent("Unwetter-Wächter");
+
+const barkSchluessel = () => {
+  const t = $("bark").value.trim(), m = t.match(/api\.day\.app\/([A-Za-z0-9]{22})(?![A-Za-z0-9])/) || t.match(/^([A-Za-z0-9]{22})$/);
+  return m ? m[1] : "";
+};
+
+const zeige = () => {
+  $("weiter").hidden = !art;
+  if (!art) return;
+  document.querySelectorAll("[data-art]").forEach(s => { s.hidden = s.dataset.art !== art; });
+  $("apps").innerHTML = APPS[art].map(([n, t, u]) => `<div class="app"><b>${n}</b><span>${t}</span><a class="btn" href="${u}" target="_blank" rel="noopener">Laden</a></div>`).join("");
+  $("geraet").textContent = !geraet ? "Bitte öffnen Sie diese Seite auf dem Handy, das klingeln soll." : geraet !== art ? "Dieses Gerät ist ein " + (geraet === "i" ? "iPhone" : "Android-Handy") + ". Bitte die Seite auf dem Handy öffnen, das klingeln soll." : "";
+  const key = barkSchluessel(), text = $("bark").value.trim();
+  $("bark-info").textContent = !text ? "" : key ? "Schlüssel erkannt." : "Das ist noch kein vollständiger Schlüssel. Er hat genau 22 Buchstaben und Zahlen.";
+  $("bark-info").className = "info " + (key ? "ok" : "nein");
+  $("bark").setAttribute("aria-invalid", String(!!text && !key));
+  const code = art === "i" ? key : kanal, start = code && art + "_" + code;
+  $("befehl").textContent = start ? "/start " + start : "Erst Schritt 2 abschließen.";
+  const fehlt = !start ? "Es fehlt noch der Bark-Schlüssel aus Schritt 2." : !$("ja").checked ? "Bitte setzen Sie noch den Haken." : !geladen ? "Verbindung zum Wächter wird geprüft …" : !bot ? "Die Anmeldung ist noch nicht freigeschaltet. Bitte versuchen Sie es später noch einmal." : "";
+  const los = $("los");
+  $("los-info").textContent = fehlt;
+  los.setAttribute("aria-disabled", String(!!fehlt));
+  if (fehlt) los.removeAttribute("href"); else los.href = "https://t.me/" + bot + "?start=" + start;
+};
+
+$("wahl").addEventListener("change", e => { art = e.target.value; zeige(); });
+$("bark").addEventListener("input", zeige);
+$("ja").addEventListener("change", zeige);
+if (navigator.clipboard && navigator.clipboard.readText) {
+  $("einf").hidden = false;
+  $("einf").addEventListener("click", async () => {
+    try { $("bark").value = await navigator.clipboard.readText(); zeige(); } catch { $("bark").focus(); }
+  });
+}
+$("kopie").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("befehl").textContent); $("kopie").textContent = "Kopiert"; } catch { getSelection().selectAllChildren($("befehl")); }
+});
+fetch("../status.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json())
+  .then(d => { const b = d.anmeldung && d.anmeldung.bot; if (/^[A-Za-z0-9_]{5,32}$/.test(b || "")) bot = b; })
+  .catch(() => {}).finally(() => { geladen = true; zeige(); });
+if (geraet) { art = geraet; $("art-" + art).checked = true; }
+zeige();
+}
+</script>
+</body>
+</html>
