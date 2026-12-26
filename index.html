@@ -216,18 +216,27 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .tool:hover{transform:translateY(-2px);border-color:var(--line2);background:rgba(255,255,255,.04)}
 .tool .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
 .tool b{font:600 15px var(--head)}.tool span{font-size:13px;color:var(--mute);line-height:1.35}
-/* Update-Hinweis + Bildschirm anlassen */
-.vorab{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:14px}
-.upd{flex:1 1 420px;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:14px;border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1);font-size:14px;line-height:1.4;color:#ddd6fe}
-.upd p{flex:1;margin:0}.upd b{color:#fff}
-.upd button{flex:none;width:44px;height:44px;border:0;background:none;color:#c4b5fd;font-size:20px;cursor:pointer;border-radius:12px}
+/* Update-Hinweis + Optionen */
+.vorab{display:flex;gap:10px;align-items:center;margin-top:14px}
+.upd{flex:0 1 auto;display:flex;align-items:center;padding-left:14px;border-radius:14px;border:1px solid var(--line2);background:var(--glass);font-size:14px;line-height:1.3}
+.upd button{min-height:44px;border:0;background:none;cursor:pointer;font:inherit;color:var(--mute)}
+.upd .ver{padding:0 6px;font-weight:700;color:#fbbf24;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.upd .zu{width:40px;font-size:16px}
 .upd[hidden],main:has(#ampel-card.ROT) .upd,main:has(#ampel-card.ORANGE) .upd{display:none}
-.wach{flex:1 1 250px;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border-radius:14px;border:1px solid var(--line2);background:var(--glass);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-@media(hover:hover) and (pointer:fine){.wach{display:none}}
-.wach span{flex:1}.wach b{display:block;font:600 15px/1.25 var(--head)}.wach small{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
-.wach i{flex:none;width:46px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid var(--line2);position:relative;transition:background .2s}
-.wach i::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#cfe0f5;transition:transform .2s}
-.wach[aria-checked=true] i{background:var(--g)}.wach[aria-checked=true] i::after{transform:translateX(20px);background:#fff}
+.opt-btn{margin-left:auto;min-height:46px;display:inline-flex;align-items:center;gap:7px;border-radius:14px}
+.opt-btn.an::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.opt{display:flex;gap:14px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.25);cursor:pointer}
+.opt input{appearance:none;-webkit-appearance:none;flex:none;width:30px;height:30px;margin:0;border-radius:50%;border:2px solid #8da0b8;background:none;display:grid;place-items:center;cursor:pointer}
+.opt input::after{content:"";width:8px;height:14px;margin-top:-3px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}
+.opt input:checked{background:var(--g);border-color:var(--g)}.opt input:checked::after{opacity:1}
+.opt input:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.opt b{display:block;font:600 16px/1.3 var(--head)}.opt small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.fenster{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:14px}
+.fenster .box{max-width:520px;width:100%;max-height:88vh;overflow-y:auto;line-height:1.5}
+.fenster .btn{border:0;width:100%;margin-top:16px;cursor:pointer}
+.neu{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
+.neu li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}
+.neu b{display:block}.neu li div{color:#b9c8dc;font-size:14px}.neu li b{color:var(--ink);font-size:15px}
 /* Notfall + Fuss */
 .sos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-color:rgba(239,68,68,.35)}
 .sos .n{font:700 clamp(44px,7vw,64px)/1 var(--head);color:#ff5a4f;text-shadow:0 0 30px rgba(255,90,79,.45)}
@@ -286,8 +295,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 
 <main class="wrap">
 <div class="vorab">
- <div class="upd" id="upd-hinweis" hidden><p><b>Großes Update 2027 geplant:</b> frühere Vorwarnung bei Starkregen und eigene Wetterstation im Ort.</p><button type="button" aria-label="Hinweis schließen" onclick="updZu()">✕</button></div>
- <button type="button" class="wach" id="wach-btn" role="switch" aria-checked="false" onclick="wachUmschalten()"><span><b>Bildschirm anlassen</b><small id="wach-txt" aria-live="polite">Handy wird nicht schwarz, solange die Seite offen ist.</small></span><i></i></button>
+ <div class="upd" id="upd-hinweis" hidden><span>Update<button type="button" class="ver" aria-haspopup="dialog" onclick="fenster('upd-m',true)">v3.0</button>kommt 2027</span><button type="button" class="zu" aria-label="Hinweis schließen" onclick="updZu()">✕</button></div>
+ <button type="button" class="btn-g opt-btn" id="opt-btn" aria-haspopup="dialog" onclick="fenster('opt-m',true)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Optionen</button>
 </div>
 <div id="test-hinweis-box" class="alert al-b" style="display:none"></div>
 
@@ -438,7 +447,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 
 <h4>6. Datenschutzerklärung (DSGVO)</h4>
 <p><b>Verantwortlicher:</b> Michael Kratzl, Gremertshauser Str. 3, 85354 Freising, E-Mail: micabu3545@gmx.de (siehe Impressum, Punkt 1).</p>
-<p><b>Was der Betreiber selbst speichert:</b> nichts. Es gibt keine Anmeldung, keine Formulare, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher. Nur auf Ihrem eigenen Gerät merkt sich der Browser, ob Sie „Bildschirm anlassen“ eingeschaltet oder den Update-Hinweis geschlossen haben. Diese zwei Einstellungen werden nicht übertragen und lassen sich über die Browserdaten löschen.</p>
+<p><b>Was der Betreiber selbst speichert:</b> nichts. Es gibt keine Anmeldung, keine Formulare, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher. Nur auf Ihrem eigenen Gerät merkt sich der Browser, ob Sie unter „Optionen“ „Bildschirm anlassen“ eingeschaltet oder den Update-Hinweis geschlossen haben. Diese zwei Einstellungen werden nicht übertragen und lassen sich über die Browserdaten löschen.</p>
 <p><b>Was technisch beim Aufruf passiert:</b> Ihr Browser verbindet sich direkt mit den folgenden Diensten. Dabei werden technisch notwendige Verbindungsdaten übertragen (IP-Adresse, Datum/Uhrzeit, aufgerufene Adresse, Browser-Kennung). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer funktionierenden, aktuellen Warnseite).</p>
 <p>• <b>GitHub Pages</b> (GitHub Inc., USA; Hosting der Seite und der Statusdatei). GitHub kann Zugriffe in Server-Logs speichern. Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework.<br>
 • <b>OpenStreetMap-Kachelserver</b> (OpenStreetMap Foundation, Großbritannien; Kartenhintergrund). Für Großbritannien besteht ein Angemessenheitsbeschluss der EU.<br>
@@ -545,6 +554,22 @@ Zängl, G., Reinert, D., Rípodas, P. &amp; Baldauf, M. (2015): The ICON modelli
 Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7970649.</p>
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Wissenschaftliche Dokumentation schließen</button>
 </div></div>
+<div id="opt-m" class="fenster" role="dialog" aria-modal="true" aria-label="Optionen"><div class="box">
+<h3 style="margin:0 0 14px">Optionen</h3>
+<label class="opt"><input type="checkbox" id="wach-box" onchange="wachUmschalten(this.checked)"><span><b>Bildschirm anlassen</b><small id="wach-txt" aria-live="polite">Handy wird nicht schwarz, solange die Seite offen ist.</small></span></label>
+<button type="button" class="btn" onclick="fenster('opt-m',false)">Schließen</button></div></div>
+<div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neues in Version 3.0"><div class="box">
+<h3 style="margin:0">Das ist für <span style="color:#fbbf24">v3.0</span> geplant</h3>
+<p class="sm" style="margin:4px 0 0">Kommt im Laufe von 2027. Einzelne Punkte können sich noch ändern.</p>
+<ul class="neu">
+<li><span>🟠</span><div><b>Frühere Vorwarnung</b>Stufe Orange meldet sich, wenn Starkregen in den nächsten Stunden möglich ist oder eine Gewitterzelle näher kommt.</div></li>
+<li><span>🧭</span><div><b>Zugbahn von Gewittern</b>Der Wächter berechnet, ob eine Zelle Sünzhausen trifft und wann sie ungefähr ankommt. Zieht sie vorbei, hebt er die Vorwarnung wieder auf.</div></li>
+<li><span>🌧️</span><div><b>Eigene Wetterstation</b>Regen, Wind, Temperatur und Luftdruck direkt aus dem Ort, zusätzlich zu den amtlichen Messwerten.</div></li>
+<li><span>🔍</span><div><b>Klarere Anzeige</b>Symbole für die jeweilige Gefahr, ein Punkt je Wettermodell und ein deutliches Zeichen, wenn die Daten veraltet sind.</div></li>
+<li><span>📍</span><div><b>Bessere Stationskarte</b>Mit einer Liste aller Messstationen unter der Karte.</div></li>
+<li><span>🔗</span><div><b>Seite teilen</b>Die Webseite per Knopf oder QR-Code an Nachbarn weitergeben.</div></li>
+</ul>
+<button type="button" class="btn" onclick="fenster('upd-m',false)">Schließen</button></div></div>
 <div id="arch-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:480px;width:100%;line-height:1.45;font-size:0.8rem;max-height:85vh;overflow-y:auto;"><h3>📜 Archiv: Alte KI- & Unwettermeldungen</h3><div id="arch-liste" style="margin-bottom:12px;">Keine alten Meldungen vorhanden.</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div>
 <div id="lern-m" role="dialog" aria-modal="true" aria-labelledby="lern-h" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:780px;width:100%;line-height:1.5;font-size:0.86rem;max-height:90vh;overflow-y:auto;">
 <div class="kicker">KI-Genauigkeit</div><h3 id="lern-h" style="margin:0 0 4px">Lern-Archiv: Was die KI gelernt und geändert hat</h3>
@@ -587,8 +612,13 @@ const merke = {
   setz: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
 };
 
+/* Fenster öffnen/schließen, auch per Tipp daneben oder Escape */
+function fenster(id, auf) { $(id).style.display = auf ? "flex" : "none"; }
+document.querySelectorAll(".fenster").forEach(f => f.addEventListener("click", e => { if (e.target === f) fenster(f.id, false); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".fenster").forEach(f => fenster(f.id, false)); });
+
 /* Update-Hinweis: neuer Text = neuer Schlüssel, dann erscheint er wieder */
-const UPD_KEY = "upd-2027";
+const UPD_KEY = "upd-v3.0";
 function updZu() { $('upd-hinweis').hidden = true; merke.setz(UPD_KEY, "zu"); }
 $('upd-hinweis').hidden = merke.lies(UPD_KEY) === "zu";
 
@@ -604,7 +634,7 @@ const WACH_TXT = {
 const iosV = /iP(hone|ad|od)/.test(navigator.userAgent) && navigator.userAgent.match(/Version\/(\d+)\.(\d+)/);
 const WACH_GEHT = "wakeLock" in navigator && !(navigator.standalone && iosV && +iosV[1] * 100 + +iosV[2] < 1804);
 let wachWunsch = merke.lies("wach") === "an", wachSperre = null, wachLaeuft = false;
-function wachZeigen(t) { $('wach-btn').setAttribute("aria-checked", String(wachWunsch)); $('wach-txt').textContent = WACH_TXT[t]; }
+function wachZeigen(t) { $('wach-box').checked = wachWunsch; $('wach-txt').textContent = WACH_TXT[t]; $('opt-btn').classList.toggle("an", t === "an"); }
 async function wachAn(getippt) {
   if (!wachWunsch || wachSperre || wachLaeuft || document.visibilityState !== "visible") return;
   wachLaeuft = true;
@@ -620,16 +650,16 @@ async function wachAn(getippt) {
   } catch { if (wachWunsch) wachZeigen(getippt ? "blockiert" : "tippen"); }
   finally { wachLaeuft = false; }
 }
-function wachUmschalten() {
+function wachUmschalten(an) {
   if (!WACH_GEHT) { wachWunsch = false; wachZeigen("alt"); return; }
-  wachWunsch = !wachWunsch; merke.setz("wach", wachWunsch ? "an" : "aus");
+  wachWunsch = an; merke.setz("wach", wachWunsch ? "an" : "aus");
   if (wachWunsch) { wachZeigen("an"); wachAn(true); }
   else { const s = wachSperre; wachSperre = null; s?.release(); wachZeigen("aus"); }
 }
 if (WACH_GEHT) {
   /* Beim Wechsel zu einer anderen App gibt das Handy die Sperre frei: beim Zurückkommen neu holen */
   document.addEventListener("visibilitychange", () => wachAn(false));
-  document.addEventListener("click", e => { if (!e.target.closest("#wach-btn")) wachAn(true); });
+  document.addEventListener("click", e => { if (!e.target.closest(".opt")) wachAn(true); });
   if (wachWunsch) { wachZeigen("tippen"); wachAn(false); }
 } else wachWunsch = false;
 
