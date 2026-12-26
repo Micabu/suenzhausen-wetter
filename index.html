@@ -220,7 +220,8 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .vorab{display:flex;gap:10px;align-items:center;margin-top:14px}
 .upd{flex:0 1 auto;display:flex;align-items:center;padding-left:14px;border-radius:14px;border:1px solid var(--line2);background:var(--glass);font-size:14px;line-height:1.3}
 .upd button{min-height:44px;border:0;background:none;cursor:pointer;font:inherit;color:var(--mute)}
-.upd .ver{padding:0 6px;font-weight:700;color:#fbbf24;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.upd .ver{padding:4px 0;text-align:left;color:var(--ink);white-space:nowrap}
+.upd .ver b{color:#fbbf24;text-decoration:underline;text-underline-offset:3px}.upd .ver small{display:block;font-size:13px;color:var(--mute)}
 .upd .zu{width:40px;font-size:16px}
 .upd[hidden],main:has(#ampel-card.ROT) .upd,main:has(#ampel-card.ORANGE) .upd{display:none}
 .opt-btn{margin-left:auto;min-height:46px;display:inline-flex;align-items:center;gap:7px;border-radius:14px}
@@ -234,7 +235,8 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .fenster{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;align-items:center;justify-content:center;padding:14px}
 .fenster .box{max-width:520px;width:100%;max-height:88vh;overflow-y:auto;line-height:1.5}
 .fenster .btn{border:0;width:100%;margin-top:16px;cursor:pointer}
-.neu{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
+.neu-t{margin:18px 0 0;font:600 15px/1.3 var(--head);color:var(--cy)}
+.neu{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
 .neu li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}
 .neu b{display:block}.neu li div{color:#b9c8dc;font-size:14px}.neu li b{color:var(--ink);font-size:15px}
 /* Notfall + Fuss */
@@ -295,7 +297,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 
 <main class="wrap">
 <div class="vorab">
- <div class="upd" id="upd-hinweis" hidden><span>Update<button type="button" class="ver" aria-haspopup="dialog" onclick="fenster('upd-m',true)">v3.0</button>kommt 2027</span><button type="button" class="zu" aria-label="Hinweis schließen" onclick="updZu()">✕</button></div>
+ <div class="upd" id="upd-hinweis" hidden><button type="button" class="ver" aria-haspopup="dialog" onclick="fenster('upd-m',true)">Update <b>v3.0.0</b><small>ab 01.01.2027</small></button><button type="button" class="zu" aria-label="Hinweis schließen" onclick="updZu()">✕</button></div>
  <button type="button" class="btn-g opt-btn" id="opt-btn" aria-haspopup="dialog" onclick="fenster('opt-m',true)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Optionen</button>
 </div>
 <div id="test-hinweis-box" class="alert al-b" style="display:none"></div>
@@ -558,15 +560,19 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <h3 style="margin:0 0 14px">Optionen</h3>
 <label class="opt"><input type="checkbox" id="wach-box" onchange="wachUmschalten(this.checked)"><span><b>Bildschirm anlassen</b><small id="wach-txt" aria-live="polite">Handy wird nicht schwarz, solange die Seite offen ist.</small></span></label>
 <button type="button" class="btn" onclick="fenster('opt-m',false)">Schließen</button></div></div>
-<div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neues in Version 3.0"><div class="box">
-<h3 style="margin:0">Das ist für <span style="color:#fbbf24">v3.0</span> geplant</h3>
-<p class="sm" style="margin:4px 0 0">Kommt im Laufe von 2027. Einzelne Punkte können sich noch ändern.</p>
+<div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neues in Version 3.0.0"><div class="box">
+<h3 style="margin:0">Das große Update <span style="color:#fbbf24">v3.0.0</span></h3>
+<p class="sm" style="margin:4px 0 0">Geplant ab 01.01.2027. Einzelne Punkte können sich noch ändern.</p>
+<h4 class="neu-t">Zum Start</h4>
+<ul class="neu">
+<li><span>🔍</span><div><b>Klarere Anzeige</b>Symbole für die jeweilige Gefahr, ein Punkt je Wettermodell und ein deutliches Zeichen, wenn die Daten veraltet sind.</div></li>
+<li><span>📍</span><div><b>Bessere Stationskarte</b>Mit einer Liste aller Messstationen unter der Karte.</div></li>
+</ul>
+<h4 class="neu-t">Folgt im Laufe von 2027</h4>
 <ul class="neu">
 <li><span>🟠</span><div><b>Frühere Vorwarnung</b>Stufe Orange meldet sich, wenn Starkregen in den nächsten Stunden möglich ist oder eine Gewitterzelle näher kommt.</div></li>
 <li><span>🧭</span><div><b>Zugbahn von Gewittern</b>Der Wächter berechnet, ob eine Zelle Sünzhausen trifft und wann sie ungefähr ankommt. Zieht sie vorbei, hebt er die Vorwarnung wieder auf.</div></li>
 <li><span>🌧️</span><div><b>Eigene Wetterstation</b>Regen, Wind, Temperatur und Luftdruck direkt aus dem Ort, zusätzlich zu den amtlichen Messwerten.</div></li>
-<li><span>🔍</span><div><b>Klarere Anzeige</b>Symbole für die jeweilige Gefahr, ein Punkt je Wettermodell und ein deutliches Zeichen, wenn die Daten veraltet sind.</div></li>
-<li><span>📍</span><div><b>Bessere Stationskarte</b>Mit einer Liste aller Messstationen unter der Karte.</div></li>
 <li><span>🔗</span><div><b>Seite teilen</b>Die Webseite per Knopf oder QR-Code an Nachbarn weitergeben.</div></li>
 </ul>
 <button type="button" class="btn" onclick="fenster('upd-m',false)">Schließen</button></div></div>
@@ -618,9 +624,9 @@ document.querySelectorAll(".fenster").forEach(f => f.addEventListener("click", e
 document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".fenster").forEach(f => fenster(f.id, false)); });
 
 /* Update-Hinweis: neuer Text = neuer Schlüssel, dann erscheint er wieder */
-const UPD_KEY = "upd-v3.0";
+const UPD_KEY = "upd-v3.0.0", UPD_ENDE = new Date(2027, 0, 2);
 function updZu() { $('upd-hinweis').hidden = true; merke.setz(UPD_KEY, "zu"); }
-$('upd-hinweis').hidden = merke.lies(UPD_KEY) === "zu";
+$('upd-hinweis').hidden = merke.lies(UPD_KEY) === "zu" || new Date() >= UPD_ENDE;
 
 /* Bildschirm anlassen (Screen Wake Lock) */
 const WACH_TXT = {
