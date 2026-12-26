@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "26.12.2026 11:00 Uhr",
-  "timestamp_iso": "2026-12-26T11:00:28.763836",
+  "aktualisiert": "26.12.2026 11:10 Uhr",
+  "timestamp_iso": "2026-12-26T11:10:35.822953",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 84% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 12.2km/h.",
@@ -1672,17 +1672,17 @@
       "tag": "Thu 31.12.",
       "datum_iso": "2026-12-31",
       "t_min": 1.2,
-      "t_max": 4.6,
-      "regen_ki": 3.6,
+      "t_max": 4.9,
+      "regen_ki": 4.0,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 55.0,
       "wind_max": 28.0,
       "wind_dir": "SW",
       "sonne_std": 0.0,
-      "druck_hpa": 1007.6,
+      "druck_hpa": 1007.4,
       "uv_max": 0.8,
-      "verdunstung": 0.4,
+      "verdunstung": 0.3,
       "boden_prozent": 79,
       "hourly": [
         {
@@ -1747,39 +1747,39 @@
         },
         {
           "time": "05:00",
-          "temp": 4.2,
-          "dew": 2.4,
+          "temp": 4.4,
+          "dew": 2.6,
           "humidity": 88,
-          "precip": 0.7,
+          "precip": 0.9,
           "precip_prob": 70,
-          "wind": 7.8,
-          "gusts": 22.6,
-          "wind_dir": "SW",
-          "pressure": 1005.3
+          "wind": 4.8,
+          "gusts": 20.4,
+          "wind_dir": "SSW",
+          "pressure": 1004.4
         },
         {
           "time": "06:00",
-          "temp": 3.9,
-          "dew": 2.3,
-          "humidity": 89,
-          "precip": 0.5,
+          "temp": 4.6,
+          "dew": 3.2,
+          "humidity": 91,
+          "precip": 0.8,
           "precip_prob": 67,
-          "wind": 10.9,
-          "gusts": 23.9,
-          "wind_dir": "WSW",
-          "pressure": 1006.3
+          "wind": 7.8,
+          "gusts": 19.6,
+          "wind_dir": "SW",
+          "pressure": 1004.2
         },
         {
           "time": "07:00",
-          "temp": 3.4,
-          "dew": 1.8,
-          "humidity": 90,
-          "precip": 0.3,
+          "temp": 4.9,
+          "dew": 3.7,
+          "humidity": 92,
+          "precip": 0.8,
           "precip_prob": 65,
-          "wind": 13.8,
-          "gusts": 25.3,
-          "wind_dir": "SW",
-          "pressure": 1007.7
+          "wind": 10.3,
+          "gusts": 18.8,
+          "wind_dir": "WSW",
+          "pressure": 1004.0
         },
         {
           "time": "08:00",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 0 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
@@ -4217,18 +4217,18 @@
       "diff_cm": 1.0
     },
     "Amper (Inkofen)": {
-      "cm": 92.0,
+      "cm": 93.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     },
     "Isar (Freising)": {
-      "cm": 102.0,
+      "cm": 99.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "fallend",
-      "diff_cm": -9.0
+      "diff_cm": -8.0
     }
   },
   "nachbar_warnungen": [],
@@ -4609,35 +4609,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:00"
+      "stand": "11:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:00"
+      "stand": "11:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:00"
+      "stand": "11:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:00"
+      "stand": "11:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:00"
+      "stand": "11:10"
     }
   },
   "sparten_lernen": {
