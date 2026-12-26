@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "26.12.2026 05:36 Uhr",
-  "timestamp_iso": "2026-12-26T05:36:33.677970",
+  "aktualisiert": "26.12.2026 05:46 Uhr",
+  "timestamp_iso": "2026-12-26T05:46:40.577273",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 88% (randvoll), Regen 0.2mm/h (3h: 0.3mm), Böen 18.7km/h.",
@@ -2875,7 +2875,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.1,
       "boden_tief_pct": 83,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
         "ecmwf_ifs025": 0.1,
@@ -4072,10 +4072,10 @@
   "live": {
     "rain": 0.0,
     "temp": 6.8,
-    "pressure": 1033.6,
-    "wind": 10.7,
+    "pressure": 1033.8,
+    "wind": 11.1,
     "gusts": 17.3,
-    "press_drop": 0.0
+    "press_drop": -0.2
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4084,19 +4084,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-26T04:00:00+00:00",
-    "temp": 7.0,
-    "taupunkt": 6.6,
-    "feuchte": 97.0,
+    "zeit": "2026-12-26T04:30:00+00:00",
+    "temp": 6.9,
+    "taupunkt": 6.5,
+    "feuchte": 98.0,
     "druck": 1033.4,
-    "wind": 8.3,
-    "richtung": "W",
+    "wind": 8.6,
+    "richtung": "WSW",
     "boeen": 11.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 100.0,
-    "sicht_km": 23.1,
+    "wolken": 88.0,
+    "sicht_km": 19.6,
     "wetter": "dry"
   },
   "plausi": {
@@ -4116,12 +4116,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 37 Min."
+        "text": "Messung vor 17 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 6.9 °C, gemessen 7.0 °C (Abweichung 0.1 °C)"
+        "text": "Modell 6.9 °C, gemessen 6.9 °C (Abweichung 0.0 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4131,7 +4131,7 @@
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.1 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.0 mm/h)"
       }
     ]
   },
@@ -4178,7 +4178,7 @@
   "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.0,
-    "Sektor Nord (Paunzhausen)": 0.1,
+    "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.0,
     "Sektor West (Viehhausen)": 0.0
@@ -4609,35 +4609,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:35"
+      "stand": "05:45"
     },
     "Sektor Nord (Paunzhausen)": {
-      "jetzt_mm_h": 0.1,
+      "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:35"
+      "stand": "05:45"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:35"
+      "stand": "05:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:35"
+      "stand": "05:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:35"
+      "stand": "05:45"
     }
   },
   "sparten_lernen": {
