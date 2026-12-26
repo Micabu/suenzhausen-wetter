@@ -1,9 +1,9 @@
 {
-  "aktualisiert": "26.12.2026 19:31 Uhr",
-  "timestamp_iso": "2026-12-26T19:31:44.537176",
+  "aktualisiert": "26.12.2026 19:41 Uhr",
+  "timestamp_iso": "2026-12-26T19:41:50.306036",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 82% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 11.5km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 11.5km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
@@ -34,7 +34,7 @@
     },
     "waldbrand": {
       "stufe": "GRUEN",
-      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 82%)"
+      "text": "Stufe 1 · Sehr gering (0d trocken, Boden 83%)"
     },
     "hitze": {
       "stufe": "GRUEN",
@@ -78,7 +78,7 @@
       "druck_hpa": 1023.3,
       "uv_max": 1.1,
       "verdunstung": 0.3,
-      "boden_prozent": 79
+      "boden_prozent": 80
     },
     {
       "tag": "Mon 28.12.",
@@ -95,7 +95,7 @@
       "druck_hpa": 1019.0,
       "uv_max": 0.2,
       "verdunstung": 0.5,
-      "boden_prozent": 83
+      "boden_prozent": 82
     },
     {
       "tag": "Tue 29.12.",
@@ -112,7 +112,7 @@
       "druck_hpa": 1023.7,
       "uv_max": 1.4,
       "verdunstung": 0.5,
-      "boden_prozent": 81
+      "boden_prozent": 79
     },
     {
       "tag": "Wed 30.12.",
@@ -129,7 +129,7 @@
       "druck_hpa": 1016.1,
       "uv_max": 1.2,
       "verdunstung": 0.5,
-      "boden_prozent": 75
+      "boden_prozent": 74
     }
   ],
   "forecast_7d": [
@@ -455,7 +455,7 @@
       "druck_hpa": 1023.3,
       "uv_max": 1.1,
       "verdunstung": 0.3,
-      "boden_prozent": 79,
+      "boden_prozent": 80,
       "hourly": [
         {
           "time": "00:00",
@@ -762,7 +762,7 @@
       "druck_hpa": 1019.0,
       "uv_max": 0.2,
       "verdunstung": 0.5,
-      "boden_prozent": 83,
+      "boden_prozent": 82,
       "hourly": [
         {
           "time": "00:00",
@@ -1069,7 +1069,7 @@
       "druck_hpa": 1023.7,
       "uv_max": 1.4,
       "verdunstung": 0.5,
-      "boden_prozent": 81,
+      "boden_prozent": 79,
       "hourly": [
         {
           "time": "00:00",
@@ -1376,7 +1376,7 @@
       "druck_hpa": 1016.1,
       "uv_max": 1.2,
       "verdunstung": 0.5,
-      "boden_prozent": 75,
+      "boden_prozent": 74,
       "hourly": [
         {
           "time": "00:00",
@@ -1683,7 +1683,7 @@
       "druck_hpa": 1010.4,
       "uv_max": 1.1,
       "verdunstung": 0.2,
-      "boden_prozent": 77,
+      "boden_prozent": 81,
       "hourly": [
         {
           "time": "00:00",
@@ -1990,7 +1990,7 @@
       "druck_hpa": 1009.0,
       "uv_max": 1.1,
       "verdunstung": 0.6,
-      "boden_prozent": 76,
+      "boden_prozent": 79,
       "hourly": [
         {
           "time": "00:00",
@@ -2601,7 +2601,7 @@
         82,
         82,
         82,
-        82,
+        81,
         81,
         81,
         81,
@@ -2643,7 +2643,7 @@
         79,
         79,
         79,
-        78,
+        79,
         78
       ],
       "Sektor Süd (Gremertshausen)": [
@@ -2710,6 +2710,7 @@
         81,
         81,
         81,
+        81,
         80,
         80,
         80,
@@ -2720,7 +2721,6 @@
         79,
         79,
         79,
-        78,
         78,
         78
       ],
@@ -2756,9 +2756,15 @@
         84,
         84,
         83,
+        87,
+        86,
+        85,
+        85,
+        84,
+        84,
         83,
         83,
-        82,
+        83,
         82,
         82,
         82,
@@ -2768,13 +2774,7 @@
         81,
         80,
         80,
-        80,
-        80,
-        80,
-        80,
-        79,
-        79,
-        79
+        80
       ],
       "Fern SW (Petershausen)": [
         82,
@@ -2800,14 +2800,14 @@
         77,
         77,
         77,
-        76
+        77
       ]
     }
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 0,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 38.8,
+    "regen_prozent": 41.6,
     "sturm_prozent": 12,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 1,
@@ -2817,7 +2817,7 @@
     "regen_3h_mm": 0.0,
     "regen_24h_mm": 2.6,
     "regen_dauer_std": 0,
-    "bodensaettigung_prozent": 82,
+    "bodensaettigung_prozent": 83,
     "max_boeen_kmh": 11.5
   },
   "trichter_vergleich": {
@@ -2977,12 +2977,12 @@
       "ensemble_pct": null
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 33.7,
+      "regen_risiko_prozent": 34.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 2.0,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 80,
+      "bodensaettigung_prozent": 81,
       "boeen_kmh": 11.5,
       "lat": 48.528,
       "lon": 11.515,
@@ -3039,12 +3039,12 @@
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 38.8,
+      "regen_risiko_prozent": 41.6,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 2.7,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 81,
+      "bodensaettigung_prozent": 83,
       "boeen_kmh": 10.1,
       "lat": 48.468,
       "lon": 11.935,
@@ -3060,7 +3060,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 81,
+      "boden_tief_pct": 82,
       "radar_mm_h": null,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -3105,6 +3105,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1798310510.2090585,
+        "zeit": "26.12.2026 19:41 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 11.5km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 11.5km/h. Der Boden ist zu 83% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (11.5 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 83,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 11.5,
+          "temp": 5.6,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1798307465.0553434,
         "zeit": "26.12.2026 18:51 Uhr",
         "ampel": "GRUEN",
@@ -3119,9 +3137,7 @@
           "temp": 5.8,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798304435.271328,
         "zeit": "26.12.2026 18:00 Uhr",
@@ -4049,22 +4065,6 @@
           "temp": 5.4,
           "front_6h": 1.5
         }
-      },
-      {
-        "ts": 1798179045.569969,
-        "zeit": "25.12.2026 07:10 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 1.7mm/h (3h: 3.2mm), Böen 34.9km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 1.7mm/h (3h: 3.2mm), Böen 34.9km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 1.7 mm/h (3h-Prognose: 3.2 mm, Front 6h: 1.5 mm) und bleibt unkritisch. Spürbarer Wind (34.9 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 90,
-          "regen_1h": 1.7,
-          "regen_3h": 3.2,
-          "boeen": 34.9,
-          "temp": 5.4,
-          "front_6h": 1.5
-        }
       }
     ]
   },
@@ -4084,14 +4084,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-26T18:00:00+00:00",
-    "temp": 6.3,
+    "zeit": "2026-12-26T18:30:00+00:00",
+    "temp": 6.2,
     "taupunkt": 5.7,
-    "feuchte": 96.0,
-    "druck": 1027.2,
-    "wind": 8.3,
+    "feuchte": 97.0,
+    "druck": 1026.5,
+    "wind": 7.2,
     "richtung": "SO",
-    "boeen": 12.6,
+    "boeen": 9.4,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
@@ -4116,17 +4116,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 5.6 °C, gemessen 6.3 °C (Abweichung 0.7 °C)"
+        "text": "Modell 5.6 °C, gemessen 6.2 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1026.9 hPa, gemessen 1027.2 hPa"
+        "text": "Modell 1026.9 hPa, gemessen 1026.5 hPa"
       },
       {
         "check": "Regen",
@@ -4609,35 +4609,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:30"
+      "stand": "19:40"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:30"
+      "stand": "19:40"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:30"
+      "stand": "19:40"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:30"
+      "stand": "19:40"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:30"
+      "stand": "19:40"
     }
   },
   "sparten_lernen": {
