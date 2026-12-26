@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "26.12.2026 13:01 Uhr",
-  "timestamp_iso": "2026-12-26T13:01:42.488458",
+  "aktualisiert": "26.12.2026 13:11 Uhr",
+  "timestamp_iso": "2026-12-26T13:11:50.067102",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 0.0mm/h (3h: 0.0mm), Böen 11.9km/h.",
@@ -78,7 +78,7 @@
       "druck_hpa": 1023.4,
       "uv_max": 0.8,
       "verdunstung": 0.3,
-      "boden_prozent": 80
+      "boden_prozent": 79
     },
     {
       "tag": "Mon 28.12.",
@@ -95,7 +95,7 @@
       "druck_hpa": 1019.3,
       "uv_max": 0.1,
       "verdunstung": 0.5,
-      "boden_prozent": 84
+      "boden_prozent": 83
     },
     {
       "tag": "Tue 29.12.",
@@ -112,7 +112,7 @@
       "druck_hpa": 1024.2,
       "uv_max": 1.4,
       "verdunstung": 0.5,
-      "boden_prozent": 83
+      "boden_prozent": 81
     },
     {
       "tag": "Wed 30.12.",
@@ -129,7 +129,7 @@
       "druck_hpa": 1014.9,
       "uv_max": 1.1,
       "verdunstung": 0.5,
-      "boden_prozent": 77
+      "boden_prozent": 75
     }
   ],
   "forecast_7d": [
@@ -455,7 +455,7 @@
       "druck_hpa": 1023.4,
       "uv_max": 0.8,
       "verdunstung": 0.3,
-      "boden_prozent": 80,
+      "boden_prozent": 79,
       "hourly": [
         {
           "time": "00:00",
@@ -762,7 +762,7 @@
       "druck_hpa": 1019.3,
       "uv_max": 0.1,
       "verdunstung": 0.5,
-      "boden_prozent": 84,
+      "boden_prozent": 83,
       "hourly": [
         {
           "time": "00:00",
@@ -1069,7 +1069,7 @@
       "druck_hpa": 1024.2,
       "uv_max": 1.4,
       "verdunstung": 0.5,
-      "boden_prozent": 83,
+      "boden_prozent": 81,
       "hourly": [
         {
           "time": "00:00",
@@ -1376,7 +1376,7 @@
       "druck_hpa": 1014.9,
       "uv_max": 1.1,
       "verdunstung": 0.5,
-      "boden_prozent": 77,
+      "boden_prozent": 75,
       "hourly": [
         {
           "time": "00:00",
@@ -1683,7 +1683,7 @@
       "druck_hpa": 1007.4,
       "uv_max": 1.0,
       "verdunstung": 0.3,
-      "boden_prozent": 79,
+      "boden_prozent": 77,
       "hourly": [
         {
           "time": "00:00",
@@ -1990,7 +1990,7 @@
       "druck_hpa": 1004.0,
       "uv_max": 1.1,
       "verdunstung": 0.7,
-      "boden_prozent": 78,
+      "boden_prozent": 76,
       "hourly": [
         {
           "time": "00:00",
@@ -2576,7 +2576,7 @@
         84,
         83,
         83,
-        83,
+        82,
         82,
         82,
         82,
@@ -2654,7 +2654,7 @@
         84,
         83,
         83,
-        83,
+        82,
         82,
         82,
         82,
@@ -2680,7 +2680,7 @@
         84,
         83,
         83,
-        83,
+        82,
         82,
         82,
         82,
@@ -2706,13 +2706,13 @@
         85,
         84,
         84,
-        84,
         83,
         83,
+        83,
         82,
         82,
         82,
-        81,
+        82,
         81,
         81,
         81,
@@ -2720,7 +2720,7 @@
         80,
         80,
         80,
-        79,
+        80,
         79,
         79
       ],
@@ -2738,11 +2738,11 @@
         83,
         83,
         83,
+        83,
         82,
         82,
         82,
         82,
-        81,
         81,
         81,
         81,
@@ -2761,18 +2761,18 @@
         85,
         84,
         84,
-        84,
         83,
         83,
         83,
         82,
         82,
         82,
+        82,
         81,
         81,
         81,
         81,
-        81,
+        80,
         80,
         80
       ],
@@ -2795,7 +2795,7 @@
         79,
         79,
         79,
-        79,
+        78,
         78,
         78,
         78,
@@ -2807,7 +2807,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 0,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 39.8,
+    "regen_prozent": 39.4,
     "sturm_prozent": 13,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
@@ -2884,7 +2884,7 @@
       "ensemble_pct": null
     },
     "Sektor Ost (Weihenstephan)": {
-      "regen_risiko_prozent": 39.3,
+      "regen_risiko_prozent": 38.8,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 4.5,
       "regen_1h_mm": 0.0,
@@ -3008,7 +3008,7 @@
       "ensemble_pct": null
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 38.9,
+      "regen_risiko_prozent": 39.4,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.1,
       "regen_1h_mm": 0.0,
@@ -3039,7 +3039,7 @@
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 39.8,
+      "regen_risiko_prozent": 39.3,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 4.0,
       "regen_1h_mm": 0.0,
@@ -4084,19 +4084,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-26T11:30:00+00:00",
-    "temp": 6.6,
-    "taupunkt": 5.8,
-    "feuchte": 94.0,
-    "druck": 1032.5,
+    "zeit": "2026-12-26T12:00:00+00:00",
+    "temp": 6.7,
+    "taupunkt": 5.9,
+    "feuchte": 95.0,
+    "druck": 1032.1,
     "wind": 5.8,
-    "richtung": "SSW",
-    "boeen": 9.0,
+    "richtung": "SW",
+    "boeen": 12.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 36.2,
+    "sicht_km": 30.6,
     "wetter": "dry"
   },
   "plausi": {
@@ -4116,17 +4116,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 7.5 °C, gemessen 6.6 °C (Abweichung 0.9 °C)"
+        "text": "Modell 7.5 °C, gemessen 6.7 °C (Abweichung 0.8 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1031.8 hPa, gemessen 1032.5 hPa"
+        "text": "Modell 1031.8 hPa, gemessen 1032.1 hPa"
       },
       {
         "check": "Regen",
@@ -4210,11 +4210,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 59.0,
+      "cm": 58.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "stabil",
-      "diff_cm": 0.0
+      "trend": "fallend",
+      "diff_cm": -3.0
     },
     "Amper (Inkofen)": {
       "cm": 94.0,
@@ -4224,11 +4224,11 @@
       "diff_cm": 2.0
     },
     "Isar (Freising)": {
-      "cm": 102.0,
+      "cm": 103.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": -2.0
+      "diff_cm": 1.0
     }
   },
   "nachbar_warnungen": [],
@@ -4609,35 +4609,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     }
   },
   "sparten_lernen": {
