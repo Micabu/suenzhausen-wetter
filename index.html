@@ -181,7 +181,23 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .la-sum{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .la-ch{display:block;font-size:13px;color:#cfe0f5;margin-top:3px}.la-ch b{font-family:var(--mono);color:var(--cy);font-weight:600}
 .la-ch i{display:block;font-style:normal;color:var(--mute);font-size:12.5px}
-#fc-day-details{margin-top:10px}
+.wgrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:820px){.wgrs{grid-template-columns:minmax(0,1fr)}}
+.wgr{padding:14px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.wgr h3{margin:0 0 10px;font:600 15px var(--head)}.wgr .sm{margin:10px 0 0}
+.werte{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px 14px}
+.wert span{display:block;font-size:13px;color:var(--mute)}.wert b{display:block;font:600 17px/1.3 var(--mono);color:var(--ink);overflow-wrap:anywhere}.wert small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.werte>.sm{grid-column:1/-1;margin:0}
+.mond{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+.kwp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#cfe0f5}.kwp input{width:92px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);background:#0a111d;color:var(--ink);font:16px var(--mono)}
+.ausblick{margin-top:14px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 8%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);font-size:15px;line-height:1.5;color:#dbe6f5}
+.ausblick[hidden]{display:none}.ab-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.ab-kopf b{font:600 16px var(--head)}
+.ausblick ul{margin:8px 0 0;padding-left:1.2em}.ausblick p{margin:8px 0 0}.ausblick small{display:block;margin-top:10px;font-size:12.5px;color:var(--mute)}
+#erk-m .box{max-width:680px}.erk{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:start;margin:16px 0}
+@media(max-width:600px){.erk{grid-template-columns:minmax(0,1fr)}#erk-karte{width:200px;margin:0 auto}}
+#erk-karte .fc{position:relative;cursor:default;margin-left:14px;padding:18px 14px;font-size:14px}#erk-karte .fc:hover{transform:none}#erk-karte .row{margin-top:12px;font-size:14px}#erk-karte .conf{margin-top:16px}#erk-karte .tbar{margin:12px 4px}#erk-karte .wi{margin:12px auto 8px}
+.nr{position:absolute;left:-14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cy);color:#04121a;font:700 13px var(--mono)}
+.erk ol{list-style:none;margin:0;padding:0;counter-reset:e;display:grid;gap:12px;font-size:14.5px}.erk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;counter-increment:e}.erk li::before{content:counter(e);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cy);color:#04121a;font:700 13px var(--mono)}.erk li b{display:block}
 /* Pegel */
 .pegel-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.pegel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -345,6 +361,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
  <div class="panel">
   <div class="ph"><div><div class="kicker">KI-Entscheidung</div><h2>Warum die KI so bewertet</h2></div><button class="btn-g" onclick="document.getElementById('arch-m').style.display='flex'">Archiv (<span id="arch-cnt">0</span>)</button></div>
   <div class="ki-now"><div class="ki-av">KI</div><div><div class="ki-meta" id="ki-meta"></div><div class="ki-txt" id="akt-meldungen">Lade KI-Protokoll…</div></div></div>
+  <div class="ausblick" id="ki-ausblick" hidden></div>
   <ul class="tl" id="ki-tl"></ul>
  </div>
  <div class="panel">
@@ -360,11 +377,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 </section>
 
 <section class="panel">
- <div class="ph"><div><div class="kicker">7-Tage-Vorhersage · KI-MOS</div><h2>Die Woche im Überblick</h2><p id="mos-badge">Tag antippen für den Stundenverlauf.</p></div><div class="fc-nav"><button class="ib" onclick="shiftFc(-1)" aria-label="Zurück">‹</button><button class="ib" onclick="shiftFc(1)" aria-label="Weiter">›</button></div></div>
+ <div class="ph"><div><div class="kicker">7-Tage-Vorhersage · KI-MOS</div><h2>Die Woche im Überblick</h2><p id="mos-badge">Tag antippen für den Stundenverlauf.</p></div><div class="fc-nav"><button class="ghost" onclick="zeigeErklaerung()" aria-haspopup="dialog">Was bedeutet was?</button><button class="ib" onclick="shiftFc(-1)" aria-label="Zurück">‹</button><button class="ib" onclick="shiftFc(1)" aria-label="Weiter">›</button></div></div>
  <div class="fc-strip" id="fc-cards"></div>
  <div class="dayhead"><b id="fc-day-title">Tagesverlauf</b><div class="seg"><button id="btn-step-1h" class="on" onclick="setFcStep(1)">1 Std.</button><button id="btn-step-3h" onclick="setFcStep(3)">3 Std.</button></div></div>
  <div class="cv"><canvas id="fcDayChart"></canvas></div>
- <div class="chips" id="fc-day-details"></div>
+ <div class="wgrs" id="fc-day-details"></div>
 </section>
 
 <section>
@@ -445,17 +462,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 • Pegelstände: <b>Bayerisches Landesamt für Umwelt</b>, Hochwassernachrichtendienst Bayern (hnd.bayern.de). Daten ungeprüft, ohne Gewähr.<br>
 • Kartenkacheln: <b>© OpenStreetMap-Mitwirkende</b> (Daten unter ODbL).<br>
 • Regenradar-Karte: RainViewer (rainviewer.com).<br>
+• Luftqualität und Pollen: CAMS-ENSEMBLE-Vorhersage (Copernicus Atmosphere Monitoring Service), bereitgestellt über Open-Meteo.<br>
 • Bibliotheken &amp; Schriften (lokal ausgeliefert): Leaflet (BSD-2), Chart.js (MIT), Inter, Space Grotesk, JetBrains Mono (SIL Open Font License).<br>
 Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). Eigene Texte und Grafiken dieser Seite dürfen nur mit Zustimmung des Betreibers weiterverwendet werden.</p>
 
 <h4>6. Datenschutzerklärung (DSGVO)</h4>
 <p><b>Verantwortlicher:</b> Michael Kratzl, Gremertshauser Str. 3, 85354 Freising, E-Mail: micabu3545@gmx.de (siehe Impressum, Punkt 1).</p>
-<p><b>Was der Betreiber selbst speichert:</b> nichts. Es gibt keine Anmeldung, keine Formulare, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher. Nur auf Ihrem eigenen Gerät merkt sich der Browser, ob Sie unter „Optionen“ „Bildschirm anlassen“ eingeschaltet oder den Update-Hinweis geschlossen haben. Diese zwei Einstellungen werden nicht übertragen und lassen sich über die Browserdaten löschen.</p>
+<p><b>Was der Betreiber selbst speichert:</b> nichts. Es gibt keine Anmeldung, keine Formulare, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher. Nur auf Ihrem eigenen Gerät merkt sich der Browser, ob Sie unter „Optionen“ „Bildschirm anlassen“ eingeschaltet oder den Update-Hinweis geschlossen haben und welche Größe Sie für Ihre Solaranlage eingetragen haben. Diese Einstellungen werden nicht übertragen und lassen sich über die Browserdaten löschen.</p>
 <p><b>Was technisch beim Aufruf passiert:</b> Ihr Browser verbindet sich direkt mit den folgenden Diensten. Dabei werden technisch notwendige Verbindungsdaten übertragen (IP-Adresse, Datum/Uhrzeit, aufgerufene Adresse, Browser-Kennung). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer funktionierenden, aktuellen Warnseite).</p>
 <p>• <b>GitHub Pages</b> (GitHub Inc., USA; Hosting der Seite und der Statusdatei). GitHub kann Zugriffe in Server-Logs speichern. Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework.<br>
 • <b>OpenStreetMap-Kachelserver</b> (OpenStreetMap Foundation, Großbritannien; Kartenhintergrund). Für Großbritannien besteht ein Angemessenheitsbeschluss der EU.<br>
 • <b>RainViewer</b> (eingebettete Regenradar-Karte; Anbieter außerhalb der EU, eigene Datenschutzbestimmungen).<br>
-• <b>Open-Meteo</b> (Schweiz; Bodenfeuchte- und Regenverlauf, Ortssuche im Radar). Für die Schweiz besteht ein Angemessenheitsbeschluss.<br>
+• <b>Open-Meteo</b> (Schweiz; Bodenfeuchte- und Regenverlauf, Solar-, Luftqualitäts- und Pollenwerte, Ortssuche im Radar). Für die Schweiz besteht ein Angemessenheitsbeschluss.<br>
 • <b>Zippopotam.us</b> (Drittanbieter, USA; nur wenn im Radar eine Postleitzahl gesucht wird, wird diese Postleitzahl übermittelt, um den Ort zu finden).<br>
 • <b>Aufrufzähler</b> über abacus.jasoncameron.dev (Drittanbieter, USA): Es wird nur ein Gesamtzähler erhöht; die Seite merkt sich für die Dauer der Browsersitzung im Sitzungsspeicher (sessionStorage) des Browsers, dass bereits gezählt wurde, damit ein Neuladen nicht doppelt zählt. Diese Angabe wird beim Schließen des Browsers gelöscht und nicht an den Betreiber übertragen.<br>
 • Der Service-Worker der installierbaren App lädt Inhalte nur aus dem Netz und speichert keine personenbezogenen Daten.</p>
@@ -558,6 +576,13 @@ Zängl, G., Reinert, D., Rípodas, P. &amp; Baldauf, M. (2015): The ICON modelli
 Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7970649.</p>
 <button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;margin-top:12px;">Wissenschaftliche Dokumentation schließen</button>
 </div></div>
+<div id="erk-m" class="fenster" role="dialog" aria-modal="true" aria-labelledby="erk-h"><div class="box">
+<h3 id="erk-h" style="margin:0">So lesen Sie die 7-Tage-Vorhersage</h3>
+<p class="sm" style="margin:4px 0 0">Beispiel mit erfundenen Werten.</p>
+<div class="erk"><div id="erk-karte"></div><ol id="erk-liste"></ol></div>
+<p style="font-size:14.5px;margin:0 0 8px"><b>Diagramm darunter:</b> Rote Linie Temperatur (Zahlen links), hellblaue Balken Regen und violette gestrichelte Linie Böen (Zahlen rechts).</p>
+<p style="font-size:14.5px;margin:0 0 14px"><b>Solarstrom:</b> kWp ist die Größe einer Solaranlage. „2 kWh je kWp“ heißt: Eine Anlage mit 10 kWp liefert an dem Tag etwa 20 kWh.</p>
+<button type="button" class="btn" onclick="fenster('erk-m',false)">Schließen</button></div></div>
 <div id="opt-m" class="fenster" role="dialog" aria-modal="true" aria-label="Optionen"><div class="box">
 <h3 style="margin:0 0 14px">Optionen</h3>
 <label class="opt"><input type="checkbox" id="wach-box" onchange="wachUmschalten(this.checked)"><span><b>Bildschirm anlassen</b><small id="wach-txt" aria-live="polite">Handy wird nicht schwarz, solange die Seite offen ist.</small></span></label>
@@ -953,6 +978,8 @@ async function lade() {
   if (window._fcSel === undefined) window._fcSel = 0;
   if (window._fcStep === undefined) window._fcStep = 1;
   renderFc7d();
+  zeigeAusblick(d);
+  ladeZusatz();
   window._lastData = d;
   if (d.chart_24h && d.chart_24h.labels && (!window._bMode || window._bMode === "aktuell")) drawBodenAktuell(d);
   if (d.chart_24h && d.chart_24h.labels && (!window._rMode || window._rMode === "aktuell")) drawRegenAktuell(d);
@@ -987,18 +1014,144 @@ function styleTabs(id, btn) { document.querySelectorAll("#" + id + " button").fo
 function shiftFc(dir) { $('fc-cards').scrollBy({left: dir * 150, behavior: 'smooth'}); }
 function selectFcDay(idx) { window._fcSel = idx; renderFc7d(); }
 function setFcStep(st) { window._fcStep = st; $('btn-step-1h').classList.toggle('on', st === 1); $('btn-step-3h').classList.toggle('on', st === 3); renderFc7d(); }
+/* Sonne und Mond: auf dem Gerät berechnet (Sünzhausen), Näherung nach Meeus */
+const ORT = [48.388, 11.6593], RAD = Math.PI / 180;
+const tageJ2000 = ms => ms / 86400000 - 10957.5;
+function sonnenLaenge(t) { const g = (357.529 + 0.98560028 * t) * RAD; return 280.459 + 0.98564736 * t + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g); }
+function sonnenzeiten(iso) {
+  const mittag = Date.parse(iso + "T12:00:00Z") - ORT[1] * 240000;
+  const rechne = (ms, vz) => {
+    const t = tageJ2000(ms), l = sonnenLaenge(t) * RAD, e = (23.439 - 4e-7 * t) * RAD, dek = Math.asin(Math.sin(e) * Math.sin(l));
+    let zgl = 280.459 + 0.98564736 * t - Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)) / RAD; zgl = ((zgl % 360) + 540) % 360 - 180;
+    const h = Math.acos((Math.sin(-0.833 * RAD) - Math.sin(ORT[0] * RAD) * Math.sin(dek)) / (Math.cos(ORT[0] * RAD) * Math.cos(dek))) / RAD;
+    return mittag - zgl * 240000 + vz * h * 240000;
+  };
+  return [-1, 1].map(vz => rechne(rechne(mittag, vz), vz));
+}
+const uhr = ms => new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+function mond(iso) {
+  const t = tageJ2000(Date.parse(iso + "T20:00:00Z")), s = x => Math.sin(x * RAD);
+  const M = 134.963 + 13.064993 * t, D = 297.85 + 12.190749 * t, F = 93.272 + 13.22935 * t, S = 357.529 + 0.98560028 * t;
+  const l = 218.316 + 13.176396 * t + 6.289 * s(M) + 1.274 * s(2 * D - M) + 0.658 * s(2 * D) + 0.214 * s(2 * M) - 0.186 * s(S) - 0.114 * s(2 * F);
+  const w = (((l - sonnenLaenge(t)) % 360) + 360) % 360, hell = Math.round((1 - Math.cos(w * RAD)) * 50);
+  const name = w < 7 || w > 353 ? "Neumond" : w < 83 ? "zunehmende Sichel" : w <= 97 ? "erstes Viertel" : w < 173 ? "zunehmender Mond" : w <= 187 ? "Vollmond" : w < 263 ? "abnehmender Mond" : w <= 277 ? "letztes Viertel" : "abnehmende Sichel";
+  const rx = Math.abs(Math.cos(w * RAD)) * 10, zu = w < 180, voll = w > 90 && w < 270;
+  return { hell, name, bild: `<svg viewBox="0 0 24 24" class="mond" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#26334a"/><path d="M12 2A10 10 0 0 ${zu ? 1 : 0} 12 22A${rx.toFixed(2)} 10 0 0 ${zu === voll ? 1 : 0} 12 2Z" fill="#f4e9c1"/></svg>` };
+}
+
+/* Zusatzwerte für Solar und Luft: direkt von Open-Meteo, höchstens einmal je Stunde. Ausfall stört die übrige Seite nicht. */
+let zusatz = {}, zusatzZeit = 0;
+async function ladeZusatz() {
+  if (Date.now() - zusatzZeit < 3600000) return;
+  zusatzZeit = Date.now();
+  const ort = "latitude=" + ORT[0] + "&longitude=" + ORT[1] + "&timezone=Europe%2FBerlin";
+  const hole = async u => { const c = new AbortController(), z = setTimeout(() => c.abort(), 10000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw 0; return (await r.json()).hourly; } finally { clearTimeout(z); } };
+  const [sol, luft] = await Promise.allSettled([
+    hole("https://" + "api." + "open-meteo" + ".com/v1/forecast?" + ort + "&hourly=global_tilted_irradiance,cloud_cover&tilt=30&azimuth=0&forecast_days=7"),
+    hole("https://" + "air-quality-api." + "open-meteo" + ".com/v1/air-quality?" + ort + "&hourly=european_aqi,pm2_5,ozone," + POLLEN.map(p => p[0]).join(",") + "&forecast_days=4")]);
+  if (sol.status === "fulfilled" && sol.value) zusatz.sol = sol.value;
+  if (luft.status === "fulfilled" && luft.value) zusatz.luft = luft.value;
+  if (!zusatz.sol || !zusatz.luft) zusatzZeit = Date.now() - 3000000;   /* in 10 Minuten noch einmal versuchen */
+  renderFc7d();
+}
+const POLLEN = [["alder_pollen", "Erle", 11, 101], ["birch_pollen", "Birke", 11, 51], ["grass_pollen", "Gräser", 6, 31], ["mugwort_pollen", "Beifuß", 3, 7], ["ragweed_pollen", "Ambrosia", 6, 11]];
+const AQI = [[20, "gut", C.g], [40, "ordentlich", C.g], [60, "mäßig", C.y], [80, "schlecht", C.o], [100, "sehr schlecht", C.r], [Infinity, "extrem schlecht", C.r]];
+const tagWerte = (h, feld, iso) => h && h.time && h[feld] ? h.time.map((t, i) => [t, h[feld][i]]).filter(([t, v]) => t.startsWith(iso) && v != null) : [];
+const komma = (x, n = 1) => Number(x).toLocaleString("de-DE", { minimumFractionDigits: n, maximumFractionDigits: n });
+/* Strahlung ist das Mittel der vorangegangenen Stunde, 13:00 steht also für 12 bis 13 Uhr. 80 % = übliche Verluste der Anlage. */
+function solar(iso) {
+  const h = tagWerte(zusatz.sol, "global_tilted_irradiance", iso); if (h.length < 20) return null;
+  const kwp = h.reduce((a, x) => a + x[1], 0) / 1000 * 0.8;
+  let best = 0, ab = 0;
+  h.forEach((_, i) => { const s = i + 2 < h.length ? h[i][1] + h[i + 1][1] + h[i + 2][1] : 0; if (s > best) { best = s; ab = +h[i][0].slice(11, 13) - 1; } });
+  const wo = tagWerte(zusatz.sol, "cloud_cover", iso).filter(([t]) => +t.slice(11, 13) >= 8 && +t.slice(11, 13) <= 17);
+  return { kwp, zeit: `${ab} bis ${ab + 3} Uhr`, wolken: wo.length ? Math.round(wo.reduce((a, x) => a + x[1], 0) / wo.length) : null };
+}
+function setzeKwp(v) { const z = parseFloat(String(v).replace(",", ".")); merke.setz("uw_kwp", z > 0 && z <= 1000 ? String(z) : ""); renderFc7d(); }
+const WOCHENTAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"], tagName = iso => WOCHENTAGE[new Date(iso + "T12:00:00Z").getUTCDay()];
+
+function tagDetails(sel, list) {
+  const iso = sel.datum_iso; if (!iso) return "";
+  const feld = (l, v, z = "", farbe = "") => `<div class="wert"><span>${l}</span><b${farbe ? ` style="color:${farbe}"` : ""}>${v}</b>${z ? `<small>${z}</small>` : ""}</div>`;
+  const gruppe = (t, inhalt, fuss = "") => `<div class="wgr"><h3>${t}</h3><div class="werte">${inhalt}</div>${fuss}</div>`;
+  const hf = (sel.hourly || []).map(x => x.humidity).filter(x => x != null), vor = list[list.indexOf(sel) - 1], dp = vor && vor.druck_hpa && sel.druck_hpa ? sel.druck_hpa - vor.druck_hpa : null;
+  const [auf, unter] = sonnenzeiten(iso), lang = Math.round((unter - auf) / 60000), m = mond(iso);
+  const wetter = gruppe("Luft und Boden",
+    (hf.length ? feld("Luftfeuchtigkeit", `${Math.round(hf.reduce((a, b) => a + b, 0) / hf.length)} %`, `${Math.round(Math.min(...hf))} bis ${Math.round(Math.max(...hf))} %`) : "") +
+    feld("Luftdruck", `${sel.druck_hpa != null ? komma(sel.druck_hpa, 0) : "--"} hPa`, dp == null ? "" : Math.abs(dp) < 2 ? "gleich wie am Vortag" : `${dp > 0 ? "steigt" : "fällt"} um ${komma(Math.abs(dp), 0)} hPa`) +
+    feld("Boden", `${sel.boden_prozent ?? "--"} %`, "mit Wasser gefüllt") + feld("Verdunstung", `${sel.verdunstung != null ? komma(sel.verdunstung) : "--"} mm`) + feld("UV-Index", sel.uv_max != null ? komma(sel.uv_max, 0) : "--", "höchster Wert"));
+  const himmel = gruppe("Sonne und Mond",
+    feld("Aufgang", uhr(auf)) + feld("Untergang", uhr(unter)) + feld("Tageslänge", `${Math.floor(lang / 60)}:${String(lang % 60).padStart(2, "0")} h`) +
+    feld("Sonnenschein", `${sel.sonne_std != null ? komma(sel.sonne_std) : "--"} h`) + feld("Mond", `${m.bild}${m.hell} %`, m.name));
+  const s = solar(iso), kwp = parseFloat(merke.lies("uw_kwp") || "");
+  const beste = zusatz.sol ? list.filter(f => f.datum_iso >= list[0].datum_iso).map(f => [f.datum_iso, solar(f.datum_iso)]).filter(x => x[1]).sort((a, b) => b[1].kwp - a[1].kwp)[0] : null;
+  const pv = gruppe("Solarstrom", s ? feld("Ertrag je kWp", `${komma(s.kwp)} kWh`) + (kwp > 0 ? feld("Ihre Anlage", `${komma(s.kwp * kwp, 0)} kWh`, `${komma(kwp, kwp % 1 ? 1 : 0)} kWp`, C.y) : "") + feld("Beste Zeit", s.kwp < 0.3 ? "kaum Sonne" : s.zeit) + (s.wolken != null ? feld("Bewölkung", `${s.wolken} %`, "von 8 bis 17 Uhr") : "") : `<p class="sm">Solarwerte sind gerade nicht verfügbar.</p>`,
+    `<p class="sm">${beste ? `Bester Solartag der Woche: <b>${tagName(beste[0])}</b> mit etwa ${komma(beste[1].kwp)} kWh je kWp. ` : ""}Grobe Schätzung für ein Süddach mit 30° Neigung, ohne Schnee und Schatten.</p><label class="kwp">Größe Ihrer Anlage <input inputmode="decimal" id="kwp" value="${kwp > 0 ? String(kwp).replace(".", ",") : ""}" placeholder="z. B. 9,8" onchange="setzeKwp(this.value)"> kWp</label>`);
+  const a = tagWerte(zusatz.luft, "european_aqi", iso).map(x => x[1]), mx = f => { const w = tagWerte(zusatz.luft, f, iso).map(x => x[1]); return w.length ? Math.max(...w) : null; }, mittel = f => { const w = tagWerte(zusatz.luft, f, iso).map(x => x[1]); return w.length ? w.reduce((p, q) => p + q, 0) / w.length : 0; };
+  let luft;
+  if (a.length) {
+    const max = Math.round(Math.max(...a)), [, wort, farbe] = AQI.find(x => max <= x[0]), po = POLLEN.map(([f, n, mi, st]) => [n, Math.round(mittel(f)), mi, st]).filter(x => x[1] >= 1), pm = mx("pm2_5"), oz = mx("ozone");
+    luft = feld("Luftqualität", wort, `Index ${max}, kleiner ist besser`, farbe) + (pm != null ? feld("Feinstaub PM2,5", `${komma(pm, 0)} µg/m³`, "höchster Wert") : "") + (oz != null ? feld("Ozon", `${komma(oz, 0)} µg/m³`, "höchster Wert") : "") +
+      feld("Pollen", po.length ? po.map(([n, v, mi, st]) => `${n} ${v >= st ? "stark" : v >= mi ? "mäßig" : "gering"}`).join(", ") : "keine");
+  } else luft = `<p class="sm">${zusatz.luft ? "Die Luftqualität wird nur für etwa 4 Tage vorhergesagt." : "Luftwerte sind gerade nicht verfügbar."}</p>`;
+  return wetter + himmel + pv + gruppe("Luftqualität und Pollen", luft);
+}
+
+/* Ausblick: Was in den nächsten Tagen erwähnenswert ist. Nur Information, ändert die Ampel nicht. */
+function auffaellig(f, vor, j) {
+  const p = [], h = f.hourly || [], gelb = j.sturm_hinweis_ki || 60, rot = j.sturm_alarm_ki || 85;
+  const zeit = (feld, min) => { const i = h.map((x, n) => [x[feld] || 0, n]).filter(x => x[0] >= min).map(x => x[1]); return i.length ? (i[0] === i[i.length - 1] ? ` gegen ${+h[i[0]].time.slice(0, 2)} Uhr` : `, am stärksten von ${+h[i[0]].time.slice(0, 2)} bis ${+h[i[i.length - 1]].time.slice(0, 2)} Uhr`) : ""; };
+  const spitze = feld => Math.max(0, ...h.map(x => x[feld] || 0));
+  if (f.boeen >= 50) p.push([f.boeen >= rot ? 3 : f.boeen >= gelb ? 2 : 1, `Böen bis ${Math.round(f.boeen)} km/h${zeit("gusts", spitze("gusts") * 0.9)}. ${f.boeen >= rot ? "Schwerer Sturm möglich, bitte im Haus bleiben." : "Lose Gegenstände sichern."}`]);
+  if (f.regen_ki >= 10 || spitze("precip") >= 5) p.push([f.regen_ki >= 30 || spitze("precip") >= 15 ? 3 : f.regen_ki >= 20 ? 2 : 1, `Rund ${Math.round(f.regen_ki)} mm Regen${zeit("precip", Math.max(1, spitze("precip") * 0.7))}.${f.boden_prozent >= 80 ? " Der Boden ist voll, Wasser läuft schneller ab." : ""}`]);
+  const glatt = h.filter(x => x.temp <= 0.5 && x.precip >= 0.1);
+  if (glatt.length) p.push([2, `Niederschlag um 0 Grad gegen ${+glatt[0].time.slice(0, 2)} Uhr, es kann glatt werden.`]);
+  else if (f.t_min <= -8) p.push([1, `Strenger Frost bis ${Math.round(f.t_min)} °C.`]);
+  if (f.t_max >= 30) p.push([f.t_max >= 35 ? 3 : 1, `Hitze bis ${Math.round(f.t_max)} °C.`]);
+  if (f.uv_max >= 6) p.push([1, `Hoher UV-Index ${Math.round(f.uv_max)}, mittags Schatten suchen.`]);
+  if (vor && vor.druck_hpa - f.druck_hpa >= 10) p.push([1, `Der Luftdruck fällt um ${Math.round(vor.druck_hpa - f.druck_hpa)} hPa, das Wetter stellt sich um.`]);
+  if (vor && Math.abs(f.t_max - vor.t_max) >= 8) p.push([1, `Deutlich ${f.t_max > vor.t_max ? "wärmer" : "kälter"}: höchstens ${Math.round(f.t_max)} °C.`]);
+  return p.sort((a, b) => b[0] - a[0]);
+}
+function zeigeAusblick(d) {
+  const list = window._fc7d || [], box = $('ki-ausblick'), heute = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }), j = d.ki_justage || {};
+  const kommt = list.map((f, i) => [f, auffaellig(f, list[i - 1], j)]).filter(([f]) => f.datum_iso > heute);
+  if (!kommt.length) { box.hidden = true; return; }
+  const morgenIso = new Date(Date.parse(heute + "T12:00:00Z") + 86400000).toISOString().slice(0, 10), [m, punkte] = kommt[0].length && kommt[0][0].datum_iso === morgenIso ? kommt[0] : [null, []];
+  const st = Math.max(0, ...punkte.map(p => p[0])), spaeter = kommt.slice(m ? 1 : 0).filter(([, p]) => p.length && p[0][0] >= 1).slice(0, 2);
+  const dwd = (d.dwd_warnungen_freising || []).map(w => w.headline).filter(Boolean);
+  box.hidden = false; box.style.setProperty("--c", [C.g, C.cy, C.y, C.o][st]);
+  box.innerHTML = `<div class="ab-kopf"><b>${m ? `Morgen, ${tagName(m.datum_iso)}` : "Ausblick"}</b><span class="tag" style="--c:${[C.g, C.cy, C.y, C.o][st]}">${["ruhig", "erwähnenswert", "aufpassen", "vorbereiten"][st]}</span></div>` +
+    (punkte.length ? `<ul>${punkte.slice(0, 4).map(p => `<li>${esc(p[1])}</li>`).join("")}</ul>` : `<p>${m ? `Nichts Besonderes in Sicht: ${Math.round(m.t_min)} bis ${Math.round(m.t_max)} °C, ${komma(m.regen_ki)} mm Regen, Böen bis ${Math.round(m.boeen)} km/h.` : ""}</p>`) +
+    spaeter.map(([f, p]) => `<p><b>${tagName(f.datum_iso)}:</b> ${esc(p[0][1])}</p>`).join("") +
+    (dwd.length ? `<p><b>Der DWD warnt zurzeit:</b> ${esc([...new Set(dwd)].join(", "))}</p>` : "") + `<small>Vorschau aus der 7-Tage-Vorhersage. Sie kann sich noch ändern und löst keinen Alarm aus.</small>`;
+}
+
+/* Erklärbild der 7-Tage-Vorhersage */
+const BEISPIEL = { tag: "Mi 12.05.", t_min: 6, t_max: 17, regen_ki: 2.4, wind_max: 18, boeen: 41, wind_dir: "W", sonne_std: 4.5, treffsicherheit_balken: 3, konfidenz: "Mittel" };
+const ERKLAERT = [[".d", "Tag", "Antippen zeigt darunter den Verlauf und alle Einzelwerte dieses Tages."], ["svg.wi", "Wetterbild", "Sonne, Wolken, Regen oder Schauer, ausgesucht nach Regenmenge und Sonnenstunden."],
+  [".t", "Temperatur", "Rot ist der höchste, blau der tiefste Wert des Tages."], [".tbar", "Temperatur im Wochenvergleich", "Sitzt der Balken weit rechts, gehört der Tag zu den wärmsten der Woche, weit links zu den kältesten."],
+  [".row.re", "Regen", "Gesamte Regenmenge des Tages. 1 mm ist 1 Liter auf jeden Quadratmeter."], [".row.wi2", "Wind", "Erst der stärkste Dauerwind, dann die stärkste Böe in km/h, dann die Richtung, aus der er kommt. 18/41 W heißt: 18 km/h Wind, Böen bis 41 km/h aus Westen."],
+  [".row.so", "Sonne", "So viele Stunden scheint die Sonne voraussichtlich."], [".conf", "Wie sicher ist die Vorhersage?", "Vier Balken sind sehr sicher, ein Balken heißt: Die Wettermodelle sind sich uneinig. Spätere Tage sind meist unsicherer."]];
+function zeigeErklaerung() {
+  $('erk-karte').innerHTML = fcKarte(BEISPIEL, -1, -2, 24);
+  $('erk-liste').innerHTML = ERKLAERT.map(([, t, x]) => `<li><div><b>${t}</b>${x}</div></li>`).join("");
+  fenster('erk-m', true);
+  const k = $('erk-karte').firstElementChild, oben = k.getBoundingClientRect().top;
+  ERKLAERT.forEach(([s], i) => { const r = k.querySelector(s).getBoundingClientRect(), n = document.createElement("i"); n.className = "nr"; n.textContent = i + 1; n.style.top = (r.top - oben + r.height / 2 - 12) + "px"; k.appendChild(n); });
+}
+function fcKarte(f, idx, lo, rg) {
+  const bC = f.treffsicherheit_balken || 3, cc = bC >= 3 ? C.g : C.y, [tg, dt] = String(f.tag).split(" ");
+  const bars = [1,2,3,4].map(n => `<i class="${n <= bC ? "on" : ""}" style="height:${4 + n * 3}px;--c:${cc}"></i>`).join(""), el = idx < 0 ? "div" : "button";
+  return `<${el} class="fc ${idx === window._fcSel ? "on" : ""}"${idx < 0 ? "" : ` onclick="selectFcDay(${idx})" title="Tag anzeigen"`}><div class="d">${idx === 0 ? "Heute" : esc(tg)}</div><div class="dt">${esc(dt || "")}</div>${wIcon(f)}<div class="t"><span class="mx">${f.t_max}°</span> <span class="mn">${f.t_min}°</span></div><div class="tbar"><i style="left:${((f.t_min - lo) / rg * 100).toFixed(0)}%;right:${(100 - (f.t_max - lo) / rg * 100).toFixed(0)}%"></i></div><div class="row re"><span>Regen</span><b>${f.regen_ki} mm</b></div><div class="row wi2"><span>Wind</span><b>${f.wind_max}/${f.boeen} ${esc(f.wind_dir || "")}</b></div><div class="row so"><span>Sonne</span><b>${f.sonne_std ?? "--"} h</b></div><div class="conf" title="KI-Treffsicherheit ${bC}/4 · ${esc(f.konfidenz)}">${bars}<span>${esc(f.konfidenz || "")}</span></div></${el}>`;
+}
 function renderFc7d() {
   const list = window._fc7d || []; if (!list.length) return;
   const lo = Math.min(...list.map(f => f.t_min)), hi = Math.max(...list.map(f => f.t_max)), rg = Math.max(1, hi - lo);
-  $('fc-cards').innerHTML = list.map((f, idx) => {
-    const bC = f.treffsicherheit_balken || 3, cc = bC >= 3 ? C.g : C.y, [tg, dt] = String(f.tag).split(" ");
-    const bars = [1,2,3,4].map(n => `<i class="${n <= bC ? "on" : ""}" style="height:${4 + n * 3}px;--c:${cc}"></i>`).join("");
-    return `<button class="fc ${idx === window._fcSel ? "on" : ""}" onclick="selectFcDay(${idx})" title="Stundenverlauf anzeigen"><div class="d">${idx === 0 ? "Heute" : esc(tg)}</div><div class="dt">${esc(dt || "")}</div>${wIcon(f)}<div class="t"><span class="mx">${f.t_max}°</span> <span class="mn">${f.t_min}°</span></div><div class="tbar"><i style="left:${((f.t_min - lo) / rg * 100).toFixed(0)}%;right:${(100 - (f.t_max - lo) / rg * 100).toFixed(0)}%"></i></div><div class="row"><span>Regen</span><b>${f.regen_ki} mm</b></div><div class="row"><span>Wind</span><b>${f.wind_max}/${f.boeen} ${esc(f.wind_dir || "")}</b></div><div class="row"><span>Sonne</span><b>${f.sonne_std ?? "--"} h</b></div><div class="conf" title="KI-Treffsicherheit ${bC}/4 · ${esc(f.konfidenz)}">${bars}<span>${esc(f.konfidenz || "")}</span></div></button>`;
-  }).join("");
+  $('fc-cards').innerHTML = list.map((f, idx) => fcKarte(f, idx, lo, rg)).join("");
   const sel = list[window._fcSel] || list[0], st = window._fcStep || 1;
   $('fc-day-title').innerText = `Verlauf ${sel.tag} · ${st === 1 ? "stündlich" : "alle 3 Std."}`;
-  $('fc-day-details').innerHTML = [["Luftdruck", sel.druck_hpa, "hPa"], ["Boden", sel.boden_prozent, "%"], ["Verdunstung", sel.verdunstung, "mm"], ["UV max.", sel.uv_max, ""], ["Sonne", sel.sonne_std, "h"]]
-    .map(([l, v, u]) => `<span class="chip">${l} <b>${v ?? "--"} ${u}</b></span>`).join("");
+  $('fc-day-details').innerHTML = tagDetails(sel, list);
   const hr = (sel.hourly || []).filter((_, i) => i % st === 0);
   if (cFcDay) cFcDay.destroy();
   if (hr.length && window.Chart) cFcDay = new Chart($('fcDayChart'), { type: "bar", data: { labels: hr.map(x => x.time), datasets: [
