@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "27.12.2026 18:10 Uhr",
-  "timestamp_iso": "2026-12-27T18:10:34.836963",
+  "aktualisiert": "27.12.2026 18:20 Uhr",
+  "timestamp_iso": "2026-12-27T18:20:41.568899",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -2844,7 +2844,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 77,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
         "ecmwf_ifs025": 0.0,
@@ -2916,9 +2916,9 @@
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 27.4,
-      "regen_3h_mm": 0.2,
+      "regen_3h_mm": 0.1,
       "regen_24h_mm": 6.5,
-      "regen_1h_mm": 0.2,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 82,
       "boeen_kmh": 25.6,
@@ -2937,7 +2937,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 77,
-      "radar_mm_h": 0.2,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
         "ecmwf_ifs025": 0.0,
@@ -4077,10 +4077,10 @@
   "live": {
     "rain": 0.0,
     "temp": 2.9,
-    "pressure": 1023.5,
-    "wind": 10.0,
-    "gusts": 25.6,
-    "press_drop": 0.6
+    "pressure": 1023.6,
+    "wind": 9.7,
+    "gusts": 17.6,
+    "press_drop": 0.5
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 11 Min."
+        "text": "Messung vor 21 Min."
       },
       {
         "check": "Temperatur",
@@ -4136,7 +4136,7 @@
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.2 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.1 mm/h)"
       }
     ]
   },
@@ -4182,10 +4182,10 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.1,
+    "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.1,
-    "Sektor Süd (Gremertshausen)": 0.2,
+    "Sektor Süd (Gremertshausen)": 0.0,
     "Sektor West (Viehhausen)": 0.1
   },
   "station_status": {
@@ -4215,25 +4215,25 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 52.0,
+      "cm": 53.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
       "diff_cm": 2.0
     },
     "Amper (Inkofen)": {
-      "cm": 94.0,
+      "cm": 95.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     },
     "Isar (Freising)": {
-      "cm": 53.0,
+      "cm": 52.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "fallend",
-      "diff_cm": -5.0
+      "diff_cm": -4.0
     }
   },
   "nachbar_warnungen": [
@@ -4653,38 +4653,38 @@
   "radar_vorschau": {
     "Sünzhausen": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.1,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.1,
-      "stand": "18:10"
+      "letzte_60min_mm": 0.0,
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.0,
+      "stand": "18:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "18:10"
+      "stand": "18:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.1,
-      "stand": "18:10"
+      "stand": "18:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.2,
+      "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.1,
-      "stand": "18:10"
+      "stand": "18:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.1,
-      "stand": "18:10"
+      "stand": "18:20"
     }
   },
   "sparten_lernen": {
