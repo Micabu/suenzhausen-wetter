@@ -1,9 +1,9 @@
 {
-  "aktualisiert": "27.12.2026 11:35 Uhr",
-  "timestamp_iso": "2026-12-27T11:35:24.567276",
+  "aktualisiert": "27.12.2026 11:45 Uhr",
+  "timestamp_iso": "2026-12-27T11:45:31.873511",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 1.6mm/h (3h: 2.3mm), Böen 33.5km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 1.9mm/h (3h: 2.3mm), Böen 33.5km/h.",
   "modell_check": "1/3 Modelle Regen (ICON:2.9mm, ECMWF:1.0mm, GFS:1.3mm)",
   "spezial_warnung": "",
   "agrar": {
@@ -2844,7 +2844,7 @@
       "uv": 0.4,
       "regen_jetzt_mm": 1.1,
       "boden_tief_pct": 77,
-      "radar_mm_h": 0.6,
+      "radar_mm_h": 1.2,
       "modelle_3h_mm": {
         "icon_d2": 2.9,
         "ecmwf_ifs025": 1.0,
@@ -2854,9 +2854,9 @@
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 31.1,
-      "regen_3h_mm": 1.4,
+      "regen_3h_mm": 1.9,
       "regen_24h_mm": 4.8,
-      "regen_1h_mm": 1.0,
+      "regen_1h_mm": 1.9,
       "regen_dauer_std": 3,
       "bodensaettigung_prozent": 82,
       "boeen_kmh": 28.4,
@@ -2875,7 +2875,7 @@
       "uv": 0.4,
       "regen_jetzt_mm": 0.6,
       "boden_tief_pct": 77,
-      "radar_mm_h": 1.0,
+      "radar_mm_h": 1.9,
       "modelle_3h_mm": {
         "icon_d2": 1.6,
         "ecmwf_ifs025": 1.0,
@@ -2887,7 +2887,7 @@
       "regen_risiko_prozent": 31.5,
       "regen_3h_mm": 2.2,
       "regen_24h_mm": 8.0,
-      "regen_1h_mm": 1.6,
+      "regen_1h_mm": 1.5,
       "regen_dauer_std": 3,
       "bodensaettigung_prozent": 81,
       "boeen_kmh": 33.5,
@@ -2906,7 +2906,7 @@
       "uv": 0.4,
       "regen_jetzt_mm": 1.0,
       "boden_tief_pct": 78,
-      "radar_mm_h": 1.6,
+      "radar_mm_h": 1.4,
       "modelle_3h_mm": {
         "icon_d2": 3.1,
         "ecmwf_ifs025": 1.0,
@@ -2937,7 +2937,7 @@
       "uv": 0.4,
       "regen_jetzt_mm": 1.1,
       "boden_tief_pct": 77,
-      "radar_mm_h": 0.6,
+      "radar_mm_h": 1.3,
       "modelle_3h_mm": {
         "icon_d2": 2.9,
         "ecmwf_ifs025": 1.0,
@@ -2949,7 +2949,7 @@
       "regen_risiko_prozent": 31.2,
       "regen_3h_mm": 1.7,
       "regen_24h_mm": 7.0,
-      "regen_1h_mm": 1.0,
+      "regen_1h_mm": 1.4,
       "regen_dauer_std": 3,
       "bodensaettigung_prozent": 82,
       "boeen_kmh": 31.0,
@@ -2968,7 +2968,7 @@
       "uv": 0.4,
       "regen_jetzt_mm": 0.7,
       "boden_tief_pct": 77,
-      "radar_mm_h": 0.6,
+      "radar_mm_h": 1.4,
       "modelle_3h_mm": {
         "icon_d2": 2.1,
         "ecmwf_ifs025": 1.0,
@@ -3105,6 +3105,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1798368329.4207237,
+        "zeit": "27.12.2026 11:45 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 1.9mm/h (3h: 2.3mm), Böen 33.5km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 83% (randvoll), Regen 1.9mm/h (3h: 2.3mm), Böen 33.5km/h. Der Boden ist zu 83% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 1.9 mm/h (3h-Prognose: 2.3 mm, Front 6h: 2.7 mm) und bleibt unkritisch. Spürbarer Wind (33.5 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 83,
+          "regen_1h": 1.9,
+          "regen_3h": 2.3,
+          "boeen": 33.5,
+          "temp": 5.1,
+          "front_6h": 2.7
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1798367724.4758494,
         "zeit": "27.12.2026 11:35 Uhr",
         "ampel": "GRUEN",
@@ -3119,9 +3137,7 @@
           "temp": 5.1,
           "front_6h": 2.7
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798366512.4885066,
         "zeit": "27.12.2026 11:15 Uhr",
@@ -4049,33 +4065,17 @@
           "temp": 7.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1798243402.3773177,
-        "zeit": "26.12.2026 01:03 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.2mm/h (3h: 0.2mm), Böen 26.3km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 90% (randvoll), Regen 0.2mm/h (3h: 0.2mm), Böen 26.3km/h. Der Boden ist zu 90% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.2 mm/h (3h-Prognose: 0.2 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (26.3 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 90,
-          "regen_1h": 0.2,
-          "regen_3h": 0.2,
-          "boeen": 26.3,
-          "temp": 7.3,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.6,
-    "temp": 4.9,
-    "pressure": 1023.3,
-    "wind": 17.0,
+    "rain": 1.2,
+    "temp": 4.8,
+    "pressure": 1023.4,
+    "wind": 18.8,
     "gusts": 31.3,
-    "press_drop": -0.9
+    "press_drop": -1.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4084,20 +4084,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-27T10:00:00+00:00",
+    "zeit": "2026-12-27T10:30:00+00:00",
     "temp": 5.0,
     "taupunkt": 3.8,
     "feuchte": 92.0,
-    "druck": 1023.0,
-    "wind": 14.4,
+    "druck": 1023.1,
+    "wind": 18.4,
     "richtung": "W",
-    "boeen": 19.8,
+    "boeen": 23.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 44.2,
-    "wetter": "dry"
+    "sicht_km": 15.1,
+    "wetter": "rain"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 35 Min."
+        "text": "Messung vor 16 Min."
       },
       {
         "check": "Temperatur",
@@ -4126,12 +4126,12 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1023.1 hPa, gemessen 1023.0 hPa"
+        "text": "Modell 1023.1 hPa, gemessen 1023.1 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (1.6 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (1.9 mm/h)"
       }
     ]
   },
@@ -4177,11 +4177,11 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.6,
-    "Sektor Nord (Paunzhausen)": 1.0,
-    "Sektor Ost (Weihenstephan)": 1.6,
-    "Sektor Süd (Gremertshausen)": 0.6,
-    "Sektor West (Viehhausen)": 0.6
+    "Sünzhausen": 1.2,
+    "Sektor Nord (Paunzhausen)": 1.9,
+    "Sektor Ost (Weihenstephan)": 1.4,
+    "Sektor Süd (Gremertshausen)": 1.3,
+    "Sektor West (Viehhausen)": 1.4
   },
   "station_status": {
     "radar": true,
@@ -4641,39 +4641,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.5,
+      "jetzt_mm_h": 1.2,
       "letzte_60min_mm": 0.6,
       "naechste_60min_mm": 1.6,
-      "naechste_120min_mm": 2.5,
-      "stand": "11:35"
+      "naechste_120min_mm": 2.6,
+      "stand": "11:45"
     },
     "Sektor Nord (Paunzhausen)": {
-      "jetzt_mm_h": 1.0,
-      "letzte_60min_mm": 0.5,
-      "naechste_60min_mm": 2.3,
-      "naechste_120min_mm": 3.1,
-      "stand": "11:35"
+      "jetzt_mm_h": 1.9,
+      "letzte_60min_mm": 0.7,
+      "naechste_60min_mm": 1.9,
+      "naechste_120min_mm": 2.9,
+      "stand": "11:45"
     },
     "Sektor Ost (Weihenstephan)": {
-      "jetzt_mm_h": 1.6,
-      "letzte_60min_mm": 0.9,
-      "naechste_60min_mm": 1.8,
-      "naechste_120min_mm": 3.1,
-      "stand": "11:35"
+      "jetzt_mm_h": 1.4,
+      "letzte_60min_mm": 1.0,
+      "naechste_60min_mm": 2.0,
+      "naechste_120min_mm": 2.9,
+      "stand": "11:45"
     },
     "Sektor Süd (Gremertshausen)": {
-      "jetzt_mm_h": 0.6,
+      "jetzt_mm_h": 1.3,
       "letzte_60min_mm": 0.6,
-      "naechste_60min_mm": 1.6,
-      "naechste_120min_mm": 2.5,
-      "stand": "11:35"
+      "naechste_60min_mm": 1.5,
+      "naechste_120min_mm": 2.6,
+      "stand": "11:45"
     },
     "Sektor West (Viehhausen)": {
-      "jetzt_mm_h": 0.6,
-      "letzte_60min_mm": 0.4,
-      "naechste_60min_mm": 1.8,
-      "naechste_120min_mm": 2.8,
-      "stand": "11:35"
+      "jetzt_mm_h": 1.4,
+      "letzte_60min_mm": 0.5,
+      "naechste_60min_mm": 1.7,
+      "naechste_120min_mm": 2.9,
+      "stand": "11:45"
     }
   },
   "sparten_lernen": {
