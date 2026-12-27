@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "27.12.2026 20:12 Uhr",
-  "timestamp_iso": "2026-12-27T20:12:12.604871",
+  "aktualisiert": "27.12.2026 20:22 Uhr",
+  "timestamp_iso": "2026-12-27T20:22:19.582991",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -4076,11 +4076,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.8,
-    "pressure": 1023.5,
-    "wind": 10.1,
-    "gusts": 19.1,
-    "press_drop": -0.5
+    "temp": 2.7,
+    "pressure": 1023.4,
+    "wind": 9.4,
+    "gusts": 16.2,
+    "press_drop": -0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 22 Min."
       },
       {
         "check": "Temperatur",
@@ -4215,21 +4215,21 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 55.0,
+      "cm": 54.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "steigend",
-      "diff_cm": 3.0
-    },
-    "Amper (Inkofen)": {
-      "cm": 96.0,
-      "min_cm": 50,
-      "max_cm": 220,
       "trend": "stabil",
       "diff_cm": 2.0
     },
+    "Amper (Inkofen)": {
+      "cm": 99.0,
+      "min_cm": 50,
+      "max_cm": 220,
+      "trend": "steigend",
+      "diff_cm": 5.0
+    },
     "Isar (Freising)": {
-      "cm": 50.0,
+      "cm": 48.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "fallend",
@@ -4656,35 +4656,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "20:10"
+      "stand": "20:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "20:10"
+      "stand": "20:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "20:10"
+      "stand": "20:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "20:10"
+      "stand": "20:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "20:10"
+      "stand": "20:20"
     }
   },
   "sparten_lernen": {
