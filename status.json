@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "27.12.2026 15:43 Uhr",
-  "timestamp_iso": "2026-12-27T15:43:09.504023",
+  "aktualisiert": "27.12.2026 15:44 Uhr",
+  "timestamp_iso": "2026-12-27T15:44:50.552284",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 85% (randvoll), Regen 1.2mm/h (3h: 1.2mm), Böen 28.8km/h.",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 13 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
