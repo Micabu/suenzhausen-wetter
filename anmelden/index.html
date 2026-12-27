@@ -53,6 +53,17 @@ ol{margin:14px 0 0;padding-left:1.35em}li{margin-top:9px}li::marker{color:var(--
 .ok{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}.ok input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--cy)}
 .acht{border-left:4px solid var(--y);padding-left:14px;margin-top:16px}
 details{margin-top:14px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--cy)}
+h3{font:700 18px/1.3 var(--head);margin:24px 0 0}
+ul{margin:4px 0 0;padding-left:1.2em}
+.bilder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;list-style:none;counter-reset:b}
+.bilder li{margin:0;counter-increment:b}.bilder li>span::before{content:counter(b) ". ";color:var(--cy);font-weight:700}
+@media(max-width:620px){.bilder{grid-template-columns:minmax(0,1fr)}}
+.mini{height:148px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line2);border-radius:14px;background:#0a111d;color:#c9d8ec;font-size:14px;line-height:1.3}
+.mini p{margin:22px 12px;text-align:center;color:var(--mute)}.mini i{font-style:normal}
+.leiste{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#14304a}.leiste span{flex:1;font-weight:600}.leiste i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:20px}
+.menue{display:grid;width:72%;margin:6px 8px 0 auto;border-radius:8px;background:#1b2a40}.menue>*{padding:8px 10px;border-radius:8px}
+.schalter{display:flex;align-items:center;gap:10px;margin:12px 8px;padding:10px;border-radius:10px}.schalter span{flex:1}.schalter i{width:40px;height:22px;flex:none;border-radius:11px;background:radial-gradient(circle at 29px 50%,#fff 8px,#10b981 8.5px)}
+.mini .hier{outline:3px solid var(--y);outline-offset:-1px}
 code{font:15px var(--mono);overflow-wrap:anywhere}
 footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </style>
@@ -97,17 +108,33 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </section>
 
 <section data-art="a">
- <h2>2. Alarm-Kanal in ntfy einrichten</h2>
+ <h2>2. ntfy einrichten</h2>
  <p>Ihr Handy bekommt einen eigenen, geheimen Kanal. Sie müssen nichts eintippen und kein Konto anlegen.</p>
+ <h3>Kanal öffnen</h3>
+ <ol>
+  <li>ntfy einmal öffnen und bei der Frage nach <b>Benachrichtigungen</b> auf „Zulassen“ tippen. Danach hierher zurückkommen.</li>
+  <li>Auf diesen Knopf tippen. ntfy öffnet eine noch leere Seite „Unwetter-Wächter“, das ist richtig so.</li>
+ </ol>
  <a class="btn haupt" id="kanal" href="#">Meinen Kanal in ntfy öffnen</a>
  <p class="info">Es passiert nichts? Dann ist ntfy noch nicht installiert (Schritt 1).</p>
- <p><b>Danach in ntfy unter „Einstellungen“:</b></p>
- <ol>
-  <li><b>„Bei höchster Priorität dauerhaft alarmieren“</b> einschalten. Der Ton läuft dann, bis Sie ihn bestätigen.</li>
-  <li><b>„Kanal-Einstellungen“</b> öffnen, die höchste Priorität wählen und <b>„Nicht stören“ übergehen</b> erlauben.</li>
-  <li>Zeigt ntfy einen Hinweis zur Batterieoptimierung, auf <b>„Jetzt beheben“</b> tippen.</li>
+ <h3>Dauerton einschalten</h3>
+ <p>Ohne diesen Schalter gibt es nur einen kurzen Ton, und bei stummem Handy meist gar keinen.</p>
+ <ol class="bilder">
+  <li><div class="mini" aria-hidden="true"><div class="leiste"><i class="hier">←</i><span>Unwetter-Wächter</span><i>⋮</i></div><p>Noch keine Benachrichtigungen</p></div><span>In ntfy oben links auf den <b>Pfeil ←</b> tippen.</span></li>
+  <li><div class="mini" aria-hidden="true"><div class="leiste"><span>Abonnierte Themen</span><i class="hier">⋮</i></div><div class="menue"><b class="hier">Einstellungen</b><span>Dokumentation lesen</span></div></div><span>Oben rechts auf die <b>drei Punkte ⋮</b> und dann auf <b>„Einstellungen“</b> tippen.</span></li>
+  <li><div class="mini" aria-hidden="true"><div class="leiste"><i>←</i><span>Einstellungen</span></div><div class="schalter hier"><span>Bei höchster Priorität dauerhaft alarmieren</span><i></i></div></div><span><b>„Bei höchster Priorität dauerhaft alarmieren“</b> einschalten.</span></li>
  </ol>
- <p class="acht">Ob der Alarm auch bei stummem Handy klingelt, hängt bei Android vom Hersteller ab. Der Probealarm zeigt es.</p>
+ <h3>Wecker laut stellen</h3>
+ <p>Der Alarm klingelt jetzt wie ein Wecker. Drücken Sie eine Lautstärketaste, öffnen Sie die Lautstärke-Regler und stellen Sie den <b>Wecker</b> (oder „Alarm“) weit nach oben. Steht er auf null, bleibt der Alarm stumm.</p>
+ <p class="acht">Zeigt ntfy einen Hinweis zur <b>Batterieoptimierung</b>, tippen Sie auf „Jetzt beheben“ und erlauben Sie es. Sonst kann der Alarm verspätet kommen.</p>
+ <details><summary>Der Probealarm klingelt nicht richtig?</summary>
+  <ul>
+   <li><b>Nur ein kurzer Ton:</b> Der Schalter für den Dauerton ist noch aus.</li>
+   <li><b>Nachricht da, aber kein Ton:</b> Den Wecker lauter stellen. Bei „Nicht stören“ in den Android-Einstellungen prüfen, ob Wecker erlaubt sind.</li>
+   <li><b>Gar nichts kommt an:</b> Android-Einstellungen › Apps › ntfy › Benachrichtigungen einschalten.</li>
+   <li><b>Es kommt verspätet:</b> In ntfy „Unwetter-Wächter“ öffnen, oben die drei Punkte antippen und „Sofortnachrichten aktivieren“ wählen.</li>
+   <li><b>Ton ausschalten:</b> Die Nachricht von ntfy zur Seite wischen.</li>
+  </ul></details>
 </section>
 
 <section>
