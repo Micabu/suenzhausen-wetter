@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.zippopotam.us https://abacus.jasoncameron.dev; frame-src https://www.rainviewer.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -410,7 +411,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 <section class="panel">
  <div class="ph"><div><div class="kicker">Live-Regenradar</div><h2 id="radar-ort-h">Regenradar <span id="radar-ort">Sünzhausen</span></h2></div><button class="btn-g" onclick="setRadar(48.4235,11.6885,'Sünzhausen')">Zurück zu Sünzhausen</button></div>
  <div class="search"><input id="radar-in" placeholder="Ort oder PLZ, z. B. Freising" onkeydown="if(event.key==='Enter')sucheRadar()"><button class="btn-p" onclick="sucheRadar()">Suchen</button></div>
- <iframe id="radar-frame" loading="lazy" title="Live-Regenradar"></iframe>
+ <iframe id="radar-frame" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" loading="lazy" title="Live-Regenradar"></iframe>
 </section>
 
 <section>
@@ -696,11 +697,15 @@ if (WACH_GEHT) {
 
 /* Daten bereinigen: -0.0 und englische Wochentage */
 const TAGE = {Mon:"Mo",Tue:"Di",Wed:"Mi",Thu:"Do",Fri:"Fr",Sat:"Sa",Sun:"So"};
+/* Schutz vor eingeschleustem Code: HTML-Zeichen in allen geladenen Daten (Werte und Namen) durch harmlose ersetzen */
+const HARMLOS = {"<": "‹", ">": "›", '"': "”", "'": "’", "`": "’"};
+const harmlos = t => t.replace(/[<>"'`]/g, c => HARMLOS[c]);
+const ladeJson = async (...a) => saeubern(await (await fetch(...a)).json());
 function saeubern(o) {
   if (typeof o === "number") return Object.is(Math.round(o * 10) / 10, -0) ? 0 : o;
-  if (typeof o === "string") return o.replace(/-0\.0(?![0-9])/g, "0.0").replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, (m, t) => TAGE[t] + " ");
+  if (typeof o === "string") return harmlos(o).replace(/-0\.0(?![0-9])/g, "0.0").replace(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) /, (m, t) => TAGE[t] + " ");
   if (Array.isArray(o)) return o.map(saeubern);
-  if (o && typeof o === "object") { for (const k in o) o[k] = saeubern(o[k]); }
+  if (o && typeof o === "object") return Object.fromEntries(Object.entries(o).map(([k, v]) => [harmlos(k), saeubern(v)]));
   return o;
 }
 function modellText(t) {
@@ -851,7 +856,7 @@ window.openLiveMap = function () {
 
 let cBoden, cRegen, cFcDay = null;
 async function lade() {
-  const d = saeubern(await (await fetch('status.json?t=' + Date.now())).json());
+  const d = await ladeJson('status.json?t=' + Date.now());
   // v2.9.2 (Testplan M4): ohne gültigen Zeitstempel nie als frisch anzeigen (vorher leere Datei = "Stufe Grün")
   { const t = d.timestamp_iso ? new Date(d.timestamp_iso).getTime() : NaN; window._ts = isFinite(t) && t > 0 ? t : -1; }
   window._amp = d.ampel;
@@ -1043,7 +1048,7 @@ async function ladeZusatz() {
   if (Date.now() - zusatzZeit < 3600000) return;
   zusatzZeit = Date.now();
   const ort = "latitude=" + ORT[0] + "&longitude=" + ORT[1] + "&timezone=Europe%2FBerlin";
-  const hole = async u => { const c = new AbortController(), z = setTimeout(() => c.abort(), 10000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw 0; return (await r.json()).hourly; } finally { clearTimeout(z); } };
+  const hole = async u => { const c = new AbortController(), z = setTimeout(() => c.abort(), 10000); try { const r = await fetch(u, { signal: c.signal }); if (!r.ok) throw 0; return saeubern(await r.json()).hourly; } finally { clearTimeout(z); } };
   const [sol, luft] = await Promise.allSettled([
     hole("https://" + "api." + "open-meteo" + ".com/v1/forecast?" + ort + "&hourly=global_tilted_irradiance,cloud_cover&tilt=30&azimuth=0&forecast_days=7"),
     hole("https://" + "air-quality-api." + "open-meteo" + ".com/v1/air-quality?" + ort + "&hourly=european_aqi,pm2_5,ozone," + POLLEN.map(p => p[0]).join(",") + "&forecast_days=4")]);
@@ -1172,11 +1177,11 @@ async function setBodenMode(m, btn) {
     let lbls, vals;
     if (m === "jahr") {
       const von = new Date(); von.setFullYear(von.getFullYear() - 1);
-      const j = await (await fetch(OM_HIST + "&daily=soil_moisture_0_to_7cm_mean&start_date=" + isoTag(von) + "&end_date=" + isoTag(new Date()))).json(), dd = j.daily || {};
+      const j = await ladeJson(OM_HIST + "&daily=soil_moisture_0_to_7cm_mean&start_date=" + isoTag(von) + "&end_date=" + isoTag(new Date())), dd = j.daily || {};
       lbls = (dd.time || []).map(t => t.slice(8, 10) + "." + t.slice(5, 7) + "." + t.slice(2, 4)); vals = (dd.soil_moisture_0_to_7cm_mean || []).map(bodenPct);
     } else {
       const past = m === "tag" ? 1 : (m === "woche" ? 7 : 30);
-      const j = await (await fetch(OM_BASE + "&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1")).json(), h = j.hourly || {};
+      const j = await ladeJson(OM_BASE + "&hourly=soil_moisture_0_to_7cm&past_days=" + past + "&forecast_days=1"), h = j.hourly || {};
       vals = (h.soil_moisture_0_to_7cm || []).map(bodenPct);
       lbls = (h.time || []).map(t => m === "tag" ? t.slice(11, 16) : t.slice(8, 10) + "." + t.slice(5, 7) + ". " + t.slice(11, 13) + " Uhr");
     }
@@ -1191,13 +1196,13 @@ async function setRegenMode(m, btn) {
     let lbls = [], vals = [], label = "Niederschlag pro Tag (mm)";
     if (m === "jahr") {
       const heute = new Date(), von = new Date(heute.getFullYear(), heute.getMonth() - 11, 1);
-      const j = await (await fetch(OM_HIST + "&daily=precipitation_sum&start_date=" + isoTag(von) + "&end_date=" + isoTag(heute))).json(), dd = j.daily || {}, byM = {};
+      const j = await ladeJson(OM_HIST + "&daily=precipitation_sum&start_date=" + isoTag(von) + "&end_date=" + isoTag(heute)), dd = j.daily || {}, byM = {};
       (dd.time || []).forEach((t, i) => { const k = t.slice(0, 7); byM[k] = (byM[k] || 0) + (dd.precipitation_sum[i] || 0); });
       const MON = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
       lbls = Object.keys(byM).map(k => MON[+k.slice(5, 7) - 1] + " " + k.slice(2, 4)); vals = Object.values(byM).map(v => Math.round(v * 10) / 10); label = "Niederschlag pro Monat (mm)";
     } else {
       const past = m === "tag" ? 0 : (m === "woche" ? 6 : 29);
-      const j = await (await fetch(OM_BASE + "&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1")).json();
+      const j = await ladeJson(OM_BASE + "&daily=precipitation_sum&hourly=precipitation&past_days=" + past + "&forecast_days=1");
       if (m === "tag") { lbls = (j.hourly.time || []).map(t => t.slice(11, 16)); vals = j.hourly.precipitation || []; label = "Niederschlag pro Stunde (mm)"; }
       else { lbls = (j.daily.time || []).map(t => t.slice(8, 10) + "." + t.slice(5, 7) + "."); vals = j.daily.precipitation_sum || []; }
     }
@@ -1229,9 +1234,9 @@ async function sucheRadar() {
     let treffer = null;
     if (/^\d{5}$/.test(q)) {
       const r = await fetch("https://" + "api.zippopotam" + ".us/de/" + q);
-      if (r.ok) { const pl = ((await r.json()).places || [])[0]; if (pl) treffer = { lat: +pl.latitude, lon: +pl.longitude, name: q + " " + pl["place name"] }; }
+      if (r.ok) { const pl = (saeubern(await r.json()).places || [])[0]; if (pl) treffer = { lat: +pl.latitude, lon: +pl.longitude, name: q + " " + pl["place name"] }; }
     } else {
-      const d = await (await fetch("https://" + "geocoding-api.open-meteo" + ".com/v1/search?name=" + encodeURIComponent(q) + "&count=10&language=de&countryCode=DE")).json();
+      const d = await ladeJson("https://" + "geocoding-api.open-meteo" + ".com/v1/search?name=" + encodeURIComponent(q) + "&count=10&language=de&countryCode=DE");
       const res = (d.results || []).sort((a, b) => dist(a.latitude, a.longitude) - dist(b.latitude, b.longitude))[0];
       if (res) treffer = { lat: res.latitude, lon: res.longitude, name: res.name + (res.admin3 || res.admin2 ? " (" + (res.admin3 || res.admin2).replace(/^Landkreis /, "Lkr. ") + ")" : "") };
     }
@@ -1261,7 +1266,7 @@ const laDatum = (iso, jahr) => { const [y, m, d] = iso.split("-"); return `${d}.
 const laZahl = v => (typeof v === "number" ? v.toLocaleString("de-DE", {maximumFractionDigits: 1}) : "–");
 
 async function laDaten() {
-  if (!laStart) { try { laStart = await (await fetch("lern_archiv_start.json?t=" + Date.now())).json(); } catch (e) { laStart = []; } }
+  if (!laStart) { try { laStart = await ladeJson("lern_archiv_start.json?t=" + Date.now()); } catch (e) { laStart = []; } }
   const m = {};
   [...(laStart || []), ...((window._lastData || {}).lern_archiv || [])].forEach(e => { if (e && e.d) m[e.d] = e; });
   return Object.keys(m).sort().map(k => m[k]);
