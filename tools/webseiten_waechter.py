@@ -1,13 +1,15 @@
-"""E10 (Testplan): Webseiten-Wächter. Läuft alle 15 Min. bei GitHub (Actions), nie auf dem Pi.
+"""E10 (Testplan): Webseiten-Wächter bei GitHub (Actions), nie auf dem Pi. Geplant alle 15 Min., GitHub startet ihn aber nur
+alle 3 bis 8 h. Darum meldet er bis 24 h nach dem Ausfall (vorher nur bis 105 Min., das traf fast nie). Zweites Netz: die
+schnelle Prüfung macht ab v3.0.0 der Pi selbst (helpers.pruefe_webseite).
 Prüft die öffentliche Webseite und ihre status.json. Schlägt fehl (-> GitHub schickt Michael eine Mail),
-wenn die Seite nicht lädt oder die Daten 45 bis 105 Min. alt sind. Danach still, damit keine Mail-Flut entsteht
+wenn die Seite nicht lädt oder die Daten 45 Min. bis 24 h alt sind. Danach still, damit keine Mail-Flut entsteht
 (Pi-Ausfälle meldet zusätzlich healthchecks.io)."""
 import json, sys, urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 BASIS = "https://micabu.github.io/suenzhausen-wetter/"
-WARN_AB, STILL_AB = 45, 105  # Minuten
+WARN_AB, STILL_AB = 45, 24 * 60  # Minuten
 
 
 def lade(url):
