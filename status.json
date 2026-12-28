@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 12:49 Uhr",
-  "timestamp_iso": "2026-12-28T12:49:52.758118",
+  "aktualisiert": "28.12.2026 12:59 Uhr",
+  "timestamp_iso": "2026-12-28T12:59:57.391297",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -2814,7 +2814,7 @@
     "waldbrand_prozent": 20
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 2.3,
+    "regen_3h_mm": 2.4,
     "regen_24h_mm": 2.5,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 82,
@@ -2823,9 +2823,9 @@
   "trichter_vergleich": {
     "Sünzhausen": {
       "regen_risiko_prozent": 19.2,
-      "regen_3h_mm": 2.3,
+      "regen_3h_mm": 1.7,
       "regen_24h_mm": 2.0,
-      "regen_1h_mm": 2.3,
+      "regen_1h_mm": 1.7,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 79,
       "boeen_kmh": 50.0,
@@ -2844,7 +2844,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 76,
-      "radar_mm_h": 2.3,
+      "radar_mm_h": 1.7,
       "modelle_3h_mm": {
         "icon_d2": 0.2,
         "ecmwf_ifs025": 0.9,
@@ -2854,9 +2854,9 @@
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 21.0,
-      "regen_3h_mm": 0.5,
+      "regen_3h_mm": 0.8,
       "regen_24h_mm": 2.5,
-      "regen_1h_mm": 0.5,
+      "regen_1h_mm": 0.8,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 81,
       "boeen_kmh": 47.5,
@@ -2875,7 +2875,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 78,
-      "radar_mm_h": 0.5,
+      "radar_mm_h": 0.8,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.9,
@@ -2885,9 +2885,9 @@
     },
     "Sektor Ost (Weihenstephan)": {
       "regen_risiko_prozent": 22.2,
-      "regen_3h_mm": 1.7,
+      "regen_3h_mm": 1.6,
       "regen_24h_mm": 1.9,
-      "regen_1h_mm": 1.7,
+      "regen_1h_mm": 1.6,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 82,
       "boeen_kmh": 49.3,
@@ -2906,7 +2906,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 78,
-      "radar_mm_h": 1.7,
+      "radar_mm_h": 1.6,
       "modelle_3h_mm": {
         "icon_d2": 0.3,
         "ecmwf_ifs025": 0.9,
@@ -2916,9 +2916,9 @@
     },
     "Sektor Süd (Gremertshausen)": {
       "regen_risiko_prozent": 19.2,
-      "regen_3h_mm": 2.3,
+      "regen_3h_mm": 2.4,
       "regen_24h_mm": 2.0,
-      "regen_1h_mm": 2.3,
+      "regen_1h_mm": 2.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 79,
       "boeen_kmh": 50.0,
@@ -2937,7 +2937,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 76,
-      "radar_mm_h": 2.3,
+      "radar_mm_h": 2.4,
       "modelle_3h_mm": {
         "icon_d2": 0.2,
         "ecmwf_ifs025": 0.9,
@@ -2947,9 +2947,9 @@
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 19.6,
-      "regen_3h_mm": 1.2,
+      "regen_3h_mm": 1.7,
       "regen_24h_mm": 2.1,
-      "regen_1h_mm": 1.2,
+      "regen_1h_mm": 1.7,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 79,
       "boeen_kmh": 47.9,
@@ -2968,7 +2968,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 76,
-      "radar_mm_h": 1.2,
+      "radar_mm_h": 1.7,
       "modelle_3h_mm": {
         "icon_d2": 0.2,
         "ecmwf_ifs025": 0.9,
@@ -4075,7 +4075,7 @@
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 2.3,
+    "rain": 1.7,
     "temp": 6.9,
     "pressure": 1017.4,
     "wind": 27.8,
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 20 Min."
+        "text": "Messung vor 30 Min."
       },
       {
         "check": "Temperatur",
@@ -4136,7 +4136,7 @@
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (2.3 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (2.4 mm/h)"
       }
     ]
   },
@@ -4182,11 +4182,11 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 2.3,
-    "Sektor Nord (Paunzhausen)": 0.5,
-    "Sektor Ost (Weihenstephan)": 1.7,
-    "Sektor Süd (Gremertshausen)": 2.3,
-    "Sektor West (Viehhausen)": 1.2
+    "Sünzhausen": 1.7,
+    "Sektor Nord (Paunzhausen)": 0.8,
+    "Sektor Ost (Weihenstephan)": 1.6,
+    "Sektor Süd (Gremertshausen)": 2.4,
+    "Sektor West (Viehhausen)": 1.7
   },
   "station_status": {
     "radar": true,
@@ -4688,39 +4688,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 2.3,
-      "letzte_60min_mm": 0.7,
+      "jetzt_mm_h": 1.7,
+      "letzte_60min_mm": 1.0,
       "naechste_60min_mm": 0.9,
       "naechste_120min_mm": 1.6,
-      "stand": "12:45"
+      "stand": "12:55"
     },
     "Sektor Nord (Paunzhausen)": {
-      "jetzt_mm_h": 0.5,
-      "letzte_60min_mm": 0.5,
-      "naechste_60min_mm": 0.4,
-      "naechste_120min_mm": 0.8,
-      "stand": "12:45"
+      "jetzt_mm_h": 0.8,
+      "letzte_60min_mm": 0.6,
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 0.6,
+      "stand": "12:55"
     },
     "Sektor Ost (Weihenstephan)": {
-      "jetzt_mm_h": 1.7,
-      "letzte_60min_mm": 0.7,
+      "jetzt_mm_h": 1.6,
+      "letzte_60min_mm": 0.9,
       "naechste_60min_mm": 0.6,
-      "naechste_120min_mm": 1.2,
-      "stand": "12:45"
+      "naechste_120min_mm": 1.0,
+      "stand": "12:55"
     },
     "Sektor Süd (Gremertshausen)": {
-      "jetzt_mm_h": 2.3,
-      "letzte_60min_mm": 0.6,
-      "naechste_60min_mm": 0.9,
-      "naechste_120min_mm": 1.7,
-      "stand": "12:45"
+      "jetzt_mm_h": 2.4,
+      "letzte_60min_mm": 0.9,
+      "naechste_60min_mm": 0.8,
+      "naechste_120min_mm": 1.5,
+      "stand": "12:55"
     },
     "Sektor West (Viehhausen)": {
-      "jetzt_mm_h": 1.2,
-      "letzte_60min_mm": 0.7,
-      "naechste_60min_mm": 0.7,
-      "naechste_120min_mm": 1.2,
-      "stand": "12:45"
+      "jetzt_mm_h": 1.7,
+      "letzte_60min_mm": 0.9,
+      "naechste_60min_mm": 0.8,
+      "naechste_120min_mm": 1.4,
+      "stand": "12:55"
     }
   },
   "sparten_lernen": {
