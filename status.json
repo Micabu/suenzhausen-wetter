@@ -1,10 +1,10 @@
 {
-  "aktualisiert": "28.12.2026 02:13 Uhr",
-  "timestamp_iso": "2026-12-28T02:13:37.470324",
+  "aktualisiert": "28.12.2026 02:23 Uhr",
+  "timestamp_iso": "2026-12-28T02:23:43.325797",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
-  "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
+  "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.1mm, GFS:0.0mm)",
   "spezial_warnung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
   "agrar": {
     "temp": 3.3,
@@ -102,7 +102,7 @@
       "datum_iso": "2026-12-31",
       "t_min": 3.1,
       "t_max": 6.3,
-      "regen_ki": 4.1,
+      "regen_ki": 4.6,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 40.0,
@@ -119,7 +119,7 @@
       "datum_iso": "2027-01-01",
       "t_min": -0.6,
       "t_max": 3.3,
-      "regen_ki": 0.2,
+      "regen_ki": 0.4,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 50.0,
@@ -1059,7 +1059,7 @@
       "datum_iso": "2026-12-31",
       "t_min": 3.1,
       "t_max": 6.3,
-      "regen_ki": 4.1,
+      "regen_ki": 4.6,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 40.0,
@@ -1366,7 +1366,7 @@
       "datum_iso": "2027-01-01",
       "t_min": -0.6,
       "t_max": 3.3,
-      "regen_ki": 0.2,
+      "regen_ki": 0.4,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 3,
       "boeen": 50.0,
@@ -1673,7 +1673,7 @@
       "datum_iso": "2027-01-02",
       "t_min": -1.3,
       "t_max": 5.2,
-      "regen_ki": 3.9,
+      "regen_ki": 3.6,
       "konfidenz": "Hoch",
       "treffsicherheit_balken": 2,
       "boeen": 39.0,
@@ -2807,7 +2807,7 @@
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 2,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 29.4,
+    "regen_prozent": 29.3,
     "sturm_prozent": 31,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
@@ -2847,7 +2847,7 @@
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
-        "ecmwf_ifs025": 0.0,
+        "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
       "ensemble_pct": 0
@@ -2878,13 +2878,13 @@
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
-        "ecmwf_ifs025": 0.0,
+        "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
       "ensemble_pct": null
     },
     "Sektor Ost (Weihenstephan)": {
-      "regen_risiko_prozent": 26.1,
+      "regen_risiko_prozent": 26.2,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 6.4,
       "regen_1h_mm": 0.0,
@@ -2909,7 +2909,7 @@
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
-        "ecmwf_ifs025": 0.0,
+        "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
       "ensemble_pct": null
@@ -2940,7 +2940,7 @@
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
-        "ecmwf_ifs025": 0.0,
+        "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
       "ensemble_pct": null
@@ -2971,13 +2971,13 @@
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
-        "ecmwf_ifs025": 0.0,
+        "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
       "ensemble_pct": null
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 27.8,
+      "regen_risiko_prozent": 28.1,
       "regen_3h_mm": 0.1,
       "regen_24h_mm": 5.6,
       "regen_1h_mm": 0.1,
@@ -3008,7 +3008,7 @@
       "ensemble_pct": null
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 29.4,
+      "regen_risiko_prozent": 29.3,
       "regen_3h_mm": 0.1,
       "regen_24h_mm": 3.6,
       "regen_1h_mm": 0.1,
@@ -3033,13 +3033,13 @@
       "radar_mm_h": null,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
-        "ecmwf_ifs025": 0.0,
+        "ecmwf_ifs025": 0.1,
         "gfs_seamless": 0.0
       },
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 26.5,
+      "regen_risiko_prozent": 26.1,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 5.7,
       "regen_1h_mm": 0.0,
@@ -3070,7 +3070,7 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 25.9,
+      "regen_risiko_prozent": 26.2,
       "regen_3h_mm": 0.1,
       "regen_24h_mm": 7.8,
       "regen_1h_mm": 0.1,
@@ -4076,11 +4076,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 3.3,
-    "pressure": 1021.0,
-    "wind": 13.4,
-    "gusts": 22.0,
-    "press_drop": 2.3
+    "temp": 3.4,
+    "pressure": 1020.9,
+    "wind": 13.7,
+    "gusts": 23.8,
+    "press_drop": 2.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 14 Min."
+        "text": "Messung vor 24 Min."
       },
       {
         "check": "Temperatur",
@@ -4215,11 +4215,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 53.0,
+      "cm": 54.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     },
     "Amper (Inkofen)": {
       "cm": 99.0,
@@ -4692,35 +4692,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:10"
+      "stand": "02:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:10"
+      "stand": "02:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:10"
+      "stand": "02:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:10"
+      "stand": "02:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:10"
+      "stand": "02:20"
     }
   },
   "sparten_lernen": {
