@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 10:38 Uhr",
-  "timestamp_iso": "2026-12-28T10:38:38.269040",
+  "aktualisiert": "28.12.2026 10:48 Uhr",
+  "timestamp_iso": "2026-12-28T10:48:44.496105",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -2856,7 +2856,7 @@
       "regen_risiko_prozent": 24.2,
       "regen_3h_mm": 0.2,
       "regen_24h_mm": 3.8,
-      "regen_1h_mm": 0.1,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 81,
       "boeen_kmh": 45.4,
@@ -2875,7 +2875,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 78,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.6,
@@ -2949,7 +2949,7 @@
       "regen_risiko_prozent": 20.6,
       "regen_3h_mm": 0.2,
       "regen_24h_mm": 3.6,
-      "regen_1h_mm": 0.1,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 80,
       "boeen_kmh": 52.9,
@@ -2968,7 +2968,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 76,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.6,
@@ -4077,10 +4077,10 @@
   "live": {
     "rain": 0.0,
     "temp": 6.5,
-    "pressure": 1017.3,
-    "wind": 29.8,
+    "pressure": 1017.5,
+    "wind": 28.8,
     "gusts": 52.6,
-    "press_drop": 0.6
+    "press_drop": 0.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4089,20 +4089,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-28T09:10:00+00:00",
+    "zeit": "2026-12-28T09:30:00+00:00",
     "temp": 6.4,
-    "taupunkt": 3.6,
-    "feuchte": 82.0,
+    "taupunkt": 3.7,
+    "feuchte": 83.0,
     "druck": 1017.2,
     "wind": 37.1,
     "richtung": "WSW",
-    "boeen": 50.0,
+    "boeen": 50.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 100.0,
-    "sicht_km": 75.0,
-    "wetter": "rain"
+    "wolken": 88.0,
+    "sicht_km": 52.6,
+    "wetter": "dry"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 29 Min."
+        "text": "Messung vor 19 Min."
       },
       {
         "check": "Temperatur",
@@ -4140,7 +4140,7 @@
       }
     ]
   },
-  "besucher": 39,
+  "besucher": 44,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
@@ -4183,10 +4183,10 @@
   "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.1,
-    "Sektor Nord (Paunzhausen)": 0.1,
+    "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.0,
-    "Sektor West (Viehhausen)": 0.1
+    "Sektor West (Viehhausen)": 0.0
   },
   "station_status": {
     "radar": true,
@@ -4692,35 +4692,35 @@
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:35"
+      "stand": "10:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.1,
+      "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:35"
+      "stand": "10:45"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:35"
+      "stand": "10:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:35"
+      "stand": "10:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.1,
+      "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:35"
+      "stand": "10:45"
     }
   },
   "sparten_lernen": {
