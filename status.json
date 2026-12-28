@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 19:34 Uhr",
-  "timestamp_iso": "2026-12-28T19:34:37.709619",
+  "aktualisiert": "28.12.2026 19:44 Uhr",
+  "timestamp_iso": "2026-12-28T19:44:43.133380",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 85% (randvoll), Regen 0.0mm/h (3h: 0.1mm), Böen 41.8km/h.",
@@ -2843,7 +2843,7 @@
       "regen_prob_pct": 35,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 76,
+      "boden_tief_pct": 75,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -2905,7 +2905,7 @@
       "regen_prob_pct": 48,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 78,
+      "boden_tief_pct": 77,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -2936,7 +2936,7 @@
       "regen_prob_pct": 35,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 76,
+      "boden_tief_pct": 75,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -2967,7 +2967,7 @@
       "regen_prob_pct": 35,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 76,
+      "boden_tief_pct": 75,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -3029,7 +3029,7 @@
       "regen_prob_pct": 60,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 79,
+      "boden_tief_pct": 80,
       "radar_mm_h": null,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -3060,7 +3060,7 @@
       "regen_prob_pct": 53,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 78,
+      "boden_tief_pct": 77,
       "radar_mm_h": null,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -4084,14 +4084,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-28T18:00:00+00:00",
-    "temp": 6.5,
-    "taupunkt": 4.9,
-    "feuchte": 90.0,
-    "druck": 1020.7,
-    "wind": 22.0,
+    "zeit": "2026-12-28T18:30:00+00:00",
+    "temp": 6.6,
+    "taupunkt": 5.2,
+    "feuchte": 91.0,
+    "druck": 1020.6,
+    "wind": 20.5,
     "richtung": "W",
-    "boeen": 29.5,
+    "boeen": 27.0,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
@@ -4116,17 +4116,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 35 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 7.1 °C, gemessen 6.5 °C (Abweichung 0.6 °C)"
+        "text": "Modell 7.1 °C, gemessen 6.6 °C (Abweichung 0.5 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1019.9 hPa, gemessen 1020.7 hPa"
+        "text": "Modell 1019.9 hPa, gemessen 1020.6 hPa"
       },
       {
         "check": "Regen",
@@ -4680,36 +4680,36 @@
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.2,
-      "stand": "19:30"
+      "naechste_120min_mm": 0.1,
+      "stand": "19:40"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:30"
+      "stand": "19:40"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.1,
-      "stand": "19:30"
+      "naechste_120min_mm": 0.2,
+      "stand": "19:40"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.2,
-      "naechste_120min_mm": 0.2,
-      "stand": "19:30"
+      "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 0.1,
+      "stand": "19:40"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.1,
-      "stand": "19:30"
+      "stand": "19:40"
     }
   },
   "sparten_lernen": {
