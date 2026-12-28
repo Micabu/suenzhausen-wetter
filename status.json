@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 02:23 Uhr",
-  "timestamp_iso": "2026-12-28T02:23:43.325797",
+  "aktualisiert": "28.12.2026 02:33 Uhr",
+  "timestamp_iso": "2026-12-28T02:33:48.422459",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -4078,7 +4078,7 @@
     "rain": 0.0,
     "temp": 3.4,
     "pressure": 1020.9,
-    "wind": 13.7,
+    "wind": 13.9,
     "gusts": 23.8,
     "press_drop": 2.4
   },
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 24 Min."
+        "text": "Messung vor 34 Min."
       },
       {
         "check": "Temperatur",
@@ -4692,35 +4692,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:20"
+      "stand": "02:30"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:20"
+      "stand": "02:30"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:20"
+      "stand": "02:30"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:20"
+      "stand": "02:30"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:20"
+      "stand": "02:30"
     }
   },
   "sparten_lernen": {
