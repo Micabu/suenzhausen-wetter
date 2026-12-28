@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 10:48 Uhr",
-  "timestamp_iso": "2026-12-28T10:48:44.496105",
+  "aktualisiert": "28.12.2026 10:58 Uhr",
+  "timestamp_iso": "2026-12-28T10:58:50.053807",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -2856,7 +2856,7 @@
       "regen_risiko_prozent": 24.2,
       "regen_3h_mm": 0.2,
       "regen_24h_mm": 3.8,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 81,
       "boeen_kmh": 45.4,
@@ -2875,7 +2875,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 78,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.6,
@@ -4090,18 +4090,18 @@
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
     "zeit": "2026-12-28T09:30:00+00:00",
-    "temp": 6.4,
-    "taupunkt": 3.7,
+    "temp": 6.6,
+    "taupunkt": 4.0,
     "feuchte": 83.0,
     "druck": 1017.2,
-    "wind": 37.1,
+    "wind": 32.8,
     "richtung": "WSW",
-    "boeen": 50.8,
+    "boeen": 47.9,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 88.0,
-    "sicht_km": 52.6,
+    "wolken": 100.0,
+    "sicht_km": 75.0,
     "wetter": "dry"
   },
   "plausi": {
@@ -4121,12 +4121,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 19 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 6.3 °C, gemessen 6.4 °C (Abweichung 0.1 °C)"
+        "text": "Modell 6.3 °C, gemessen 6.6 °C (Abweichung 0.3 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4140,7 +4140,7 @@
       }
     ]
   },
-  "besucher": 44,
+  "besucher": 46,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
@@ -4183,7 +4183,7 @@
   "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.1,
-    "Sektor Nord (Paunzhausen)": 0.0,
+    "Sektor Nord (Paunzhausen)": 0.1,
     "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.0,
     "Sektor West (Viehhausen)": 0.0
@@ -4692,35 +4692,35 @@
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:45"
+      "stand": "10:55"
     },
     "Sektor Nord (Paunzhausen)": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "10:45"
+      "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 0.2,
+      "stand": "10:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "10:45"
+      "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 0.2,
+      "stand": "10:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "10:45"
+      "stand": "10:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "10:45"
+      "naechste_120min_mm": 0.2,
+      "stand": "10:55"
     }
   },
   "sparten_lernen": {
