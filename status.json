@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 03:34 Uhr",
-  "timestamp_iso": "2026-12-28T03:34:21.342229",
+  "aktualisiert": "28.12.2026 03:44 Uhr",
+  "timestamp_iso": "2026-12-28T03:44:28.058532",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -4089,19 +4089,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-28T02:00:00+00:00",
-    "temp": 4.1,
-    "taupunkt": 2.6,
+    "zeit": "2026-12-28T02:30:00+00:00",
+    "temp": 4.3,
+    "taupunkt": 2.7,
     "feuchte": 90.0,
     "druck": 1021.0,
-    "wind": 15.1,
+    "wind": 23.4,
     "richtung": "WSW",
-    "boeen": 23.8,
+    "boeen": 33.5,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 54.4,
+    "sicht_km": 58.9,
     "wetter": "dry"
   },
   "plausi": {
@@ -4121,12 +4121,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 34 Min."
+        "text": "Messung vor 14 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.7 °C, gemessen 4.1 °C (Abweichung 0.4 °C)"
+        "text": "Modell 3.7 °C, gemessen 4.3 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4692,35 +4692,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "03:30"
+      "stand": "03:40"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "03:30"
+      "naechste_120min_mm": 0.2,
+      "stand": "03:40"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "03:30"
+      "stand": "03:40"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "03:30"
+      "stand": "03:40"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "03:30"
+      "stand": "03:40"
     }
   },
   "sparten_lernen": {
