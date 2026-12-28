@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "28.12.2026 05:35 Uhr",
-  "timestamp_iso": "2026-12-28T05:35:35.520825",
+  "aktualisiert": "28.12.2026 05:45 Uhr",
+  "timestamp_iso": "2026-12-28T05:45:41.568558",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung aktiv: Amtliche WARNUNG vor STURMBÖEN",
@@ -2814,7 +2814,7 @@
     "waldbrand_prozent": 20
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 1.3,
+    "regen_3h_mm": 1.4,
     "regen_24h_mm": 6.2,
     "regen_dauer_std": 1,
     "bodensaettigung_prozent": 80,
@@ -2885,9 +2885,9 @@
     },
     "Sektor Ost (Weihenstephan)": {
       "regen_risiko_prozent": 23.4,
-      "regen_3h_mm": 1.3,
+      "regen_3h_mm": 1.4,
       "regen_24h_mm": 5.8,
-      "regen_1h_mm": 1.3,
+      "regen_1h_mm": 1.4,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 78,
       "boeen_kmh": 47.2,
@@ -2906,7 +2906,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.1,
       "boden_tief_pct": 77,
-      "radar_mm_h": 1.3,
+      "radar_mm_h": 1.4,
       "modelle_3h_mm": {
         "icon_d2": 0.6,
         "ecmwf_ifs025": 0.9,
@@ -2949,7 +2949,7 @@
       "regen_risiko_prozent": 22.0,
       "regen_3h_mm": 0.7,
       "regen_24h_mm": 5.6,
-      "regen_1h_mm": 0.7,
+      "regen_1h_mm": 0.6,
       "regen_dauer_std": 1,
       "bodensaettigung_prozent": 77,
       "boeen_kmh": 45.7,
@@ -2968,7 +2968,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.2,
       "boden_tief_pct": 76,
-      "radar_mm_h": 0.7,
+      "radar_mm_h": 0.6,
       "modelle_3h_mm": {
         "icon_d2": 0.6,
         "ecmwf_ifs025": 0.9,
@@ -4076,11 +4076,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.8,
-    "temp": 4.6,
-    "pressure": 1019.1,
-    "wind": 24.8,
+    "temp": 4.7,
+    "pressure": 1019.0,
+    "wind": 25.5,
     "gusts": 42.8,
-    "press_drop": 2.3
+    "press_drop": 2.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4089,19 +4089,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-28T04:00:00+00:00",
+    "zeit": "2026-12-28T04:30:00+00:00",
     "temp": 4.7,
-    "taupunkt": 3.0,
-    "feuchte": 89.0,
-    "druck": 1019.4,
-    "wind": 22.7,
+    "taupunkt": 3.1,
+    "feuchte": 90.0,
+    "druck": 1019.3,
+    "wind": 21.6,
     "richtung": "WSW",
-    "boeen": 33.1,
+    "boeen": 32.4,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 61.9,
+    "sicht_km": 65.4,
     "wetter": "dry"
   },
   "plausi": {
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 36 Min."
+        "text": "Messung vor 16 Min."
       },
       {
         "check": "Temperatur",
@@ -4131,12 +4131,12 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1019.4 hPa, gemessen 1019.4 hPa"
+        "text": "Modell 1019.4 hPa, gemessen 1019.3 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (1.3 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (1.4 mm/h)"
       }
     ]
   },
@@ -4184,9 +4184,9 @@
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.8,
     "Sektor Nord (Paunzhausen)": 0.4,
-    "Sektor Ost (Weihenstephan)": 1.3,
+    "Sektor Ost (Weihenstephan)": 1.4,
     "Sektor Süd (Gremertshausen)": 0.9,
-    "Sektor West (Viehhausen)": 0.7
+    "Sektor West (Viehhausen)": 0.6
   },
   "station_status": {
     "radar": true,
@@ -4690,37 +4690,37 @@
     "Sünzhausen": {
       "jetzt_mm_h": 0.5,
       "letzte_60min_mm": 0.8,
-      "naechste_60min_mm": 0.3,
-      "naechste_120min_mm": 0.9,
-      "stand": "05:35"
+      "naechste_60min_mm": 0.7,
+      "naechste_120min_mm": 0.8,
+      "stand": "05:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.2,
       "letzte_60min_mm": 0.4,
-      "naechste_60min_mm": 0.5,
-      "naechste_120min_mm": 1.1,
-      "stand": "05:35"
+      "naechste_60min_mm": 0.4,
+      "naechste_120min_mm": 0.8,
+      "stand": "05:45"
     },
     "Sektor Ost (Weihenstephan)": {
-      "jetzt_mm_h": 1.1,
-      "letzte_60min_mm": 1.3,
+      "jetzt_mm_h": 0.8,
+      "letzte_60min_mm": 1.4,
       "naechste_60min_mm": 0.5,
-      "naechste_120min_mm": 1.1,
-      "stand": "05:35"
+      "naechste_120min_mm": 0.8,
+      "stand": "05:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.5,
       "letzte_60min_mm": 0.9,
-      "naechste_60min_mm": 0.3,
-      "naechste_120min_mm": 0.9,
-      "stand": "05:35"
+      "naechste_60min_mm": 0.7,
+      "naechste_120min_mm": 0.8,
+      "stand": "05:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.1,
-      "letzte_60min_mm": 0.7,
-      "naechste_60min_mm": 0.4,
-      "naechste_120min_mm": 1.0,
-      "stand": "05:35"
+      "letzte_60min_mm": 0.6,
+      "naechste_60min_mm": 0.5,
+      "naechste_120min_mm": 0.7,
+      "stand": "05:45"
     }
   },
   "sparten_lernen": {
