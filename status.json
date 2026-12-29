@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "29.12.2026 22:01 Uhr",
-  "timestamp_iso": "2026-12-29T22:01:53.603100",
+  "aktualisiert": "29.12.2026 22:11 Uhr",
+  "timestamp_iso": "2026-12-29T22:11:59.586033",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.8mm/h (3h: 0.8mm), Böen 25.9km/h.",
@@ -2854,9 +2854,9 @@
     },
     "Sektor Nord (Paunzhausen)": {
       "regen_risiko_prozent": 28.2,
-      "regen_3h_mm": 0.5,
+      "regen_3h_mm": 0.3,
       "regen_24h_mm": 0.6,
-      "regen_1h_mm": 0.5,
+      "regen_1h_mm": 0.3,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 76,
       "boeen_kmh": 21.6,
@@ -2875,7 +2875,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.1,
       "boden_tief_pct": 76,
-      "radar_mm_h": 0.5,
+      "radar_mm_h": 0.3,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
         "ecmwf_ifs025": 0.0,
@@ -4084,19 +4084,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-29T20:30:00+00:00",
-    "temp": 5.4,
-    "taupunkt": 3.2,
-    "feuchte": 86.0,
+    "zeit": "2026-12-29T21:00:00+00:00",
+    "temp": 5.1,
+    "taupunkt": 3.8,
+    "feuchte": 91.0,
     "druck": 1022.5,
-    "wind": 6.5,
+    "wind": 9.7,
     "richtung": "W",
-    "boeen": 11.2,
+    "boeen": 12.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 100.0,
-    "sicht_km": 50.5,
+    "wolken": 88.0,
+    "sicht_km": 35.7,
     "wetter": "rain"
   },
   "plausi": {
@@ -4116,12 +4116,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 5.3 °C, gemessen 5.4 °C (Abweichung 0.1 °C)"
+        "text": "Modell 5.3 °C, gemessen 5.1 °C (Abweichung 0.2 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4178,7 +4178,7 @@
   "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.8,
-    "Sektor Nord (Paunzhausen)": 0.5,
+    "Sektor Nord (Paunzhausen)": 0.3,
     "Sektor Ost (Weihenstephan)": 0.6,
     "Sektor Süd (Gremertshausen)": 0.6,
     "Sektor West (Viehhausen)": 0.4
@@ -4210,11 +4210,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 51.0,
+      "cm": 50.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "steigend",
-      "diff_cm": 6.0
+      "trend": "stabil",
+      "diff_cm": 0.0
     },
     "Amper (Inkofen)": {
       "cm": 96.0,
@@ -4717,35 +4717,35 @@
       "letzte_60min_mm": 0.8,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:00"
+      "stand": "22:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.5,
+      "letzte_60min_mm": 0.3,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:00"
+      "stand": "22:10"
     },
     "Sektor Ost (Weihenstephan)": {
-      "jetzt_mm_h": 0.1,
+      "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.6,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:00"
+      "stand": "22:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.6,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:00"
+      "stand": "22:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.4,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "22:00"
+      "stand": "22:10"
     }
   },
   "sparten_lernen": {
