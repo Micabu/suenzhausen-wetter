@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "29.12.2026 14:29 Uhr",
-  "timestamp_iso": "2026-12-29T14:29:29.066919",
+  "aktualisiert": "29.12.2026 14:39 Uhr",
+  "timestamp_iso": "2026-12-29T14:39:36.358588",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 77% (teilgesättigt), Regen 0.1mm/h (3h: 0.1mm), Böen 37.8km/h.",
@@ -2947,9 +2947,9 @@
     },
     "Sektor West (Viehhausen)": {
       "regen_risiko_prozent": 25.8,
-      "regen_3h_mm": 0.0,
+      "regen_3h_mm": 0.1,
       "regen_24h_mm": 2.2,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 77,
       "boeen_kmh": 35.3,
@@ -2968,7 +2968,7 @@
       "uv": 0.9,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 75,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.1,
@@ -4073,7 +4073,7 @@
     "rain": 0.0,
     "temp": 7.3,
     "pressure": 1021.7,
-    "wind": 18.7,
+    "wind": 17.6,
     "gusts": 32.0,
     "press_drop": 2.1
   },
@@ -4084,14 +4084,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-29T13:00:00+00:00",
-    "temp": 7.1,
-    "taupunkt": 3.5,
-    "feuchte": 78.0,
-    "druck": 1021.9,
-    "wind": 20.5,
+    "zeit": "2026-12-29T13:30:00+00:00",
+    "temp": 7.3,
+    "taupunkt": 3.4,
+    "feuchte": 76.0,
+    "druck": 1021.7,
+    "wind": 22.7,
     "richtung": "W",
-    "boeen": 30.6,
+    "boeen": 31.3,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
@@ -4116,22 +4116,22 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 29 Min."
+        "text": "Messung vor 10 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 7.4 °C, gemessen 7.1 °C (Abweichung 0.3 °C)"
+        "text": "Modell 7.4 °C, gemessen 7.3 °C (Abweichung 0.1 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1021.7 hPa, gemessen 1021.9 hPa"
+        "text": "Modell 1021.7 hPa, gemessen 1021.7 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.0 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.1 mm/h)"
       }
     ]
   },
@@ -4181,7 +4181,7 @@
     "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.0,
-    "Sektor West (Viehhausen)": 0.0
+    "Sektor West (Viehhausen)": 0.1
   },
   "station_status": {
     "radar": true,
@@ -4717,35 +4717,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:25"
+      "stand": "14:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:25"
+      "stand": "14:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:25"
+      "stand": "14:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:25"
+      "stand": "14:35"
     },
     "Sektor West (Viehhausen)": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:25"
+      "stand": "14:35"
     }
   },
   "sparten_lernen": {
