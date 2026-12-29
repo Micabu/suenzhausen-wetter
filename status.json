@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "29.12.2026 13:18 Uhr",
-  "timestamp_iso": "2026-12-29T13:18:42.572686",
+  "aktualisiert": "29.12.2026 13:28 Uhr",
+  "timestamp_iso": "2026-12-29T13:28:48.732895",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 77% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 38.2km/h.",
@@ -4086,12 +4086,12 @@
     "abstand_km": 0.0,
     "zeit": "2026-12-29T12:00:00+00:00",
     "temp": 7.5,
-    "taupunkt": 3.2,
-    "feuchte": 74.0,
-    "druck": 1022.1,
-    "wind": 32.0,
-    "richtung": "W",
-    "boeen": 46.8,
+    "taupunkt": 2.9,
+    "feuchte": 73.0,
+    "druck": 1022.0,
+    "wind": 31.0,
+    "richtung": "WSW",
+    "boeen": 40.0,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 36.0,
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 19 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
@@ -4126,7 +4126,7 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1022.1 hPa, gemessen 1022.1 hPa"
+        "text": "Modell 1022.1 hPa, gemessen 1022.0 hPa"
       },
       {
         "check": "Regen",
@@ -4135,7 +4135,7 @@
       }
     ]
   },
-  "besucher": 53,
+  "besucher": 54,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
@@ -4717,35 +4717,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:15"
+      "stand": "13:25"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:15"
+      "stand": "13:25"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:15"
+      "stand": "13:25"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:15"
+      "stand": "13:25"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "13:15"
+      "stand": "13:25"
     }
   },
   "sparten_lernen": {
