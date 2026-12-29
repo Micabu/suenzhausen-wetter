@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "29.12.2026 12:48 Uhr",
-  "timestamp_iso": "2026-12-29T12:48:25.108357",
+  "aktualisiert": "29.12.2026 12:58 Uhr",
+  "timestamp_iso": "2026-12-29T12:58:30.667101",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 78% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 38.2km/h.",
@@ -4085,18 +4085,18 @@
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
     "zeit": "2026-12-29T11:30:00+00:00",
-    "temp": 7.7,
-    "taupunkt": 3.4,
+    "temp": 8.0,
+    "taupunkt": 3.6,
     "feuchte": 74.0,
-    "druck": 1022.6,
-    "wind": 30.6,
+    "druck": 1022.3,
+    "wind": 31.0,
     "richtung": "WSW",
-    "boeen": 43.2,
+    "boeen": 47.2,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 54.0,
-    "wolken": 75.0,
-    "sicht_km": 75.0,
+    "wolken": 88.0,
+    "sicht_km": 71.0,
     "wetter": "dry"
   },
   "plausi": {
@@ -4116,17 +4116,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 18 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 7.2 °C, gemessen 7.7 °C (Abweichung 0.5 °C)"
+        "text": "Modell 7.2 °C, gemessen 8.0 °C (Abweichung 0.8 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1022.6 hPa, gemessen 1022.6 hPa"
+        "text": "Modell 1022.6 hPa, gemessen 1022.3 hPa"
       },
       {
         "check": "Regen",
@@ -4717,35 +4717,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:45"
+      "stand": "12:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:45"
+      "stand": "12:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:45"
+      "stand": "12:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:45"
+      "stand": "12:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "12:45"
+      "stand": "12:55"
     }
   },
   "sparten_lernen": {
