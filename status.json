@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "30.12.2026 03:25 Uhr",
-  "timestamp_iso": "2026-12-30T03:25:18.886610",
+  "aktualisiert": "30.12.2026 03:35 Uhr",
+  "timestamp_iso": "2026-12-30T03:35:24.926295",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 27.4km/h.",
@@ -4071,11 +4071,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 4.1,
-    "pressure": 1021.4,
-    "wind": 15.1,
+    "temp": 3.9,
+    "pressure": 1021.3,
+    "wind": 15.0,
     "gusts": 25.6,
-    "press_drop": 0.9
+    "press_drop": 1.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 25 Min."
+        "text": "Messung vor 35 Min."
       },
       {
         "check": "Temperatur",
@@ -4753,35 +4753,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "03:25"
+      "stand": "03:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "03:25"
+      "stand": "03:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "03:25"
+      "stand": "03:35"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "03:25"
+      "stand": "03:35"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "03:25"
+      "stand": "03:35"
     }
   },
   "sparten_lernen": {
