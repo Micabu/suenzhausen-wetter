@@ -276,6 +276,12 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .neu{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px}
 .neu li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}
 .neu b{display:block}.neu li div{color:#b9c8dc;font-size:14px}.neu li b{color:var(--ink);font-size:15px}
+/* Willkommen für neue Besucher */
+.hilfe-btn{flex:none;width:46px;min-height:46px;padding:0;border-radius:14px;font-size:18px}
+.wk-l{display:inline-grid;align-content:start;grid-template-columns:repeat(2,9px);gap:4px;padding-top:4px}.wk-l i{width:9px;height:9px;border-radius:50%}
+#wk-m .wk-alarm{background:linear-gradient(135deg,#b91c1c,#dc2626)!important}
+#wk-m .wk-ok{margin-top:10px;background:rgba(255,255,255,.06)!important;border:1px solid var(--line2)}
+@media(max-width:400px){.vorab{gap:8px}.vorab .upd{padding-left:10px}.vorab .upd .zu{width:32px}.vorab .opt-btn{padding:0 10px}}
 /* Notfall + Fuss */
 .sos{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-color:rgba(239,68,68,.35)}
 .sos .n{font:700 clamp(44px,7vw,64px)/1 var(--head);color:#ff5a4f;text-shadow:0 0 30px rgba(255,90,79,.45)}
@@ -351,6 +357,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
 <div class="vorab">
  <div class="upd" id="upd-hinweis" hidden><button type="button" class="ver" aria-haspopup="dialog" onclick="fenster('upd-m',true)">Neu: <b>v3.0.0</b><small>Was ist anders?</small></button><button type="button" class="zu" aria-label="Hinweis schließen" onclick="updZu()">✕</button></div>
  <button type="button" class="btn-g opt-btn" id="opt-btn" aria-haspopup="dialog" onclick="fenster('opt-m',true)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>Optionen</button>
+ <button type="button" class="btn-g hilfe-btn" id="wk-btn" aria-haspopup="dialog" aria-label="Kurz erklärt: Was kann diese Seite?" title="Kurz erklärt" onclick="wkAuf()">?</button>
 </div>
 <div id="test-hinweis-box" class="alert al-b" style="display:none"></div>
 
@@ -505,7 +512,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 
 <h4>6. Datenschutzerklärung (DSGVO)</h4>
 <p><b>Verantwortlicher:</b> Michael Kratzl, Gremertshauser Str. 3, 85354 Freising, E-Mail: micabu3545@gmx.de (siehe Impressum, Punkt 1).</p>
-<p><b>Was der Betreiber beim Besuch der Seite speichert:</b> nichts. Es gibt kein Benutzerkonto, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher. Gespeichert wird nur etwas, wenn Sie sich freiwillig für den lauten Alarm anmelden (siehe unten). Nur auf Ihrem eigenen Gerät merkt sich der Browser, ob Sie unter „Optionen“ „Bildschirm anlassen“ eingeschaltet oder den Update-Hinweis geschlossen haben und welche Größe Sie für Ihre Solaranlage eingetragen haben. Diese Einstellungen werden nicht übertragen und lassen sich über die Browserdaten löschen.</p>
+<p><b>Was der Betreiber beim Besuch der Seite speichert:</b> nichts. Es gibt kein Benutzerkonto, keine Cookies, kein Tracking und keine Auswertung einzelner Besucher. Gespeichert wird nur etwas, wenn Sie sich freiwillig für den lauten Alarm anmelden (siehe unten). Nur auf Ihrem eigenen Gerät merkt sich der Browser, ob Sie unter „Optionen“ „Bildschirm anlassen“ eingeschaltet oder den Update-Hinweis geschlossen haben, ob Ihnen das Willkommensfenster schon gezeigt wurde und welche Größe Sie für Ihre Solaranlage eingetragen haben. Diese Einstellungen werden nicht übertragen und lassen sich über die Browserdaten löschen.</p>
 <p><b>Was technisch beim Aufruf passiert:</b> Ihr Browser verbindet sich direkt mit den folgenden Diensten. Dabei werden technisch notwendige Verbindungsdaten übertragen (IP-Adresse, Datum/Uhrzeit, aufgerufene Adresse, Browser-Kennung). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer funktionierenden, aktuellen Warnseite).</p>
 <p>• <b>GitHub Pages</b> (GitHub Inc., USA; Hosting der Seite und der Statusdatei). GitHub kann Zugriffe in Server-Logs speichern. Übermittlung in die USA auf Grundlage des EU-US Data Privacy Framework.<br>
 • <b>OpenStreetMap-Kachelserver</b> (OpenStreetMap Foundation, Großbritannien; Kartenhintergrund). Für Großbritannien besteht ein Angemessenheitsbeschluss der EU.<br>
@@ -663,6 +670,18 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <p style="font-size:14.5px;margin:0 0 8px"><b>Diagramm darunter:</b> Rote Linie Temperatur (Zahlen links), hellblaue Balken Regen und violette gestrichelte Linie Böen (Zahlen rechts).</p>
 <p style="font-size:14.5px;margin:0 0 14px"><b>Solarstrom:</b> kWp ist die Größe einer Solaranlage. „2 kWh je kWp“ heißt: Eine Anlage mit 10 kWp liefert an dem Tag etwa 20 kWh.</p>
 <button type="button" class="btn" onclick="fenster('erk-m',false)">Schließen</button></div></div>
+<div id="wk-m" class="fenster" role="dialog" aria-modal="true" aria-labelledby="wk-h"><div class="box">
+<h3 id="wk-h" tabindex="-1" style="margin:0;outline:0">Willkommen beim Unwetter-Wächter</h3>
+<p class="sm" style="margin:4px 0 0">Privates Frühwarnsystem für Sünzhausen. Das Wichtigste in Kürze:</p>
+<ul class="neu" style="margin-top:16px">
+<li><span class="wk-l" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--y)"></i><i style="background:#f97316"></i><i style="background:var(--r)"></i></span><div><b>Die Ampel zeigt die Lage</b>Grün ist ruhig, Gelb heißt aufpassen, Orange ist eine Vorwarnung und Rot bedeutet akute Gefahr.</div></li>
+<li><span aria-hidden="true">📅</span><div><b>Wetter für 7 Tage</b>Weiter unten auf der Seite. Tippen Sie auf einen Tag, dann sehen Sie jede Stunde.</div></li>
+<li><span aria-hidden="true">🔔</span><div><b>Alarm aufs Handy</b>Bei Rot klingelt es auch, wenn das Handy stumm ist. Kostenlos, die Anmeldung dauert etwa 5 Minuten.</div></li>
+<li><span aria-hidden="true">⚠️</span><div><b>Der Wächter kann sich irren</b>Fehlalarme und übersehene Gefahren sind möglich. Amtliche Warnungen gehen immer vor, im Notfall 112 wählen.</div></li>
+</ul>
+<a class="btn wk-alarm" href="anmelden/" onclick="wkZu()">Zum Alarm anmelden</a>
+<button type="button" class="btn wk-ok" onclick="wkZu()">Verstanden</button>
+<p class="sm" style="margin:12px 0 0;text-align:center">Mit dem „?“ oben auf der Seite öffnen Sie dieses Fenster wieder.</p></div></div>
 <div id="opt-m" class="fenster" role="dialog" aria-modal="true" aria-label="Optionen"><div class="box">
 <h3 style="margin:0 0 14px">Optionen</h3>
 <label class="opt"><input type="checkbox" id="wach-box" onchange="wachUmschalten(this.checked)"><span><b>Bildschirm anlassen</b><small id="wach-txt" aria-live="polite">Handy wird nicht schwarz, solange die Seite offen ist.</small></span></label>
@@ -741,6 +760,23 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") document.que
 const UPD_KEY = "upd-v3.0.0-da", UPD_ENDE = new Date(2027, 0, 16);
 function updZu() { $('upd-hinweis').hidden = true; merke.setz(UPD_KEY, "zu"); }
 $('upd-hinweis').hidden = merke.lies(UPD_KEY) === "zu" || new Date() >= UPD_ENDE;
+
+/* Willkommen: öffnet sich nur beim ersten Besuch, nie über einer Warnung und nie bei veralteten Daten */
+const WK_KEY = "uw_willkommen";
+let wkSelbst = false;
+function wkAuf(selbst = false) { wkSelbst = selbst; fenster("wk-m", true); $("wk-m").firstElementChild.scrollTop = 0; $("wk-h").focus({preventScroll: true}); }
+function wkZu() { fenster("wk-m", false); }
+function wkGemerkt() { merke.setz(WK_KEY, "1"); return merke.lies(WK_KEY) === "1"; }
+/* Wer hier schon etwas eingestellt hat, ist kein neuer Besucher */
+const wkBekannt = () => [WK_KEY, "wach", "uw_kwp", "uw_kanal", "upd-v3.0.0", UPD_KEY].some(k => merke.lies(k) !== null);
+let wkNeu = !wkBekannt();
+function wkPruefen(stufe, frisch) {
+  const ruhig = frisch && (stufe === "GRUEN" || stufe === "GELB");
+  if (!ruhig) { if (wkSelbst) { wkSelbst = false; wkZu(); } return; }
+  if (!wkNeu || [...document.querySelectorAll('[id$="-m"]')].some(f => getComputedStyle(f).display !== "none")) return;
+  wkNeu = false;
+  if (wkGemerkt()) wkAuf(true);
+}
 
 /* Bildschirm anlassen (Screen Wake Lock) */
 const WACH_TXT = {
@@ -1188,6 +1224,7 @@ function zeitAnzeige() {
   const n = new Date(); $('uhr').innerText = n.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
   if (!window._ts) return;
   const unbek = window._ts < 0, diff = unbek ? 0 : Math.max(0, Math.round((Date.now() - window._ts) / 60000)), alt = unbek || diff > 30, amp = window._amp || "GRUEN";
+  wkPruefen(amp, !alt);
   $('alter').innerText = unbek ? "unbekannt" : diff < 1 ? "gerade eben" : `vor ${diff} Min.`;
   const nx = Math.max(0, 10 - (diff % 10));
   $('naechste').innerText = alt ? "überfällig" : `in ca. ${nx} Min.`;
