@@ -1,6 +1,6 @@
 {
-  "name": "Unwetter-Wächter Sünzhausen",
-  "short_name": "Flut-KI",
+  "name": "Unwetter-KI Sünzhausen",
+  "short_name": "Unwetter-KI",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0f172a",
