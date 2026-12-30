@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "30.12.2026 10:09 Uhr",
-  "timestamp_iso": "2026-12-30T10:09:01.838717",
+  "aktualisiert": "30.12.2026 10:19 Uhr",
+  "timestamp_iso": "2026-12-30T10:19:08.864048",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 74% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 22.0km/h.",
@@ -4071,11 +4071,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 3.4,
-    "pressure": 1017.8,
-    "wind": 7.5,
-    "gusts": 13.3,
-    "press_drop": 2.3
+    "temp": 3.7,
+    "pressure": 1017.6,
+    "wind": 7.7,
+    "gusts": 14.8,
+    "press_drop": 2.5
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 9 Min."
+        "text": "Messung vor 19 Min."
       },
       {
         "check": "Temperatur",
@@ -4210,11 +4210,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 48.0,
+      "cm": 49.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 1.0
     },
     "Amper (Inkofen)": {
       "cm": 95.0,
@@ -4224,14 +4224,20 @@
       "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 20.0,
+      "cm": 19.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": -1.0
     }
   },
-  "nachbar_warnungen": [],
+  "nachbar_warnungen": [
+    "Dachau: WINDBÖEN",
+    "Pfaffenhofen: WINDBÖEN",
+    "Erding: WINDBÖEN",
+    "Landshut: WINDBÖEN",
+    "München-Nord: WINDBÖEN"
+  ],
   "lern_log": {
     "info": "Erfolgreich trainiert am 30.12.2026 um 03:00 Uhr.",
     "raw_output": "Flut: AUC 0.75 (12 kritische Tage)\n2190 Tage, 12 kritisch, AUC 0.75 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   10 von 12         2        1637\n    20 %    9 von 12         3        1128\n    30 %    8 von 12         4         719\n    40 %    7 von 12         5         464\n    50 %    6 von 12         6         307\n    60 %    6 von 12         6         193\n    70 %    6 von 12         6          99\n    80 %    6 von 12         6          45\n    90 %    5 von 12         7          12\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\nSturm: AUC 0.93 (49 kritische Tage)\n2190 Tage, 49 kritisch, AUC 0.93 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   47 von 49         2        1069\n    20 %   45 von 49         4         648\n    30 %   45 von 49         4         463\n    40 %   45 von 49         4         349\n    50 %   40 von 49         9         273\n    60 %   39 von 49        10         194\n    70 %   37 von 49        12         128\n    80 %   34 von 49        15          82\n    90 %   28 von 49        21          43\n\nHagel: AUC 0.86 (13 kritische Tage)\n2190 Tage, 13 kritisch, AUC 0.86 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   13 von 13         0        2176\n    20 %   13 von 13         0        1388\n    30 %   11 von 13         2         652\n    40 %    9 von 13         4         355\n    50 %    8 von 13         5         223\n    60 %    7 von 13         6         150\n    70 %    7 von 13         6         102\n    80 %    5 von 13         8          71\n    90 %    5 von 13         8          55\n\nAchtung: Nur 13 kritische Tage, die Zahlen sind sehr unsicher.\n\n\n🧠 Stärkste Gewichts-Änderung: 'pressure_drop_3h' (0.17 -> 0.17).\n\n🎛️ KI-Schwellenwerte aktualisiert: Boden 78.9%, Dauerregen 27.6mm, Sturm 57.6/81.9km/h.",
@@ -4753,35 +4759,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:05"
+      "stand": "10:15"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:05"
+      "stand": "10:15"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:05"
+      "stand": "10:15"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:05"
+      "stand": "10:15"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:05"
+      "stand": "10:15"
     }
   },
   "sparten_lernen": {
