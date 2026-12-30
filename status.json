@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "30.12.2026 15:03 Uhr",
-  "timestamp_iso": "2026-12-30T15:03:07.941158",
+  "aktualisiert": "30.12.2026 15:13 Uhr",
+  "timestamp_iso": "2026-12-30T15:13:13.817383",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 73% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 14.4km/h.",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 3 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
@@ -4759,35 +4759,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     }
   },
   "sparten_lernen": {
