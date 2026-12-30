@@ -12,6 +12,8 @@ Alle 10 Minuten berechnet ein Raspberry Pi mit Home Assistant die Lage und lädt
 - **Klarere Anzeige:** Bild für die jeweilige Gefahr, eigener Handlungssatz je Gefahr, ein Punkt je Wettermodell, „Offline“ blinkt rot.
 - **Stationskarte** mit verbundener Liste aller Messstationen.
 - **Erklärungen** zuerst in einfachen Worten, die Wissenschaft zum Aufklappen.
+- **Willkommensfenster** beim ersten Besuch, später über das „?“ oben.
+- **Vorschläge & Kritik:** neue Kachel, Nachricht an den Betreiber.
 
 ## Was die Seite zeigt
 | Bereich | Inhalt |
