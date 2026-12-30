@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "30.12.2026 19:42 Uhr",
-  "timestamp_iso": "2026-12-30T19:42:27.016506",
+  "aktualisiert": "30.12.2026 19:52 Uhr",
+  "timestamp_iso": "2026-12-30T19:52:31.790976",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 10.1km/h.",
@@ -4072,10 +4072,10 @@
   "live": {
     "rain": 0.0,
     "temp": 3.0,
-    "pressure": 1009.8,
-    "wind": 1.9,
+    "pressure": 1009.7,
+    "wind": 1.1,
     "gusts": 4.7,
-    "press_drop": 1.9
+    "press_drop": 2.0
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4096,7 +4096,7 @@
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 61.0,
+    "sicht_km": 66.8,
     "wetter": "dry"
   },
   "plausi": {
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 23 Min."
       },
       {
         "check": "Temperatur",
@@ -4759,35 +4759,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:40"
+      "stand": "19:50"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:40"
+      "stand": "19:50"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:40"
+      "stand": "19:50"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:40"
+      "stand": "19:50"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:40"
+      "stand": "19:50"
     }
   },
   "sparten_lernen": {
