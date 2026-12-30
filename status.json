@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "30.12.2026 05:06 Uhr",
-  "timestamp_iso": "2026-12-30T05:06:13.733259",
+  "aktualisiert": "30.12.2026 05:16 Uhr",
+  "timestamp_iso": "2026-12-30T05:16:19.787540",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 24.8km/h.",
@@ -4071,11 +4071,11 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 3.2,
-    "pressure": 1020.1,
-    "wind": 12.6,
-    "gusts": 23.8,
-    "press_drop": 1.3
+    "temp": 3.1,
+    "pressure": 1020.0,
+    "wind": 12.1,
+    "gusts": 20.5,
+    "press_drop": 1.4
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 6 Min."
+        "text": "Messung vor 16 Min."
       },
       {
         "check": "Temperatur",
@@ -4210,7 +4210,7 @@
       "diff_cm": -1.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 50.0,
+      "cm": 49.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
@@ -4753,35 +4753,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:05"
+      "stand": "05:15"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:05"
+      "stand": "05:15"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:05"
+      "stand": "05:15"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:05"
+      "stand": "05:15"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:05"
+      "stand": "05:15"
     }
   },
   "sparten_lernen": {
