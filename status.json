@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "30.12.2026 07:27 Uhr",
-  "timestamp_iso": "2026-12-30T07:27:32.648282",
+  "aktualisiert": "30.12.2026 07:37 Uhr",
+  "timestamp_iso": "2026-12-30T07:37:38.683812",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 75% (teilgesättigt), Regen 0.1mm/h (3h: 0.1mm), Böen 20.9km/h.",
@@ -61,7 +61,7 @@
       "druck_hpa": 1015.8,
       "uv_max": 1.2,
       "verdunstung": 0.7,
-      "boden_prozent": 73
+      "boden_prozent": 71
     },
     {
       "tag": "Thu 31.12.",
@@ -112,7 +112,7 @@
       "druck_hpa": 998.3,
       "uv_max": 0.9,
       "verdunstung": 0.8,
-      "boden_prozent": 75
+      "boden_prozent": 74
     },
     {
       "tag": "Sun 03.01.",
@@ -129,7 +129,7 @@
       "druck_hpa": 1010.4,
       "uv_max": 0.9,
       "verdunstung": 0.4,
-      "boden_prozent": 74
+      "boden_prozent": 71
     }
   ],
   "forecast_7d": [
@@ -148,7 +148,7 @@
       "druck_hpa": 1015.8,
       "uv_max": 1.2,
       "verdunstung": 0.7,
-      "boden_prozent": 73,
+      "boden_prozent": 71,
       "hourly": [
         {
           "time": "00:00",
@@ -1069,7 +1069,7 @@
       "druck_hpa": 998.3,
       "uv_max": 0.9,
       "verdunstung": 0.8,
-      "boden_prozent": 75,
+      "boden_prozent": 74,
       "hourly": [
         {
           "time": "00:00",
@@ -1376,7 +1376,7 @@
       "druck_hpa": 1010.4,
       "uv_max": 0.9,
       "verdunstung": 0.4,
-      "boden_prozent": 74,
+      "boden_prozent": 71,
       "hourly": [
         {
           "time": "00:00",
@@ -1683,7 +1683,7 @@
       "druck_hpa": 1023.4,
       "uv_max": 1.2,
       "verdunstung": 0.4,
-      "boden_prozent": 70,
+      "boden_prozent": 68,
       "hourly": [
         {
           "time": "00:00",
@@ -1990,7 +1990,7 @@
       "druck_hpa": 1020.1,
       "uv_max": 1.4,
       "verdunstung": 0.4,
-      "boden_prozent": 73,
+      "boden_prozent": 67,
       "hourly": [
         {
           "time": "00:00",
@@ -2574,25 +2574,25 @@
         76,
         75,
         75,
-        75,
-        75,
-        75,
-        75,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        73,
-        73,
-        73,
-        72,
-        72,
-        72,
-        72,
-        72
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
       ],
       "Sektor Nord (Paunzhausen)": [
         75,
@@ -2600,13 +2600,15 @@
         75,
         75,
         75,
+        76,
+        76,
         75,
         75,
         75,
         75,
-        74,
-        74,
-        74,
+        75,
+        75,
+        75,
         74,
         74,
         74,
@@ -2616,9 +2618,7 @@
         73,
         73,
         73,
-        72,
-        72,
-        72
+        73
       ],
       "Sektor Ost (Weihenstephan)": [
         76,
@@ -2626,17 +2626,13 @@
         77,
         77,
         76,
-        76,
-        76,
-        76,
-        76,
         75,
         75,
         75,
-        75,
-        75,
-        75,
-        75,
+        74,
+        74,
+        74,
+        74,
         74,
         74,
         74,
@@ -2644,7 +2640,11 @@
         73,
         73,
         73,
-        73
+        72,
+        72,
+        72,
+        72,
+        72
       ],
       "Sektor Süd (Gremertshausen)": [
         75,
@@ -2652,25 +2652,25 @@
         76,
         75,
         75,
-        75,
-        75,
-        75,
-        75,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        73,
-        73,
-        73,
-        72,
-        72,
-        72,
-        72,
-        72
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
       ],
       "Sektor West (Viehhausen)": [
         75,
@@ -2678,25 +2678,25 @@
         76,
         75,
         75,
-        75,
-        75,
-        75,
-        75,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        73,
-        73,
-        73,
-        72,
-        72,
-        72,
-        72,
-        72
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        71,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
       ],
       "Fern NW (Pfaffenhofen)": [
         74,
@@ -2704,25 +2704,25 @@
         74,
         74,
         74,
+        75,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
         74,
         73,
         73,
         73,
         73,
         73,
-        73,
-        73,
-        73,
-        73,
-        73,
         72,
         72,
         72,
         72,
         72,
-        72,
-        71,
-        71
+        72
       ],
       "Fern NO (Au Hallertau)": [
         75,
@@ -2741,7 +2741,7 @@
         74,
         74,
         74,
-        74,
+        73,
         73,
         73,
         73,
@@ -2756,15 +2756,6 @@
         75,
         75,
         75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        74,
-        74,
-        74,
         74,
         74,
         74,
@@ -2773,6 +2764,15 @@
         73,
         73,
         73,
+        73,
+        73,
+        73,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
         72,
         72
       ],
@@ -2782,32 +2782,32 @@
         75,
         75,
         75,
-        75,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        74,
-        73,
-        73,
-        73,
-        73,
-        72,
-        72,
-        72,
-        72,
-        72,
-        72,
-        71
+        70,
+        70,
+        70,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        69,
+        68,
+        68,
+        68,
+        68,
+        68
       ]
     }
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 0,
     "ensemble_regen_prozent": 0,
-    "regen_prozent": 32.1,
+    "regen_prozent": 31.1,
     "sturm_prozent": 22,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
@@ -2822,12 +2822,12 @@
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 30.0,
-      "regen_3h_mm": 0.0,
+      "regen_risiko_prozent": 26.1,
+      "regen_3h_mm": 0.1,
       "regen_24h_mm": 3.2,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 71,
       "boeen_kmh": 19.8,
       "lat": 48.388,
       "lon": 11.6593,
@@ -2844,7 +2844,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 73,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.0,
@@ -2853,12 +2853,12 @@
       "ensemble_pct": 0
     },
     "Sektor Nord (Paunzhausen)": {
-      "regen_risiko_prozent": 30.3,
+      "regen_risiko_prozent": 31.1,
       "regen_3h_mm": 0.1,
       "regen_24h_mm": 2.3,
       "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 75,
       "boeen_kmh": 17.3,
       "lat": 48.468,
       "lon": 11.678,
@@ -2884,12 +2884,12 @@
       "ensemble_pct": null
     },
     "Sektor Ost (Weihenstephan)": {
-      "regen_risiko_prozent": 30.8,
+      "regen_risiko_prozent": 29.6,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.2,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 75,
+      "bodensaettigung_prozent": 74,
       "boeen_kmh": 20.2,
       "lat": 48.405,
       "lon": 11.745,
@@ -2915,12 +2915,12 @@
       "ensemble_pct": null
     },
     "Sektor Süd (Gremertshausen)": {
-      "regen_risiko_prozent": 30.0,
-      "regen_3h_mm": 0.0,
+      "regen_risiko_prozent": 26.1,
+      "regen_3h_mm": 0.1,
       "regen_24h_mm": 3.2,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 71,
       "boeen_kmh": 19.8,
       "lat": 48.382,
       "lon": 11.675,
@@ -2937,7 +2937,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 73,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.0,
@@ -2946,12 +2946,12 @@
       "ensemble_pct": null
     },
     "Sektor West (Viehhausen)": {
-      "regen_risiko_prozent": 28.6,
-      "regen_3h_mm": 0.0,
+      "regen_risiko_prozent": 24.8,
+      "regen_3h_mm": 0.1,
       "regen_24h_mm": 2.5,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 71,
       "boeen_kmh": 20.2,
       "lat": 48.425,
       "lon": 11.625,
@@ -2968,7 +2968,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 73,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.0,
@@ -2977,12 +2977,12 @@
       "ensemble_pct": null
     },
     "Fern NW (Pfaffenhofen)": {
-      "regen_risiko_prozent": 29.7,
+      "regen_risiko_prozent": 30.5,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 2.8,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 73,
+      "bodensaettigung_prozent": 74,
       "boeen_kmh": 16.2,
       "lat": 48.528,
       "lon": 11.515,
@@ -3008,7 +3008,7 @@
       "ensemble_pct": null
     },
     "Fern NO (Au Hallertau)": {
-      "regen_risiko_prozent": 30.0,
+      "regen_risiko_prozent": 29.5,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 2.3,
       "regen_1h_mm": 0.0,
@@ -3039,12 +3039,12 @@
       "ensemble_pct": null
     },
     "Fern SO (Moosburg)": {
-      "regen_risiko_prozent": 32.1,
+      "regen_risiko_prozent": 30.4,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 3.1,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 73,
       "boeen_kmh": 17.6,
       "lat": 48.468,
       "lon": 11.935,
@@ -3060,7 +3060,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 75,
+      "boden_tief_pct": 74,
       "radar_mm_h": null,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -3070,12 +3070,12 @@
       "ensemble_pct": null
     },
     "Fern SW (Petershausen)": {
-      "regen_risiko_prozent": 28.4,
+      "regen_risiko_prozent": 23.6,
       "regen_3h_mm": 0.0,
       "regen_24h_mm": 2.7,
       "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 69,
       "boeen_kmh": 20.2,
       "lat": 48.41,
       "lon": 11.472,
@@ -3091,7 +3091,7 @@
       "regen_prob_pct": 0,
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 73,
+      "boden_tief_pct": 72,
       "radar_mm_h": null,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
@@ -4072,10 +4072,10 @@
   "live": {
     "rain": 0.0,
     "temp": 2.5,
-    "pressure": 1019.5,
-    "wind": 11.0,
+    "pressure": 1019.4,
+    "wind": 10.7,
     "gusts": 19.8,
-    "press_drop": 1.6
+    "press_drop": 1.7
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 28 Min."
+        "text": "Messung vor 38 Min."
       },
       {
         "check": "Temperatur",
@@ -4177,11 +4177,11 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.0,
+    "Sünzhausen": 0.1,
     "Sektor Nord (Paunzhausen)": 0.1,
     "Sektor Ost (Weihenstephan)": 0.0,
-    "Sektor Süd (Gremertshausen)": 0.0,
-    "Sektor West (Viehhausen)": 0.0
+    "Sektor Süd (Gremertshausen)": 0.1,
+    "Sektor West (Viehhausen)": 0.1
   },
   "station_status": {
     "radar": true,
@@ -4749,39 +4749,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.1,
-      "stand": "07:25"
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 0.2,
+      "stand": "07:35"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.2,
-      "stand": "07:25"
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 0.3,
+      "stand": "07:35"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.2,
-      "stand": "07:25"
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 0.3,
+      "stand": "07:35"
     },
     "Sektor Süd (Gremertshausen)": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.1,
-      "stand": "07:25"
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 0.2,
+      "stand": "07:35"
     },
     "Sektor West (Viehhausen)": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.2,
-      "stand": "07:25"
+      "stand": "07:35"
     }
   },
   "sparten_lernen": {
