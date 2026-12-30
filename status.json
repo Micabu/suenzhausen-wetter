@@ -1,9 +1,9 @@
 {
-  "aktualisiert": "30.12.2026 21:33 Uhr",
-  "timestamp_iso": "2026-12-30T21:33:33.933997",
+  "aktualisiert": "30.12.2026 21:43 Uhr",
+  "timestamp_iso": "2026-12-30T21:43:40.064864",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.1mm/h (3h: 0.1mm), Böen 14.8km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 14.8km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.0mm, GFS:0.0mm)",
   "spezial_warnung": "",
   "agrar": {
@@ -2814,7 +2814,7 @@
     "waldbrand_prozent": 20
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.1,
+    "regen_3h_mm": 0.0,
     "regen_24h_mm": 5.6,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 72,
@@ -2823,9 +2823,9 @@
   "trichter_vergleich": {
     "Sünzhausen": {
       "regen_risiko_prozent": 39.0,
-      "regen_3h_mm": 0.1,
+      "regen_3h_mm": 0.0,
       "regen_24h_mm": 5.6,
-      "regen_1h_mm": 0.1,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 72,
       "boeen_kmh": 5.8,
@@ -2844,7 +2844,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.0,
@@ -3105,6 +3105,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1798663418.9357483,
+        "zeit": "30.12.2026 21:43 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 14.8km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 14.8km/h. Der Boden ist zu 72% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (14.8 km/h) – ideale Bedingungen draußen.",
+        "werte": {
+          "boden_pct": 72,
+          "regen_1h": 0.0,
+          "regen_3h": 0.0,
+          "boeen": 14.8,
+          "temp": 3.0,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1798662813.8421907,
         "zeit": "30.12.2026 21:33 Uhr",
         "ampel": "GRUEN",
@@ -3119,9 +3137,7 @@
           "temp": 3.0,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798662206.6071324,
         "zeit": "30.12.2026 21:23 Uhr",
@@ -4049,22 +4065,6 @@
           "temp": 5.9,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1798567182.725813,
-        "zeit": "29.12.2026 18:59 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.6mm/h (3h: 0.6mm), Böen 25.6km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 76% (teilgesättigt), Regen 0.6mm/h (3h: 0.6mm), Böen 25.6km/h. Der Boden ist zu 76% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.6 mm/h (3h-Prognose: 0.6 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (25.6 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 76,
-          "regen_1h": 0.6,
-          "regen_3h": 0.6,
-          "boeen": 25.6,
-          "temp": 6.0,
-          "front_6h": 0.0
-        }
       }
     ]
   },
@@ -4084,13 +4084,13 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-30T20:00:00+00:00",
-    "temp": 1.5,
-    "taupunkt": 0.1,
-    "feuchte": 90.0,
-    "druck": 1009.1,
-    "wind": 2.9,
-    "richtung": "NO",
+    "zeit": "2026-12-30T20:30:00+00:00",
+    "temp": 2.4,
+    "taupunkt": 0.4,
+    "feuchte": 87.0,
+    "druck": 1009.0,
+    "wind": 2.2,
+    "richtung": "ONO",
     "boeen": 5.0,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
@@ -4116,22 +4116,22 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 34 Min."
+        "text": "Messung vor 14 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.0 °C, gemessen 1.5 °C (Abweichung 1.5 °C)"
+        "text": "Modell 3.0 °C, gemessen 2.4 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1008.3 hPa, gemessen 1009.1 hPa"
+        "text": "Modell 1008.3 hPa, gemessen 1009.0 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.1 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.0 mm/h)"
       }
     ]
   },
@@ -4177,7 +4177,7 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.1,
+    "Sünzhausen": 0.0,
     "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.0,
@@ -4755,39 +4755,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.1,
+      "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:30"
+      "stand": "21:40"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:30"
+      "stand": "21:40"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:30"
+      "stand": "21:40"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:30"
+      "stand": "21:40"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "21:30"
+      "stand": "21:40"
     }
   },
   "sparten_lernen": {
