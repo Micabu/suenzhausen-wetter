@@ -1,11 +1,11 @@
 {
   "aktualisiert": "31.12.2026 23:07 Uhr",
-  "timestamp_iso": "2026-12-31T23:07:09.097436",
-  "ampel": "ROT",
-  "titel": "AKUTE UNWETTERGEFAHR",
-  "ki_begruendung": "Sturm-Alarm: Schwere Böen bis 24.1 km/h erwartet (Schwelle 81.9 km/h).",
+  "timestamp_iso": "2026-12-31T23:07:39.914603",
+  "ampel": "ORANGE",
+  "titel": "VORWARNUNG",
+  "ki_begruendung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.1mm, GFS:0.0mm)",
-  "spezial_warnung": "Sturm-Alarm: Schwere Böen bis 24.1 km/h erwartet (Schwelle 81.9 km/h).",
+  "spezial_warnung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
   "agrar": {
     "temp": 1.0,
     "temp_min": 0.9,
@@ -3104,15 +3104,39 @@
   "dwd_warnungen_freising": [
     {
       "event": "SCHWERE STURMBÖEN",
-      "headline": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN"
+      "headline": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN",
+      "von": "2027-01-01T20:00:00+00:00",
+      "bis": "2027-01-02T02:00:00+00:00",
+      "spaeter": true
     },
     {
       "event": "STURMBÖEN",
-      "headline": "Amtliche WARNUNG vor STURMBÖEN"
+      "headline": "Amtliche WARNUNG vor STURMBÖEN",
+      "von": "2027-01-02T02:00:00+00:00",
+      "bis": "2027-01-02T05:00:00+00:00",
+      "spaeter": true
     }
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1798754859.8200414,
+        "zeit": "31.12.2026 23:07 Uhr",
+        "ampel": "ORANGE",
+        "titel": "VORWARNUNG",
+        "begr": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
+        "klartext": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern. Der Boden ist zu 83% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 0.1 mm/h (3h-Prognose: 0.1 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (24.1 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 83,
+          "regen_1h": 0.1,
+          "regen_3h": 0.1,
+          "boeen": 24.1,
+          "temp": 1.0,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1798754828.0354176,
         "zeit": "31.12.2026 23:07 Uhr",
@@ -3128,9 +3152,7 @@
           "temp": 1.0,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798751178.1971657,
         "zeit": "31.12.2026 22:06 Uhr",
@@ -4058,22 +4080,6 @@
           "temp": 2.3,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1798665843.7460148,
-        "zeit": "30.12.2026 22:24 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 11.2km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 11.2km/h. Der Boden ist zu 72% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (11.2 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 72,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 11.2,
-          "temp": 2.8,
-          "front_6h": 0.0
-        }
       }
     ]
   },
@@ -4125,7 +4131,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 7 Min."
+        "text": "Messung vor 8 Min."
       },
       {
         "check": "Temperatur",
