@@ -1,11 +1,11 @@
 {
-  "aktualisiert": "31.12.2026 12:32 Uhr",
-  "timestamp_iso": "2026-12-31T12:32:42.427981",
-  "ampel": "GRUEN",
-  "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 1.1mm/h (3h: 3.1mm), Böen 36.7km/h.",
+  "aktualisiert": "31.12.2026 12:42 Uhr",
+  "timestamp_iso": "2026-12-31T12:42:49.070258",
+  "ampel": "GELB",
+  "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+  "ki_begruendung": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis 0.6°C erwartet (jetzt 6.2°C). Bitte Vorsicht auf Straßen und Gehwegen.",
   "modell_check": "2/3 Modelle Regen (ICON:1.7mm, ECMWF:2.3mm, GFS:4.4mm)",
-  "spezial_warnung": "",
+  "spezial_warnung": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis 0.6°C erwartet (jetzt 6.2°C). Bitte Vorsicht auf Straßen und Gehwegen.",
   "agrar": {
     "temp": 6.2,
     "temp_min": 0.6,
@@ -25,8 +25,8 @@
   },
   "gefahren_check": {
     "glatteis": {
-      "stufe": "GRUEN",
-      "text": "Kein Glatteisrisiko"
+      "stufe": "GELB",
+      "text": "Glätte möglich (DWD-Warnung)"
     },
     "uv": {
       "stufe": "GRUEN",
@@ -2844,7 +2844,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.8,
       "boden_tief_pct": 74,
-      "radar_mm_h": 0.5,
+      "radar_mm_h": 0.4,
       "modelle_3h_mm": {
         "icon_d2": 1.7,
         "ecmwf_ifs025": 2.3,
@@ -2875,7 +2875,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.9,
       "boden_tief_pct": 76,
-      "radar_mm_h": 0.5,
+      "radar_mm_h": 0.3,
       "modelle_3h_mm": {
         "icon_d2": 2.4,
         "ecmwf_ifs025": 2.3,
@@ -2906,7 +2906,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.8,
       "boden_tief_pct": 74,
-      "radar_mm_h": 0.6,
+      "radar_mm_h": 0.5,
       "modelle_3h_mm": {
         "icon_d2": 1.5,
         "ecmwf_ifs025": 2.3,
@@ -2937,7 +2937,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.8,
       "boden_tief_pct": 74,
-      "radar_mm_h": 0.6,
+      "radar_mm_h": 0.5,
       "modelle_3h_mm": {
         "icon_d2": 1.7,
         "ecmwf_ifs025": 2.3,
@@ -2968,7 +2968,7 @@
       "uv": 0.1,
       "regen_jetzt_mm": 0.8,
       "boden_tief_pct": 74,
-      "radar_mm_h": 0.4,
+      "radar_mm_h": 0.2,
       "modelle_3h_mm": {
         "icon_d2": 1.6,
         "ecmwf_ifs025": 2.3,
@@ -3105,6 +3105,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1798717368.8881745,
+        "zeit": "31.12.2026 12:42 Uhr",
+        "ampel": "GELB",
+        "titel": "KI-VORALARM / AUFMERKSAMKEIT",
+        "begr": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis 0.6°C erwartet (jetzt 6.2°C). Bitte Vorsicht auf Straßen und Gehwegen.",
+        "klartext": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis 0.6°C erwartet (jetzt 6.2°C). Bitte Vorsicht auf Straßen und Gehwegen. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 1.1 mm/h (3h-Prognose: 3.1 mm, Front 6h: 0.1 mm) und bleibt unkritisch. Spürbarer Wind (36.7 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 93,
+          "regen_1h": 1.1,
+          "regen_3h": 3.1,
+          "boeen": 36.7,
+          "temp": 6.2,
+          "front_6h": 0.1
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1798716761.207223,
         "zeit": "31.12.2026 12:32 Uhr",
         "ampel": "GRUEN",
@@ -3119,9 +3137,7 @@
           "temp": 6.2,
           "front_6h": 0.1
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798716154.120929,
         "zeit": "31.12.2026 12:22 Uhr",
@@ -4049,28 +4065,12 @@
           "temp": 6.7,
           "front_6h": 0.0
         }
-      },
-      {
-        "ts": 1798639386.787065,
-        "zeit": "30.12.2026 15:03 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 73% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 14.4km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 73% (teilgesättigt), Regen 0.0mm/h (3h: 0.0mm), Böen 14.4km/h. Der Boden ist zu 73% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.0 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Ruhiger Wind (14.4 km/h) – ideale Bedingungen draußen.",
-        "werte": {
-          "boden_pct": 73,
-          "regen_1h": 0.0,
-          "regen_3h": 0.0,
-          "boeen": 14.4,
-          "temp": 7.8,
-          "front_6h": 0.0
-        }
       }
     ]
   },
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
-    "rain": 0.5,
+    "rain": 0.4,
     "temp": 6.1,
     "pressure": 1002.3,
     "wind": 15.5,
@@ -4084,20 +4084,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-31T11:00:00+00:00",
+    "zeit": "2026-12-31T11:30:00+00:00",
     "temp": 6.1,
-    "taupunkt": 4.7,
-    "feuchte": 91.0,
-    "druck": 1002.2,
-    "wind": 10.1,
-    "richtung": "SSW",
-    "boeen": 17.3,
-    "regen_10min": 0.1,
-    "regen_60min": 0.7,
+    "taupunkt": 4.1,
+    "feuchte": 87.0,
+    "druck": 1001.9,
+    "wind": 13.0,
+    "richtung": "SW",
+    "boeen": 20.5,
+    "regen_10min": 0.0,
+    "regen_60min": 0.2,
     "sonne_60min": 0.0,
     "wolken": 88.0,
-    "sicht_km": 27.5,
-    "wetter": "rain"
+    "sicht_km": 75.0,
+    "wetter": "dry"
   },
   "plausi": {
     "stufe": "GRUEN",
@@ -4116,7 +4116,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 33 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
@@ -4126,12 +4126,12 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1002.5 hPa, gemessen 1002.2 hPa"
+        "text": "Modell 1002.5 hPa, gemessen 1001.9 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.7 mm/h passt zu Modell/Radar (0.8 mm/h)"
+        "text": "Messung 0.2 mm/h passt zu Modell/Radar (0.8 mm/h)"
       }
     ]
   },
@@ -4177,11 +4177,11 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.5,
-    "Sektor Nord (Paunzhausen)": 0.5,
-    "Sektor Ost (Weihenstephan)": 0.6,
-    "Sektor Süd (Gremertshausen)": 0.6,
-    "Sektor West (Viehhausen)": 0.4
+    "Sünzhausen": 0.4,
+    "Sektor Nord (Paunzhausen)": 0.3,
+    "Sektor Ost (Weihenstephan)": 0.5,
+    "Sektor Süd (Gremertshausen)": 0.5,
+    "Sektor West (Viehhausen)": 0.2
   },
   "station_status": {
     "radar": true,
@@ -4791,39 +4791,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.1,
-      "letzte_60min_mm": 0.5,
-      "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 1.3,
-      "stand": "12:30"
-    },
-    "Sektor Nord (Paunzhausen)": {
-      "jetzt_mm_h": 0.1,
-      "letzte_60min_mm": 0.5,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 1.4,
-      "stand": "12:30"
-    },
-    "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.2,
-      "letzte_60min_mm": 0.6,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 1.1,
-      "stand": "12:30"
-    },
-    "Sektor Süd (Gremertshausen)": {
-      "jetzt_mm_h": 0.1,
-      "letzte_60min_mm": 0.6,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 1.4,
-      "stand": "12:30"
-    },
-    "Sektor West (Viehhausen)": {
-      "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.4,
       "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 1.4,
+      "stand": "12:40"
+    },
+    "Sektor Nord (Paunzhausen)": {
+      "jetzt_mm_h": 0.0,
+      "letzte_60min_mm": 0.3,
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 1.2,
+      "stand": "12:40"
+    },
+    "Sektor Ost (Weihenstephan)": {
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 0.5,
+      "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 1.5,
-      "stand": "12:30"
+      "stand": "12:40"
+    },
+    "Sektor Süd (Gremertshausen)": {
+      "jetzt_mm_h": 0.2,
+      "letzte_60min_mm": 0.5,
+      "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 1.5,
+      "stand": "12:40"
+    },
+    "Sektor West (Viehhausen)": {
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 0.2,
+      "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 1.0,
+      "stand": "12:40"
     }
   },
   "sparten_lernen": {
