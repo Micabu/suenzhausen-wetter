@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "31.12.2026 20:01 Uhr",
-  "timestamp_iso": "2026-12-31T20:01:23.011089",
+  "aktualisiert": "31.12.2026 20:04 Uhr",
+  "timestamp_iso": "2026-12-31T20:04:20.739241",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Sturm-Alarm: Schwere Böen bis 22.3 km/h erwartet (Schwelle 81.9 km/h).",
@@ -4125,7 +4125,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 34 Min."
       },
       {
         "check": "Temperatur",
