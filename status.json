@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "31.12.2026 09:00 Uhr",
-  "timestamp_iso": "2026-12-31T09:00:24.483026",
+  "aktualisiert": "31.12.2026 09:10 Uhr",
+  "timestamp_iso": "2026-12-31T09:10:30.838225",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 89% (randvoll), Regen 0.8mm/h (3h: 2.7mm), Böen 23.4km/h.",
@@ -2856,7 +2856,7 @@
       "regen_risiko_prozent": 51.8,
       "regen_3h_mm": 2.4,
       "regen_24h_mm": 7.0,
-      "regen_1h_mm": 0.7,
+      "regen_1h_mm": 0.6,
       "regen_dauer_std": 4,
       "bodensaettigung_prozent": 89,
       "boeen_kmh": 18.0,
@@ -2875,7 +2875,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.2,
       "boden_tief_pct": 73,
-      "radar_mm_h": 0.7,
+      "radar_mm_h": 0.6,
       "modelle_3h_mm": {
         "icon_d2": 0.8,
         "ecmwf_ifs025": 3.5,
@@ -4084,19 +4084,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-31T07:30:00+00:00",
-    "temp": 6.2,
-    "taupunkt": 4.8,
-    "feuchte": 91.0,
-    "druck": 1003.9,
-    "wind": 6.8,
+    "zeit": "2026-12-31T08:00:00+00:00",
+    "temp": 5.9,
+    "taupunkt": 4.9,
+    "feuchte": 93.0,
+    "druck": 1003.7,
+    "wind": 4.3,
     "richtung": "SSW",
-    "boeen": 10.4,
-    "regen_10min": 0.0,
-    "regen_60min": 0.0,
+    "boeen": 7.6,
+    "regen_10min": 0.1,
+    "regen_60min": 0.2,
     "sonne_60min": 0.0,
     "wolken": 88.0,
-    "sicht_km": 40.6,
+    "sicht_km": 34.3,
     "wetter": "rain"
   },
   "plausi": {
@@ -4116,22 +4116,22 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 30 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 5.8 °C, gemessen 6.2 °C (Abweichung 0.4 °C)"
+        "text": "Modell 5.8 °C, gemessen 5.9 °C (Abweichung 0.1 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1003.7 hPa, gemessen 1003.9 hPa"
+        "text": "Modell 1003.7 hPa, gemessen 1003.7 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.8 mm/h)"
+        "text": "Messung 0.2 mm/h passt zu Modell/Radar (0.8 mm/h)"
       }
     ]
   },
@@ -4178,7 +4178,7 @@
   "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.7,
-    "Sektor Nord (Paunzhausen)": 0.7,
+    "Sektor Nord (Paunzhausen)": 0.6,
     "Sektor Ost (Weihenstephan)": 0.8,
     "Sektor Süd (Gremertshausen)": 0.7,
     "Sektor West (Viehhausen)": 0.5
@@ -4795,35 +4795,35 @@
       "letzte_60min_mm": 0.7,
       "naechste_60min_mm": 0.2,
       "naechste_120min_mm": 0.4,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor Nord (Paunzhausen)": {
-      "jetzt_mm_h": 0.7,
-      "letzte_60min_mm": 0.7,
-      "naechste_60min_mm": 0.4,
-      "naechste_120min_mm": 0.5,
-      "stand": "09:00"
+      "jetzt_mm_h": 0.2,
+      "letzte_60min_mm": 0.6,
+      "naechste_60min_mm": 0.3,
+      "naechste_120min_mm": 0.3,
+      "stand": "09:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.7,
       "letzte_60min_mm": 0.8,
       "naechste_60min_mm": 0.3,
       "naechste_120min_mm": 0.4,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor Süd (Gremertshausen)": {
-      "jetzt_mm_h": 0.5,
+      "jetzt_mm_h": 0.7,
       "letzte_60min_mm": 0.7,
       "naechste_60min_mm": 0.3,
       "naechste_120min_mm": 0.4,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor West (Viehhausen)": {
-      "jetzt_mm_h": 0.5,
+      "jetzt_mm_h": 0.4,
       "letzte_60min_mm": 0.5,
-      "naechste_60min_mm": 0.3,
+      "naechste_60min_mm": 0.2,
       "naechste_120min_mm": 0.4,
-      "stand": "09:00"
+      "stand": "09:10"
     }
   },
   "sparten_lernen": {
