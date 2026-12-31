@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "31.12.2026 22:46 Uhr",
-  "timestamp_iso": "2026-12-31T22:46:54.341289",
+  "aktualisiert": "31.12.2026 22:56 Uhr",
+  "timestamp_iso": "2026-12-31T22:56:59.245005",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Sturm-Alarm: Schwere Böen bis 20.9 km/h erwartet (Schwelle 81.9 km/h).",
@@ -4125,7 +4125,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 17 Min."
+        "text": "Messung vor 27 Min."
       },
       {
         "check": "Temperatur",
@@ -4812,36 +4812,36 @@
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 1.5,
-      "stand": "22:45"
+      "naechste_120min_mm": 2.4,
+      "stand": "22:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.4,
-      "stand": "22:45"
+      "naechste_120min_mm": 1.0,
+      "stand": "22:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.9,
-      "stand": "22:45"
+      "naechste_120min_mm": 1.8,
+      "stand": "22:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 1.5,
-      "stand": "22:45"
+      "naechste_120min_mm": 2.3,
+      "stand": "22:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 1.1,
-      "stand": "22:45"
+      "naechste_120min_mm": 2.2,
+      "stand": "22:55"
     }
   },
   "sparten_lernen": {
