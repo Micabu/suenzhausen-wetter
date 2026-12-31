@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "31.12.2026 19:12 Uhr",
-  "timestamp_iso": "2026-12-31T19:12:43.528169",
+  "aktualisiert": "31.12.2026 19:23 Uhr",
+  "timestamp_iso": "2026-12-31T19:23:00.631179",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Sturm-Alarm: Schwere Böen bis 27.4 km/h erwartet (Schwelle 81.9 km/h).",
@@ -4076,10 +4076,10 @@
   "tg_invite": "https://t.me/+x5Ja2VWOiEA0Njcy",
   "live": {
     "rain": 0.0,
-    "temp": 2.5,
+    "temp": 2.3,
     "pressure": 1007.0,
-    "wind": 11.6,
-    "gusts": 23.8,
+    "wind": 11.0,
+    "gusts": 18.0,
     "press_drop": -1.6
   },
   "station": {
@@ -4121,7 +4121,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 13 Min."
+        "text": "Messung vor 23 Min."
       },
       {
         "check": "Temperatur",
@@ -4226,19 +4226,26 @@
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 0.0
     },
     "Isar (Freising)": {
-      "cm": 19.0,
+      "cm": 21.0,
       "min_cm": 15,
       "max_cm": 230,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 1.0
     }
   },
   "nachbar_warnungen": [
+    "Dachau: SCHWERE STURMBÖEN",
+    "Dachau: GLÄTTE",
+    "Pfaffenhofen: SCHWERE STURMBÖEN",
+    "Pfaffenhofen: GLÄTTE",
+    "Erding: SCHWERE STURMBÖEN",
     "Erding: GLÄTTE",
-    "Landshut: GLÄTTE"
+    "Landshut: SCHWERE STURMBÖEN",
+    "Landshut: GLÄTTE",
+    "München-Nord: SCHWERE STURMBÖEN"
   ],
   "lern_log": {
     "info": "Erfolgreich trainiert am 31.12.2026 um 03:00 Uhr.",
@@ -4797,35 +4804,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:10"
+      "stand": "19:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:10"
+      "stand": "19:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:10"
+      "stand": "19:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:10"
+      "stand": "19:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "19:10"
+      "stand": "19:20"
     }
   },
   "sparten_lernen": {
