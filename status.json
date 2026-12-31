@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "31.12.2026 02:36 Uhr",
-  "timestamp_iso": "2026-12-31T02:36:43.034049",
+  "aktualisiert": "31.12.2026 02:47 Uhr",
+  "timestamp_iso": "2026-12-31T02:47:12.087505",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 70% (teilgesättigt), Regen 0.1mm/h (3h: 0.1mm), Böen 15.8km/h.",
@@ -2887,7 +2887,7 @@
       "regen_risiko_prozent": 32.6,
       "regen_3h_mm": 0.1,
       "regen_24h_mm": 8.2,
-      "regen_1h_mm": 0.1,
+      "regen_1h_mm": 0.0,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 70,
       "boeen_kmh": 8.6,
@@ -2906,7 +2906,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 73,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.5,
@@ -4072,10 +4072,10 @@
   "live": {
     "rain": 0.0,
     "temp": 4.1,
-    "pressure": 1005.8,
-    "wind": 5.1,
+    "pressure": 1005.9,
+    "wind": 4.9,
     "gusts": 9.0,
-    "press_drop": 2.9
+    "press_drop": 2.8
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4084,19 +4084,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2026-12-31T01:00:00+00:00",
-    "temp": 4.7,
-    "taupunkt": 0.6,
-    "feuchte": 75.0,
-    "druck": 1006.3,
-    "wind": 7.2,
-    "richtung": "SSW",
-    "boeen": 10.4,
+    "zeit": "2026-12-31T01:30:00+00:00",
+    "temp": 5.0,
+    "taupunkt": 0.7,
+    "feuchte": 74.0,
+    "druck": 1005.7,
+    "wind": 8.3,
+    "richtung": "W",
+    "boeen": 12.6,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 88.0,
-    "sicht_km": 52.8,
+    "wolken": 50.0,
+    "sicht_km": 58.5,
     "wetter": "dry"
   },
   "plausi": {
@@ -4116,17 +4116,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 37 Min."
+        "text": "Messung vor 17 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 4.1 °C, gemessen 4.7 °C (Abweichung 0.6 °C)"
+        "text": "Modell 4.1 °C, gemessen 5.0 °C (Abweichung 0.9 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1005.8 hPa, gemessen 1006.3 hPa"
+        "text": "Modell 1005.8 hPa, gemessen 1005.7 hPa"
       },
       {
         "check": "Regen",
@@ -4179,7 +4179,7 @@
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.1,
     "Sektor Nord (Paunzhausen)": 0.1,
-    "Sektor Ost (Weihenstephan)": 0.1,
+    "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.1,
     "Sektor West (Viehhausen)": 0.1
   },
@@ -4795,35 +4795,35 @@
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.4,
-      "stand": "02:35"
+      "stand": "02:45"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.3,
-      "stand": "02:35"
+      "naechste_120min_mm": 0.4,
+      "stand": "02:45"
     },
     "Sektor Ost (Weihenstephan)": {
-      "jetzt_mm_h": 0.1,
+      "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.3,
-      "stand": "02:35"
+      "stand": "02:45"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.3,
-      "stand": "02:35"
+      "naechste_120min_mm": 0.4,
+      "stand": "02:45"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.3,
-      "stand": "02:35"
+      "naechste_120min_mm": 0.5,
+      "stand": "02:45"
     }
   },
   "sparten_lernen": {
