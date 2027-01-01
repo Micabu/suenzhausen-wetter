@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lauten Alarm einrichten</title>
+<title>Alarm aufs Handy einrichten</title>
 <meta name="description" content="Anmeldung für den lauten Unwetter-Alarm auf iPhone und Android, auch bei stummem Handy.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#05080f">
@@ -22,7 +22,7 @@ h1,h2{font-family:var(--head);letter-spacing:-.01em;margin:0;text-wrap:balance}
 h1{font-size:clamp(33px,7vw,50px);line-height:1.05}
 h2{font-size:23px;line-height:1.2}
 p{margin:10px 0 0}
-.zur{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--mute);text-decoration:none}
+.btn.zur{margin-top:14px}
 .start{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding-block:14px 26px}
 .start p{color:#c9d8ec}
 .start svg{width:100%;height:auto}
@@ -40,7 +40,7 @@ section{background:var(--glass);border:1px solid var(--line);border-radius:22px;
 ol{margin:14px 0 0;padding-left:1.35em}li{margin-top:9px}li::marker{color:var(--cy);font-weight:700}
 .apps{display:grid;gap:12px;margin-top:16px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
-.app b{font:700 18px/1.2 var(--head)}.app span{color:var(--mute);font-size:15.5px;grid-column:1}.app .btn{grid-column:2;grid-row:1/3}
+.app b{font:700 18px/1.2 var(--head)}.app span{color:var(--mute);font-size:15.5px;grid-column:1}.app .btn{grid-column:1/-1;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(120,170,230,.12);color:var(--ink);font:600 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
 .btn.haupt{width:100%;min-height:58px;margin-top:16px;border:0;background:var(--cy);color:#03202a;font-size:18px;font-weight:700}
 .btn[aria-disabled=true]{background:rgba(120,170,230,.14);color:var(--mute);cursor:not-allowed}
@@ -63,6 +63,10 @@ ul{margin:4px 0 0;padding-left:1.2em}
 .leiste{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#14304a}.leiste span{flex:1;font-weight:600}.leiste i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:20px}
 .menue{display:grid;width:72%;margin:6px 8px 0 auto;border-radius:8px;background:#1b2a40}.menue>*{padding:8px 10px;border-radius:8px}
 .schalter{display:flex;align-items:center;gap:10px;margin:12px 8px;padding:10px;border-radius:10px}.schalter span{flex:1}.schalter i{width:40px;height:22px;flex:none;border-radius:11px;background:radial-gradient(circle at 29px 50%,#fff 8px,#10b981 8.5px)}
+.mini.hoch{height:auto}.mini.hoch .schalter{margin-bottom:10px}li>.mini{margin:12px 0}.oder{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--y);font-weight:700}.oder::before,.oder::after{content:"";flex:1;height:1px;background:#2a3b55}.karte{display:flex;gap:12px;align-items:center;padding:14px 12px}.karte code{flex:1;font-size:15px}.karte code b{color:var(--y)}.karte svg{flex:none;padding:5px;border-radius:8px}
+.wahlknopf{display:flex;justify-content:center;gap:12px}.wahlknopf>*{padding:8px 14px;border-radius:10px;background:#1b2a40}
+.regler{display:flex;align-items:center;gap:12px;margin:10px 8px;padding:6px 8px;border-radius:10px}.regler span{width:84px}.regler i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--cy) var(--v),#2a3b55 0)}
+.mini+h3{margin-top:28px}section>.mini{margin-top:14px;max-width:420px}
 .mini .hier{outline:3px solid var(--y);outline-offset:-1px}
 code{font:15px var(--mono);overflow-wrap:anywhere}
 footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
@@ -70,9 +74,9 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </head>
 <body>
 <header>
-<a class="zur" href="../">‹ Zum Unwetter-Wächter</a>
+<a class="btn zur" href="../">‹ Zurück zur Webseite</a>
 <div class="start">
- <div><h1>Damit das Handy bei Unwetter wirklich klingelt</h1><p>Der Alarm soll auch dann laut sein, wenn das Handy stumm ist. Einrichten dauert etwa 5 Minuten und kostet nichts.</p></div>
+ <div><h1>Damit das Handy bei Unwetter wirklich klingelt</h1><p>Hier richten Sie alles in einem Durchgang ein: Telegram für die Nachrichten und dazu Bark oder ntfy, damit es auch bei stummem Handy laut klingelt. Dauert etwa 5 Minuten und kostet nichts.</p></div>
  <svg viewBox="0 0 150 200" aria-hidden="true" fill="none"><g stroke="#ef4444" stroke-width="5" stroke-linecap="round"><path class="welle" d="M27 70a52 52 0 0 0 0 60M123 70a52 52 0 0 1 0 60"/><path class="welle b" d="M11 56a78 78 0 0 0 0 88M139 56a78 78 0 0 1 0 88"/></g><rect x="40" y="30" width="70" height="140" rx="15" fill="#0d1626" stroke="#7fa6d6" stroke-width="3"/><rect x="62" y="38" width="26" height="6" rx="3" fill="#7fa6d6"/><rect x="47" y="62" width="56" height="50" rx="10" fill="#ef4444"/><path d="M75 71l16 28H59z" fill="#fff"/><path d="M75 81v8m0 5v.5" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="122" width="50" height="6" rx="3" fill="#33496a"/><rect x="50" y="134" width="34" height="6" rx="3" fill="#33496a"/></svg>
 </div>
 </header>
@@ -90,47 +94,91 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 <section>
  <h2>1. Zwei kostenlose Apps laden</h2>
  <div class="apps" id="apps"></div>
- <p>Telegram einmal öffnen und mit der Handynummer anmelden. Danach hierher zurückkommen.</p>
+ <p>Die Knöpfe öffnen direkt die richtige App im <span data-art="i">App Store</span><span data-art="a">Play Store</span>. Telegram danach einmal öffnen und mit der Handynummer anmelden.</p>
+ <p class="acht"><b>So kommen Sie hierher zurück:</b> <span data-art="i">Ganz oben links auf „◀ Safari“ tippen oder Safari wieder öffnen.</span><span data-art="a">Die Zurück-Taste drücken oder den Browser wieder öffnen.</span> Die Seite bleibt offen.</p>
+</section>
+
+<section>
+ <h2>2. Warnkanal in Telegram abonnieren</h2>
+ <p>Im Warnkanal stehen alle Warnungen und Entwarnungen zum Nachlesen.</p>
+ <ol>
+  <li>Auf den Knopf tippen. Fragt das Handy „In Telegram öffnen?“, auf <b>Öffnen</b> tippen.</li>
+  <li>Ganz unten auf <b>„Beitreten“</b> oder <b>„Abonnieren“</b> tippen. Danach hierher zurückkommen.</li>
+ </ol>
+ <a class="btn haupt" id="warnkanal" aria-disabled="true" role="link" target="_blank" rel="noopener">Warnkanal abonnieren</a>
+ <p class="info" id="warnkanal-info" aria-live="polite"></p>
+ <p class="acht"><b>Noch nicht fertig:</b> Telegram allein bleibt still, wenn das Handy stumm ist. Dafür sind die nächsten zwei Schritte da.</p>
 </section>
 
 <section data-art="i">
- <h2>2. Bark-Schlüssel einfügen</h2>
- <p>Der Schlüssel ist die Adresse Ihres iPhones für den Alarm. Er hat 22 Zeichen, abtippen ist nicht nötig.</p>
+ <h2>3. Bark-Adresse kopieren und einfügen</h2>
+ <p>Bark gibt jedem iPhone eine eigene Adresse. An sie schickt der Wächter den Alarm. Sie müssen nichts abtippen.</p>
  <ol>
-  <li>Bark öffnen und bei der Frage nach <b>Mitteilungen</b> und <b>kritischen Hinweisen</b> auf „Erlauben“ tippen.</li>
-  <li>In Bark bei der ersten Adresse (sie beginnt mit <code>https://api.day.app/</code>) auf das Kopieren-Symbol tippen.</li>
-  <li>Hierher zurückkommen und einfügen. Die ganze Adresse ist in Ordnung, der Schlüssel wird automatisch herausgesucht.</li>
+  <li><b>Bark öffnen.</b> Fragt das iPhone etwas, auf <b>„Erlauben“</b> tippen. Gleich als erster Punkt kommt <b>„Kritische Meldungen zulassen“</b>. Den <b>Schalter einschalten</b>, dann aktualisiert sich der Schlüssel und Ihre Adresse ist da.
+   <div class="mini hoch" aria-hidden="true"><div class="leiste"><span>Bark</span></div><div class="schalter hier"><span>Kritische Meldungen zulassen</span><i></i></div></div>
+   <p class="oder">oder</p>
+   <p>iPhone-<b>Einstellungen › Mitteilungen › Bark</b> öffnen, dort <b>„Mitteilungen erlauben“</b> und <b>„Kritische Hinweise“</b> einschalten. Danach Bark neu öffnen.</p></li>
+  <li>Bark zeigt eine Liste mit Adressen. Bei der <b>obersten</b> auf das <b>Kopieren-Symbol</b> (zwei Blätter) tippen. Damit ist die <b>ganze</b> Adresse kopiert. Sie sieht ungefähr so aus:</li>
  </ol>
- <label class="fl" for="bark">Bark-Schlüssel oder kopierte Adresse</label>
+ <div class="mini hoch" aria-hidden="true"><div class="leiste"><span>Bark</span></div><div class="karte"><code>https://api.day.app/<b>xY7kBEISPIELq3Rt9LmN2a</b>/Text</code><svg class="hier" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></div></div>
+ <p class="info">Das ist nur ein Beispiel. Bei Ihnen steht in der Mitte eine andere Folge aus 22 Buchstaben und Zahlen, und genau auf die kommt es an. Nur <code>https://api.day.app/</code> allein reicht nicht.</p>
+ <ol start="3">
+  <li>Hierher zurückkommen und auf <b>„Einfügen“</b> tippen. Fragt das iPhone nach, noch einmal <b>„Einsetzen“</b> antippen. Darunter muss grün „Schlüssel erkannt“ stehen.</li>
+ </ol>
+ <label class="fl" for="bark">Hier die ganze kopierte Adresse einfügen</label>
  <div class="feld"><input id="bark" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="bark-info"><button class="btn" id="einf" type="button" hidden>Einfügen</button></div>
  <p class="info" id="bark-info" aria-live="polite"></p>
- <p class="acht">Bitte prüfen: iPhone-<b>Einstellungen › Mitteilungen › Bark › Kritische Hinweise</b> muss an sein. Sonst bleibt der Alarm bei stummem Handy leise.</p>
+ <p class="acht"><b>„Kritische Hinweise“</b> müssen für Bark immer an bleiben. Sonst klingelt es bei stummem Handy nicht.</p>
 </section>
 
 <section data-art="a">
- <h2>2. ntfy einrichten</h2>
- <p>Ihr Handy bekommt einen eigenen, geheimen Kanal. Sie müssen nichts eintippen und kein Konto anlegen.</p>
- <h3>Kanal öffnen</h3>
+ <h2>3. ntfy einrichten</h2>
+ <p>Gehen Sie die fünf Punkte der Reihe nach durch, das dauert etwa 3 Minuten. Ein Konto brauchen Sie nicht und eintippen müssen Sie auch nichts. Je nach Handy können einzelne Wörter etwas anders heißen.</p>
+
+ <h3>A. ntfy öffnen und Benachrichtigungen erlauben</h3>
  <ol>
-  <li>ntfy einmal öffnen und bei der Frage nach <b>Benachrichtigungen</b> auf „Zulassen“ tippen. Danach hierher zurückkommen.</li>
-  <li>Auf diesen Knopf tippen. ntfy öffnet eine noch leere Seite „Unwetter-Wächter“, das ist richtig so.</li>
+  <li>Die App <b>ntfy</b> auf dem Handy öffnen.</li>
+  <li>Fragt das Handy, ob ntfy Benachrichtigungen senden darf, auf <b>„Zulassen“</b> tippen. Ohne diese Erlaubnis kommt kein Alarm an.</li>
+  <li>Hierher zurückkommen.</li>
  </ol>
+ <div class="mini" aria-hidden="true"><p>Darf ntfy Ihnen Benachrichtigungen senden?</p><div class="wahlknopf"><b class="hier">Zulassen</b><span>Nicht zulassen</span></div></div>
+
+ <h3>B. Ihren eigenen Kanal öffnen</h3>
+ <p>Der Kanal ist die Adresse Ihres Handys für den Alarm. Er ist geheim und gehört nur Ihnen.</p>
  <a class="btn haupt" id="kanal" href="#">Meinen Kanal in ntfy öffnen</a>
- <p class="info">Es passiert nichts? Dann ist ntfy noch nicht installiert (Schritt 1).</p>
- <h3>Dauerton einschalten</h3>
- <p>Ohne diesen Schalter gibt es nur einen kurzen Ton, und bei stummem Handy meist gar keinen.</p>
+ <p>ntfy geht auf und zeigt oben <b>„Unwetter-Wächter“</b>. Die Seite ist noch leer, das ist richtig so. Kommen Sie dann noch einmal hierher zurück und lesen Sie C. Danach wechseln Sie wieder zu ntfy.</p>
+ <p class="info">Es passiert nichts? Dann ist ntfy noch nicht installiert. Gehen Sie zurück zu Schritt 1.</p>
+
+ <h3>C. Dauerton einschalten (am wichtigsten)</h3>
+ <p>Ab Werk macht ntfy nur einmal kurz „Pling“, und bei stummem Handy meist gar nichts. Mit diesem Schalter klingelt es so lange, bis Sie reagieren.</p>
  <ol class="bilder">
-  <li><div class="mini" aria-hidden="true"><div class="leiste"><i class="hier">←</i><span>Unwetter-Wächter</span><i>⋮</i></div><p>Noch keine Benachrichtigungen</p></div><span>In ntfy oben links auf den <b>Pfeil ←</b> tippen.</span></li>
-  <li><div class="mini" aria-hidden="true"><div class="leiste"><span>Abonnierte Themen</span><i class="hier">⋮</i></div><div class="menue"><b class="hier">Einstellungen</b><span>Dokumentation lesen</span></div></div><span>Oben rechts auf die <b>drei Punkte ⋮</b> und dann auf <b>„Einstellungen“</b> tippen.</span></li>
-  <li><div class="mini" aria-hidden="true"><div class="leiste"><i>←</i><span>Einstellungen</span></div><div class="schalter hier"><span>Bei höchster Priorität dauerhaft alarmieren</span><i></i></div></div><span><b>„Bei höchster Priorität dauerhaft alarmieren“</b> einschalten.</span></li>
+  <li><div class="mini" aria-hidden="true"><div class="leiste"><i class="hier">←</i><span>Unwetter-Wächter</span><i>⋮</i></div><p>Noch keine Benachrichtigungen</p></div><span>In ntfy oben links auf den <b>Pfeil ←</b> tippen. Sie sehen jetzt die Liste „Abonnierte Themen“.</span></li>
+  <li><div class="mini" aria-hidden="true"><div class="leiste"><span>Abonnierte Themen</span><i class="hier">⋮</i></div><div class="menue"><b class="hier">Einstellungen</b><span>Dokumentation lesen</span></div></div><span>Oben rechts auf die <b>drei Punkte ⋮</b> tippen, dann auf <b>„Einstellungen“</b>. Fehlt „Einstellungen“ im Menü, sind Sie noch im Kanal: zuerst den Pfeil aus Bild 1 antippen.</span></li>
+  <li><div class="mini" aria-hidden="true"><div class="leiste"><i>←</i><span>Einstellungen</span></div><div class="schalter hier"><span>Bei höchster Priorität dauerhaft alarmieren</span><i></i></div></div><span><b>„Bei höchster Priorität dauerhaft alarmieren“</b> suchen und den Schalter rechts einschalten. Er muss farbig sein.</span></li>
  </ol>
- <h3>Wecker laut stellen</h3>
- <p>Der Alarm klingelt jetzt wie ein Wecker. Drücken Sie eine Lautstärketaste, öffnen Sie die Lautstärke-Regler und stellen Sie den <b>Wecker</b> (oder „Alarm“) weit nach oben. Steht er auf null, bleibt der Alarm stumm.</p>
- <p class="acht">Zeigt ntfy einen Hinweis zur <b>Batterieoptimierung</b>, tippen Sie auf „Jetzt beheben“ und erlauben Sie es. Sonst kann der Alarm verspätet kommen.</p>
+
+ <h3>D. Akku-Sparen für ntfy ausschalten</h3>
+ <p>Viele Handys legen Apps schlafen, um Strom zu sparen. Dann kommt der Alarm zu spät oder gar nicht.</p>
+ <ol>
+  <li>In ntfy mit dem <b>Pfeil ←</b> zurück zur Liste gehen.</li>
+  <li>Steht dort ein Hinweis zur <b>Batterieoptimierung</b>, auf <b>„Jetzt beheben“</b> tippen und dann <b>„Zulassen“</b> wählen.</li>
+  <li>Kein Hinweis zu sehen? Dann ist meist alles in Ordnung. Sie können es in den Android-Einstellungen unter <b>Apps › ntfy › Akku</b> prüfen: Dort soll <b>„Nicht eingeschränkt“</b> stehen.</li>
+ </ol>
+ <div class="mini" aria-hidden="true"><div class="leiste"><span>Abonnierte Themen</span><i>⋮</i></div><p>Batterieoptimierung sollte aus sein</p><div class="wahlknopf"><b class="hier">Jetzt beheben</b><span>Später</span></div></div>
+
+ <h3>E. Wecker laut stellen</h3>
+ <p>ntfy klingelt wie ein Wecker. Darum zählt die Lautstärke vom <b>Wecker</b>, nicht die vom Klingelton.</p>
+ <ol>
+  <li>Eine <b>Lautstärketaste</b> an der Seite des Handys drücken.</li>
+  <li>Auf dem Bildschirm auf die <b>drei Punkte</b> oder den kleinen Pfeil bei der Lautstärke tippen. Jetzt erscheinen mehrere Regler.</li>
+  <li>Den Regler <b>„Wecker“</b> (manchmal „Alarm“) weit nach oben schieben. Steht er auf null, bleibt der Alarm stumm.</li>
+ </ol>
+ <div class="mini" aria-hidden="true"><div class="regler"><span>Medien</span><i style="--v:30%"></i></div><div class="regler"><span>Klingelton</span><i style="--v:0%"></i></div><div class="regler hier"><span>Wecker</span><i style="--v:90%"></i></div></div>
+ <p class="acht"><b>Geschafft.</b> Jetzt fehlt nur noch Schritt 4. Der Probealarm zeigt, ob alles stimmt.</p>
  <details><summary>Der Probealarm klingelt nicht richtig?</summary>
   <ul>
-   <li><b>Nur ein kurzer Ton:</b> Der Schalter für den Dauerton ist noch aus.</li>
-   <li><b>Nachricht da, aber kein Ton:</b> Den Wecker lauter stellen. Bei „Nicht stören“ in den Android-Einstellungen prüfen, ob Wecker erlaubt sind.</li>
+   <li><b>Nur ein kurzer Ton:</b> Der Schalter für den Dauerton ist noch aus, siehe C.</li>
+   <li><b>Nachricht da, aber kein Ton:</b> Den Wecker lauter stellen, siehe E. Bei „Nicht stören“ in den Android-Einstellungen prüfen, ob Wecker erlaubt sind.</li>
    <li><b>Gar nichts kommt an:</b> Android-Einstellungen › Apps › ntfy › Benachrichtigungen einschalten.</li>
    <li><b>Es kommt verspätet:</b> In ntfy „Unwetter-Wächter“ öffnen, oben die drei Punkte antippen und „Sofortnachrichten aktivieren“ wählen.</li>
    <li><b>Ton ausschalten:</b> Die Nachricht von ntfy zur Seite wischen.</li>
@@ -138,18 +186,40 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </section>
 
 <section>
- <h2>3. Anmelden und Probealarm hören</h2>
+ <h2>4. Anmelden und Probealarm hören</h2>
  <p>Der Knopf öffnet Telegram. Dort unten auf <b>„Start“</b> tippen, dann trägt der Wächter Ihr Handy selbst ein und schickt sofort einen lauten Probealarm.</p>
  <label class="ok" for="ja"><input type="checkbox" id="ja"><span>Ich weiß, dass Fehlwarnungen und ausbleibende Warnungen möglich sind und dass der Dienst die amtlichen Warnungen nicht ersetzt. Ich bin einverstanden, dass meine Telegram-Kennung, mein Vorname, der Schlüssel für den Alarm und meine freiwilligen Antworten zum Probealarm gespeichert werden, bis ich mich abmelde.</span></label>
  <a class="btn haupt" id="los" aria-disabled="true" role="link">In Telegram anmelden</a>
  <p class="info" id="los-info" aria-live="polite"></p>
  <details><summary>In Telegram erscheint kein „Start“?</summary>
   <p>Kopieren Sie diese Nachricht und schicken Sie sie unserem Bot in Telegram:</p>
-  <p><code id="befehl">Erst Schritt 2 abschließen.</code></p><p><button class="btn" type="button" id="kopie">Nachricht kopieren</button></p></details>
+  <p><code id="befehl">Erst Schritt 3 abschließen.</code></p><p><button class="btn" type="button" id="kopie">Nachricht kopieren</button></p></details>
  <details><summary>Warum brauche ich keine Telegram-Kennung einzugeben?</summary>
   <p>Telegram übermittelt sie von selbst, sobald Sie auf „Start“ tippen. Ihre Telefonnummer sieht der Wächter dabei nicht.</p></details>
  <details><summary>Probealarm wiederholen oder abmelden</summary>
   <p>Schreiben Sie dem Bot in Telegram <b>Test</b> für einen neuen Probealarm oder <b>Stopp</b> zum Abmelden. Bei „Stopp“ werden Ihre Daten sofort gelöscht.</p></details>
+</section>
+
+<section>
+ <h2>Fertig?</h2>
+ <p>Hat Ihr Handy beim Probealarm laut geklingelt, ist alles eingerichtet.</p>
+ <a class="btn haupt" href="../">Zurück zum Unwetter-Wächter</a>
+</section>
+
+<section>
+ <h2>Gut zu wissen</h2>
+ <details open><summary>Wann meldet sich der Wächter?</summary>
+  <ul>
+   <li>🔴 <b>Rot:</b> lauter Alarm bei Sturzflut, Sturm, Hagel oder Glatteis. Dauert die Gefahr an, kommt höchstens stündlich eine Erinnerung ohne Ton, danach die Entwarnung.</li>
+   <li>🟠 <b>Orange:</b> eine einzelne, leise Vorwarnung (angekündigtes Unwetter, Waldbrand oder Hitze).</li>
+   <li>🟡 <b>Gelb:</b> meist keine Nachricht. Nur wenn der Wetterdienst vor einem Regen-Unwetter warnt, kommt eine leise Vorwarnung.</li>
+   <li>🟢 <b>Grün:</b> keine Nachricht.</li>
+   <li>🧪 Einmal im Jahr kommt ein angekündigter Test-Alarm.</li>
+  </ul></details>
+ <details><summary>Was bedeuten „Treffer“ und „Fehlalarm“?</summary>
+  <p>Die Knöpfe unter einem Alarm in Telegram sind Ihre Stimme. Sie hilft, den Alarm später mit den Messwerten zu vergleichen. Bitte nur drücken, wenn Sie die Lage im Dorf selbst gesehen haben.</p></details>
+ <details><summary>Ich möchte nur die Nachrichten, ohne lauten Alarm</summary>
+  <p>Dann reichen die Schritte 1 und 2, ohne Bark und ntfy. Bei stummem Handy hören Sie den Alarm dann nicht.</p></details>
 </section>
 </div>
 </main>
@@ -182,22 +252,22 @@ $("kanal").href = "ntfy://ntfy.sh/" + kanal + "?display=" + encodeURIComponent("
 
 const barkSchluessel = () => {
   const t = $("bark").value.trim(), m = t.match(/api\.day\.app\/([A-Za-z0-9]{22})(?![A-Za-z0-9])/) || t.match(/^([A-Za-z0-9]{22})$/);
-  return m ? m[1] : "";
+  return m && m[1] !== "xY7kBEISPIELq3Rt9LmN2a" ? m[1] : "";
 };
 
 const zeige = () => {
   $("weiter").hidden = !art;
   if (!art) return;
   document.querySelectorAll("[data-art]").forEach(s => { s.hidden = s.dataset.art !== art; });
-  $("apps").innerHTML = APPS[art].map(([n, t, u]) => `<div class="app"><b>${n}</b><span>${t}</span><a class="btn" href="${u}" target="_blank" rel="noopener">Laden</a></div>`).join("");
+  $("apps").innerHTML = APPS[art].map(([n, t, u]) => `<div class="app"><b>${n}</b><span>${t}</span><a class="btn haupt" href="${u}" target="_blank" rel="noopener">${n} herunterladen</a></div>`).join("");
   $("geraet").textContent = !geraet ? "Bitte öffnen Sie diese Seite auf dem Handy, das klingeln soll." : geraet !== art ? "Dieses Gerät ist ein " + (geraet === "i" ? "iPhone" : "Android-Handy") + ". Bitte die Seite auf dem Handy öffnen, das klingeln soll." : "";
   const key = barkSchluessel(), text = $("bark").value.trim();
-  $("bark-info").textContent = !text ? "" : key ? "Schlüssel erkannt." : "Das ist noch kein vollständiger Schlüssel. Er hat genau 22 Buchstaben und Zahlen.";
+  $("bark-info").textContent = !text ? "" : key ? "Schlüssel erkannt." : "Das ist noch nicht die ganze Adresse. Bitte in Bark noch einmal auf das Kopieren-Symbol tippen und hier einfügen.";
   $("bark-info").className = "info " + (key ? "ok" : "nein");
   $("bark").setAttribute("aria-invalid", String(!!text && !key));
   const code = art === "i" ? key : kanal, start = code && art + "_" + code;
-  $("befehl").textContent = start ? "/start " + start : "Erst Schritt 2 abschließen.";
-  const fehlt = !start ? "Es fehlt noch der Bark-Schlüssel aus Schritt 2." : !$("ja").checked ? "Bitte setzen Sie noch den Haken." : !geladen ? "Verbindung zum Wächter wird geprüft …" : !bot ? "Die Anmeldung ist noch nicht freigeschaltet. Bitte versuchen Sie es später noch einmal." : "";
+  $("befehl").textContent = start ? "/start " + start : "Erst Schritt 3 abschließen.";
+  const fehlt = !start ? "Es fehlt noch die Bark-Adresse aus Schritt 3." : !$("ja").checked ? "Bitte setzen Sie noch den Haken." : !geladen ? "Verbindung zum Wächter wird geprüft …" : !bot ? "Die Anmeldung ist noch nicht freigeschaltet. Bitte versuchen Sie es später noch einmal." : "";
   const los = $("los");
   $("los-info").textContent = fehlt;
   los.setAttribute("aria-disabled", String(!!fehlt));
@@ -217,8 +287,9 @@ $("kopie").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("befehl").textContent); $("kopie").textContent = "Kopiert"; } catch { getSelection().selectAllChildren($("befehl")); }
 });
 fetch("../status.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json())
-  .then(d => { const b = d.anmeldung && d.anmeldung.bot; if (/^[A-Za-z0-9_]{5,32}$/.test(b || "")) bot = b; })
-  .catch(() => {}).finally(() => { geladen = true; zeige(); });
+  .then(d => { const b = d.anmeldung && d.anmeldung.bot; if (/^[A-Za-z0-9_]{5,32}$/.test(b || "")) bot = b;
+    const k = $("warnkanal"); if (/^https:\/\/t\.me\/[+A-Za-z0-9_\/-]{5,64}$/.test(d.tg_invite || "")) { k.href = d.tg_invite; k.removeAttribute("aria-disabled"); } })
+  .catch(() => {}).finally(() => { geladen = true; if (!$("warnkanal").href) $("warnkanal-info").textContent = "Der Link zum Warnkanal ist gerade nicht erreichbar. Bitte die Seite später neu laden."; zeige(); });
 if (geraet) { art = geraet; $("art-" + art).checked = true; }
 zeige();
 }
