@@ -107,6 +107,12 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
  </ol>
  <a class="btn haupt" id="warnkanal" aria-disabled="true" role="link" target="_blank" rel="noopener">Warnkanal abonnieren</a>
  <p class="info" id="warnkanal-info" aria-live="polite"></p>
+ <div class="acht" id="kanal-hilfe" hidden><p><b>Telegram geht nur auf und sonst passiert nichts?</b></p>
+  <ol>
+   <li>In Telegram in der Chat-Liste nachsehen. Steht dort <b>„Unwetter-Wächter Sünzhausen“</b>, sind Sie schon dabei. Weiter mit Schritt 3.</li>
+   <li>Steht er nicht dort, den zweiten Weg nehmen: <p><a class="btn" id="kanal-direkt">Kanal direkt in der App öffnen</a></p></li>
+   <li>Hilft das auch nicht: <p><button class="btn" type="button" id="kanal-kopie">Link kopieren</button></p> In Telegram den Chat <b>„Gespeichertes“</b> öffnen, den Link einfügen, abschicken und dann antippen.</li>
+  </ol></div>
  <p class="acht"><b>Noch nicht fertig:</b> Telegram allein bleibt still, wenn das Handy stumm ist. Dafür sind die nächsten zwei Schritte da.</p>
 </section>
 
@@ -191,8 +197,9 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
  <label class="ok" for="ja"><input type="checkbox" id="ja"><span>Ich weiß, dass Fehlwarnungen und ausbleibende Warnungen möglich sind und dass der Dienst die amtlichen Warnungen nicht ersetzt. Ich bin einverstanden, dass meine Telegram-Kennung, mein Vorname, der Schlüssel für den Alarm und meine freiwilligen Antworten zum Probealarm gespeichert werden, bis ich mich abmelde.</span></label>
  <a class="btn haupt" id="los" aria-disabled="true" role="link">In Telegram anmelden</a>
  <p class="info" id="los-info" aria-live="polite"></p>
- <details><summary>In Telegram erscheint kein „Start“?</summary>
-  <p>Kopieren Sie diese Nachricht und schicken Sie sie unserem Bot in Telegram:</p>
+ <details><summary>Telegram geht nur auf oder es erscheint kein „Start“?</summary>
+  <p>Zuerst diesen zweiten Weg versuchen:</p><p><a class="btn" id="los2" aria-disabled="true" role="link">Anmeldung direkt in der App öffnen</a></p>
+  <p>Hilft das nicht, diese Nachricht kopieren. Dann in Telegram oben nach <b id="botname">unserem Bot</b> suchen und sie dort abschicken:</p>
   <p><code id="befehl">Erst Schritt 3 abschließen.</code></p><p><button class="btn" type="button" id="kopie">Nachricht kopieren</button></p></details>
  <details><summary>Warum brauche ich keine Telegram-Kennung einzugeben?</summary>
   <p>Telegram übermittelt sie von selbst, sobald Sie auf „Start“ tippen. Ihre Telefonnummer sieht der Wächter dabei nicht.</p></details>
@@ -271,7 +278,10 @@ const zeige = () => {
   const los = $("los");
   $("los-info").textContent = fehlt;
   los.setAttribute("aria-disabled", String(!!fehlt));
-  if (fehlt) los.removeAttribute("href"); else los.href = "https://t.me/" + bot + "?start=" + start;
+  $("los2").setAttribute("aria-disabled", String(!!fehlt));
+  if (bot) $("botname").textContent = "@" + bot;
+  if (fehlt) { los.removeAttribute("href"); $("los2").removeAttribute("href"); }
+  else { los.href = "https://t.me/" + bot + "?start=" + start; $("los2").href = "tg://resolve?domain=" + bot + "&start=" + start; }
 };
 
 $("wahl").addEventListener("change", e => { art = e.target.value; zeige(); });
@@ -288,7 +298,10 @@ $("kopie").addEventListener("click", async () => {
 });
 fetch("../status.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json())
   .then(d => { const b = d.anmeldung && d.anmeldung.bot; if (/^[A-Za-z0-9_]{5,32}$/.test(b || "")) bot = b;
-    const k = $("warnkanal"); if (/^https:\/\/t\.me\/[+A-Za-z0-9_\/-]{5,64}$/.test(d.tg_invite || "")) { k.href = d.tg_invite; k.removeAttribute("aria-disabled"); } })
+    const k = $("warnkanal"); if (/^https:\/\/t\.me\/[+A-Za-z0-9_\/-]{5,64}$/.test(d.tg_invite || "")) { k.href = d.tg_invite; k.removeAttribute("aria-disabled");
+      const c = d.tg_invite.match(/^https:\/\/t\.me\/(?:\+|joinchat\/)([A-Za-z0-9_-]+)$/);
+      if (c) { $("kanal-direkt").href = "tg://join?invite=" + c[1]; $("kanal-hilfe").hidden = false; }
+      $("kanal-kopie").addEventListener("click", async () => { try { await navigator.clipboard.writeText(d.tg_invite); $("kanal-kopie").textContent = "Kopiert"; } catch { $("kanal-kopie").textContent = d.tg_invite; } }); } })
   .catch(() => {}).finally(() => { geladen = true; if (!$("warnkanal").href) $("warnkanal-info").textContent = "Der Link zum Warnkanal ist gerade nicht erreichbar. Bitte die Seite später neu laden."; zeige(); });
 if (geraet) { art = geraet; $("art-" + art).checked = true; }
 zeige();
