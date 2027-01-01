@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 02:49 Uhr",
-  "timestamp_iso": "2027-01-01T02:49:49.529969",
+  "aktualisiert": "01.01.2027 02:59 Uhr",
+  "timestamp_iso": "2027-01-01T02:59:54.545963",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
@@ -2875,7 +2875,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 74,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
         "ecmwf_ifs025": 0.0,
@@ -2968,7 +2968,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 73,
-      "radar_mm_h": 0.1,
+      "radar_mm_h": 0.0,
       "modelle_3h_mm": {
         "icon_d2": 0.1,
         "ecmwf_ifs025": 0.0,
@@ -4100,18 +4100,18 @@
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
     "zeit": "2027-01-01T01:30:00+00:00",
-    "temp": 2.8,
-    "taupunkt": -0.2,
+    "temp": 2.7,
+    "taupunkt": -0.3,
     "feuchte": 81.0,
-    "druck": 1007.2,
-    "wind": 29.2,
-    "richtung": "WSW",
+    "druck": 1007.4,
+    "wind": 29.9,
+    "richtung": "W",
     "boeen": 40.7,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 49.1,
+    "sicht_km": 41.5,
     "wetter": "dry"
   },
   "plausi": {
@@ -4131,17 +4131,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 20 Min."
+        "text": "Messung vor 30 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 2.1 °C, gemessen 2.8 °C (Abweichung 0.7 °C)"
+        "text": "Modell 2.1 °C, gemessen 2.7 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1007.4 hPa, gemessen 1007.2 hPa"
+        "text": "Modell 1007.4 hPa, gemessen 1007.4 hPa"
       },
       {
         "check": "Regen",
@@ -4193,10 +4193,10 @@
   "testmodus": false,
   "radar_punkte_mm_h": {
     "Sünzhausen": 0.1,
-    "Sektor Nord (Paunzhausen)": 0.1,
+    "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.1,
     "Sektor Süd (Gremertshausen)": 0.1,
-    "Sektor West (Viehhausen)": 0.1
+    "Sektor West (Viehhausen)": 0.0
   },
   "station_status": {
     "radar": true,
@@ -4855,35 +4855,35 @@
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:45"
+      "stand": "02:55"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.1,
+      "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:45"
+      "stand": "02:55"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:45"
+      "stand": "02:55"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.1,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:45"
+      "stand": "02:55"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
-      "letzte_60min_mm": 0.1,
+      "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "02:45"
+      "stand": "02:55"
     }
   },
   "sparten_lernen": {
