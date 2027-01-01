@@ -63,7 +63,7 @@ ul{margin:4px 0 0;padding-left:1.2em}
 .leiste{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#14304a}.leiste span{flex:1;font-weight:600}.leiste i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:20px}
 .menue{display:grid;width:72%;margin:6px 8px 0 auto;border-radius:8px;background:#1b2a40}.menue>*{padding:8px 10px;border-radius:8px}
 .schalter{display:flex;align-items:center;gap:10px;margin:12px 8px;padding:10px;border-radius:10px}.schalter span{flex:1}.schalter i{width:40px;height:22px;flex:none;border-radius:11px;background:radial-gradient(circle at 29px 50%,#fff 8px,#10b981 8.5px)}
-.mini.hoch{height:auto}.karte{display:flex;gap:12px;align-items:center;padding:14px 12px}.karte code{flex:1;font-size:15px}.karte code b{color:var(--y)}.karte svg{flex:none;padding:5px;border-radius:8px}
+.mini.hoch{height:auto}.mini.hoch .schalter{margin-bottom:10px}li>.mini{margin:12px 0}.oder{display:flex;align-items:center;gap:12px;margin:12px 0;color:var(--y);font-weight:700}.oder::before,.oder::after{content:"";flex:1;height:1px;background:#2a3b55}.karte{display:flex;gap:12px;align-items:center;padding:14px 12px}.karte code{flex:1;font-size:15px}.karte code b{color:var(--y)}.karte svg{flex:none;padding:5px;border-radius:8px}
 .wahlknopf{display:flex;justify-content:center;gap:12px}.wahlknopf>*{padding:8px 14px;border-radius:10px;background:#1b2a40}
 .regler{display:flex;align-items:center;gap:12px;margin:10px 8px;padding:6px 8px;border-radius:10px}.regler span{width:84px}.regler i{flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--cy) var(--v),#2a3b55 0)}
 .mini+h3{margin-top:28px}section>.mini{margin-top:14px;max-width:420px}
@@ -114,8 +114,10 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
  <h2>3. Bark-Adresse kopieren und einfügen</h2>
  <p>Bark gibt jedem iPhone eine eigene Adresse. An sie schickt der Wächter den Alarm. Sie müssen nichts abtippen.</p>
  <ol>
-  <li>Bark öffnen. Fragt das iPhone nach <b>Mitteilungen</b> und <b>kritischen Hinweisen</b>, beide Male auf <b>„Erlauben“</b> tippen. <b>Erst danach zeigt Bark Ihre Adresse an.</b>
-   <p class="acht"><b>Keine Adresse zu sehen?</b> Dann fehlt die Erlaubnis noch. iPhone-<b>Einstellungen › Mitteilungen › Bark</b> öffnen, <b>„Mitteilungen erlauben“</b> und <b>„Kritische Hinweise“</b> einschalten. Danach Bark ganz schließen und neu öffnen.</p></li>
+  <li><b>Bark öffnen.</b> Fragt das iPhone etwas, auf <b>„Erlauben“</b> tippen. Gleich als erster Punkt kommt <b>„Kritische Meldungen zulassen“</b>. Den <b>Schalter einschalten</b>, dann aktualisiert sich der Schlüssel und Ihre Adresse ist da.
+   <div class="mini hoch" aria-hidden="true"><div class="leiste"><span>Bark</span></div><div class="schalter hier"><span>Kritische Meldungen zulassen</span><i></i></div></div>
+   <p class="oder">oder</p>
+   <p>iPhone-<b>Einstellungen › Mitteilungen › Bark</b> öffnen, dort <b>„Mitteilungen erlauben“</b> und <b>„Kritische Hinweise“</b> einschalten. Danach Bark neu öffnen.</p></li>
   <li>Bark zeigt eine Liste mit Adressen. Bei der <b>obersten</b> auf das <b>Kopieren-Symbol</b> (zwei Blätter) tippen. Damit ist die <b>ganze</b> Adresse kopiert. Sie sieht ungefähr so aus:</li>
  </ol>
  <div class="mini hoch" aria-hidden="true"><div class="leiste"><span>Bark</span></div><div class="karte"><code>https://api.day.app/<b>xY7kBEISPIELq3Rt9LmN2a</b>/Text</code><svg class="hier" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></svg></div></div>
