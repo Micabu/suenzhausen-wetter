@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 04:00 Uhr",
-  "timestamp_iso": "2027-01-01T04:00:29.506079",
+  "aktualisiert": "01.01.2027 04:10 Uhr",
+  "timestamp_iso": "2027-01-01T04:10:36.876506",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
@@ -4099,19 +4099,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-01T02:30:00+00:00",
-    "temp": 2.1,
-    "taupunkt": -1.4,
-    "feuchte": 78.0,
-    "druck": 1007.8,
-    "wind": 23.0,
+    "zeit": "2027-01-01T03:00:00+00:00",
+    "temp": 1.9,
+    "taupunkt": -1.7,
+    "feuchte": 77.0,
+    "druck": 1007.9,
+    "wind": 20.2,
     "richtung": "WSW",
-    "boeen": 33.5,
+    "boeen": 28.4,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 13.0,
-    "sicht_km": 72.6,
+    "wolken": 25.0,
+    "sicht_km": 66.5,
     "wetter": "dry"
   },
   "plausi": {
@@ -4131,17 +4131,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 30 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 1.1 °C, gemessen 2.1 °C (Abweichung 1.0 °C)"
+        "text": "Modell 1.1 °C, gemessen 1.9 °C (Abweichung 0.8 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1008.1 hPa, gemessen 1007.8 hPa"
+        "text": "Modell 1008.1 hPa, gemessen 1007.9 hPa"
       },
       {
         "check": "Regen",
@@ -4225,11 +4225,11 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 51.0,
+      "cm": 53.0,
       "min_cm": 35,
       "max_cm": 150,
-      "trend": "stabil",
-      "diff_cm": 1.0
+      "trend": "steigend",
+      "diff_cm": 3.0
     },
     "Amper (Inkofen)": {
       "cm": 91.0,
@@ -4855,35 +4855,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:00"
+      "stand": "04:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:00"
+      "stand": "04:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:00"
+      "stand": "04:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "04:00"
+      "stand": "04:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.0,
-      "stand": "04:00"
+      "naechste_120min_mm": 0.1,
+      "stand": "04:10"
     }
   },
   "sparten_lernen": {
