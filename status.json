@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 15:02 Uhr",
-  "timestamp_iso": "2027-01-01T15:02:17.242246",
+  "aktualisiert": "01.01.2027 15:12 Uhr",
+  "timestamp_iso": "2027-01-01T15:12:24.073885",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche UNWETTERWARNUNG vor ORKANARTIGEN BÖEN (ab Fr 01.01. 23:00 Uhr) und Amtliche WARNUNG vor SCHWEREN STURMBÖEN (ab Fr 01.01. 21:00 Uhr). Noch kein Alarm, ROT kommt frühestens 3 Stunden vor Beginn.",
@@ -4156,7 +4156,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 2 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
@@ -4257,21 +4257,21 @@
       "min_cm": 40,
       "max_cm": 130,
       "trend": "stabil",
-      "diff_cm": 1.0
+      "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
       "cm": 49.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": 0.0
     },
     "Amper (Inkofen)": {
       "cm": 90.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": -2.0
+      "diff_cm": -1.0
     },
     "Isar (Freising)": {
       "cm": 20.0,
@@ -4886,35 +4886,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "15:00"
+      "stand": "15:10"
     }
   },
   "strassen": {
