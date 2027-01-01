@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 13:00 Uhr",
-  "timestamp_iso": "2027-01-01T13:00:57.013624",
+  "aktualisiert": "01.01.2027 13:11 Uhr",
+  "timestamp_iso": "2027-01-01T13:11:04.053204",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche UNWETTERWARNUNG vor ORKANARTIGEN BÖEN (ab Fr 01.01. 23:00 Uhr) und Amtliche WARNUNG vor SCHWEREN STURMBÖEN (ab Fr 01.01. 21:00 Uhr). Noch kein Alarm, ROT kommt frühestens 3 Stunden vor Beginn.",
@@ -4123,20 +4123,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-01T11:30:00+00:00",
-    "temp": 5.6,
-    "taupunkt": -2.4,
-    "feuchte": 56.0,
-    "druck": 1003.1,
-    "wind": 15.5,
-    "richtung": "SW",
-    "boeen": 22.7,
-    "boeen_60min": 28.4,
+    "zeit": "2027-01-01T12:00:00+00:00",
+    "temp": 6.2,
+    "taupunkt": -3.2,
+    "feuchte": 51.0,
+    "druck": 1001.8,
+    "wind": 10.1,
+    "richtung": "S",
+    "boeen": 17.3,
+    "boeen_60min": 22.7,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 60.0,
     "wolken": 25.0,
-    "sicht_km": 73.8,
+    "sicht_km": 65.8,
     "wetter": "dry"
   },
   "plausi": {
@@ -4156,17 +4156,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 6.1 °C, gemessen 5.6 °C (Abweichung 0.5 °C)"
+        "text": "Modell 6.1 °C, gemessen 6.2 °C (Abweichung 0.1 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1001.3 hPa, gemessen 1003.1 hPa"
+        "text": "Modell 1001.3 hPa, gemessen 1001.8 hPa"
       },
       {
         "check": "Regen",
@@ -4176,7 +4176,7 @@
       {
         "check": "Straßenstationen",
         "stufe": "GRUEN",
-        "text": "24 Straßenstationen im Umkreis liefern Werte"
+        "text": "25 Straßenstationen im Umkreis liefern Werte"
       },
       {
         "check": "Entscheidung",
@@ -4185,7 +4185,7 @@
       }
     ]
   },
-  "besucher": 80,
+  "besucher": 81,
   "koordinaten": {
     "Sünzhausen": [
       48.388,
@@ -4267,11 +4267,11 @@
       "diff_cm": -2.0
     },
     "Amper (Inkofen)": {
-      "cm": 91.0,
+      "cm": 90.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": -1.0
+      "diff_cm": -2.0
     },
     "Isar (Freising)": {
       "cm": 20.0,
@@ -4886,63 +4886,63 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     }
   },
   "strassen": {
-    "anzahl": 24,
+    "anzahl": 25,
     "regen": null,
     "boeen": {
-      "id": "V103",
-      "name": "Haindlfing",
-      "km": 6.9,
-      "lat": 48.43256,
-      "lon": 11.72524,
-      "strasse": "FS 9",
-      "hoehe_m": 502,
-      "zeit": "2027-01-01T12:45",
-      "luft_c": 5.3,
-      "fahrbahn_c": 5.8,
-      "wind_kmh": 11.9,
+      "id": "V620",
+      "name": "Erlau",
+      "km": 9.6,
+      "lat": 48.43126,
+      "lon": 11.77158,
+      "strasse": "",
+      "hoehe_m": 475,
+      "zeit": "2027-01-01T13:00",
+      "luft_c": 6.4,
+      "fahrbahn_c": 9.3,
+      "wind_kmh": 12.6,
       "regen_mm_h": 0.0,
-      "boeen_kmh": 21.6,
+      "boeen_kmh": 23.0,
       "zustand": "trocken",
       "wasserfilm_mm": 0.0,
-      "feuchte": 57,
-      "taupunkt_c": -2.5,
-      "untergrund_c": 4.8,
-      "untergrund_tief_c": 3.9,
+      "feuchte": 59,
+      "taupunkt_c": -0.6,
+      "untergrund_c": 7.7,
+      "untergrund_tief_c": 7.7,
       "niederschlag": "keiner",
       "sicht_m": null,
-      "windrichtung": 243,
+      "windrichtung": 261,
       "paket": "strasse"
     },
     "stationen": [
@@ -5179,21 +5179,21 @@
         "lon": 11.72524,
         "strasse": "FS 9",
         "hoehe_m": 502,
-        "zeit": "2027-01-01T12:45",
-        "luft_c": 5.3,
-        "fahrbahn_c": 5.8,
-        "wind_kmh": 11.9,
+        "zeit": "2027-01-01T13:00",
+        "luft_c": 5.6,
+        "fahrbahn_c": 4.5,
+        "wind_kmh": 11.2,
         "regen_mm_h": 0.0,
-        "boeen_kmh": 21.6,
+        "boeen_kmh": 21.2,
         "zustand": "trocken",
         "wasserfilm_mm": 0.0,
-        "feuchte": 57,
-        "taupunkt_c": -2.5,
-        "untergrund_c": 4.8,
+        "feuchte": 55,
+        "taupunkt_c": -2.8,
+        "untergrund_c": 4.4,
         "untergrund_tief_c": 3.9,
         "niederschlag": "keiner",
         "sicht_m": null,
-        "windrichtung": 243,
+        "windrichtung": 229,
         "paket": "strasse"
       },
       {
@@ -5279,21 +5279,21 @@
         "lon": 11.69557,
         "strasse": "",
         "hoehe_m": 470,
-        "zeit": "2027-01-01T12:45",
-        "luft_c": 7.2,
+        "zeit": "2027-01-01T13:00",
+        "luft_c": 8.2,
         "fahrbahn_c": 4.6,
-        "wind_kmh": 4.7,
+        "wind_kmh": 3.6,
         "regen_mm_h": 0.0,
-        "boeen_kmh": 11.2,
+        "boeen_kmh": 12.2,
         "zustand": "trocken",
         "wasserfilm_mm": 0.0,
-        "feuchte": 55,
-        "taupunkt_c": -1.2,
+        "feuchte": 50,
+        "taupunkt_c": -1.7,
         "untergrund_c": 4.0,
         "untergrund_tief_c": 4.2,
         "niederschlag": "keiner",
         "sicht_m": null,
-        "windrichtung": 200,
+        "windrichtung": 192,
         "paket": "strasse"
       },
       {
@@ -5329,21 +5329,21 @@
         "lon": 11.77158,
         "strasse": "",
         "hoehe_m": 475,
-        "zeit": "2027-01-01T12:45",
-        "luft_c": 6.0,
-        "fahrbahn_c": 8.9,
+        "zeit": "2027-01-01T13:00",
+        "luft_c": 6.4,
+        "fahrbahn_c": 9.3,
         "wind_kmh": 12.6,
         "regen_mm_h": 0.0,
-        "boeen_kmh": 20.5,
+        "boeen_kmh": 23.0,
         "zustand": "trocken",
         "wasserfilm_mm": 0.0,
-        "feuchte": 63,
-        "taupunkt_c": -0.1,
-        "untergrund_c": 7.2,
-        "untergrund_tief_c": 7.2,
+        "feuchte": 59,
+        "taupunkt_c": -0.6,
+        "untergrund_c": 7.7,
+        "untergrund_tief_c": 7.7,
         "niederschlag": "keiner",
         "sicht_m": null,
-        "windrichtung": 268,
+        "windrichtung": 261,
         "paket": "strasse"
       },
       {
@@ -5354,21 +5354,21 @@
         "lon": 11.53253,
         "strasse": "",
         "hoehe_m": 509,
-        "zeit": "2027-01-01T12:45",
-        "luft_c": 9.4,
-        "fahrbahn_c": 6.5,
-        "wind_kmh": 4.7,
+        "zeit": "2027-01-01T13:00",
+        "luft_c": 9.8,
+        "fahrbahn_c": 6.0,
+        "wind_kmh": 6.5,
         "regen_mm_h": 0.0,
-        "boeen_kmh": 15.5,
+        "boeen_kmh": 17.6,
         "zustand": "trocken",
         "wasserfilm_mm": 0.0,
-        "feuchte": 39,
-        "taupunkt_c": -4.1,
-        "untergrund_c": 5.1,
+        "feuchte": 33,
+        "taupunkt_c": -5.5,
+        "untergrund_c": 5.3,
         "untergrund_tief_c": 3.4,
         "niederschlag": "keiner",
         "sicht_m": null,
-        "windrichtung": 175,
+        "windrichtung": 139,
         "paket": "strasse"
       },
       {
@@ -5520,6 +5520,31 @@
         "sicht_m": null,
         "windrichtung": null,
         "paket": "autobahn"
+      },
+      {
+        "id": "P679",
+        "name": "Sünzhausen (Nord)",
+        "km": 14.5,
+        "lat": 48.51863,
+        "lon": 11.64959,
+        "strasse": "",
+        "hoehe_m": 501,
+        "zeit": "2027-01-01T13:00",
+        "luft_c": 5.6,
+        "fahrbahn_c": 1.8,
+        "wind_kmh": 0.0,
+        "regen_mm_h": 0.0,
+        "boeen_kmh": null,
+        "zustand": "trocken",
+        "wasserfilm_mm": 0.0,
+        "feuchte": 61,
+        "taupunkt_c": -1.2,
+        "untergrund_c": 2.0,
+        "untergrund_tief_c": 3.4,
+        "niederschlag": "keiner",
+        "sicht_m": null,
+        "windrichtung": null,
+        "paket": "strasse"
       },
       {
         "id": "P641",
