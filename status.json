@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 07:12 Uhr",
-  "timestamp_iso": "2027-01-01T07:12:19.444128",
+  "aktualisiert": "01.01.2027 07:22 Uhr",
+  "timestamp_iso": "2027-01-01T07:22:24.511775",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
@@ -4088,8 +4088,8 @@
     "rain": 0.0,
     "temp": 1.4,
     "pressure": 1009.0,
-    "wind": 16.6,
-    "gusts": 29.9,
+    "wind": 16.7,
+    "gusts": 28.8,
     "press_drop": -1.0
   },
   "station": {
@@ -4131,7 +4131,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 22 Min."
       },
       {
         "check": "Temperatur",
@@ -4854,36 +4854,36 @@
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.2,
-      "stand": "07:10"
+      "naechste_120min_mm": 0.1,
+      "stand": "07:20"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.2,
-      "stand": "07:10"
+      "naechste_120min_mm": 0.6,
+      "stand": "07:20"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.1,
-      "stand": "07:10"
+      "stand": "07:20"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "07:10"
+      "naechste_120min_mm": 0.2,
+      "stand": "07:20"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.2,
-      "stand": "07:10"
+      "naechste_120min_mm": 0.3,
+      "stand": "07:20"
     }
   },
   "sparten_lernen": {
