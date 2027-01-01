@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 00:02 Uhr",
-  "timestamp_iso": "2027-01-02T00:02:46.640472",
+  "aktualisiert": "02.01.2027 00:04 Uhr",
+  "timestamp_iso": "2027-01-02T00:04:07.166807",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "Sturm-Alarm: Schwere Böen bis 87.1 km/h erwartet (Schwelle 81.9 km/h).",
@@ -4166,7 +4166,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 3 Min."
+        "text": "Messung vor 4 Min."
       },
       {
         "check": "Temperatur",
