@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 14:31 Uhr",
-  "timestamp_iso": "2027-01-01T14:31:56.671205",
+  "aktualisiert": "01.01.2027 14:42 Uhr",
+  "timestamp_iso": "2027-01-01T14:42:03.134925",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche UNWETTERWARNUNG vor ORKANARTIGEN BÖEN (ab Fr 01.01. 23:00 Uhr) und Amtliche WARNUNG vor SCHWEREN STURMBÖEN (ab Fr 01.01. 21:00 Uhr). Noch kein Alarm, ROT kommt frühestens 3 Stunden vor Beginn.",
@@ -4123,19 +4123,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-01T13:00:00+00:00",
-    "temp": 6.6,
-    "taupunkt": -2.5,
-    "feuchte": 52.0,
-    "druck": 999.1,
-    "wind": 15.8,
-    "richtung": "SSO",
-    "boeen": 21.2,
-    "boeen_60min": 21.2,
+    "zeit": "2027-01-01T13:30:00+00:00",
+    "temp": 6.2,
+    "taupunkt": -2.2,
+    "feuchte": 55.0,
+    "druck": 997.9,
+    "wind": 19.4,
+    "richtung": "SO",
+    "boeen": 28.8,
+    "boeen_60min": 28.8,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
-    "sonne_60min": 49.0,
-    "wolken": 88.0,
+    "sonne_60min": 51.0,
+    "wolken": 25.0,
     "sicht_km": 74.6,
     "wetter": "dry"
   },
@@ -4156,17 +4156,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 32 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 6.2 °C, gemessen 6.6 °C (Abweichung 0.4 °C)"
+        "text": "Modell 6.2 °C, gemessen 6.2 °C (Abweichung 0.0 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 998.2 hPa, gemessen 999.1 hPa"
+        "text": "Modell 998.2 hPa, gemessen 997.9 hPa"
       },
       {
         "check": "Regen",
@@ -4886,35 +4886,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:30"
+      "stand": "14:40"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:30"
+      "stand": "14:40"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:30"
+      "stand": "14:40"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:30"
+      "stand": "14:40"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "14:30"
+      "stand": "14:40"
     }
   },
   "strassen": {
