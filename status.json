@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 19:33 Uhr",
-  "timestamp_iso": "2027-01-01T19:33:49.038385",
+  "aktualisiert": "01.01.2027 19:43 Uhr",
+  "timestamp_iso": "2027-01-01T19:43:56.621635",
   "ampel": "ROT",
   "titel": "AKUTE UNWETTERGEFAHR",
   "ki_begruendung": "DWD: Amtliche WARNUNG vor SCHWEREN STURMBÖEN. Eigene Vorhersage: Böen bis 41.0 km/h.",
@@ -43,7 +43,7 @@
     },
     "waldbrand": {
       "stufe": "GRUEN",
-      "text": "Stufe 1 · Sehr gering (1d trocken, Boden 80%)"
+      "text": "Stufe 1 · Sehr gering (1d trocken, Boden 74%)"
     },
     "hitze": {
       "stufe": "GRUEN",
@@ -87,7 +87,7 @@
       "druck_hpa": 998.5,
       "uv_max": 1.2,
       "verdunstung": 0.9,
-      "boden_prozent": 75
+      "boden_prozent": 72
     },
     {
       "tag": "Sun 03.01.",
@@ -104,7 +104,7 @@
       "druck_hpa": 1009.3,
       "uv_max": 0.8,
       "verdunstung": 0.2,
-      "boden_prozent": 71
+      "boden_prozent": 69
     },
     {
       "tag": "Mon 04.01.",
@@ -121,7 +121,7 @@
       "druck_hpa": 1020.2,
       "uv_max": 1.4,
       "verdunstung": 0.4,
-      "boden_prozent": 69
+      "boden_prozent": 67
     },
     {
       "tag": "Tue 05.01.",
@@ -138,7 +138,7 @@
       "druck_hpa": 1030.8,
       "uv_max": 1.4,
       "verdunstung": 0.4,
-      "boden_prozent": 67
+      "boden_prozent": 66
     }
   ],
   "forecast_7d": [
@@ -464,7 +464,7 @@
       "druck_hpa": 998.5,
       "uv_max": 1.2,
       "verdunstung": 0.9,
-      "boden_prozent": 75,
+      "boden_prozent": 72,
       "hourly": [
         {
           "time": "00:00",
@@ -771,7 +771,7 @@
       "druck_hpa": 1009.3,
       "uv_max": 0.8,
       "verdunstung": 0.2,
-      "boden_prozent": 71,
+      "boden_prozent": 69,
       "hourly": [
         {
           "time": "00:00",
@@ -1078,7 +1078,7 @@
       "druck_hpa": 1020.2,
       "uv_max": 1.4,
       "verdunstung": 0.4,
-      "boden_prozent": 69,
+      "boden_prozent": 67,
       "hourly": [
         {
           "time": "00:00",
@@ -1385,7 +1385,7 @@
       "druck_hpa": 1030.8,
       "uv_max": 1.4,
       "verdunstung": 0.4,
-      "boden_prozent": 67,
+      "boden_prozent": 66,
       "hourly": [
         {
           "time": "00:00",
@@ -1999,7 +1999,7 @@
       "druck_hpa": 1010.6,
       "uv_max": 0.5,
       "verdunstung": 0.8,
-      "boden_prozent": 83,
+      "boden_prozent": 80,
       "hourly": [
         {
           "time": "00:00",
@@ -2583,25 +2583,25 @@
         75,
         75,
         75,
-        74,
-        74,
-        74,
-        74,
+        73,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
         73,
         73,
+        72,
+        72,
         73,
         73,
-        73,
         74,
         74,
-        74,
-        74,
-        74,
-        75,
-        75,
-        75,
-        76,
-        76
+        74
       ],
       "Sektor Nord (Kirchdorf)": [
         78,
@@ -2609,25 +2609,25 @@
         78,
         78,
         77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        78,
-        78,
-        78,
-        79,
-        80,
-        80,
-        80,
-        81,
-        81
+        74,
+        74,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        74,
+        74,
+        74,
+        75,
+        75
       ],
       "Sektor Ost (Freising)": [
         78,
@@ -2635,25 +2635,25 @@
         77,
         77,
         76,
-        76,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        76,
-        76,
-        76,
-        77,
-        77
+        74,
+        74,
+        74,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        73,
+        74,
+        74,
+        73,
+        73,
+        74,
+        74,
+        74,
+        74,
+        74
       ],
       "Sektor Süd (Neufahrn)": [
         78,
@@ -2661,25 +2661,25 @@
         77,
         77,
         76,
-        76,
+        75,
+        74,
+        74,
+        74,
+        74,
+        73,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
         75,
         75,
         75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        75,
-        76,
-        76,
-        76,
-        76,
-        77,
-        77,
-        77,
-        78
+        75
       ],
       "Sektor West (Kranzberg)": [
         76,
@@ -2687,25 +2687,25 @@
         75,
         75,
         75,
-        74,
-        74,
-        74,
-        74,
+        73,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
         73,
         73,
+        72,
+        72,
         73,
         73,
-        73,
         74,
         74,
-        74,
-        74,
-        74,
-        75,
-        75,
-        75,
-        76,
-        76
+        74
       ],
       "Fern NW (Ilmmünster)": [
         78,
@@ -2713,25 +2713,25 @@
         78,
         78,
         78,
-        78,
-        79,
-        79,
-        79,
-        79,
-        79,
-        80,
-        80,
-        80,
-        81,
-        81,
-        81,
-        81,
-        82,
-        83,
-        84,
-        84,
-        84,
-        84
+        74,
+        74,
+        74,
+        74,
+        73,
+        73,
+        73,
+        73,
+        74,
+        74,
+        74,
+        74,
+        74,
+        74,
+        75,
+        75,
+        76,
+        76,
+        76
       ],
       "Fern NO (Attenkirchen)": [
         78,
@@ -2739,25 +2739,25 @@
         78,
         78,
         78,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        77,
-        78,
-        78,
-        78,
-        79,
-        80,
-        80,
-        80,
-        81,
-        81
+        73,
+        73,
+        73,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        73,
+        73,
+        73,
+        74,
+        74
       ],
       "Fern SO (Eichenried)": [
         76,
@@ -2765,25 +2765,25 @@
         75,
         75,
         75,
-        74,
-        74,
-        74,
-        74,
+        73,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
+        72,
         73,
         73,
+        72,
+        72,
         73,
         73,
-        73,
         74,
         74,
-        74,
-        74,
-        74,
-        75,
-        75,
-        75,
-        76,
-        76
+        74
       ],
       "Fern SW (Haimhausen)": [
         75,
@@ -2791,52 +2791,52 @@
         74,
         74,
         74,
-        73,
-        73,
-        73,
-        73,
-        73,
-        73,
-        74,
-        74,
-        74,
-        74,
-        75,
-        75,
-        75,
-        76,
-        77,
-        77,
-        78,
-        78,
-        78
+        71,
+        71,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        71,
+        71,
+        71,
+        71,
+        71,
+        72,
+        72,
+        72,
+        72,
+        73
       ]
     }
   },
   "gefahren_index": {
     "regen_wahrscheinlichkeit_prozent": 90,
     "ensemble_regen_prozent": 30,
-    "regen_prozent": 32.0,
+    "regen_prozent": 24.6,
     "sturm_prozent": 44,
     "hagel_prozent": 0,
     "blitz_gewitter_prozent": 0,
     "waldbrand_prozent": 0
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 1.4,
+    "regen_3h_mm": 1.1,
     "regen_24h_mm": 3.8,
     "regen_dauer_std": 1,
-    "bodensaettigung_prozent": 80,
+    "bodensaettigung_prozent": 74,
     "max_boeen_kmh": 41.8
   },
   "trichter_vergleich": {
     "Sünzhausen": {
-      "regen_risiko_prozent": 22.0,
-      "regen_3h_mm": 1.2,
+      "regen_risiko_prozent": 20.6,
+      "regen_3h_mm": 0.8,
       "regen_24h_mm": 2.5,
-      "regen_1h_mm": 1.2,
+      "regen_1h_mm": 0.8,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 73,
+      "bodensaettigung_prozent": 72,
       "boeen_kmh": 35.3,
       "lat": 48.388,
       "lon": 11.6593,
@@ -2852,9 +2852,9 @@
       "regen_prob_pct": 75,
       "uv": 0.0,
       "regen_jetzt_mm": 0.1,
-      "boden_tief_pct": 72,
+      "boden_tief_pct": 71,
       "moorboden": false,
-      "radar_mm_h": 1.2,
+      "radar_mm_h": 0.8,
       "modelle_3h_mm": {
         "icon_d2": 0.7,
         "ecmwf_ifs025": 0.4,
@@ -2863,12 +2863,12 @@
       "ensemble_pct": 30
     },
     "Sektor Nord (Kirchdorf)": {
-      "regen_risiko_prozent": 28.1,
+      "regen_risiko_prozent": 24.0,
       "regen_3h_mm": 0.9,
       "regen_24h_mm": 3.8,
-      "regen_1h_mm": 0.7,
+      "regen_1h_mm": 0.6,
       "regen_dauer_std": 1,
-      "bodensaettigung_prozent": 77,
+      "bodensaettigung_prozent": 73,
       "boeen_kmh": 40.0,
       "lat": 48.433,
       "lon": 11.6593,
@@ -2886,7 +2886,7 @@
       "regen_jetzt_mm": 0.2,
       "boden_tief_pct": 73,
       "moorboden": false,
-      "radar_mm_h": 0.7,
+      "radar_mm_h": 0.6,
       "modelle_3h_mm": {
         "icon_d2": 1.2,
         "ecmwf_ifs025": 0.4,
@@ -2895,12 +2895,12 @@
       "ensemble_pct": null
     },
     "Sektor Ost (Freising)": {
-      "regen_risiko_prozent": 24.8,
-      "regen_3h_mm": 1.4,
+      "regen_risiko_prozent": 23.4,
+      "regen_3h_mm": 1.1,
       "regen_24h_mm": 2.8,
-      "regen_1h_mm": 1.4,
+      "regen_1h_mm": 1.1,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 75,
+      "bodensaettigung_prozent": 73,
       "boeen_kmh": 32.0,
       "lat": 48.388,
       "lon": 11.727,
@@ -2918,7 +2918,7 @@
       "regen_jetzt_mm": 0.1,
       "boden_tief_pct": 74,
       "moorboden": false,
-      "radar_mm_h": 1.4,
+      "radar_mm_h": 1.1,
       "modelle_3h_mm": {
         "icon_d2": 0.8,
         "ecmwf_ifs025": 0.4,
@@ -2927,12 +2927,12 @@
       "ensemble_pct": null
     },
     "Sektor Süd (Neufahrn)": {
-      "regen_risiko_prozent": 21.3,
-      "regen_3h_mm": 1.1,
+      "regen_risiko_prozent": 20.0,
+      "regen_3h_mm": 0.8,
       "regen_24h_mm": 2.4,
-      "regen_1h_mm": 1.1,
+      "regen_1h_mm": 0.8,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 75,
+      "bodensaettigung_prozent": 74,
       "boeen_kmh": 34.9,
       "lat": 48.343,
       "lon": 11.6593,
@@ -2950,7 +2950,7 @@
       "regen_jetzt_mm": 0.1,
       "boden_tief_pct": 75,
       "moorboden": false,
-      "radar_mm_h": 1.1,
+      "radar_mm_h": 0.8,
       "modelle_3h_mm": {
         "icon_d2": 0.7,
         "ecmwf_ifs025": 0.4,
@@ -2959,12 +2959,12 @@
       "ensemble_pct": null
     },
     "Sektor West (Kranzberg)": {
-      "regen_risiko_prozent": 22.4,
+      "regen_risiko_prozent": 21.1,
       "regen_3h_mm": 0.8,
       "regen_24h_mm": 3.2,
-      "regen_1h_mm": 0.8,
+      "regen_1h_mm": 0.6,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 73,
+      "bodensaettigung_prozent": 72,
       "boeen_kmh": 41.0,
       "lat": 48.388,
       "lon": 11.5916,
@@ -2980,9 +2980,9 @@
       "regen_prob_pct": 90,
       "uv": 0.0,
       "regen_jetzt_mm": 0.1,
-      "boden_tief_pct": 72,
+      "boden_tief_pct": 71,
       "moorboden": false,
-      "radar_mm_h": 0.8,
+      "radar_mm_h": 0.5,
       "modelle_3h_mm": {
         "icon_d2": 1.0,
         "ecmwf_ifs025": 0.6,
@@ -2991,12 +2991,12 @@
       "ensemble_pct": null
     },
     "Fern NW (Ilmmünster)": {
-      "regen_risiko_prozent": 32.0,
+      "regen_risiko_prozent": 24.6,
       "regen_3h_mm": 1.0,
       "regen_24h_mm": 3.4,
       "regen_1h_mm": 0.5,
       "regen_dauer_std": 1,
-      "bodensaettigung_prozent": 80,
+      "bodensaettigung_prozent": 73,
       "boeen_kmh": 41.8,
       "lat": 48.4834,
       "lon": 11.5157,
@@ -3012,7 +3012,7 @@
       "regen_prob_pct": 93,
       "uv": 0.0,
       "regen_jetzt_mm": 0.4,
-      "boden_tief_pct": 75,
+      "boden_tief_pct": 74,
       "moorboden": false,
       "radar_mm_h": null,
       "modelle_3h_mm": {
@@ -3023,12 +3023,12 @@
       "ensemble_pct": null
     },
     "Fern NO (Attenkirchen)": {
-      "regen_risiko_prozent": 30.1,
+      "regen_risiko_prozent": 24.3,
       "regen_3h_mm": 0.8,
       "regen_24h_mm": 3.3,
       "regen_1h_mm": 0.7,
       "regen_dauer_std": 1,
-      "bodensaettigung_prozent": 77,
+      "bodensaettigung_prozent": 72,
       "boeen_kmh": 31.7,
       "lat": 48.4834,
       "lon": 11.8029,
@@ -3044,7 +3044,7 @@
       "regen_prob_pct": 83,
       "uv": 0.0,
       "regen_jetzt_mm": 0.2,
-      "boden_tief_pct": 73,
+      "boden_tief_pct": 72,
       "moorboden": false,
       "radar_mm_h": null,
       "modelle_3h_mm": {
@@ -3055,12 +3055,12 @@
       "ensemble_pct": null
     },
     "Fern SO (Eichenried)": {
-      "regen_risiko_prozent": 21.0,
+      "regen_risiko_prozent": 19.7,
       "regen_3h_mm": 0.5,
       "regen_24h_mm": 1.8,
       "regen_1h_mm": 0.3,
       "regen_dauer_std": 0,
-      "bodensaettigung_prozent": 73,
+      "bodensaettigung_prozent": 72,
       "boeen_kmh": 34.2,
       "lat": 48.2926,
       "lon": 11.8029,
@@ -3076,7 +3076,7 @@
       "regen_prob_pct": 33,
       "uv": 0.0,
       "regen_jetzt_mm": 0.1,
-      "boden_tief_pct": 72,
+      "boden_tief_pct": 71,
       "moorboden": true,
       "radar_mm_h": null,
       "modelle_3h_mm": {
@@ -3087,12 +3087,12 @@
       "ensemble_pct": null
     },
     "Fern SW (Haimhausen)": {
-      "regen_risiko_prozent": 19.4,
+      "regen_risiko_prozent": 16.5,
       "regen_3h_mm": 0.6,
       "regen_24h_mm": 2.6,
       "regen_1h_mm": 0.4,
       "regen_dauer_std": 1,
-      "bodensaettigung_prozent": 74,
+      "bodensaettigung_prozent": 70,
       "boeen_kmh": 38.2,
       "lat": 48.2926,
       "lon": 11.5157,
@@ -3141,11 +3141,29 @@
     {
       "check": "Entscheidung",
       "stufe": "GELB",
-      "text": "ROT nur wegen der DWD-Warnung „Amtliche WARNUNG vor SCHWEREN STURMBÖEN“. Eigene Werte: Böen 41 km/h (Grenze 81,9), Regen 1,4 mm/h (Grenze 12). Bitte prüfen"
+      "text": "ROT nur wegen der DWD-Warnung „Amtliche WARNUNG vor SCHWEREN STURMBÖEN“. Eigene Werte: Böen 41 km/h (Grenze 81,9), Regen 1,1 mm/h (Grenze 19,8). Bitte prüfen"
     }
   ],
   "meldungen": {
     "aktuell": [
+      {
+        "ts": 1798829036.6165462,
+        "zeit": "01.01.2027 19:43 Uhr",
+        "ampel": "ROT",
+        "titel": "AKUTE UNWETTERGEFAHR",
+        "begr": "DWD: Amtliche WARNUNG vor SCHWEREN STURMBÖEN. Eigene Vorhersage: Böen bis 41.0 km/h.",
+        "klartext": "DWD: Amtliche WARNUNG vor SCHWEREN STURMBÖEN. Eigene Vorhersage: Böen bis 41.0 km/h. Der Boden ist zu 74% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 1.1 mm/h (3h-Prognose: 1.1 mm, Front 6h: 1.5 mm) und bleibt unkritisch. Spürbarer Wind (41.8 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 74,
+          "regen_1h": 1.1,
+          "regen_3h": 1.1,
+          "boeen": 41.8,
+          "temp": 4.1,
+          "front_6h": 1.5
+        }
+      }
+    ],
+    "archiv": [
       {
         "ts": 1798828427.7272937,
         "zeit": "01.01.2027 19:33 Uhr",
@@ -3161,9 +3179,7 @@
           "temp": 4.1,
           "front_6h": 1.5
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798826567.949244,
         "zeit": "01.01.2027 19:02 Uhr",
@@ -4091,22 +4107,6 @@
           "temp": 5.0,
           "front_6h": 1.8
         }
-      },
-      {
-        "ts": 1798685874.1024094,
-        "zeit": "31.12.2026 03:57 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 70% (teilgesättigt), Regen 0.8mm/h (3h: 0.8mm), Böen 25.9km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 70% (teilgesättigt), Regen 0.8mm/h (3h: 0.8mm), Böen 25.9km/h. Der Boden ist zu 70% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.8 mm/h (3h-Prognose: 0.8 mm, Front 6h: 1.9 mm) und bleibt unkritisch. Spürbarer Wind (25.9 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 70,
-          "regen_1h": 0.8,
-          "regen_3h": 0.8,
-          "boeen": 25.9,
-          "temp": 4.3,
-          "front_6h": 1.9
-        }
       }
     ]
   },
@@ -4115,7 +4115,7 @@
     "bot": "suenzhausenUnwetter_bot"
   },
   "live": {
-    "rain": 1.2,
+    "rain": 0.8,
     "temp": 3.8,
     "pressure": 987.8,
     "wind": 7.3,
@@ -4129,14 +4129,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-01T18:00:00+00:00",
-    "temp": 5.1,
-    "taupunkt": -3.5,
-    "feuchte": 54.0,
-    "druck": 988.8,
-    "wind": 10.1,
-    "richtung": "SSW",
-    "boeen": 17.6,
+    "zeit": "2027-01-01T18:30:00+00:00",
+    "temp": 5.3,
+    "taupunkt": -2.7,
+    "feuchte": 56.0,
+    "druck": 987.5,
+    "wind": 5.0,
+    "richtung": "SO",
+    "boeen": 7.6,
     "boeen_60min": 24.5,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
@@ -4147,7 +4147,7 @@
   },
   "plausi": {
     "stufe": "GELB",
-    "text": "ROT nur wegen der DWD-Warnung „Amtliche WARNUNG vor SCHWEREN STURMBÖEN“. Eigene Werte: Böen 41 km/h (Grenze 81,9), Regen 1,4 mm/h (Grenze 12). Bitte prüfen",
+    "text": "ROT nur wegen der DWD-Warnung „Amtliche WARNUNG vor SCHWEREN STURMBÖEN“. Eigene Werte: Böen 41 km/h (Grenze 81,9), Regen 1,1 mm/h (Grenze 19,8). Bitte prüfen",
     "pruefungen": [
       {
         "check": "Messpunkte",
@@ -4162,22 +4162,22 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 34 Min."
+        "text": "Messung vor 14 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 4.1 °C, gemessen 5.1 °C (Abweichung 1.0 °C)"
+        "text": "Modell 4.1 °C, gemessen 5.3 °C (Abweichung 1.2 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 988.0 hPa, gemessen 988.8 hPa"
+        "text": "Modell 988.0 hPa, gemessen 987.5 hPa"
       },
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (1.4 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (1.1 mm/h)"
       },
       {
         "check": "Straßenstationen",
@@ -4187,7 +4187,7 @@
       {
         "check": "Entscheidung",
         "stufe": "GELB",
-        "text": "ROT nur wegen der DWD-Warnung „Amtliche WARNUNG vor SCHWEREN STURMBÖEN“. Eigene Werte: Böen 41 km/h (Grenze 81,9), Regen 1,4 mm/h (Grenze 12). Bitte prüfen"
+        "text": "ROT nur wegen der DWD-Warnung „Amtliche WARNUNG vor SCHWEREN STURMBÖEN“. Eigene Werte: Böen 41 km/h (Grenze 81,9), Regen 1,1 mm/h (Grenze 19,8). Bitte prüfen"
       }
     ]
   },
@@ -4233,11 +4233,11 @@
   "version": "3.0.0",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 1.2,
-    "Sektor Nord (Kirchdorf)": 0.7,
-    "Sektor Ost (Freising)": 1.4,
-    "Sektor Süd (Neufahrn)": 1.1,
-    "Sektor West (Kranzberg)": 0.8
+    "Sünzhausen": 0.8,
+    "Sektor Nord (Kirchdorf)": 0.6,
+    "Sektor Ost (Freising)": 1.1,
+    "Sektor Süd (Neufahrn)": 0.8,
+    "Sektor West (Kranzberg)": 0.5
   },
   "station_status": {
     "radar": true,
@@ -4888,39 +4888,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.6,
-      "letzte_60min_mm": 1.2,
-      "naechste_60min_mm": 0.2,
-      "naechste_120min_mm": 2.3,
-      "stand": "19:30"
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 0.8,
+      "naechste_60min_mm": 0.1,
+      "naechste_120min_mm": 2.2,
+      "stand": "19:40"
     },
     "Sektor Nord (Kirchdorf)": {
-      "jetzt_mm_h": 0.6,
-      "letzte_60min_mm": 0.7,
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 0.6,
       "naechste_60min_mm": 0.2,
-      "naechste_120min_mm": 2.2,
-      "stand": "19:30"
+      "naechste_120min_mm": 2.6,
+      "stand": "19:40"
     },
     "Sektor Ost (Freising)": {
-      "jetzt_mm_h": 1.3,
-      "letzte_60min_mm": 1.4,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 1.9,
-      "stand": "19:30"
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 1.1,
+      "naechste_60min_mm": 0.2,
+      "naechste_120min_mm": 2.2,
+      "stand": "19:40"
     },
     "Sektor Süd (Neufahrn)": {
-      "jetzt_mm_h": 0.2,
-      "letzte_60min_mm": 1.1,
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 0.8,
       "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 1.6,
-      "stand": "19:30"
+      "naechste_120min_mm": 1.9,
+      "stand": "19:40"
     },
     "Sektor West (Kranzberg)": {
-      "jetzt_mm_h": 0.6,
-      "letzte_60min_mm": 0.8,
+      "jetzt_mm_h": 0.1,
+      "letzte_60min_mm": 0.5,
       "naechste_60min_mm": 0.2,
-      "naechste_120min_mm": 2.4,
-      "stand": "19:30"
+      "naechste_120min_mm": 2.6,
+      "stand": "19:40"
     }
   },
   "strassen": {
