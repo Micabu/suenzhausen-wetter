@@ -932,27 +932,36 @@ function grundText(d) {
 }
 /* Fenster "Warum diese Warnung?": Grund, Ablauf, Stundenwerte, Rat und Ende der Warnung in einfachen Worten */
 const TUN_LISTE = {
-  STURM: ["Mülltonnen, Gartenmöbel und Planen sichern, Tore und Dachfenster schließen, solange es noch ruhig ist.", "Während des Sturms im Haus bleiben. Wald, Bäume und Baugerüste meiden.", "Auto nicht unter Bäumen parken, unnötige Fahrten verschieben.", "Handy laden und Taschenlampe bereitlegen, der Strom kann ausfallen."],
+  STURM: ["Mülltonnen, Gartenmöbel und Planen sichern, Tore und Dachfenster schließen, aber nur, solange es draußen noch ruhig ist.", "Während des Sturms im Haus bleiben. Wald, Bäume und Baugerüste meiden.", "Auto nicht unter Bäumen parken, unnötige Fahrten verschieben.", "Handy laden und Taschenlampe bereitlegen, der Strom kann ausfallen."],
   FLUT: ["Gräben, Einläufe und Kellerfenster prüfen.", "Wertsachen und Elektrogeräte aus dem Keller holen.", "Läuft Wasser in den Keller: nicht mehr hineingehen, Stromschlag- und Ertrinkungsgefahr.", "Nicht durch überflutete Straßen gehen oder fahren."],
   HAGEL: ["Auto in die Garage, empfindliche Pflanzen abdecken.", "Ins Haus gehen, Fenster und Rollläden schließen.", "Freie Flächen und einzelne Bäume meiden."],
-  GLATTEIS: ["Fahrten und Wege möglichst verschieben.", "Wenn es sein muss: langsam, mit viel Abstand und festem Schuhwerk."]
+  GLATTEIS: ["Fahrten und Wege möglichst verschieben.", "Wenn es sein muss: langsam, mit viel Abstand und festem Schuhwerk."],
+  REGEN: ["Gräben, Einläufe und Keller im Blick behalten."],
+  WALDBRAND: ["Kein offenes Feuer, keine Zigaretten wegwerfen.", "Nicht im trockenen Gras parken."],
+  HITZE: ["Viel trinken und die Mittagshitze meiden.", "Nach älteren Nachbarn, Kindern und Tieren sehen."],
+  FROST: ["Empfindliche Pflanzen abdecken oder ins Haus holen."],
+  WARN: ["Den Grund oben beachten und die Lage im Blick behalten."],
+  DATEN: ["Bitte selbst auf die amtlichen Warnungen achten (DWD WarnWetter, NINA).", "Die Ampel zeigt wieder die echte Lage, sobald Wetterdaten da sind."]
 };
+/* Rat bei Gelb und Orange: milder als bei Rot, darum eigene Sätze für Sturm, Hagel und Glätte */
+const TUN_MILD = {STURM: ["Lose Gegenstände, Tore und Fenster sichern."], HAGEL: ["Auto und empfindliche Pflanzen rechtzeitig schützen.", "Bei Gewitter ins Haus gehen."], GLATTEIS: ["Auf Straßen und Gehwegen vorsichtig sein, mehr Zeit einplanen."], FLUT: ["Gräben, Einläufe und Keller prüfen."]};
 const WARUM_STUFE = {
-  ROT: "Rot heißt: Gefahr ist da oder steht kurz bevor. Bei amtlichen Warnungen klingelt es schon bis zu 3 Stunden vor dem Beginn, damit noch Zeit zum Vorbereiten bleibt. Draußen kann es deshalb noch ruhig sein.",
+  ROT: "Rot heißt: Gefahr ist da oder steht kurz bevor.",
+  ROT_VORHER: "Rot heißt: Gefahr steht kurz bevor. Bei amtlichen Warnungen klingelt es schon bis zu 3 Stunden vor dem Beginn, damit noch Zeit zum Vorbereiten bleibt. Draußen kann es deshalb noch ruhig sein.",
   ORANGE: "Orange heißt: Vorwarnung, es klingelt nichts. Bei einem angekündigten Unwetter kommt Rot mit lautem Alarm frühestens 3 Stunden vor dem Beginn.",
   GELB: "Gelb heißt: aufmerksam sein. Ein Wert ist erhöht oder es gibt eine amtliche Warnung, aber keine akute Gefahr."
 };
 function grundHtml(d) {
-  const gef = d.ampel === "ROT" ? rotListe(d) : orangeListe(d), teil = (t, h) => `<h4 class="neu-t">${t}</h4>${h}`;
+  const rot = d.ampel === "ROT", blind = d.titel === "KEINE WETTERDATEN", gef = rot ? rotListe(d) : blind ? ["DATEN"] : pikListe(d), teil = (t, h) => `<h4 class="neu-t">${t}</h4>${h}`;
   const w = [...(d.dwd_warnungen_freising || [])].filter(x => x.headline), jetzt = new Date(d.timestamp_iso).getTime();
   const std = (d.forecast_7d || []).flatMap(t => (t.hourly || []).map(h => ({...h, t: new Date(`${t.datum_iso}T${h.time}`).getTime()}))).filter(h => h.t > jetzt - 36e5 && h.t <= jetzt + 11 * 36e5);
   const gB = d.ki_justage?.sturm_hinweis_ki ?? 60, gR = 5, zahl = x => x == null ? "--" : String(x).replace(".", ",");
-  let h = teil("Der Grund", `<p>${esc(grundText(d).replace(/^DWD: /, ""))}</p>`);
+  let h = (d.testmodus ? '<p style="color:#fbbf24"><b>TESTBETRIEB, keine echte Warnung.</b></p>' : "") + teil("Der Grund", `<p>${esc(grundText(d).replace(/^DWD: /, ""))}</p>`);
   if (w.length) h += teil("Amtliche Warnungen", `<ul>${[...w].reverse().map(x => `<li><b>${esc(x.headline)}</b><br>${x.vorab ? "Vorabinformation, noch keine Warnung" : x.ab ? "ab " + esc(x.ab) : "gilt schon"}${x.kmh ? `, ${esc(x.kmh.join(" bis "))} km/h` : ""}</li>`).join("")}</ul><p>Diese Warnungen kommen vom Deutschen Wetterdienst. Der Wächter nimmt sie auch dann ernst, wenn die eigene Vorhersage niedriger liegt.</p>`);
   if (std.length) h += teil("Eigene Vorhersage, Stunde für Stunde", `<table class="live-table"><tr><th>Uhrzeit</th><th>Böen</th><th>Regen</th></tr>${std.map(x => `<tr${x.gusts >= gB || x.precip >= gR ? ' class="stark"' : ""}><td>${esc(x.time)}</td><td>${zahl(x.gusts == null ? null : Math.round(x.gusts))} km/h</td><td>${zahl(x.precip)} mm</td></tr>`).join("")}</table><p class="sm">Fett: Böen ab ${Math.round(gB)} km/h oder Regen ab ${gR} mm in der Stunde. Für Sünzhausen, Stand ${esc(d.aktualisiert || "--")}.</p>`);
-  h += teil("Was die Stufe bedeutet", `<p>${WARUM_STUFE[d.ampel] || ""}</p>`);
-  const rat = gef.flatMap(x => TUN_LISTE[x] || []);
-  h += teil("Was Sie tun können", rat.length ? `<ul>${rat.map(x => `<li>${x}</li>`).join("")}</ul>${d.ampel === "ROT" ? "<p><b>Bei Gefahr 112 rufen.</b></p>" : ""}` : `<p>${esc(tunText(d).replace("Für Sie heißt das: ", ""))}</p>`);
+  h += teil("Was die Stufe bedeutet", `<p>${blind ? "Zurzeit fehlen die Wetterdaten. Die Ampel steht deshalb nur zur Vorsicht nicht auf Grün." : WARUM_STUFE[rot && w.length && w.every(x => x.ab) ? "ROT_VORHER" : d.ampel] || ""}</p>`);
+  const rat = gef.flatMap(x => (!rot && TUN_MILD[x]) || TUN_LISTE[x] || []);
+  h += teil("Was Sie tun können", rat.length ? `<ul>${rat.map(x => `<li>${x}</li>`).join("")}</ul>${rot ? "<p><b>Bei Gefahr 112 rufen.</b></p>" : ""}` : `<p>${esc(tunText(d).replace("Für Sie heißt das: ", ""))}</p>`);
   if (d.ampel === "ROT") h += teil("Wann es vorbei ist", "<p>Der Wächter prüft alle 10 Minuten neu. Erst wenn drei Prüfungen hintereinander ruhig sind, kommt die Entwarnung.</p>");
   return h + '<p class="sm" style="margin-top:14px">Automatische private Vorhersage, Fehlwarnungen sind möglich. Bitte auch die amtlichen Warnungen beachten (DWD WarnWetter, NINA).</p>';
 }
