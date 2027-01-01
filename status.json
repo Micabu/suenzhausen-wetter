@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 05:01 Uhr",
-  "timestamp_iso": "2027-01-01T05:01:04.452391",
+  "aktualisiert": "01.01.2027 05:11 Uhr",
+  "timestamp_iso": "2027-01-01T05:11:10.458055",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
@@ -4099,19 +4099,19 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-01T03:30:00+00:00",
-    "temp": 2.1,
-    "taupunkt": -1.8,
-    "feuchte": 75.0,
-    "druck": 1007.7,
-    "wind": 19.8,
+    "zeit": "2027-01-01T04:00:00+00:00",
+    "temp": 2.0,
+    "taupunkt": -1.7,
+    "feuchte": 76.0,
+    "druck": 1007.6,
+    "wind": 18.7,
     "richtung": "WSW",
-    "boeen": 31.3,
+    "boeen": 27.0,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
-    "wolken": 100.0,
-    "sicht_km": 69.5,
+    "wolken": 88.0,
+    "sicht_km": 73.0,
     "wetter": "dry"
   },
   "plausi": {
@@ -4131,17 +4131,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 31 Min."
+        "text": "Messung vor 11 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 1.0 °C, gemessen 2.1 °C (Abweichung 1.1 °C)"
+        "text": "Modell 1.0 °C, gemessen 2.0 °C (Abweichung 1.0 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 1008.1 hPa, gemessen 1007.7 hPa"
+        "text": "Modell 1008.1 hPa, gemessen 1007.6 hPa"
       },
       {
         "check": "Regen",
@@ -4225,18 +4225,18 @@
       "diff_cm": 0.0
     },
     "Glonn (Hohenkammer)": {
-      "cm": 53.0,
+      "cm": 55.0,
       "min_cm": 35,
       "max_cm": 150,
       "trend": "steigend",
-      "diff_cm": 3.0
+      "diff_cm": 4.0
     },
     "Amper (Inkofen)": {
-      "cm": 91.0,
+      "cm": 92.0,
       "min_cm": 50,
       "max_cm": 220,
       "trend": "stabil",
-      "diff_cm": 0.0
+      "diff_cm": 1.0
     },
     "Isar (Freising)": {
       "cm": 20.0,
@@ -4855,35 +4855,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:00"
+      "stand": "05:10"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:00"
+      "stand": "05:10"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:00"
+      "stand": "05:10"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:00"
+      "stand": "05:10"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "05:00"
+      "stand": "05:10"
     }
   },
   "sparten_lernen": {
