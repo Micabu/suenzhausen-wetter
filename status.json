@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 11:48 Uhr",
-  "timestamp_iso": "2027-01-01T11:48:43.789693",
+  "aktualisiert": "01.01.2027 11:58 Uhr",
+  "timestamp_iso": "2027-01-01T11:58:51.164208",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche UNWETTERWARNUNG vor ORKANARTIGEN BÖEN (ab Fr 01.01. 23:00 Uhr) und Amtliche WARNUNG vor SCHWEREN STURMBÖEN (ab Fr 01.01. 21:00 Uhr). Noch kein Alarm, ROT kommt frühestens 3 Stunden vor Beginn.",
@@ -4156,7 +4156,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 19 Min."
+        "text": "Messung vor 29 Min."
       },
       {
         "check": "Temperatur",
@@ -4886,35 +4886,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "11:45"
+      "stand": "11:55"
     }
   },
   "strassen": {
