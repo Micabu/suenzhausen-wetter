@@ -22,7 +22,7 @@ h1,h2{font-family:var(--head);letter-spacing:-.01em;margin:0;text-wrap:balance}
 h1{font-size:clamp(33px,7vw,50px);line-height:1.05}
 h2{font-size:23px;line-height:1.2}
 p{margin:10px 0 0}
-.zur{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--mute);text-decoration:none}
+.btn.zur{margin-top:14px}
 .start{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding-block:14px 26px}
 .start p{color:#c9d8ec}
 .start svg{width:100%;height:auto}
@@ -40,7 +40,7 @@ section{background:var(--glass);border:1px solid var(--line);border-radius:22px;
 ol{margin:14px 0 0;padding-left:1.35em}li{margin-top:9px}li::marker{color:var(--cy);font-weight:700}
 .apps{display:grid;gap:12px;margin-top:16px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
-.app b{font:700 18px/1.2 var(--head)}.app span{color:var(--mute);font-size:15.5px;grid-column:1}.app .btn{grid-column:2;grid-row:1/3}
+.app b{font:700 18px/1.2 var(--head)}.app span{color:var(--mute);font-size:15.5px;grid-column:1}.app .btn{grid-column:1/-1;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(120,170,230,.12);color:var(--ink);font:600 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
 .btn.haupt{width:100%;min-height:58px;margin-top:16px;border:0;background:var(--cy);color:#03202a;font-size:18px;font-weight:700}
 .btn[aria-disabled=true]{background:rgba(120,170,230,.14);color:var(--mute);cursor:not-allowed}
@@ -70,7 +70,7 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </head>
 <body>
 <header>
-<a class="zur" href="../">‹ Zum Unwetter-Wächter</a>
+<a class="btn zur" href="../">‹ Zurück zur Webseite</a>
 <div class="start">
  <div><h1>Damit das Handy bei Unwetter wirklich klingelt</h1><p>Hier richten Sie alles in einem Durchgang ein: Telegram für die Nachrichten und dazu Bark oder ntfy, damit es auch bei stummem Handy laut klingelt. Dauert etwa 5 Minuten und kostet nichts.</p></div>
  <svg viewBox="0 0 150 200" aria-hidden="true" fill="none"><g stroke="#ef4444" stroke-width="5" stroke-linecap="round"><path class="welle" d="M27 70a52 52 0 0 0 0 60M123 70a52 52 0 0 1 0 60"/><path class="welle b" d="M11 56a78 78 0 0 0 0 88M139 56a78 78 0 0 1 0 88"/></g><rect x="40" y="30" width="70" height="140" rx="15" fill="#0d1626" stroke="#7fa6d6" stroke-width="3"/><rect x="62" y="38" width="26" height="6" rx="3" fill="#7fa6d6"/><rect x="47" y="62" width="56" height="50" rx="10" fill="#ef4444"/><path d="M75 71l16 28H59z" fill="#fff"/><path d="M75 81v8m0 5v.5" stroke="#ef4444" stroke-width="3.4" stroke-linecap="round"/><rect x="50" y="122" width="50" height="6" rx="3" fill="#33496a"/><rect x="50" y="134" width="34" height="6" rx="3" fill="#33496a"/></svg>
@@ -90,7 +90,8 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 <section>
  <h2>1. Zwei kostenlose Apps laden</h2>
  <div class="apps" id="apps"></div>
- <p>Telegram einmal öffnen und mit der Handynummer anmelden. Danach hierher zurückkommen.</p>
+ <p>Die Knöpfe öffnen direkt die richtige App im <span data-art="i">App Store</span><span data-art="a">Play Store</span>. Telegram danach einmal öffnen und mit der Handynummer anmelden.</p>
+ <p class="acht"><b>So kommen Sie hierher zurück:</b> <span data-art="i">Ganz oben links auf „◀ Safari“ tippen oder Safari wieder öffnen.</span><span data-art="a">Die Zurück-Taste drücken oder den Browser wieder öffnen.</span> Die Seite bleibt offen.</p>
 </section>
 
 <section>
@@ -165,6 +166,12 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </section>
 
 <section>
+ <h2>Fertig?</h2>
+ <p>Hat Ihr Handy beim Probealarm laut geklingelt, ist alles eingerichtet.</p>
+ <a class="btn haupt" href="../">Zurück zum Unwetter-Wächter</a>
+</section>
+
+<section>
  <h2>Gut zu wissen</h2>
  <details open><summary>Wann meldet sich der Wächter?</summary>
   <ul>
@@ -217,7 +224,7 @@ const zeige = () => {
   $("weiter").hidden = !art;
   if (!art) return;
   document.querySelectorAll("[data-art]").forEach(s => { s.hidden = s.dataset.art !== art; });
-  $("apps").innerHTML = APPS[art].map(([n, t, u]) => `<div class="app"><b>${n}</b><span>${t}</span><a class="btn" href="${u}" target="_blank" rel="noopener">Laden</a></div>`).join("");
+  $("apps").innerHTML = APPS[art].map(([n, t, u]) => `<div class="app"><b>${n}</b><span>${t}</span><a class="btn haupt" href="${u}" target="_blank" rel="noopener">${n} herunterladen</a></div>`).join("");
   $("geraet").textContent = !geraet ? "Bitte öffnen Sie diese Seite auf dem Handy, das klingeln soll." : geraet !== art ? "Dieses Gerät ist ein " + (geraet === "i" ? "iPhone" : "Android-Handy") + ". Bitte die Seite auf dem Handy öffnen, das klingeln soll." : "";
   const key = barkSchluessel(), text = $("bark").value.trim();
   $("bark-info").textContent = !text ? "" : key ? "Schlüssel erkannt." : "Das ist noch kein vollständiger Schlüssel. Er hat genau 22 Buchstaben und Zahlen.";
