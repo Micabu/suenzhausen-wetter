@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 06:42 Uhr",
-  "timestamp_iso": "2027-01-01T06:42:01.603532",
+  "aktualisiert": "01.01.2027 06:52 Uhr",
+  "timestamp_iso": "2027-01-01T06:52:08.506555",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche WARNUNG vor SCHWEREN STURMBÖEN (01.01. 21:00 Uhr bis 02.01. 03:00 Uhr). Noch kein Alarm. Bitte lose Gegenstände und Tore rechtzeitig sichern.",
@@ -2814,7 +2814,7 @@
     "waldbrand_prozent": 20
   },
   "spitzenwerte_trichter": {
-    "regen_3h_mm": 0.0,
+    "regen_3h_mm": 0.1,
     "regen_24h_mm": 5.9,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 79,
@@ -2823,9 +2823,9 @@
   "trichter_vergleich": {
     "Sünzhausen": {
       "regen_risiko_prozent": 31.5,
-      "regen_3h_mm": 0.0,
+      "regen_3h_mm": 0.1,
       "regen_24h_mm": 5.8,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 77,
       "boeen_kmh": 31.3,
@@ -2844,7 +2844,7 @@
       "uv": 0.0,
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.0,
@@ -4087,10 +4087,10 @@
   "live": {
     "rain": 0.0,
     "temp": 1.2,
-    "pressure": 1008.7,
-    "wind": 16.3,
+    "pressure": 1008.8,
+    "wind": 16.0,
     "gusts": 31.3,
-    "press_drop": -0.7
+    "press_drop": -0.8
   },
   "station": {
     "name": "Weihenstephan-Duerna",
@@ -4111,7 +4111,7 @@
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 70.0,
+    "sicht_km": 64.9,
     "wetter": "dry"
   },
   "plausi": {
@@ -4131,7 +4131,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 12 Min."
+        "text": "Messung vor 22 Min."
       },
       {
         "check": "Temperatur",
@@ -4146,7 +4146,7 @@
       {
         "check": "Regen",
         "stufe": "GRUEN",
-        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.0 mm/h)"
+        "text": "Messung 0.0 mm/h passt zu Modell/Radar (0.1 mm/h)"
       }
     ]
   },
@@ -4192,7 +4192,7 @@
   "version": "2.9.6",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.0,
+    "Sünzhausen": 0.1,
     "Sektor Nord (Paunzhausen)": 0.0,
     "Sektor Ost (Weihenstephan)": 0.0,
     "Sektor Süd (Gremertshausen)": 0.0,
@@ -4851,39 +4851,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.2,
-      "stand": "06:40"
+      "stand": "06:50"
     },
     "Sektor Nord (Paunzhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "06:40"
+      "stand": "06:50"
     },
     "Sektor Ost (Weihenstephan)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.2,
-      "stand": "06:40"
+      "stand": "06:50"
     },
     "Sektor Süd (Gremertshausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.2,
-      "stand": "06:40"
+      "stand": "06:50"
     },
     "Sektor West (Viehhausen)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "06:40"
+      "naechste_120min_mm": 0.0,
+      "stand": "06:50"
     }
   },
   "sparten_lernen": {
