@@ -1,10 +1,10 @@
-# E10 (Testplan): prueft alle 15 Min., ob die Webseite laedt und frische Daten zeigt.
+# E10 (Testplan): prueft, so oft GitHub es zulaesst (geplant alle 15 Min., tatsaechlich alle 3 bis 8 h), ob die Webseite laedt und frische Daten zeigt.
 # Bei Fehler schickt GitHub automatisch eine Mail (Einstellung: Benachrichtigungen fuer Actions).
 name: Webseiten-Waechter
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"  # nicht zur vollen Stunde, da ist GitHub am stärksten ausgelastet
   workflow_dispatch:
 
 permissions:
