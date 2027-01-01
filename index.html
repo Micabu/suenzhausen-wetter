@@ -103,9 +103,11 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .GRUEN .lamp .lg{background:var(--g);box-shadow:0 0 8px var(--g)}.GELB .lamp .ly{background:var(--y);box-shadow:0 0 8px var(--y)}.ROT .lamp .lr{background:var(--r);box-shadow:0 0 8px var(--r)}
 /* Veraltete Daten: auch die kleine Ampel grau, alte Handlungshinweise und Werte nicht mehr als aktuell zeigen */
 #ampel-card.STALE .lamp i{background:rgba(255,255,255,.14);box-shadow:none}
-#ampel-card.STALE :is(#amp-satz,#amp-grund){display:none}#ampel-card.STALE :is(.readouts,#alerts-box){opacity:.45;filter:grayscale(1)}
+#ampel-card.STALE :is(#amp-satz,#amp-grund,#grund-btn){display:none}#ampel-card.STALE :is(.readouts,#alerts-box){opacity:.45;filter:grayscale(1)}
 #ampel-card.STALE .cycle i{background:#7c8796;box-shadow:none}
 #status-titel{font:700 clamp(28px,4.6vw,46px)/1.04 var(--head);margin:8px 0 10px;letter-spacing:-.02em}
+#grund-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:8px 16px;border-radius:12px;border:1px solid var(--grund,#fbbf24);background:rgba(255,255,255,.06);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}#grund-btn[hidden]{display:none}
+#grund-inhalt{font-size:15px;color:#cfe0f5}#grund-inhalt p{margin:6px 0 0}#grund-inhalt ul{margin:6px 0 0;padding-left:20px}#grund-inhalt li{margin-top:5px}#grund-inhalt table{width:100%;margin-top:8px}#grund-inhalt tr.stark td{color:#fff;font-weight:700}
 #amp-grund{font-size:clamp(16px,1.8vw,18px);line-height:1.5;margin:0 0 10px;color:#fff;max-width:44em}#amp-grund b{color:var(--grund,#fbbf24)}
 #amp-satz{font-size:clamp(16px,1.8vw,18px);line-height:1.5;margin:0;color:#dbe6f5;max-width:44em}
 .stand{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--mute)}
@@ -371,6 +373,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
     <h1 id="status-titel">Prüfe Lage…</h1>
     <p id="amp-grund" hidden></p>
     <p id="amp-satz"></p>
+    <button type="button" id="grund-btn" aria-haspopup="dialog" onclick="grundAuf()" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Warum diese Warnung?</button>
    </div>
    <div id="pikto"></div>
   </div>
@@ -693,6 +696,10 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <h3 style="margin:0 0 14px">Optionen</h3>
 <label class="opt"><input type="checkbox" id="wach-box" onchange="wachUmschalten(this.checked)"><span><b>Bildschirm anlassen</b><small id="wach-txt" aria-live="polite">Handy wird nicht schwarz, solange die Seite offen ist.</small></span></label>
 <button type="button" class="btn" onclick="fenster('opt-m',false)">Schließen</button></div></div>
+<div id="grund-m" class="fenster" role="dialog" aria-modal="true" aria-labelledby="grund-h"><div class="box">
+<h3 style="margin:0" id="grund-h" tabindex="-1">Warum diese Warnung?</h3>
+<div id="grund-inhalt"></div>
+<button type="button" class="btn" onclick="grundZu()">Schließen</button></div></div>
 <div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neues in Version 3.0.0"><div class="box">
 <h3 style="margin:0">Version <span style="color:#fbbf24">V<span class="ver">3.0.0</span></span></h3>
 <p class="sm" style="margin:4px 0 0">Seit 01.01.2027 in Betrieb. Einzelne Punkte laufen schon seit Ende Dezember.</p>
@@ -714,7 +721,7 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 </ul>
 <h4 class="neu-t">Anzeige und Bedienung</h4>
 <ul class="neu">
-<li><span>❗</span><div><b>Grund der Warnung</b>Ab Stufe Gelb steht oben, warum gewarnt wird. Bei Sturm mit Beginn und den erwarteten Böen, nicht nur mit dem Wind von jetzt.</div></li>
+<li><span>❗</span><div><b>Grund der Warnung</b>Ab Stufe Gelb steht oben, warum gewarnt wird. Bei Sturm mit Beginn und den erwarteten Böen, nicht nur mit dem Wind von jetzt. „Warum diese Warnung?“ erklärt alles ausführlich.</div></li>
 <li><span>🔍</span><div><b>Klarere Anzeige</b>Ein Bild und ein passender Rat für die jeweilige Gefahr, ein Punkt je Wettermodell und ein deutliches Zeichen, wenn die Daten veraltet sind.</div></li>
 <li><span>📅</span><div><b>Mehr in der 7-Tage-Vorhersage</b>Sonne und Mond, Luftqualität und Pollen, Solarstrom, Ausblick auf morgen und ein Bild, das alles erklärt.</div></li>
 <li><span>📍</span><div><b>Bessere Stationskarte</b>Mit einer Liste aller Messstationen unter der Karte.</div></li>
@@ -923,6 +930,38 @@ function grundText(d) {
   return `${alt[1]}${[...w].reverse().map(x => x.headline + (x.ab ? ` (ab ${x.ab})` : "")).join(" und ")}.`
     + (boeen.length ? ` Eigene Vorhersage für die nächsten 24 Stunden: Böen bis etwa ${Math.round(Math.max(...boeen))} km/h.` : "") + b.slice(alt[0].length);
 }
+/* Fenster "Warum diese Warnung?": Grund, Ablauf, Stundenwerte, Rat und Ende der Warnung in einfachen Worten */
+const TUN_LISTE = {
+  STURM: ["Mülltonnen, Gartenmöbel und Planen sichern, Tore und Dachfenster schließen, solange es noch ruhig ist.", "Während des Sturms im Haus bleiben. Wald, Bäume und Baugerüste meiden.", "Auto nicht unter Bäumen parken, unnötige Fahrten verschieben.", "Handy laden und Taschenlampe bereitlegen, der Strom kann ausfallen."],
+  FLUT: ["Gräben, Einläufe und Kellerfenster prüfen.", "Wertsachen und Elektrogeräte aus dem Keller holen.", "Läuft Wasser in den Keller: nicht mehr hineingehen, Stromschlag- und Ertrinkungsgefahr.", "Nicht durch überflutete Straßen gehen oder fahren."],
+  HAGEL: ["Auto in die Garage, empfindliche Pflanzen abdecken.", "Ins Haus gehen, Fenster und Rollläden schließen.", "Freie Flächen und einzelne Bäume meiden."],
+  GLATTEIS: ["Fahrten und Wege möglichst verschieben.", "Wenn es sein muss: langsam, mit viel Abstand und festem Schuhwerk."]
+};
+const WARUM_STUFE = {
+  ROT: "Rot heißt: Gefahr ist da oder steht kurz bevor. Bei amtlichen Warnungen klingelt es schon bis zu 3 Stunden vor dem Beginn, damit noch Zeit zum Vorbereiten bleibt. Draußen kann es deshalb noch ruhig sein.",
+  ORANGE: "Orange heißt: Vorwarnung, es klingelt nichts. Bei einem angekündigten Unwetter kommt Rot mit lautem Alarm frühestens 3 Stunden vor dem Beginn.",
+  GELB: "Gelb heißt: aufmerksam sein. Ein Wert ist erhöht oder es gibt eine amtliche Warnung, aber keine akute Gefahr."
+};
+function grundHtml(d) {
+  const gef = d.ampel === "ROT" ? rotListe(d) : orangeListe(d), teil = (t, h) => `<h4 class="neu-t">${t}</h4>${h}`;
+  const w = [...(d.dwd_warnungen_freising || [])].filter(x => x.headline), jetzt = new Date(d.timestamp_iso).getTime();
+  const std = (d.forecast_7d || []).flatMap(t => (t.hourly || []).map(h => ({...h, t: new Date(`${t.datum_iso}T${h.time}`).getTime()}))).filter(h => h.t > jetzt - 36e5 && h.t <= jetzt + 11 * 36e5);
+  const gB = d.ki_justage?.sturm_hinweis_ki ?? 60, gR = 5, zahl = x => x == null ? "--" : String(x).replace(".", ",");
+  let h = teil("Der Grund", `<p>${esc(grundText(d).replace(/^DWD: /, ""))}</p>`);
+  if (w.length) h += teil("Amtliche Warnungen", `<ul>${[...w].reverse().map(x => `<li><b>${esc(x.headline)}</b><br>${x.vorab ? "Vorabinformation, noch keine Warnung" : x.ab ? "ab " + esc(x.ab) : "gilt schon"}${x.kmh ? `, ${esc(x.kmh.join(" bis "))} km/h` : ""}</li>`).join("")}</ul><p>Diese Warnungen kommen vom Deutschen Wetterdienst. Der Wächter nimmt sie auch dann ernst, wenn die eigene Vorhersage niedriger liegt.</p>`);
+  if (std.length) h += teil("Eigene Vorhersage, Stunde für Stunde", `<table class="live-table"><tr><th>Uhrzeit</th><th>Böen</th><th>Regen</th></tr>${std.map(x => `<tr${x.gusts >= gB || x.precip >= gR ? ' class="stark"' : ""}><td>${esc(x.time)}</td><td>${zahl(x.gusts == null ? null : Math.round(x.gusts))} km/h</td><td>${zahl(x.precip)} mm</td></tr>`).join("")}</table><p class="sm">Fett: Böen ab ${Math.round(gB)} km/h oder Regen ab ${gR} mm in der Stunde. Für Sünzhausen, Stand ${esc(d.aktualisiert || "--")}.</p>`);
+  h += teil("Was die Stufe bedeutet", `<p>${WARUM_STUFE[d.ampel] || ""}</p>`);
+  const rat = gef.flatMap(x => TUN_LISTE[x] || []);
+  h += teil("Was Sie tun können", rat.length ? `<ul>${rat.map(x => `<li>${x}</li>`).join("")}</ul>${d.ampel === "ROT" ? "<p><b>Bei Gefahr 112 rufen.</b></p>" : ""}` : `<p>${esc(tunText(d).replace("Für Sie heißt das: ", ""))}</p>`);
+  if (d.ampel === "ROT") h += teil("Wann es vorbei ist", "<p>Der Wächter prüft alle 10 Minuten neu. Erst wenn drei Prüfungen hintereinander ruhig sind, kommt die Entwarnung.</p>");
+  return h + '<p class="sm" style="margin-top:14px">Automatische private Vorhersage, Fehlwarnungen sind möglich. Bitte auch die amtlichen Warnungen beachten (DWD WarnWetter, NINA).</p>';
+}
+function grundAuf() {
+  if (!window._lastD) return;
+  $("grund-inhalt").innerHTML = grundHtml(window._lastD);
+  fenster("grund-m", true); $("grund-m").firstElementChild.scrollTop = 0; $("grund-h").focus({preventScroll: true});
+}
+function grundZu() { fenster("grund-m", false); $("grund-btn").focus({preventScroll: true}); }
 function tunText(d) {
   const o = orangeListe(d);
   if (o.length) return "Für Sie heißt das: Ein Unwetter ist angekündigt, aber noch nicht da. " + o.map(x => TUN_ORANGE[x]).filter(Boolean).join(" ");
@@ -1153,7 +1192,9 @@ async function lade() {
   $('amp-satz').innerText = (d.testmodus ? 'TESTBETRIEB, keine echte Warnung. ' : '') + tunText(d) + (d.ampel !== 'GRUEN' || !d.ki_begruendung ? '' : ' ' + d.ki_begruendung);
   const grund = grundText(d), gBox = $('amp-grund');
   gBox.hidden = d.ampel === 'GRUEN' || !grund;
-  gBox.style.setProperty('--grund', stC(d.ampel));
+  $('grund-btn').hidden = gBox.hidden;
+  [gBox, $('grund-btn')].forEach(x => x.style.setProperty('--grund', stC(d.ampel)));
+  if (gBox.hidden) fenster('grund-m', false); else if ($('grund-m').style.display === 'flex') $('grund-inhalt').innerHTML = grundHtml(d);
   gBox.innerHTML = `<b>Grund:</b> ${esc(grund.replace(/^DWD: /, ""))}`;
   $('readouts').innerHTML = [["Regen 3 Std.", sp.regen_3h_mm ?? "--", "mm"], ["Boden", sp.bodensaettigung_prozent ?? "--", "%"], ["Böen 3 Std.", sp.max_boeen_kmh ?? "--", "km/h"], ["Temperatur", ag.temp ?? "--", "°C"]]
     .map(([l, v, u]) => `<div class="ro"><span>${l}</span><b>${esc(v)}<small>${u}</small></b></div>`).join("");
