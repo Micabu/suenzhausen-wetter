@@ -7,7 +7,7 @@ Alle 10 Minuten berechnet ein Raspberry Pi mit Home Assistant die Lage und lädt
 > Privates Projekt ohne Gewähr. Fehlalarme und verpasste Warnungen sind möglich. Es ersetzt keine amtlichen Warnungen (DWD WarnWetter, NINA). Bei Gefahr: 112.
 
 ## Neu in v3.0.0
-- **Lauter Alarm:** Anmeldeseite `anmelden/` für iPhone (Bark) und Android (ntfy). Das Handy klingelt bei Rot auch, wenn es stumm ist.
+- **Lauter Alarm:** eine Anleitung für alles (`anmelden/`): Telegram-Warnkanal und lauter Alarm für iPhone (Bark) und Android (ntfy). Das Handy klingelt bei Rot auch, wenn es stumm ist.
 - **Weniger unnötige Alarme:** Rot nur noch für den Ort und 5 km Umkreis, der 15-km-Ring ergibt höchstens Gelb.
 - **Klarere Anzeige:** Bild für die jeweilige Gefahr, eigener Handlungssatz je Gefahr, ein Punkt je Wettermodell, „Offline“ blinkt rot.
 - **Stationskarte** mit verbundener Liste aller Messstationen.
