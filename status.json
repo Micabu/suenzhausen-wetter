@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "01.01.2027 16:33 Uhr",
-  "timestamp_iso": "2027-01-01T16:33:33.075025",
+  "aktualisiert": "01.01.2027 16:38 Uhr",
+  "timestamp_iso": "2027-01-01T16:38:54.770300",
   "ampel": "ORANGE",
   "titel": "VORWARNUNG",
   "ki_begruendung": "Vorwarnung: Amtliche UNWETTERWARNUNG vor ORKANARTIGEN BÖEN (ab Fr 01.01. 23:00 Uhr) und Amtliche WARNUNG vor SCHWEREN STURMBÖEN (ab Fr 01.01. 21:00 Uhr). Noch kein Alarm, ROT kommt frühestens 3 Stunden vor Beginn.",
@@ -2834,7 +2834,7 @@
       "regen_risiko_prozent": 33.9,
       "regen_3h_mm": 0.2,
       "regen_24h_mm": 2.2,
-      "regen_1h_mm": 0.0,
+      "regen_1h_mm": 0.1,
       "regen_dauer_std": 0,
       "bodensaettigung_prozent": 74,
       "boeen_kmh": 34.2,
@@ -2854,7 +2854,7 @@
       "regen_jetzt_mm": 0.0,
       "boden_tief_pct": 72,
       "moorboden": false,
-      "radar_mm_h": 0.0,
+      "radar_mm_h": 0.1,
       "modelle_3h_mm": {
         "icon_d2": 0.0,
         "ecmwf_ifs025": 0.6,
@@ -4123,14 +4123,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-01T15:10:00+00:00",
-    "temp": 4.2,
-    "taupunkt": -1.5,
-    "feuchte": 66.0,
-    "druck": 992.4,
-    "wind": 24.1,
+    "zeit": "2027-01-01T15:30:00+00:00",
+    "temp": 4.0,
+    "taupunkt": -1.6,
+    "feuchte": 67.0,
+    "druck": 992.0,
+    "wind": 20.2,
     "richtung": "OSO",
-    "boeen": 36.4,
+    "boeen": 27.7,
     "boeen_60min": 36.4,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
@@ -4156,17 +4156,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 24 Min."
+        "text": "Messung vor 9 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 5.0 °C, gemessen 4.2 °C (Abweichung 0.8 °C)"
+        "text": "Modell 5.0 °C, gemessen 4.0 °C (Abweichung 1.0 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 993.4 hPa, gemessen 992.4 hPa"
+        "text": "Modell 993.4 hPa, gemessen 992.0 hPa"
       },
       {
         "check": "Regen",
@@ -4227,7 +4227,7 @@
   "version": "3.0.0",
   "testmodus": false,
   "radar_punkte_mm_h": {
-    "Sünzhausen": 0.0,
+    "Sünzhausen": 0.1,
     "Sektor Nord (Kirchdorf)": 0.0,
     "Sektor Ost (Freising)": 0.0,
     "Sektor Süd (Neufahrn)": 0.1,
@@ -4882,39 +4882,39 @@
   ],
   "radar_vorschau": {
     "Sünzhausen": {
-      "jetzt_mm_h": 0.0,
+      "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.1,
-      "naechste_120min_mm": 0.1,
-      "stand": "16:30"
+      "naechste_60min_mm": 0.0,
+      "naechste_120min_mm": 0.2,
+      "stand": "16:35"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
-      "naechste_60min_mm": 0.0,
+      "naechste_60min_mm": 0.1,
       "naechste_120min_mm": 0.1,
-      "stand": "16:30"
+      "stand": "16:35"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "16:30"
+      "naechste_120min_mm": 0.2,
+      "stand": "16:35"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.2,
-      "stand": "16:30"
+      "naechste_120min_mm": 0.1,
+      "stand": "16:35"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.1,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
-      "naechste_120min_mm": 0.1,
-      "stand": "16:30"
+      "naechste_120min_mm": 0.2,
+      "stand": "16:35"
     }
   },
   "strassen": {
