@@ -534,7 +534,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
 <h3 style="text-align:left;margin-bottom:2px;color:#38bdf8;">So arbeitet der Unwetter-Wächter</h3>
-<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 01.01.2027 (v3.0.0)</p>
+<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 01.01.2027 (v3.0.1)</p>
 <div class="klar">
 <p>Der Wächter ist ein privates Frühwarnsystem für Sünzhausen. Er rechnet auf einem kleinen Computer im Dorf und prüft <b>alle 10 Minuten</b>, ob Starkregen, Sturzflut, Sturm, Hagel oder Glatteis drohen. Zwei Sturzfluten haben das Dorf schon getroffen. Sie kommen schneller, als ein Flusspegel steigt, deshalb achtet der Wächter besonders auf Regen und auf vollen Boden.</p>
 <h4>Was die Farben bedeuten</h4>
@@ -547,6 +547,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 </ul>
 <h4>Wann das Handy klingelt</h4>
 <p>Bei Rot kommt eine Nachricht über Telegram. Wer sich zusätzlich für den <a href="anmelden/">lauten Alarm</a> anmeldet, wird auch bei stummgeschaltetem Handy geweckt: auf dem iPhone über die App Bark, auf Android über ntfy. Dauert dieselbe Gefahr an, kommt höchstens stündlich eine Erinnerung ohne Ton. Es klingelt erst wieder, wenn eine Flutgefahr dazukommt oder deutlich mehr Regen erwartet wird. Ist die Gefahr etwa 20 Minuten lang vorbei, folgt die Entwarnung.</p>
+<p>Vor einem amtlich angekündigten Sturm klingelt es schon bis zu 3 Stunden vorher, damit Zeit zum Vorbereiten bleibt. Draußen kann es dann noch ruhig sein. Ab wann der Sturm erwartet wird und wie stark er wird, steht im Grund der Warnung.</p>
 <h4>Woher die Werte kommen</h4>
 <p>Der Wächter vergleicht drei Wettermodelle (aus Deutschland, Europa und den USA) mit dem Regenradar des Deutschen Wetterdienstes, der Messstation Weihenstephan und den amtlichen Warnungen. Er schaut dabei auf neun Punkte: das Dorf, vier Punkte in 5 km und vier in 15 km Entfernung. So sieht er, was auf uns zuzieht. Die Flusspegel zeigt er nur zur Information an.</p>
 <h4>Was die KI dabei macht</h4>
@@ -561,6 +562,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <h4>Was Sie auf der Seite finden</h4>
 <dl class="seite">
 <dt>Ampel und KI-Entscheidung</dt><dd>Die aktuelle Farbe, der Grund dafür und was Sie tun können. Ein Bild zeigt die Art der Gefahr.</dd>
+<dt>Warum diese Warnung?</dt><dd>Der Knopf erscheint bei Gelb, Orange und Rot. Er erklärt den Grund, zeigt Böen und Regen Stunde für Stunde und sagt, was Sie tun können.</dd>
 <dt>Kontrolllicht</dt><dd>Zeigt, ob Vorhersage und Messung zusammenpassen, ob alle Dienste liefern und ob die Farbe zu den Werten passt.</dd>
 <dt>Drei Punkte für die Wettermodelle</dt><dd>Grün: einig. Gelb: weicht ab. Rot: Ausfall oder starke Abweichung.</dd>
 <dt>360°-Radar</dt><dd>Regen an den neun Punkten rund um das Dorf. Antippen zeigt die Einzelwerte.</dd>
@@ -571,7 +573,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 </dl>
 </div>
 <details class="technik"><summary>Technik und Wissenschaft im Detail</summary>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 01.01.2027 (v3.0.0) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 01.01.2027 (v3.0.1) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
 <p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Eine zweite, unabhängige „Wächter-KI“ vergleicht seit v2.8.0 jeden Tag mit den Messungen der DWD-Station Weihenstephan; seit v3.0.0 rechnet sie außerdem jede einzelne Ampel-Entscheidung nach.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
@@ -635,6 +637,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <h4>7. Alarmierung und Betriebssicherheit</h4>
 <p>Bei ORANGE kommt einmalig eine leise Telegram-Nachricht ohne Weckton. Bei ROT sendet das System eine Telegram-Alarmserie (optional mit @Erwähnungen) und auf Wunsch einen kritischen Push über die Home-Assistant-App. <b>Lauter Alarm (seit v3.0.0):</b> Angemeldete Handys klingeln auch bei Stummschaltung, das iPhone über Bark (30 Sekunden Dauerton, nach 45 Sekunden ein zweites Mal), Android über ntfy. Die Anmeldung läuft über einen Telegram-Bot und endet mit einem Probealarm. Stündliche Wiederholungen derselben Gefahr kommen ohne Ton; laut wird es wieder, wenn eine Flutgefahr hinzukommt oder der erwartete Regen um mindestens 5 mm in 3 Stunden steigt. Jeder Alarm weist auf mögliche Fehlwarnungen hin. Konnte Telegram einen Alarm nicht zustellen, wird er beim nächsten Lauf nachgeholt.</p>
 <p><b>Entwarnung.</b> Sie kommt erst nach drei ruhigen Läufen (rund 20 Minuten) und nur mit ausreichenden Wetterdaten. Fallen die Daten während eines Alarms aus, bleibt er bestehen und der Warnkanal wird darüber informiert. Fehlt bei Flut oder Hagel nur das Radar, wird frühestens nach 2 Stunden entwarnt. Sind die DWD-Warnungen nicht abrufbar, gilt der letzte Stand bis zum Ende der Warnung weiter, höchstens 6 Stunden.</p>
+<p><b>Begründung der Warnung (seit v3.0.1).</b> Löst allein eine amtliche Sturmwarnung ROT aus, nennt der Text alle Sturmwarnungen mit Beginn und amtlicher Böenspanne sowie das Maximum der eigenen Böen-Vorhersage im Warnzeitraum statt des Maximums der nächsten 3 Stunden. Bis der Wächter selbst v3.0.1 nutzt, ergänzt die Webseite den Beginn und das Maximum der nächsten 24 Stunden. Die Texte sind feste Bausteine, die nach Stufe und Gefahr ausgewählt werden; kein Sprachmodell formuliert sie. Die Alarmregeln sind unverändert.</p>
 <p><b>Ausfallsicherheit.</b> Fällt Open-Meteo für einen Punkt aus, wird Bright Sky (DWD-MOSMIX) verwendet, die Bodenfeuchte kommt dann aus dem letzten Stand (höchstens 72 Stunden alt); fällt beides aus, wird nur dieser Punkt übersprungen. Liefert kein einziger Punkt Daten, erscheint GELB mit der Meldung „KEINE WETTERDATEN“ statt einer erfundenen Bewertung (seit v2.9.2). Fehler einzelner Dienste (Radar, Ensemble, Warnungen, Pegel) brechen den Lauf nicht ab. Sind die Daten älter als 30 Minuten, wird die Ampel in der Web-App grau („Daten veraltet“) und die Anzeige „Offline“ oben auf der Seite blinkt rot. Drei Punkte zeigen den Vergleich der Wettermodelle: grün = einig, gelb = weicht ab, rot = Ausfall oder starke Abweichung. Ein externer Überwachungs-Ping (Heartbeat) meldet dem Betreiber einen Ausfall des Rechners oder der Internetverbindung nach rund 30 Minuten. Seit v3.0.0 prüft der Rechner außerdem selbst, ob die veröffentlichte Webseite aktuell ist, und meldet dem Betreiber einen klemmenden Upload. Ein jährlicher Test-Alarm prüft die Alarmkette. Für Funktionsprüfungen gibt es seit v2.9.1 einen <b>Testmodus</b>: Alarme gehen dann nur in einen privaten Test-Chat, die Web-App zeigt deutlich „TESTBETRIEB“ und gibt keinen Alarmton aus; künstliche Testlagen werden weder archiviert noch gelernt. Seit v2.6.0 prüft ein <b>Kontrolllicht</b> (Plausibilitäts-Check) bei jedem Lauf, ob die Eingangsdaten zueinander passen: Anzahl ausgewerteter Punkte, Verfügbarkeit des Radars, Alter der Stationsmessung, Abweichung von Modell und gemessener Temperatur (GELB ab 5 °C, ROT ab 8 °C) und Luftdruck (ab 5 hPa), gemessener Regen ohne Signal in Modell und Radar, stark unterschätzte Böen sowie aussortierte unmögliche Werte. Das Kontrolllicht verändert die Ampel nicht, sondern zeigt, wie verlässlich die aktuelle Bewertung ist.</p>
 <p><b>Selbstkontrolle (seit v3.0.0).</b> Nach jedem Lauf rechnet eine zweite Prüfung die Ampel unabhängig aus den Einzelwerten nach. Sie meldet dem Betreiber zum Beispiel ROT ohne erreichte Schwelle, ein fehlendes ROT, ungültige Zahlen, vier Farbwechsel in 3 Stunden oder ein ROT, das länger als 11 Stunden anhält. Der Befund erscheint im Kontrolllicht; Ampel und Alarm ändert sie nie.</p>
 <p><b>Wächter-KI (seit v2.8.0).</b> Eine zweite, von der Ampel unabhängige Prüfinstanz in Home Assistant. Sie speichert bei jedem Lauf die Vorhersagen der nächsten 48 Stunden je Modell sowie jede Ampel-Entscheidung in einem <b>Prognose-Archiv</b> (seit v3.0.0 ohne Löschfrist) und vergleicht sie später mit den Messungen der DWD-Station Weihenstephan. Daraus entstehen die Modellgewichte (5.1), ein Vertrauenswert für die aktuelle Ampel und ein Abgleich mit ähnlichen Wetterlagen der letzten fünf Jahre. Jeden Morgen um 06:05 Uhr erstellt sie einen Prüfbericht für den Vortag (Note 0–100); dieser geht nur an den Betreiber, nicht an den Warnkanal. Die Wächter-KI senkt die Ampel nie; sie darf sie höchstens von GRÜN auf GELB anheben, und nur, wenn der Betreiber das ausdrücklich einschaltet (Standard: aus).</p>
@@ -700,8 +703,15 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <h3 style="margin:0" id="grund-h" tabindex="-1">Warum diese Warnung?</h3>
 <div id="grund-inhalt"></div>
 <button type="button" class="btn" onclick="grundZu()">Schließen</button></div></div>
-<div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neues in Version 3.0.0"><div class="box">
+<div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neuerungen"><div class="box">
 <h3 style="margin:0">Version <span style="color:#fbbf24">V<span class="ver">3.0.0</span></span></h3>
+<h4 class="neu-t">Neu in V3.0.1</h4>
+<ul class="neu">
+<li><span>❗</span><div><b>Der echte Grund der Warnung</b>Ab Stufe Gelb steht oben, warum gewarnt wird. Bei Sturm mit Beginn und den erwarteten Böen. Vorher stand dort nur der Wind der nächsten 3 Stunden, obwohl der Sturm erst danach kam.</div></li>
+<li><span>ℹ️</span><div><b>Knopf „Warum diese Warnung?“</b>Öffnet ein Fenster mit Grund, amtlichen Warnungen, Böen und Regen für die nächsten 12 Stunden, Ratschlägen und wann es vorbei ist.</div></li>
+<li><span>📲</span><div><b>Auch im Alarm aufs Handy</b>Ab Version 3.0.1 des Wächters steht der echte Grund auch in Telegram und im lauten Alarm.</div></li>
+</ul>
+<h4 class="neu-t">Das große Update V3.0.0</h4>
 <p class="sm" style="margin:4px 0 0">Seit 01.01.2027 in Betrieb. Einzelne Punkte laufen schon seit Ende Dezember.</p>
 <h4 class="neu-t">Alarm und Warnungen</h4>
 <ul class="neu">
@@ -721,7 +731,6 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 </ul>
 <h4 class="neu-t">Anzeige und Bedienung</h4>
 <ul class="neu">
-<li><span>❗</span><div><b>Grund der Warnung</b>Ab Stufe Gelb steht oben, warum gewarnt wird. Bei Sturm mit Beginn und den erwarteten Böen, nicht nur mit dem Wind von jetzt. „Warum diese Warnung?“ erklärt alles ausführlich.</div></li>
 <li><span>🔍</span><div><b>Klarere Anzeige</b>Ein Bild und ein passender Rat für die jeweilige Gefahr, ein Punkt je Wettermodell und ein deutliches Zeichen, wenn die Daten veraltet sind.</div></li>
 <li><span>📅</span><div><b>Mehr in der 7-Tage-Vorhersage</b>Sonne und Mond, Luftqualität und Pollen, Solarstrom, Ausblick auf morgen und ein Bild, das alles erklärt.</div></li>
 <li><span>📍</span><div><b>Bessere Stationskarte</b>Mit einer Liste aller Messstationen unter der Karte.</div></li>
