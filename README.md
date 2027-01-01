@@ -1,10 +1,14 @@
-# 🌊 Unwetter-Wächter Sünzhausen – Webseite und App (v3.0.0)
+# 🌊 Unwetter-Wächter Sünzhausen – Webseite und App (v3.0.1)
 
 Öffentliche Warnseite für Sünzhausen (Stadt Freising): **https://micabu.github.io/suenzhausen-wetter/**
 
 Alle 10 Minuten berechnet ein Raspberry Pi mit Home Assistant die Lage und lädt das Ergebnis als `status.json` hierher. Gerechnet wird in der Integration [ha-unwetter-ki](https://github.com/Micabu/ha-unwetter-ki), dieses Repository zeigt es an und enthält die Trainingsprogramme der KI.
 
 > Privates Projekt ohne Gewähr. Fehlalarme und verpasste Warnungen sind möglich. Es ersetzt keine amtlichen Warnungen (DWD WarnWetter, NINA). Bei Gefahr: 112.
+
+## Neu in v3.0.1
+- **Echter Grund der Warnung:** Die Zeile „Grund“ steht ab Gelb ganz oben, bei Sturm mit Beginn und erwarteten Böen statt nur mit dem Wind der nächsten 3 Stunden.
+- **Knopf „Warum diese Warnung?“:** Fenster mit Grund, amtlichen Warnungen, Böen und Regen für 12 Stunden, Ratschlägen je Gefahr und Entwarnung. Feste Textbausteine, keine Sprach-KI.
 
 ## Neu in v3.0.0
 - **Lauter Alarm:** eine Anleitung für alles (`anmelden/`): Telegram-Warnkanal und lauter Alarm für iPhone (Bark) und Android (ntfy). Das Handy klingelt bei Rot auch, wenn es stumm ist.
@@ -19,6 +23,7 @@ Alle 10 Minuten berechnet ein Raspberry Pi mit Home Assistant die Lage und lädt
 | Bereich | Inhalt |
 |---|---|
 | **Ampel** | Grün, Gelb, Orange (Waldbrand, Hitze) oder Rot mit Begründung; grau, wenn die Daten älter als 30 Minuten sind |
+| **Warum diese Warnung?** | Ausführliche Erklärung bei Gelb, Orange und Rot |
 | **Kontrolllicht** | Passen Vorhersage und Messung zusammen, liefern alle Dienste, passt die Farbe zu den Werten? |
 | **360°-Radar** | 9 Punkte: Ort, 5-km-Ring und 15-km-Ring, mit Zulauf-Erkennung |
 | **7-Tage-Vorhersage** | Tagesverlauf (1 h / 3 h), Sonne und Mond, Luftqualität und Pollen, Solarstrom-Schätzung, Ausblick auf morgen, Erklärbild |
