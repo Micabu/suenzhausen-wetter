@@ -43,7 +43,7 @@ ol{margin:14px 0 0;padding-left:1.35em}li{margin-top:9px}li::marker{color:var(--
 .app b{font:700 18px/1.2 var(--head)}.app span{color:var(--mute);font-size:15.5px;grid-column:1}.app .btn{grid-column:1/-1;margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(120,170,230,.12);color:var(--ink);font:600 16px/1.25 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
 .btn.haupt{width:100%;min-height:58px;margin-top:16px;border:0;background:var(--cy);color:#03202a;font-size:18px;font-weight:700}
-.btn[aria-disabled=true]{background:rgba(120,170,230,.14);color:var(--mute);cursor:not-allowed}
+.btn[aria-disabled=true],.btn:disabled{background:rgba(120,170,230,.14);color:var(--mute);cursor:not-allowed}
 .feld{display:flex;gap:10px;margin-top:8px}
 .feld input{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:#0a111d;color:var(--ink);font:16px var(--mono);padding:0 14px}
 .feld input[aria-invalid=true]{border-color:var(--r)}
@@ -98,26 +98,8 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
  <p class="acht"><b>So kommen Sie hierher zurück:</b> <span data-art="i">Ganz oben links auf „◀ Safari“ tippen oder Safari wieder öffnen.</span><span data-art="a">Die Zurück-Taste drücken oder den Browser wieder öffnen.</span> Die Seite bleibt offen.</p>
 </section>
 
-<section>
- <h2>2. Warnkanal in Telegram abonnieren</h2>
- <p>Im Warnkanal stehen alle Warnungen und Entwarnungen zum Nachlesen.</p>
- <ol>
-  <li>Auf den Knopf tippen. Fragt das Handy „In Telegram öffnen?“, auf <b>Öffnen</b> tippen.</li>
-  <li>Ganz unten auf <b>„Beitreten“</b> oder <b>„Abonnieren“</b> tippen. Danach hierher zurückkommen.</li>
- </ol>
- <a class="btn haupt" id="warnkanal" aria-disabled="true" role="link" target="_blank" rel="noopener">Warnkanal abonnieren</a>
- <p class="info" id="warnkanal-info" aria-live="polite"></p>
- <div class="acht" id="kanal-hilfe" hidden><p><b>Telegram geht nur auf und sonst passiert nichts?</b></p>
-  <ol>
-   <li>In Telegram in der Chat-Liste nachsehen. Steht dort <b>„Unwetter-Wächter Sünzhausen“</b>, sind Sie schon dabei. Weiter mit Schritt 3.</li>
-   <li>Steht er nicht dort, den zweiten Weg nehmen: <p><a class="btn" id="kanal-direkt">Kanal direkt in der App öffnen</a></p></li>
-   <li>Hilft das auch nicht: <p><button class="btn" type="button" id="kanal-kopie">Link kopieren</button></p> In Telegram den Chat <b>„Gespeichertes“</b> öffnen, den Link einfügen, abschicken und dann antippen.</li>
-  </ol></div>
- <p class="acht"><b>Noch nicht fertig:</b> Telegram allein bleibt still, wenn das Handy stumm ist. Dafür sind die nächsten zwei Schritte da.</p>
-</section>
-
 <section data-art="i">
- <h2>3. Bark-Adresse kopieren und einfügen</h2>
+ <h2>2. Bark-Adresse kopieren und einfügen</h2>
  <p>Bark gibt jedem iPhone eine eigene Adresse. An sie schickt der Wächter den Alarm. Sie müssen nichts abtippen.</p>
  <ol>
   <li><b>Bark öffnen.</b> Fragt das iPhone etwas, auf <b>„Erlauben“</b> tippen. Gleich als erster Punkt kommt <b>„Kritische Meldungen zulassen“</b>. Den <b>Schalter einschalten</b>, dann aktualisiert sich der Schlüssel und Ihre Adresse ist da.
@@ -138,7 +120,7 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </section>
 
 <section data-art="a">
- <h2>3. ntfy einrichten</h2>
+ <h2>2. ntfy einrichten</h2>
  <p>Gehen Sie die fünf Punkte der Reihe nach durch, das dauert etwa 3 Minuten. Ein Konto brauchen Sie nicht und eintippen müssen Sie auch nichts. Je nach Handy können einzelne Wörter etwas anders heißen.</p>
 
  <h3>A. ntfy öffnen und Benachrichtigungen erlauben</h3>
@@ -180,7 +162,7 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
   <li>Den Regler <b>„Wecker“</b> (manchmal „Alarm“) weit nach oben schieben. Steht er auf null, bleibt der Alarm stumm.</li>
  </ol>
  <div class="mini" aria-hidden="true"><div class="regler"><span>Medien</span><i style="--v:30%"></i></div><div class="regler"><span>Klingelton</span><i style="--v:0%"></i></div><div class="regler hier"><span>Wecker</span><i style="--v:90%"></i></div></div>
- <p class="acht"><b>Geschafft.</b> Jetzt fehlt nur noch Schritt 4. Der Probealarm zeigt, ob alles stimmt.</p>
+ <p class="acht"><b>Geschafft.</b> Jetzt kommt die Anmeldung. Der Probealarm zeigt, ob alles stimmt.</p>
  <details><summary>Der Probealarm klingelt nicht richtig?</summary>
   <ul>
    <li><b>Nur ein kurzer Ton:</b> Der Schalter für den Dauerton ist noch aus, siehe C.</li>
@@ -192,24 +174,45 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
 </section>
 
 <section>
- <h2>4. Anmelden und Probealarm hören</h2>
- <p>Der Knopf öffnet Telegram. Dort unten auf <b>„Start“</b> tippen, dann trägt der Wächter Ihr Handy selbst ein und schickt sofort einen lauten Probealarm.</p>
+ <h2>3. Anmelden und Probealarm hören</h2>
+ <p>Sie schicken unserem Telegram-Bot eine fertige Nachricht. Er trägt Ihr Handy ein und löst sofort einen lauten Probealarm aus.</p>
  <label class="ok" for="ja"><input type="checkbox" id="ja"><span>Ich weiß, dass Fehlwarnungen und ausbleibende Warnungen möglich sind und dass der Dienst die amtlichen Warnungen nicht ersetzt. Ich bin einverstanden, dass meine Telegram-Kennung, mein Vorname, der Schlüssel für den Alarm und meine freiwilligen Antworten zum Probealarm gespeichert werden, bis ich mich abmelde.</span></label>
- <a class="btn haupt" id="los" aria-disabled="true" role="link">In Telegram anmelden</a>
- <p class="info" id="los-info" aria-live="polite"></p>
- <details><summary>Telegram geht nur auf oder es erscheint kein „Start“?</summary>
-  <p>Zuerst diesen zweiten Weg versuchen:</p><p><a class="btn" id="los2" aria-disabled="true" role="link">Anmeldung direkt in der App öffnen</a></p>
-  <p>Hilft das nicht, diese Nachricht kopieren. Dann in Telegram oben nach <b id="botname">unserem Bot</b> suchen und sie dort abschicken:</p>
-  <p><code id="befehl">Erst Schritt 3 abschließen.</code></p><p><button class="btn" type="button" id="kopie">Nachricht kopieren</button></p></details>
+ <ol>
+  <li>Haken oben setzen und die fertige Nachricht kopieren:
+   <p><button class="btn haupt" type="button" id="kopie" disabled>Nachricht kopieren</button></p>
+   <p class="info" id="los-info" aria-live="polite"></p></li>
+  <li>Telegram mit unserem Bot öffnen:
+   <p><a class="btn haupt" id="los" aria-disabled="true" role="link">Bot in Telegram öffnen</a></p>
+   <b>Geht nur Telegram auf?</b> Dann dort oben in der <b>Suche</b> diesen Namen eingeben und den Bot antippen:
+   <p><code id="botname">wird geladen …</code></p></li>
+  <li>Steht unten <b>„Start“</b>, darauf tippen. Klingelt das Handy dann schon, sind Sie angemeldet. Sonst unten ins Textfeld tippen, kurz gedrückt halten, <b><span data-art="i">„Einsetzen“</span><span data-art="a">„Einfügen“</span></b> wählen und abschicken. Die Nachricht sieht ungefähr so aus:
+   <div class="mini hoch" aria-hidden="true"><div class="leiste"><span>Unwetter-Bot</span></div><div class="karte"><code>/start <b><span data-art="i">i_xY7kBEISPIELq3Rt9LmN2a</span><span data-art="a">a_uwBEISPIEL7kq3Rt9LmN2aXY</span></b></code><svg class="hier" viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg></div></div></li>
+  <li>Kurz warten. Nach höchstens einer halben Minute klingelt Ihr Handy laut, und der Bot schreibt <b>„Angemeldet“</b>.</li>
+ </ol>
+ <details><summary>Nachricht zum Abschreiben anzeigen</summary>
+  <p><code id="befehl">Erst Schritt 2 abschließen.</code></p></details>
  <details><summary>Warum brauche ich keine Telegram-Kennung einzugeben?</summary>
-  <p>Telegram übermittelt sie von selbst, sobald Sie auf „Start“ tippen. Ihre Telefonnummer sieht der Wächter dabei nicht.</p></details>
+  <p>Telegram übermittelt sie von selbst, sobald Sie dem Bot schreiben. Ihre Telefonnummer sieht der Wächter dabei nicht.</p></details>
  <details><summary>Probealarm wiederholen oder abmelden</summary>
   <p>Schreiben Sie dem Bot in Telegram <b>Test</b> für einen neuen Probealarm oder <b>Stopp</b> zum Abmelden. Bei „Stopp“ werden Ihre Daten sofort gelöscht.</p></details>
 </section>
 
 <section>
+ <h2>4. Warnkanal abonnieren</h2>
+ <p>Im Warnkanal stehen alle Warnungen und Entwarnungen zum Nachlesen.</p>
+ <ol>
+  <li>In der Antwort vom Bot auf den Link hinter <b>„Alle Infos und die Entwarnung kommen in unserem Kanal“</b> tippen.</li>
+  <li>Auf <b>„Beitreten“</b> oder <b>„Abonnieren“</b> tippen. Öffnet sich gleich der Kanal, sind Sie schon dabei.</li>
+ </ol>
+ <details><summary>Kein Link in der Antwort?</summary>
+  <p><a class="btn" id="warnkanal" aria-disabled="true" role="link" target="_blank" rel="noopener">Warnkanal öffnen</a> <button class="btn" type="button" id="kanal-kopie" hidden>Link kopieren</button></p>
+  <p>Geht nur Telegram auf, den Link kopieren, in Telegram dem Bot schicken und die eigene Nachricht antippen.</p></details>
+ <p class="info" id="warnkanal-info" aria-live="polite"></p>
+</section>
+
+<section>
  <h2>Fertig?</h2>
- <p>Hat Ihr Handy beim Probealarm laut geklingelt, ist alles eingerichtet.</p>
+ <p>Hat Ihr Handy laut geklingelt und sind Sie im Warnkanal, ist alles eingerichtet.</p>
  <a class="btn haupt" href="../">Zurück zum Unwetter-Wächter</a>
 </section>
 
@@ -226,7 +229,7 @@ footer{padding-block:26px 40px;color:var(--mute);font-size:15px}
  <details><summary>Was bedeuten „Treffer“ und „Fehlalarm“?</summary>
   <p>Die Knöpfe unter einem Alarm in Telegram sind Ihre Stimme. Sie hilft, den Alarm später mit den Messwerten zu vergleichen. Bitte nur drücken, wenn Sie die Lage im Dorf selbst gesehen haben.</p></details>
  <details><summary>Ich möchte nur die Nachrichten, ohne lauten Alarm</summary>
-  <p>Dann reichen die Schritte 1 und 2, ohne Bark und ntfy. Bei stummem Handy hören Sie den Alarm dann nicht.</p></details>
+  <p>Dann reichen Telegram und Schritt 4, dort unter „Kein Link in der Antwort?“. Bei stummem Handy hören Sie den Alarm dann nicht.</p></details>
 </section>
 </div>
 </main>
@@ -273,15 +276,15 @@ const zeige = () => {
   $("bark-info").className = "info " + (key ? "ok" : "nein");
   $("bark").setAttribute("aria-invalid", String(!!text && !key));
   const code = art === "i" ? key : kanal, start = code && art + "_" + code;
-  $("befehl").textContent = start ? "/start " + start : "Erst Schritt 3 abschließen.";
-  const fehlt = !start ? "Es fehlt noch die Bark-Adresse aus Schritt 3." : !$("ja").checked ? "Bitte setzen Sie noch den Haken." : !geladen ? "Verbindung zum Wächter wird geprüft …" : !bot ? "Die Anmeldung ist noch nicht freigeschaltet. Bitte versuchen Sie es später noch einmal." : "";
+  $("befehl").textContent = start ? "/start " + start : "Erst Schritt 2 abschließen.";
+  const fehlt = !start ? "Es fehlt noch die Bark-Adresse aus Schritt 2." : !$("ja").checked ? "Bitte setzen Sie noch den Haken." : !geladen ? "Verbindung zum Wächter wird geprüft …" : !bot ? "Die Anmeldung ist noch nicht freigeschaltet. Bitte versuchen Sie es später noch einmal." : "";
   const los = $("los");
   $("los-info").textContent = fehlt;
   los.setAttribute("aria-disabled", String(!!fehlt));
-  $("los2").setAttribute("aria-disabled", String(!!fehlt));
-  if (bot) $("botname").textContent = "@" + bot;
-  if (fehlt) { los.removeAttribute("href"); $("los2").removeAttribute("href"); }
-  else { los.href = "https://t.me/" + bot + "?start=" + start; $("los2").href = "tg://resolve?domain=" + bot + "&start=" + start; }
+  $("kopie").disabled = !!fehlt;
+  if (fehlt) { los.removeAttribute("href"); $("befehl").textContent = fehlt; }
+  else los.href = "https://t.me/" + bot + "?start=" + start;
+  $("botname").textContent = bot || (geladen ? "zurzeit nicht erreichbar" : "wird geladen …");
 };
 
 $("wahl").addEventListener("change", e => { art = e.target.value; zeige(); });
@@ -299,8 +302,7 @@ $("kopie").addEventListener("click", async () => {
 fetch("../status.json?t=" + Date.now(), { cache: "no-store" }).then(r => r.json())
   .then(d => { const b = d.anmeldung && d.anmeldung.bot; if (/^[A-Za-z0-9_]{5,32}$/.test(b || "")) bot = b;
     const k = $("warnkanal"); if (/^https:\/\/t\.me\/[+A-Za-z0-9_\/-]{5,64}$/.test(d.tg_invite || "")) { k.href = d.tg_invite; k.removeAttribute("aria-disabled");
-      const c = d.tg_invite.match(/^https:\/\/t\.me\/(?:\+|joinchat\/)([A-Za-z0-9_-]+)$/);
-      if (c) { $("kanal-direkt").href = "tg://join?invite=" + c[1]; $("kanal-hilfe").hidden = false; }
+      $("kanal-kopie").hidden = false;
       $("kanal-kopie").addEventListener("click", async () => { try { await navigator.clipboard.writeText(d.tg_invite); $("kanal-kopie").textContent = "Kopiert"; } catch { $("kanal-kopie").textContent = d.tg_invite; } }); } })
   .catch(() => {}).finally(() => { geladen = true; if (!$("warnkanal").href) $("warnkanal-info").textContent = "Der Link zum Warnkanal ist gerade nicht erreichbar. Bitte die Seite später neu laden."; zeige(); });
 if (geraet) { art = geraet; $("art-" + art).checked = true; }
