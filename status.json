@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 12:34 Uhr",
-  "timestamp_iso": "2027-01-02T12:34:28.309263",
+  "aktualisiert": "02.01.2027 12:44 Uhr",
+  "timestamp_iso": "2027-01-02T12:44:35.348265",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis -0.4°C erwartet (jetzt 3.2°C). Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4104,20 +4104,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-02T11:00:00+00:00",
-    "temp": 2.7,
-    "taupunkt": -2.7,
-    "feuchte": 68.0,
-    "druck": 998.8,
-    "wind": 16.2,
-    "richtung": "W",
-    "boeen": 24.1,
-    "boeen_60min": 34.9,
+    "zeit": "2027-01-02T11:30:00+00:00",
+    "temp": 2.6,
+    "taupunkt": -3.3,
+    "feuchte": 65.0,
+    "druck": 998.7,
+    "wind": 16.9,
+    "richtung": "WNW",
+    "boeen": 27.4,
+    "boeen_60min": 27.4,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 72.7,
+    "sicht_km": 74.7,
     "wetter": "dry"
   },
   "plausi": {
@@ -4137,17 +4137,17 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 34 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.2 °C, gemessen 2.7 °C (Abweichung 0.5 °C)"
+        "text": "Modell 3.2 °C, gemessen 2.6 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 998.5 hPa, gemessen 998.8 hPa"
+        "text": "Modell 998.5 hPa, gemessen 998.7 hPa"
       },
       {
         "check": "Regen",
@@ -4262,7 +4262,18 @@
       "diff_cm": -1.0
     }
   },
-  "nachbar_warnungen": [],
+  "nachbar_warnungen": [
+    "Dachau: FROST",
+    "Dachau: GLÄTTE",
+    "Pfaffenhofen: FROST",
+    "Pfaffenhofen: GLÄTTE",
+    "Erding: FROST",
+    "Erding: GLÄTTE",
+    "Landshut: FROST",
+    "Landshut: GLÄTTE",
+    "München-Nord: FROST",
+    "München-Nord: GLÄTTE"
+  ],
   "lern_log": {
     "info": "Erfolgreich trainiert am 02.01.2027 um 03:00 Uhr.",
     "raw_output": "Flut: AUC 0.76 (12 kritische Tage)\n2193 Tage, 12 kritisch, AUC 0.76 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   10 von 12         2        1639\n    20 %    9 von 12         3        1134\n    30 %    8 von 12         4         718\n    40 %    7 von 12         5         466\n    50 %    6 von 12         6         310\n    60 %    6 von 12         6         195\n    70 %    6 von 12         6         101\n    80 %    6 von 12         6          43\n    90 %    5 von 12         7          12\n\nAchtung: Nur 12 kritische Tage, die Zahlen sind sehr unsicher.\n\nSturm: AUC 0.93 (51 kritische Tage)\n2193 Tage, 51 kritisch, AUC 0.93 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   49 von 51         2        1046\n    20 %   47 von 51         4         639\n    30 %   47 von 51         4         457\n    40 %   46 von 51         5         344\n    50 %   42 von 51         9         265\n    60 %   41 von 51        10         193\n    70 %   39 von 51        12         127\n    80 %   36 von 51        15          76\n    90 %   30 von 51        21          43\n\nHagel: AUC 0.86 (13 kritische Tage)\n2193 Tage, 13 kritisch, AUC 0.86 (0.5 = Zufall, 1.0 = perfekt)\n\nSchwelle  erkannt     verpasst  Fehlalarme\n    10 %   13 von 13         0        2179\n    20 %   13 von 13         0        1400\n    30 %   11 von 13         2         650\n    40 %    9 von 13         4         351\n    50 %    8 von 13         5         222\n    60 %    7 von 13         6         149\n    70 %    7 von 13         6         100\n    80 %    5 von 13         8          72\n    90 %    5 von 13         8          55\n\nAchtung: Nur 13 kritische Tage, die Zahlen sind sehr unsicher.\n\n\n🧠 Stärkste Gewichts-Änderung: 'pressure_drop_3h' (0.17 -> 0.16).\n\n🎛️ KI-Schwellenwerte aktualisiert: Boden 78.9%, Dauerregen 27.6mm, Sturm 57.6/81.8km/h.",
@@ -4892,35 +4903,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:30"
+      "stand": "12:40"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:30"
+      "stand": "12:40"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:30"
+      "stand": "12:40"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:30"
+      "stand": "12:40"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "12:30"
+      "stand": "12:40"
     }
   },
   "strassen": {
