@@ -1,9 +1,9 @@
 {
-  "aktualisiert": "02.01.2027 10:02 Uhr",
-  "timestamp_iso": "2027-01-02T10:02:28.448024",
+  "aktualisiert": "02.01.2027 10:12 Uhr",
+  "timestamp_iso": "2027-01-02T10:12:37.883705",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
-  "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.1mm), Böen 42.1km/h.",
+  "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.1mm), Böen 41.4km/h.",
   "modell_check": "0/3 Modelle Regen (ICON:0.0mm, ECMWF:0.1mm, GFS:0.0mm)",
   "modell_status": {
     "icon_d2": "ok",
@@ -2825,7 +2825,7 @@
     "regen_24h_mm": 0.7,
     "regen_dauer_std": 0,
     "bodensaettigung_prozent": 72,
-    "max_boeen_kmh": 42.1
+    "max_boeen_kmh": 41.4
   },
   "trichter_vergleich": {
     "Sünzhausen": {
@@ -3128,6 +3128,24 @@
   "meldungen": {
     "aktuell": [
       {
+        "ts": 1798881157.8785887,
+        "zeit": "02.01.2027 10:12 Uhr",
+        "ampel": "GRUEN",
+        "titel": "LAGE RUHIG",
+        "begr": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.1mm), Böen 41.4km/h.",
+        "klartext": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.1mm), Böen 41.4km/h. Der Boden ist zu 72% gesättigt und nimmt Regen noch gut auf. Niederschlag liegt aktuell bei 0.0 mm/h (3h-Prognose: 0.1 mm, Front 6h: 0.0 mm) und bleibt unkritisch. Spürbarer Wind (41.4 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
+        "werte": {
+          "boden_pct": 72,
+          "regen_1h": 0.0,
+          "regen_3h": 0.1,
+          "boeen": 41.4,
+          "temp": 3.3,
+          "front_6h": 0.0
+        }
+      }
+    ],
+    "archiv": [
+      {
         "ts": 1798880546.810019,
         "zeit": "02.01.2027 10:02 Uhr",
         "ampel": "GRUEN",
@@ -3142,9 +3160,7 @@
           "temp": 3.3,
           "front_6h": 0.0
         }
-      }
-    ],
-    "archiv": [
+      },
       {
         "ts": 1798878119.1397848,
         "zeit": "02.01.2027 09:21 Uhr",
@@ -4072,22 +4088,6 @@
           "temp": 6.2,
           "front_6h": 0.1
         }
-      },
-      {
-        "ts": 1798716154.120929,
-        "zeit": "31.12.2026 12:22 Uhr",
-        "ampel": "GRUEN",
-        "titel": "LAGE RUHIG",
-        "begr": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 1.1mm/h (3h: 2.8mm), Böen 36.7km/h.",
-        "klartext": "Alles im grünen Bereich: Boden bei 93% (randvoll), Regen 1.1mm/h (3h: 2.8mm), Böen 36.7km/h. Der Boden ist zu 93% gesättigt – er ist randvoll und nimmt kaum noch Wasser auf. Niederschlag liegt aktuell bei 1.1 mm/h (3h-Prognose: 2.8 mm, Front 6h: 0.1 mm) und bleibt unkritisch. Spürbarer Wind (36.7 km/h) – für Gebäude harmlos, zum Spritzen auf dem Feld aber zu windig.",
-        "werte": {
-          "boden_pct": 93,
-          "regen_1h": 1.1,
-          "regen_3h": 2.8,
-          "boeen": 36.7,
-          "temp": 6.2,
-          "front_6h": 0.1
-        }
       }
     ]
   },
@@ -4110,20 +4110,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-02T08:40:00+00:00",
-    "temp": 2.5,
+    "zeit": "2027-01-02T09:00:00+00:00",
+    "temp": 2.4,
     "taupunkt": -1.8,
-    "feuchte": 73.0,
+    "feuchte": 74.0,
     "druck": 998.4,
-    "wind": 25.2,
+    "wind": 26.6,
     "richtung": "W",
-    "boeen": 42.1,
+    "boeen": 41.4,
     "boeen_60min": 42.1,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 88.0,
-    "sicht_km": 74.0,
+    "sicht_km": 75.0,
     "wetter": "dry"
   },
   "plausi": {
@@ -4143,12 +4143,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 22 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.3 °C, gemessen 2.5 °C (Abweichung 0.8 °C)"
+        "text": "Modell 3.3 °C, gemessen 2.4 °C (Abweichung 0.9 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4898,35 +4898,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:00"
+      "stand": "10:10"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:00"
+      "stand": "10:10"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:00"
+      "stand": "10:10"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:00"
+      "stand": "10:10"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:00"
+      "stand": "10:10"
     }
   },
   "strassen": {
