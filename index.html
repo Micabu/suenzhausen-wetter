@@ -297,6 +297,12 @@ footer button{background:none;border:0;color:#b6c6da;text-decoration:underline;c
 [id$="-m"] h3{font-family:var(--head)}
 [id$="-m"] .btn,.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--bl),var(--cy))!important;padding:10px}
 .live-table{width:100%;border-collapse:collapse;font-size:14px}.live-table th,.live-table td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+#bilanz[hidden],#bi-mehr[hidden]{display:none}#bi-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+#bi-zahlen div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}#bi-zahlen b{display:block;font:700 30px/1.1 var(--head);color:color-mix(in srgb,var(--c) 80%,#fff)}#bi-zahlen span{font-size:14px;color:#cfe0f5}
+#bi-satz{margin:14px 0 4px;font-size:15px;line-height:1.6;color:#dbe6f5}#bi-liste{list-style:none;margin:0;padding:0}
+#bi-liste li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}#bi-liste li:first-child{border-top:0}#bi-liste p{margin:4px 0 0;font-size:15px;color:#cfe0f5}#bi-liste time{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.bi-m{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:color-mix(in srgb,var(--c) 60%,#fff);background:color-mix(in srgb,var(--c) 20%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+#bi-regel{margin-top:6px}#bi-regel summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--cy)}#bi-regel summary::before{content:"+";margin-right:8px}#bi-regel[open] summary::before{content:"–"}#bi-regel p{margin:0 0 8px;font-size:15px;color:#cfe0f5;max-width:70em}#bi-stand{margin:4px 0 0}
 .sm{font-size:13px;color:var(--mute)}.klartext{background:rgba(0,0,0,.25);border-left:3px solid var(--cy);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px;color:#cfe0f5}
 #map .leaflet-tile-pane{filter:invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%)}
 button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
@@ -538,7 +544,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
 <h3 style="text-align:left;margin-bottom:2px;color:#38bdf8;">So arbeitet der Unwetter-Wächter</h3>
-<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 02.01.2027 (v3.0.3)</p>
+<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 02.01.2027 (v3.0.4)</p>
 <div class="klar">
 <p>Der Wächter ist ein privates Frühwarnsystem für Sünzhausen. Er rechnet auf einem kleinen Computer im Dorf und prüft <b>alle 10 Minuten</b>, ob Starkregen, Sturzflut, Sturm, Hagel oder Glatteis drohen. Zwei Sturzfluten haben das Dorf schon getroffen. Sie kommen schneller, als ein Flusspegel steigt, deshalb achtet der Wächter besonders auf Regen und auf vollen Boden.</p>
 <h4>Was die Farben bedeuten</h4>
@@ -572,13 +578,14 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <dt>Drei Punkte für die Wettermodelle</dt><dd>Grün: einig. Gelb: weicht ab. Rot: Ausfall oder starke Abweichung.</dd>
 <dt>360°-Radar</dt><dd>Regen an den neun Punkten rund um das Dorf. Antippen zeigt die Einzelwerte.</dd>
 <dt>7-Tage-Vorhersage</dt><dd>Wetter, Sonne und Mond, Luftqualität und Pollen, dazu eine Schätzung für Solaranlagen. „Was bedeutet was?“ erklärt jedes Zeichen.</dd>
+<dt>Alarm-Bilanz</dt><dd>Wann die Ampel auf Rot stand, was danach gemessen wurde und welche Alarme falsch waren.</dd>
 <dt>KI-Genauigkeit und Lern-Archiv</dt><dd>Wie oft die Modelle richtig lagen und was die KI Tag für Tag gelernt hat.</dd>
 <dt>Live-Stationen und Wetterdaten</dt><dd>Alle Messpunkte auf einer Karte mit Liste und alle Werte im Einzelnen.</dd>
 <dt>Optionen</dt><dd>Hier können Sie einstellen, dass der Bildschirm anbleibt, solange die Seite offen ist.</dd>
 </dl>
 </div>
 <details class="technik"><summary>Technik und Wissenschaft im Detail</summary>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 02.01.2027 (v3.0.3) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 02.01.2027 (v3.0.4) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
 <p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Eine zweite, unabhängige „Wächter-KI“ vergleicht seit v2.8.0 jeden Tag mit den Messungen der DWD-Station Weihenstephan; seit v3.0.0 rechnet sie außerdem jede einzelne Ampel-Entscheidung nach.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
@@ -710,6 +717,10 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <button type="button" class="btn" onclick="grundZu()">Schließen</button></div></div>
 <div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neuerungen"><div class="box">
 <h3 style="margin:0">Version <span style="color:#fbbf24">V<span class="ver">3.0.0</span></span></h3>
+<h4 class="neu-t">Neu in V3.0.4</h4>
+<ul class="neu">
+<li><span>📋</span><div><b>Alarm-Bilanz</b>Die Seite zeigt jetzt, wann gewarnt wurde, was danach wirklich gemessen wurde und welche Alarme falsch waren. Auch verpasste Unwetter zählen mit.</div></li>
+</ul>
 <h4 class="neu-t">Neu in V3.0.3</h4>
 <ul class="neu">
 <li><span>📣</span><div><b>Alarm und Entwarnung mit Uhrzeit</b>Oben bei der Ampel steht jetzt, wann der Alarm an den Warnkanal verschickt wurde. Nach der Entwarnung steht dort 24 Stunden lang, wann sie verschickt wurde.</div></li>
@@ -772,6 +783,15 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 </ul>
 <button type="button" class="btn" onclick="fenster('upd-m',false)">Schließen</button></div></div>
 <div id="arch-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:16px;"><div class="box" style="max-width:480px;width:100%;line-height:1.45;font-size:0.8rem;max-height:85vh;overflow-y:auto;"><h3>📜 Archiv: Alte KI- & Unwettermeldungen</h3><div id="arch-liste" style="margin-bottom:12px;">Keine alten Meldungen vorhanden.</div><button onclick="this.parentElement.parentElement.style.display='none'" class="btn" style="border:none;width:100%;">Schließen</button></div></div>
+<section class="panel" id="bilanz" hidden>
+ <div class="ph"><div><div class="kicker">Alarm-Bilanz</div><h2>Wie oft der Alarm richtig war</h2><p>Jeder Alarm (Ampel auf Rot) wird danach mit Messwerten verglichen. Unwetter ohne Alarm zählen als verpasst.</p></div><button class="btn-g" id="bi-mehr" aria-controls="bi-liste" onclick="biAlle=!biAlle;zeigeBilanz(window._lastData||{})" hidden></button></div>
+ <div id="bi-zahlen"></div>
+ <p id="bi-satz"></p>
+ <ul id="bi-liste"></ul>
+ <details id="bi-regel"><summary>So wird gezählt</summary><p>Eingetroffen heißt: Im Zeitraum des Alarms oder bis drei Stunden danach gab es Böen ab 75 km/h (Windstärke 9) oder Regen ab 12 mm in einer Stunde, 18 mm in drei Stunden oder 30 mm insgesamt. Ab 60 km/h oder der halben Regenmenge steht „Schwächer als gewarnt“, darunter „Fehlalarm“. Gemessen wird an der DWD-Station Weihenstephan, rund 3 km entfernt, beim Regen neuer Alarme zusätzlich per Radar über dem Dorf. Ein Gewitter kann trotzdem nur das Dorf treffen und dort unbemerkt bleiben. Glatteis misst die Station nicht. Tests zählen nicht mit.</p></details>
+ <p class="sm" id="bi-stand"></p>
+</section>
+
 <div id="lern-m" role="dialog" aria-modal="true" aria-labelledby="lern-h" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;align-items:center;justify-content:center;padding:14px;"><div class="box" style="max-width:780px;width:100%;line-height:1.5;font-size:0.86rem;max-height:90vh;overflow-y:auto;">
 <div class="kicker">KI-Genauigkeit</div><h3 id="lern-h" style="margin:0 0 4px">Lern-Archiv: Was die KI gelernt und geändert hat</h3>
 <p class="sm" id="lern-sum-txt" style="margin:0">Lade Verlauf…</p><div class="la-sum" id="lern-sum"></div>
@@ -994,6 +1014,45 @@ function grundAuf() {
   fenster("grund-m", true); $("grund-m").firstElementChild.scrollTop = 0; $("grund-h").focus({preventScroll: true});
 }
 function grundZu() { fenster("grund-m", false); $("grund-btn").focus({preventScroll: true}); }
+/* Alarm-Bilanz: frühere Alarme aus alarm_bilanz_start.json, neue schreibt der Wächter ab v3.0.4 in status.json */
+const BI_FERTIG = "2027-01-01T10:07"; // Start von V3.0.0, davor Aufbau und Test
+const BI_ART = {treffer: ["Eingetroffen", "var(--g)", "✓"], spaet: ["Zu spät gewarnt", "var(--y)", "!"], schwaecher: ["Schwächer als gewarnt", "var(--y)", "~"], falsch: ["Fehlalarm", "var(--r)", "✕"],
+  verpasst: ["Verpasst", "var(--vi)", "?"], unklar: ["Nicht prüfbar", "#8da0b8", "–"], laeuft: ["Läuft gerade", "var(--cy)", "•"], pruefung: ["Wird geprüft", "var(--cy)", "•"]};
+const BI_TYP = {STURM: "Sturm", FLUT: "Starkregen und Sturzflut", HAGEL: "Hagel und Gewitter", GLATTEIS: "Glatteis"};
+let biStart = null, biAlle = false;
+const biZeit = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}, ${iso.slice(11, 16)}`;
+function biZeitraum(e) {
+  const gleich = e.von.slice(0, 10) === e.bis.slice(0, 10);
+  return e.von === e.bis ? `${biZeit(e.von)} Uhr` : `${biZeit(e.von)} bis ${gleich ? e.bis.slice(11, 16) : biZeit(e.bis)} Uhr`;
+}
+function biMessung(e) {
+  const wind = e.boeen != null ? `Böen bis ${Math.round(e.boeen)} km/h` : "", regen = e.regen_1h != null ? `bis ${laZahl(e.regen_1h)} mm Regen in einer Stunde` : "";
+  const t = (e.typ === "STURM" ? [wind] : e.typ === "FLUT" ? [regen] : [wind, regen]).filter(Boolean).join(", ");
+  if (!t) return "Keine Messwerte vorhanden.";
+  const min = e.erst ? Math.round((new Date(e.erst) - new Date(e.von)) / 6e4) : null, h = Math.floor(Math.abs(min) / 60), m = Math.abs(min) % 60;
+  const dauer = [h ? `${h} Std.` : "", m ? `${m} Min.` : ""].filter(Boolean).join(" ");
+  return `Gemessen: ${t}.` + (min != null && dauer ? ` Der Alarm kam ${dauer} ${min > 0 ? "vorher" : "zu spät"}.` : "");
+}
+async function zeigeBilanz(d) {
+  if (!biStart) { try { biStart = await ladeJson("alarm_bilanz_start.json?t=" + Date.now()); } catch (e) { biStart = null; } }
+  const neu = d.alarm_bilanz?.liste ? d.alarm_bilanz : null, alle = {};
+  [...(biStart?.liste || []), ...(neu?.liste || [])].forEach(e => { if (e?.von && e.bis && Object.hasOwn(BI_ART, e.art)) alle[e.von + e.typ] = e; });
+  const liste = Object.values(alle).sort((a, b) => b.von.localeCompare(a.von));
+  $("bilanz").hidden = !biStart && !neu;
+  if ($("bilanz").hidden) return;
+  const zahl = (l, ...a) => l.filter(e => a.includes(e.art)).length, alarme = l => l.filter(e => e.art !== "verpasst").length;
+  const extra = ["spaet", "schwaecher", "unklar", "laeuft", "pruefung"].filter(a => zahl(liste, a));
+  $("bi-zahlen").innerHTML = [["Alarme", alarme(liste), "var(--ink)"], ...["treffer", "falsch", "verpasst", ...extra].map(a => [a === "falsch" ? "Fehlalarme" : BI_ART[a][0], zahl(liste, a), BI_ART[a][1]])]
+    .map(([t, n, c]) => `<div style="--c:${c}"><b>${n}</b><span>${t}</span></div>`).join("");
+  const satz = l => { const n = alarme(l), v = zahl(l, "verpasst");
+    return `${n} ${n === 1 ? "Alarm" : "Alarme"}, ${zahl(l, "treffer")} eingetroffen, ${zahl(l, "falsch")} falsch, ${v} verpasst`; };
+  const seit = liste.filter(e => e.von >= BI_FERTIG), davor = liste.filter(e => e.von < BI_FERTIG);
+  $("bi-satz").innerHTML = `<b>Seit V3.0.0 (01.01.2027):</b> ${satz(seit)}.` + (davor.length ? `<br><b>Davor, im Aufbau und Test:</b> ${satz(davor)}.` : "");
+  $("bi-liste").innerHTML = liste.slice(0, biAlle ? liste.length : 3).map(e => { const [t, c, z] = BI_ART[e.art];
+    return `<li style="--c:${c}"><span class="bi-m" aria-hidden="true">${z}</span><div><b>${t}</b> · ${BI_TYP[e.typ] || "Unwetter"}<time>${biZeitraum(e)}</time><p>${biMessung(e)}${e.notiz ? " " + esc(e.notiz) : ""}</p></div></li>`; }).join("");
+  const k = $("bi-mehr"); k.hidden = liste.length <= 3; k.setAttribute("aria-expanded", biAlle); k.textContent = biAlle ? "Weniger zeigen" : `Alle ${liste.length} zeigen`;
+  $("bi-stand").textContent = `Aufgezeichnet seit ${laDatum((biStart || neu).seit.slice(0, 10), true)}, Stand ${biZeit((neu || biStart).stand)} Uhr.`;
+}
 /* Versandter Alarm (bis zur Entwarnung) oder Entwarnung (24 Stunden). Der Wächter liefert nur wirklich zugestellte Nachrichten. */
 const ENTWARNUNG_STD = 24;
 const GESENDET = {
@@ -1341,6 +1400,7 @@ async function lade() {
   $('arch-cnt').innerText = arch.length;
   $('arch-liste').innerHTML = arch.length ? arch.map(fmtM).join("") : `<div style="color:#8da0b8;">Noch keine älteren Meldungen im Archiv.</div>`;
 
+  zeigeBilanz(d).catch(e => console.error("Alarm-Bilanz:", e));
   /* KI-Genauigkeit & Lernen */
   const mos = d.ki_mos || {}, q = mos.treffer_quote || {}, w = mos.modell_gewichte || {};
   const MN = {icon_d2: "DWD ICON-D2", ecmwf_ifs025: "Europa ECMWF", gfs_seamless: "USA GFS"};
