@@ -1,0 +1,8 @@
+{"seit":"2026-12-06T22:50","stand":"2027-01-02T22:30","liste":[
+{"von": "2027-01-01T18:01", "typ": "STURM", "bis": "2027-01-02T07:51", "art": "treffer", "boeen": 96.5, "regen_1h": 0.1, "regen_summe": 0.1, "erst": "2027-01-01T21:30"},
+{"von": "2026-12-31T19:12", "typ": "STURM", "bis": "2026-12-31T23:07", "art": "falsch", "boeen": 37.8, "regen_1h": 0.0, "regen_summe": 0.0, "erst": null, "notiz": "Der Alarm kam einen Tag zu früh, die amtliche Warnung galt erst für den nächsten Abend. Seitdem kommt in so einem Fall zuerst Orange."},
+{"von": "2026-12-27T15:54", "typ": "STURM", "bis": "2026-12-27T16:48", "art": "falsch", "boeen": 28.8, "regen_1h": 1.5, "regen_summe": 2.3, "erst": null, "notiz": "Auslöser war eine amtliche Warnung vor einfachen Sturmböen. Seit dem 27.12. führt erst schwerer Sturm zu Rot."},
+{"von": "2026-12-13T00:04", "typ": "STURM", "bis": "2026-12-13T03:37", "art": "falsch", "boeen": 36.7, "regen_1h": 0.0, "regen_summe": 0.0, "erst": null, "notiz": "Damals reichte eine amtliche Warnung vor Windböen für Rot. Das gilt nicht mehr."},
+{"von": "2026-12-11T05:40", "typ": "FLUT", "bis": "2026-12-11T06:20", "art": "falsch", "boeen": 56.9, "regen_1h": 5.6, "regen_summe": 7.3, "erst": null, "notiz": "Der Boden war voll, deshalb reichte damals schon wenig Regen für Rot."},
+{"von": "2026-12-08T19:12", "typ": "STURM", "bis": "2026-12-08T19:12", "art": "falsch", "boeen": 28.1, "regen_1h": 1.0, "regen_summe": 2.0, "erst": null, "notiz": "Die eigene Vorhersage lag nur bei 23 km/h."}
+]}
