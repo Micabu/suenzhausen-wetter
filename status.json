@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 09:01 Uhr",
-  "timestamp_iso": "2027-01-02T09:01:47.342268",
+  "aktualisiert": "02.01.2027 09:11 Uhr",
+  "timestamp_iso": "2027-01-02T09:11:52.885396",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.1mm), Böen 44.8km/h.",
@@ -4137,7 +4137,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 2 Min."
+        "text": "Messung vor 12 Min."
       },
       {
         "check": "Temperatur",
@@ -4892,35 +4892,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:00"
+      "stand": "09:10"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "09:00"
+      "stand": "09:10"
     }
   },
   "strassen": {
