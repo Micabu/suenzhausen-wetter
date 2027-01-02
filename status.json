@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 17:46 Uhr",
-  "timestamp_iso": "2027-01-02T17:46:28.510618",
+  "aktualisiert": "02.01.2027 17:56 Uhr",
+  "timestamp_iso": "2027-01-02T17:56:36.654598",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis -0.3°C erwartet (jetzt 1.5°C). Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4137,7 +4137,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 16 Min."
+        "text": "Messung vor 27 Min."
       },
       {
         "check": "Temperatur",
@@ -4903,35 +4903,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:45"
+      "stand": "17:55"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:45"
+      "stand": "17:55"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:45"
+      "stand": "17:55"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:45"
+      "stand": "17:55"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "17:45"
+      "stand": "17:55"
     }
   },
   "strassen": {
