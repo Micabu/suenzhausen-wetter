@@ -534,7 +534,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
 <h3 style="text-align:left;margin-bottom:2px;color:#38bdf8;">So arbeitet der Unwetter-Wächter</h3>
-<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 01.01.2027 (v3.0.1)</p>
+<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 02.01.2027 (v3.0.2)</p>
 <div class="klar">
 <p>Der Wächter ist ein privates Frühwarnsystem für Sünzhausen. Er rechnet auf einem kleinen Computer im Dorf und prüft <b>alle 10 Minuten</b>, ob Starkregen, Sturzflut, Sturm, Hagel oder Glatteis drohen. Zwei Sturzfluten haben das Dorf schon getroffen. Sie kommen schneller, als ein Flusspegel steigt, deshalb achtet der Wächter besonders auf Regen und auf vollen Boden.</p>
 <h4>Was die Farben bedeuten</h4>
@@ -546,7 +546,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <li><i style="--c:#7c8796"></i><div><b>Grau</b>Die Daten sind älter als 30 Minuten. Bitte verlassen Sie sich dann nur auf die amtlichen Warnungen.</div></li>
 </ul>
 <h4>Wann das Handy klingelt</h4>
-<p>Bei Rot kommt eine Nachricht über Telegram. Wer sich zusätzlich für den <a href="anmelden/">lauten Alarm</a> anmeldet, wird auch bei stummgeschaltetem Handy geweckt: auf dem iPhone über die App Bark, auf Android über ntfy. Dauert dieselbe Gefahr an, kommt höchstens stündlich eine Erinnerung ohne Ton. Es klingelt erst wieder, wenn eine Flutgefahr dazukommt oder deutlich mehr Regen erwartet wird. Ist die Gefahr etwa 20 Minuten lang vorbei, folgt die Entwarnung.</p>
+<p>Bei Rot kommt eine Nachricht über Telegram. Wer sich zusätzlich für den <a href="anmelden/">lauten Alarm</a> anmeldet, wird auch bei stummgeschaltetem Handy geweckt: auf dem iPhone über die App Bark, auf Android über ntfy. Dauert dieselbe Gefahr an, kommt höchstens alle 2 Stunden eine Erinnerung ohne Ton, bei deutlich stärkerem Sturm sofort. Es klingelt erst wieder, wenn eine Flutgefahr dazukommt oder deutlich mehr Regen erwartet wird. Ist die Gefahr etwa 20 Minuten lang vorbei, folgt die Entwarnung.</p>
 <p>Vor einem amtlich angekündigten Sturm klingelt es schon bis zu 3 Stunden vorher, damit Zeit zum Vorbereiten bleibt. Draußen kann es dann noch ruhig sein. Ab wann der Sturm erwartet wird und wie stark er wird, steht im Grund der Warnung.</p>
 <h4>Woher die Werte kommen</h4>
 <p>Der Wächter vergleicht drei Wettermodelle (aus Deutschland, Europa und den USA) mit dem Regenradar des Deutschen Wetterdienstes, der Messstation Weihenstephan und den amtlichen Warnungen. Er schaut dabei auf neun Punkte: das Dorf, vier Punkte in 5 km und vier in 15 km Entfernung. So sieht er, was auf uns zuzieht. Die Flusspegel zeigt er nur zur Information an.</p>
@@ -573,7 +573,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 </dl>
 </div>
 <details class="technik"><summary>Technik und Wissenschaft im Detail</summary>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 01.01.2027 (v3.0.1) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 02.01.2027 (v3.0.2) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
 <p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Eine zweite, unabhängige „Wächter-KI“ vergleicht seit v2.8.0 jeden Tag mit den Messungen der DWD-Station Weihenstephan; seit v3.0.0 rechnet sie außerdem jede einzelne Ampel-Entscheidung nach.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
@@ -705,6 +705,10 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <button type="button" class="btn" onclick="grundZu()">Schließen</button></div></div>
 <div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neuerungen"><div class="box">
 <h3 style="margin:0">Version <span style="color:#fbbf24">V<span class="ver">3.0.0</span></span></h3>
+<h4 class="neu-t">Neu in V3.0.2</h4>
+<ul class="neu">
+<li><span>🔕</span><div><b>Weniger Nachrichten bei langem Rot</b>Der laute Alarm kommt wie bisher sofort. Danach erinnert der Wächter nur noch alle 2 Stunden mit einer stillen Nachricht in Telegram. Wird der Sturm deutlich stärker, meldet er sich gleich, ebenfalls ohne Ton.</div></li>
+</ul>
 <h4 class="neu-t">Neu in V3.0.1</h4>
 <ul class="neu">
 <li><span>❗</span><div><b>Der echte Grund der Warnung</b>Ab Stufe Gelb steht oben, warum gewarnt wird. Bei Sturm mit Beginn und den erwarteten Böen. Vorher stand dort nur der Wind der nächsten 3 Stunden, obwohl der Sturm erst danach kam.</div></li>
