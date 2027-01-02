@@ -1,10 +1,13 @@
-# 🌊 Unwetter-Wächter Sünzhausen – Webseite und App (v3.0.1)
+# 🌊 Unwetter-Wächter Sünzhausen – Webseite und App (v3.0.2)
 
 Öffentliche Warnseite für Sünzhausen (Stadt Freising): **https://micabu.github.io/suenzhausen-wetter/**
 
 Alle 10 Minuten berechnet ein Raspberry Pi mit Home Assistant die Lage und lädt das Ergebnis als `status.json` hierher. Gerechnet wird in der Integration [ha-unwetter-ki](https://github.com/Micabu/ha-unwetter-ki), dieses Repository zeigt es an und enthält die Trainingsprogramme der KI.
 
 > Privates Projekt ohne Gewähr. Fehlalarme und verpasste Warnungen sind möglich. Es ersetzt keine amtlichen Warnungen (DWD WarnWetter, NINA). Bei Gefahr: 112.
+
+## Neu in v3.0.2
+- **Weniger Nachrichten bei langem Rot:** höchstens alle 2 Stunden eine stille Telegram-Nachricht, bei deutlich stärkerem Sturm sofort.
 
 ## Neu in v3.0.1
 - **Echter Grund der Warnung:** Die Zeile „Grund“ steht ab Gelb ganz oben, bei Sturm mit Beginn und erwarteten Böen statt nur mit dem Wind der nächsten 3 Stunden.
