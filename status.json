@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 15:20 Uhr",
-  "timestamp_iso": "2027-01-02T15:20:20.080185",
+  "aktualisiert": "02.01.2027 15:24 Uhr",
+  "timestamp_iso": "2027-01-02T15:24:29.077452",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis -0.5°C erwartet (jetzt 2.7°C). Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -4137,7 +4137,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 20 Min."
+        "text": "Messung vor 24 Min."
       },
       {
         "check": "Temperatur",
