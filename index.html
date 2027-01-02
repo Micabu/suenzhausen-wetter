@@ -103,10 +103,14 @@ box-shadow:0 0 0 8px color-mix(in srgb,var(--amp) 16%,transparent),0 0 60px colo
 .GRUEN .lamp .lg{background:var(--g);box-shadow:0 0 8px var(--g)}.GELB .lamp .ly{background:var(--y);box-shadow:0 0 8px var(--y)}.ROT .lamp .lr{background:var(--r);box-shadow:0 0 8px var(--r)}
 /* Veraltete Daten: auch die kleine Ampel grau, alte Handlungshinweise und Werte nicht mehr als aktuell zeigen */
 #ampel-card.STALE .lamp i{background:rgba(255,255,255,.14);box-shadow:none}
-#ampel-card.STALE :is(#amp-satz,#amp-grund,#grund-btn){display:none}#ampel-card.STALE :is(.readouts,#alerts-box){opacity:.45;filter:grayscale(1)}
+#ampel-card.STALE :is(#amp-satz,#amp-grund,#grund-zeile){display:none}#ampel-card.STALE :is(.readouts,#alerts-box){opacity:.45;filter:grayscale(1)}
 #ampel-card.STALE .cycle i{background:#7c8796;box-shadow:none}
 #status-titel{font:700 clamp(28px,4.6vw,46px)/1.04 var(--head);margin:8px 0 10px;letter-spacing:-.02em}
-#grund-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:8px 16px;border-radius:12px;border:1px solid var(--grund,#fbbf24);background:rgba(255,255,255,.06);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}#grund-btn[hidden]{display:none}
+#grund-zeile{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:12px}#grund-zeile:not(:has(>:not([hidden]))){display:none}
+@media(min-width:561px){.ampel-in:has(#pikto figure) #grund-zeile{margin-right:-120px}} /* am PC Platz unter dem Piktogramm nutzen, damit beides nebeneinander passt */
+#gesendet{--c:var(--r);display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 14px 5px 11px;border-radius:12px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 13%,transparent);color:#dbe6f5;font:500 13.5px/1.35 Inter,sans-serif}#gesendet.ENTWARNUNG{--c:var(--g)}#gesendet[hidden]{display:none}
+#gesendet svg{flex:none;color:color-mix(in srgb,var(--c) 75%,#fff)}#gesendet b{display:block;color:#fff;font-size:15px}
+#grund-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--grund,#fbbf24);background:rgba(255,255,255,.06);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}#grund-btn[hidden]{display:none}
 #grund-inhalt{font-size:15px;color:#cfe0f5}#grund-inhalt p{margin:6px 0 0}#grund-inhalt ul{margin:6px 0 0;padding-left:20px}#grund-inhalt li{margin-top:5px}#grund-inhalt table{width:100%;margin-top:8px}#grund-inhalt tr.stark td{color:#fff;font-weight:700}
 #amp-grund{font-size:clamp(16px,1.8vw,18px);line-height:1.5;margin:0 0 10px;color:#fff;max-width:44em}#amp-grund b{color:var(--grund,#fbbf24)}
 #amp-satz{font-size:clamp(16px,1.8vw,18px);line-height:1.5;margin:0;color:#dbe6f5;max-width:44em}
@@ -373,7 +377,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,.fc:focus-visible{outli
     <h1 id="status-titel">Prüfe Lage…</h1>
     <p id="amp-grund" hidden></p>
     <p id="amp-satz"></p>
-    <button type="button" id="grund-btn" aria-haspopup="dialog" onclick="grundAuf()" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Warum diese Warnung?</button>
+    <div id="grund-zeile"><button type="button" id="grund-btn" aria-haspopup="dialog" onclick="grundAuf()" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Warum diese Warnung?</button><div id="gesendet" role="status" hidden></div></div>
    </div>
    <div id="pikto"></div>
   </div>
@@ -534,7 +538,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <div id="info-m" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:99;align-items:center;justify-content:center;padding:14px;">
 <div class="box doku" style="max-width:760px;width:100%;line-height:1.68;font-size:0.86rem;max-height:88vh;overflow-y:auto;">
 <h3 style="text-align:left;margin-bottom:2px;color:#38bdf8;">So arbeitet der Unwetter-Wächter</h3>
-<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 02.01.2027 (v3.0.2)</p>
+<p class="sm" style="margin:0 0 6px;text-align:left">Version <span class="ver">3.0.0</span> · Stand der Texte: 02.01.2027 (v3.0.3)</p>
 <div class="klar">
 <p>Der Wächter ist ein privates Frühwarnsystem für Sünzhausen. Er rechnet auf einem kleinen Computer im Dorf und prüft <b>alle 10 Minuten</b>, ob Starkregen, Sturzflut, Sturm, Hagel oder Glatteis drohen. Zwei Sturzfluten haben das Dorf schon getroffen. Sie kommen schneller, als ein Flusspegel steigt, deshalb achtet der Wächter besonders auf Regen und auf vollen Boden.</p>
 <h4>Was die Farben bedeuten</h4>
@@ -563,6 +567,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 <dl class="seite">
 <dt>Ampel und KI-Entscheidung</dt><dd>Die aktuelle Farbe, der Grund dafür und was Sie tun können. Ein Bild zeigt die Art der Gefahr.</dd>
 <dt>Warum diese Warnung?</dt><dd>Der Knopf erscheint bei Gelb, Orange und Rot. Er erklärt den Grund, zeigt Böen und Regen Stunde für Stunde und sagt, was Sie tun können.</dd>
+<dt>Alarm verschickt, Entwarnung verschickt</dt><dd>Zeigt Datum und Uhrzeit der letzten Nachricht an den Warnkanal. Der Alarm steht dort bis zur Entwarnung, die Entwarnung 24 Stunden.</dd>
 <dt>Kontrolllicht</dt><dd>Zeigt, ob Vorhersage und Messung zusammenpassen, ob alle Dienste liefern und ob die Farbe zu den Werten passt.</dd>
 <dt>Drei Punkte für die Wettermodelle</dt><dd>Grün: einig. Gelb: weicht ab. Rot: Ausfall oder starke Abweichung.</dd>
 <dt>360°-Radar</dt><dd>Regen an den neun Punkten rund um das Dorf. Antippen zeigt die Einzelwerte.</dd>
@@ -573,7 +578,7 @@ Die Daten wurden teilweise verarbeitet (umgerechnet, kombiniert, ausgewertet). E
 </dl>
 </div>
 <details class="technik"><summary>Technik und Wissenschaft im Detail</summary>
-<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 02.01.2027 (v3.0.2) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
+<p style="color:#8da0b8;font-size:.78rem;margin-top:10px;">Wissenschaftliche Dokumentation · Stand der Texte: 02.01.2027 (v3.0.3) · Laufende Komponente <code>unwetter_ki</code> v<span class="ver">3.0.0</span> · Web-App v4</p>
 <p class="abstract"><b>Kurzfassung.</b> Der Unwetter-Wächter ist ein automatisiertes, lokales Frühwarnsystem für Sturzfluten, Hangabfluss, Dauerregen, Hagel und Sturm im Ortsteil Sünzhausen (Stadt Freising, Oberbayern). Alle 10 Minuten werden numerische Wettervorhersagen (ICON-D2, ECMWF IFS, GFS), ein 20-Läufe-Ensemble (ICON-D2-EPS), das DWD-Radar (5-Minuten-Werte mit 2-Stunden-Vorschau, Rückfall RADOLAN-RW), modellierte Bodenfeuchte, DWD-Warnungen und regionale Pegel an neun Punkten ausgewertet. Drei L2-regularisierte logistische Regressionsmodelle (Flut, Sturm, Hagel) schätzen Eintrittswahrscheinlichkeiten; deterministische, bodenphysikalisch begründete Regeln („Guardrails“) entscheiden über die Ampel. Im Rückwärtstest an sechs dokumentierten Ereignissen (2023–2024) wurden die drei Großlagen mit ROT erkannt, ein Dauerregen mit GELB; zwei lokale Starkregen blieben in den Wettermodellen unsichtbar und sind nur über das Radar erfassbar. Eine zweite, unabhängige „Wächter-KI“ vergleicht seit v2.8.0 jeden Tag mit den Messungen der DWD-Station Weihenstephan; seit v3.0.0 rechnet sie außerdem jede einzelne Ampel-Entscheidung nach.</p>
 
 <h4>1. Einleitung und Zielsetzung</h4>
@@ -705,6 +710,11 @@ Zippenfenig, P. (2023): Open-Meteo.com Weather API. Zenodo, doi:10.5281/zenodo.7
 <button type="button" class="btn" onclick="grundZu()">Schließen</button></div></div>
 <div id="upd-m" class="fenster" role="dialog" aria-modal="true" aria-label="Neuerungen"><div class="box">
 <h3 style="margin:0">Version <span style="color:#fbbf24">V<span class="ver">3.0.0</span></span></h3>
+<h4 class="neu-t">Neu in V3.0.3</h4>
+<ul class="neu">
+<li><span>📣</span><div><b>Alarm und Entwarnung mit Uhrzeit</b>Oben bei der Ampel steht jetzt, wann der Alarm an den Warnkanal verschickt wurde. Nach der Entwarnung steht dort 24 Stunden lang, wann sie verschickt wurde.</div></li>
+<li><span>✅</span><div><b>Entwarnung geht nicht mehr verloren</b>Ist Telegram gerade gestört, holt der Wächter die Entwarnung nach, sobald es wieder geht.</div></li>
+</ul>
 <h4 class="neu-t">Neu in V3.0.2</h4>
 <ul class="neu">
 <li><span>🔕</span><div><b>Weniger Nachrichten bei langem Rot</b>Der laute Alarm kommt wie bisher sofort. Danach erinnert der Wächter nur noch alle 2 Stunden mit einer stillen Nachricht in Telegram. Wird der Sturm deutlich stärker, meldet er sich gleich, ebenfalls ohne Ton.</div></li>
@@ -984,6 +994,20 @@ function grundAuf() {
   fenster("grund-m", true); $("grund-m").firstElementChild.scrollTop = 0; $("grund-h").focus({preventScroll: true});
 }
 function grundZu() { fenster("grund-m", false); $("grund-btn").focus({preventScroll: true}); }
+/* Versandter Alarm (bis zur Entwarnung) oder Entwarnung (24 Stunden). Der Wächter liefert nur wirklich zugestellte Nachrichten. */
+const ENTWARNUNG_STD = 24;
+const GESENDET = {
+  ALARM: ["Alarm verschickt", '<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/>'],
+  ENTWARNUNG: ["Entwarnung verschickt", '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/>']
+};
+function gesendetHtml(d) {
+  const m = d.alarm_meldung || {}, z = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(m.zeit || "");
+  if (!z || !Object.hasOwn(GESENDET, m.art)) return "";
+  const std = (new Date(d.timestamp_iso) - new Date(m.zeit)) / 36e5;
+  if (m.art === "ENTWARNUNG" && (std >= ENTWARNUNG_STD || d.ampel === "ROT" || orangeListe(d).length)) return "";
+  const [titel, bild] = GESENDET[m.art], offen = m.art === "ALARM" && d.ampel !== "ROT" ? "<br>Entwarnung steht noch aus" : "";
+  return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${bild}</svg><span><b>${titel}</b>${z[3]}.${z[2]}.${z[1]}, ${z[4]} Uhr${offen}</span>`;
+}
 function tunText(d) {
   const o = orangeListe(d);
   if (o.length) return "Für Sie heißt das: Ein Unwetter ist angekündigt, aber noch nicht da. " + o.map(x => TUN_ORANGE[x]).filter(Boolean).join(" ");
@@ -1215,6 +1239,9 @@ async function lade() {
   const grund = grundText(d), gBox = $('amp-grund');
   gBox.hidden = d.ampel === 'GRUEN' || !grund;
   $('grund-btn').hidden = gBox.hidden;
+  { const box = $('gesendet'), html = gesendetHtml(d);
+    box.hidden = !html; box.className = html ? d.alarm_meldung.art : "";
+    if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; } }
   [gBox, $('grund-btn')].forEach(x => x.style.setProperty('--grund', stC(d.ampel)));
   if (gBox.hidden) fenster('grund-m', false); else if ($('grund-m').style.display === 'flex') $('grund-inhalt').innerHTML = grundHtml(d);
   gBox.innerHTML = `<b>Grund:</b> ${esc(grund.replace(/^DWD: /, ""))}`;
