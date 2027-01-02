@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 13:04 Uhr",
-  "timestamp_iso": "2027-01-02T13:04:52.073654",
+  "aktualisiert": "02.01.2027 13:14 Uhr",
+  "timestamp_iso": "2027-01-02T13:14:57.889967",
   "ampel": "GELB",
   "titel": "KI-VORALARM / AUFMERKSAMKEIT",
   "ki_begruendung": "Amtliche DWD-Warnung vor Glätte: Tiefstwert bis -0.1°C erwartet (jetzt 3.3°C). Bitte Vorsicht auf Straßen und Gehwegen.",
@@ -2850,7 +2850,7 @@
       "regen_prob_pct": 0,
       "uv": 1.2,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 70,
+      "boden_tief_pct": 69,
       "moorboden": false,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
@@ -2978,7 +2978,7 @@
       "regen_prob_pct": 0,
       "uv": 1.2,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 70,
+      "boden_tief_pct": 69,
       "moorboden": false,
       "radar_mm_h": 0.0,
       "modelle_3h_mm": {
@@ -3010,7 +3010,7 @@
       "regen_prob_pct": 5,
       "uv": 1.1,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 73,
+      "boden_tief_pct": 72,
       "moorboden": false,
       "radar_mm_h": null,
       "modelle_3h_mm": {
@@ -3074,7 +3074,7 @@
       "regen_prob_pct": 0,
       "uv": 1.2,
       "regen_jetzt_mm": 0.0,
-      "boden_tief_pct": 70,
+      "boden_tief_pct": 69,
       "moorboden": true,
       "radar_mm_h": null,
       "modelle_3h_mm": {
@@ -4104,20 +4104,20 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-02T11:30:00+00:00",
-    "temp": 2.6,
-    "taupunkt": -3.3,
-    "feuchte": 65.0,
+    "zeit": "2027-01-02T12:00:00+00:00",
+    "temp": 2.7,
+    "taupunkt": -2.7,
+    "feuchte": 67.0,
     "druck": 998.7,
-    "wind": 16.9,
-    "richtung": "WNW",
-    "boeen": 27.4,
-    "boeen_60min": 27.4,
+    "wind": 17.3,
+    "richtung": "W",
+    "boeen": 25.6,
+    "boeen_60min": 29.9,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
     "sonne_60min": 0.0,
     "wolken": 100.0,
-    "sicht_km": 74.7,
+    "sicht_km": 65.4,
     "wetter": "dry"
   },
   "plausi": {
@@ -4137,12 +4137,12 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 35 Min."
+        "text": "Messung vor 15 Min."
       },
       {
         "check": "Temperatur",
         "stufe": "GRUEN",
-        "text": "Modell 3.3 °C, gemessen 2.6 °C (Abweichung 0.7 °C)"
+        "text": "Modell 3.3 °C, gemessen 2.7 °C (Abweichung 0.6 °C)"
       },
       {
         "check": "Luftdruck",
@@ -4903,35 +4903,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "13:00"
+      "stand": "13:10"
     }
   },
   "strassen": {
