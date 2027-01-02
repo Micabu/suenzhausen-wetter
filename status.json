@@ -1,6 +1,6 @@
 {
-  "aktualisiert": "02.01.2027 10:32 Uhr",
-  "timestamp_iso": "2027-01-02T10:32:52.320247",
+  "aktualisiert": "02.01.2027 10:42 Uhr",
+  "timestamp_iso": "2027-01-02T10:42:59.912314",
   "ampel": "GRUEN",
   "titel": "LAGE RUHIG",
   "ki_begruendung": "Alles im grünen Bereich: Boden bei 72% (teilgesättigt), Regen 0.0mm/h (3h: 0.1mm), Böen 40.0km/h.",
@@ -4110,14 +4110,14 @@
     "lon": 11.6946,
     "hoehe_m": 477.1,
     "abstand_km": 0.0,
-    "zeit": "2027-01-02T09:10:00+00:00",
+    "zeit": "2027-01-02T09:30:00+00:00",
     "temp": 2.6,
-    "taupunkt": -2.2,
-    "feuchte": 71.0,
-    "druck": 998.6,
-    "wind": 24.1,
+    "taupunkt": -1.9,
+    "feuchte": 72.0,
+    "druck": 998.7,
+    "wind": 25.2,
     "richtung": "W",
-    "boeen": 34.9,
+    "boeen": 32.4,
     "boeen_60min": 42.1,
     "regen_10min": 0.0,
     "regen_60min": 0.0,
@@ -4143,7 +4143,7 @@
       {
         "check": "Stationsalter",
         "stufe": "GRUEN",
-        "text": "Messung vor 23 Min."
+        "text": "Messung vor 13 Min."
       },
       {
         "check": "Temperatur",
@@ -4153,7 +4153,7 @@
       {
         "check": "Luftdruck",
         "stufe": "GRUEN",
-        "text": "Modell 998.3 hPa, gemessen 998.6 hPa"
+        "text": "Modell 998.3 hPa, gemessen 998.7 hPa"
       },
       {
         "check": "Regen",
@@ -4898,35 +4898,35 @@
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:30"
+      "stand": "10:40"
     },
     "Sektor Nord (Kirchdorf)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:30"
+      "stand": "10:40"
     },
     "Sektor Ost (Freising)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:30"
+      "stand": "10:40"
     },
     "Sektor Süd (Neufahrn)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:30"
+      "stand": "10:40"
     },
     "Sektor West (Kranzberg)": {
       "jetzt_mm_h": 0.0,
       "letzte_60min_mm": 0.0,
       "naechste_60min_mm": 0.0,
       "naechste_120min_mm": 0.0,
-      "stand": "10:30"
+      "stand": "10:40"
     }
   },
   "strassen": {
